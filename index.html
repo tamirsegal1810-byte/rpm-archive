@@ -9,141 +9,285 @@
     <meta property="og:title" content="Nike SB RPM Archive">
     <meta property="og:description" content="A documentary corpus of the Nike SB bags line, built from interior labels.">
     <meta property="og:type" content="website">
+    <meta name="theme-color" content="#232228">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23232228' d='M0 0h32v32H0z'/%3E%3Cpath fill='%2355535f' d='M0 11h32v10H0z'/%3E%3Cpath fill='%23f8f8f5' d='M10 7h12v25H10z'/%3E%3C/svg%3E">
+    <script>try { document.documentElement.dataset.mode = localStorage.getItem('rpm-mode') === 'scholarly' ? 'scholarly' : 'general'; } catch (e) { /* storage unavailable */ }</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85..116,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
     <style>
+        /* ------------------------------------------------------------------
+           The look is taken from RPM-UNIT-001's own photographs. General mode
+           is the outside of the bag (black nylon, webbing); Scholarly mode is
+           the inside (plum lining). Records sit on a white printed label.
+           The webbing's stitch pitch is the layout grid: eight loops wide.
+           Type follows the archive's split: gothic for what is read from an
+           object, serif for what is argued about it. Orange is the QC sticker
+           and is used only for fields not yet read from evidence.
+           ------------------------------------------------------------------ */
         :root {
-            --paper: #faf8f4;
-            --paper-2: #f2eee6;
-            --ink: #1d1c1a;
-            --ink-2: #5d5a54;
-            --ink-3: #8c8882;
-            --rule: #d8d3c8;
-            --rule-2: #e9e5dc;
-            --accent: #8b3a3a;
-            --accent-2: #632626;
-            --flag: #8a6a1f;
-            --flag-bg: #f5ecd6;
+            --nylon: #232228;
+            --lining: #4d4553;
+            --label: #f8f8f5;
+            --label-2: #ecebe8;
+            --print: #17161a;
+            --print-2: #55535c;
+            --print-3: #6d6b75;
+            --rule: #cccbd1;
+            --qc: #d1400e;
+            --paper: #dfeadd;
+            --paper-line: #9dbfa1;
+            --gothic: "Archivo", "Helvetica Neue", Arial, sans-serif;
             --serif: "Source Serif 4", "Iowan Old Style", Palatino, Georgia, serif;
-            --sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-            --mono: "Source Code Pro", Menlo, Consolas, monospace;
-        }
-        * { box-sizing: border-box; }
-        html { -webkit-text-size-adjust: 100%; }
-        body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 1.125rem; line-height: 1.55; }
-        .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
-        .measure { max-width: 40rem; }
-        a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
-        a:hover { color: var(--accent-2); }
-        :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-        p { margin: 0 0 1.1rem; }
-        .mono { font-family: var(--mono); font-size: 0.88em; }
-        .label { font-family: var(--sans); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 0.5rem; }
-        .note, .links { font-family: var(--sans); font-size: 0.95rem; color: var(--ink-2); }
-        .lead { font-size: 1.2rem; line-height: 1.5; }
-        .muted { color: var(--ink-3); }
-        h1.page { font-size: 2rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 1.25rem; }
-        h2 { font-size: 1.3rem; font-weight: 600; line-height: 1.25; margin: 2.25rem 0 0.75rem; }
-        h3 { font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); margin: 1.75rem 0 0.6rem; }
+            --cell: 8.5rem;
+            --strap: 3rem;
 
-        /* Header, navigation, mode switch */
-        header.site { border-bottom: 1px solid var(--rule); padding-top: 1.5rem; }
-        .head-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem 1.5rem; }
-        .site-title { font-size: 1.45rem; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
-        .site-title a { color: inherit; text-decoration: none; }
-        .site-sub { font-family: var(--sans); font-size: 0.95rem; color: var(--ink-2); margin: 0.2rem 0 0; }
-        .mode { display: inline-flex; border: 1px solid var(--rule); border-radius: 2px; font-family: var(--sans); font-size: 0.85rem; }
-        .mode button { font: inherit; color: var(--ink-2); background: transparent; border: 0; padding: 0.35rem 0.75rem; cursor: pointer; }
-        .mode button + button { border-left: 1px solid var(--rule); }
-        .mode button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-        nav.primary { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: 1rem; font-family: var(--sans); font-size: 0.95rem; }
-        nav.primary a { color: var(--ink-2); text-decoration: none; padding: 0.5rem 0 0.7rem; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-        nav.primary a:hover { color: var(--ink); }
-        nav.primary a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
-        main.wrap { padding-top: 2.5rem; padding-bottom: 4rem; }
+            --ground: var(--nylon);
+            --thread: #c3c1cc;
+            --weave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath d='M0 .5h2M2 2.5h2' stroke='%232a2930'/%3E%3C/svg%3E");
+            --webbing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='48' preserveAspectRatio='none' viewBox='0 0 136 48'%3E%3Cpath fill='%23393843' d='M0 0h136v48H0z'/%3E%3Cpath d='M0 3.5h136M0 6.5h136M0 9.5h136M0 12.5h136M0 15.5h136M0 18.5h136M0 21.5h136M0 24.5h136M0 27.5h136M0 30.5h136M0 33.5h136M0 36.5h136M0 39.5h136M0 42.5h136' stroke='%2332313b'/%3E%3Cpath d='M0 .5h136M0 47.5h136' stroke='%234b4a57'/%3E%3Cpath d='M1.5 4v42' stroke='%238a8897' stroke-width='1.5' stroke-dasharray='4 3'/%3E%3C/svg%3E");
+            --panel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='96' preserveAspectRatio='none' viewBox='0 0 136 96'%3E%3Cpath fill='%232b2a32' d='M0 48h136v48H0z'/%3E%3Cpath d='M0 51.5h136M0 54.5h136M0 57.5h136M0 60.5h136M0 63.5h136M0 66.5h136M0 69.5h136M0 72.5h136M0 75.5h136M0 78.5h136M0 81.5h136M0 84.5h136M0 87.5h136M0 90.5h136' stroke='%23282730'/%3E%3Cpath d='M0 48.5h136M0 95.5h136' stroke='%2336353f'/%3E%3Cpath d='M1.5 52v42' stroke='%23535260' stroke-width='1.5' stroke-dasharray='4 3'/%3E%3C/svg%3E");
+            --panel-size: var(--cell) 6rem;
+        }
+        :root[data-mode="scholarly"] {
+            --ground: var(--lining);
+            --thread: #dcd7e0;
+            --weave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M1 1.5l2 1M5 5.5l2 1' stroke='%235f5668' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
+            --webbing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='48' preserveAspectRatio='none' viewBox='0 0 136 48'%3E%3Cpath fill='%232b2730' d='M0 0h136v48H0z'/%3E%3Cpath d='M0 3.5h136M0 6.5h136M0 9.5h136M0 12.5h136M0 15.5h136M0 18.5h136M0 21.5h136M0 24.5h136M0 27.5h136M0 30.5h136M0 33.5h136M0 36.5h136M0 39.5h136M0 42.5h136' stroke='%23252129'/%3E%3Cpath d='M0 .5h136M0 47.5h136' stroke='%233d3744'/%3E%3Cpath d='M1.5 4v42' stroke='%23847a8c' stroke-width='1.5' stroke-dasharray='4 3'/%3E%3C/svg%3E");
+            --panel: none;
+        }
+
+        * { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; background: var(--ground); }
+        body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--ground) var(--weave); color: var(--print); font-family: var(--serif); font-size: 1.125rem; line-height: 1.55; }
+        .wrap { width: 100%; padding-inline: max(1.25rem, calc((100% - 8 * var(--cell)) / 2)); }
+        a { color: inherit; text-decoration-thickness: 1.5px; text-decoration-color: var(--print-3); text-underline-offset: 0.2em; }
+        a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2.5px; }
+        :focus-visible { outline: 2.5px solid currentColor; outline-offset: 3px; }
+        .mode button:focus-visible { position: relative; z-index: 1; outline-color: var(--label); }
+        nav.primary a:focus-visible, aside.index a:focus-visible { outline-offset: -6px; }
+        .plate:focus-visible, .thumb:focus-visible { outline: none; }
+        .plate:focus-visible::after, .thumb:focus-visible::after { content: ""; position: absolute; inset: 6px; border: 3px solid var(--label); outline: 2px solid var(--print); }
+        p { margin: 0 0 1.1rem; }
+        .mono { font-family: var(--gothic); font-size: 0.94em; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+        .label { font-family: var(--gothic); font-size: 1rem; font-stretch: 85%; font-weight: 500; color: var(--print-2); margin: 0 0 0.6rem; }
+        .note, .links { font-family: var(--gothic); font-size: 1rem; line-height: 1.5; color: var(--print-2); }
+        .lead { font-size: 1.35rem; line-height: 1.45; }
+        .muted { color: var(--print-3); }
+        .measure { max-width: 40rem; }
+        h1.page { font-family: var(--gothic); font-size: clamp(2.1rem, 1.3rem + 2.8vw, 3.25rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 1.5rem; text-wrap: balance; overflow-wrap: anywhere; }
+        .argument h1.page { font-family: var(--serif); font-weight: 600; font-size: clamp(1.9rem, 1.3rem + 2vw, 2.75rem); line-height: 1.12; letter-spacing: -0.015em; }
+        h1.page.mono { letter-spacing: 0; }
+        h2 { font-family: var(--gothic); font-size: 1.3rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.005em; border-top: 2px solid var(--print); padding-top: 0.8rem; margin: 2.5rem 0 0.75rem; }
+        h3 { font-family: var(--gothic); font-size: 1.05rem; font-weight: 700; border-top: 2px solid var(--print); padding-top: 0.6rem; margin: 2rem 0 0.7rem; }
+
+        /* Header: nameplate, mode switch, and the strap that carries the sections */
+        header.site { color: var(--label); }
+        .head-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.1rem 2rem; padding-block: 2rem 1.75rem; }
+        .site-title { font-family: var(--gothic); font-size: clamp(1.7rem, 1rem + 2.9vw, 3rem); font-weight: 800; font-stretch: 116%; line-height: 1; letter-spacing: -0.02em; margin: 0; }
+        .site-title a { text-decoration: none; }
+        .site-sub { font-family: var(--gothic); font-size: 1rem; line-height: 1.4; color: var(--thread); margin: 0.6rem 0 0; }
+        .mode { display: inline-flex; font-family: var(--gothic); font-size: 1rem; }
+        .mode button { font: inherit; font-weight: 600; color: var(--label); border: 1.5px solid var(--label); padding: 0.5rem 1rem; cursor: pointer; }
+        .mode button + button { border-left: 0; }
+        .mode button[data-mode="general"] { background: var(--nylon); }
+        .mode button[data-mode="scholarly"] { background: var(--lining); }
+        .mode button[aria-pressed="true"] { background: var(--label); color: var(--print); }
+        nav.primary { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(8, minmax(0, var(--cell))); padding-inline: max(1.25rem, calc((100% - 8 * var(--cell)) / 2)); min-height: var(--strap); background: var(--webbing) calc(50% + var(--cell) / 2) 0 / var(--cell) var(--strap); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3); font-family: var(--gothic); font-size: 1rem; font-weight: 600; }
+        nav.primary a { display: flex; align-items: center; height: var(--strap); padding-inline: 1rem 0.5rem; color: var(--label); text-decoration: none; }
+        nav.primary a:hover { text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+        /* The current section: the page's label, threaded up through its loop */
+        nav.primary a[aria-current="page"] { position: relative; height: calc(var(--strap) + 10px); margin: -7px 0 -3px; padding-top: 4px; background: var(--label); color: var(--print); }
+
+        /* Page grid: margin, eight loops, margin */
+        main { flex: 1; background: var(--panel) calc(50% + var(--cell) / 2) 0 / var(--panel-size); }
+        main > .note { display: grid; place-items: center; height: var(--strap); margin: 0; color: var(--thread); }
+        main > .banner { margin: 0; text-align: center; }
+        .page-grid { display: grid; grid-template-columns: [full-start] minmax(1.25rem, 1fr) [wrap-start] repeat(8, minmax(0, var(--cell))) [wrap-end] minmax(1.25rem, 1fr) [full-end]; grid-template-rows: auto 1fr; padding-bottom: 4.5rem; }
+        .sheet { grid-column: wrap-start / span 5; min-width: 0; background: var(--label); padding: 2.75rem 2.5rem 3rem; }
+        .sheet.wide { grid-column: wrap-start / wrap-end; }
+        .page-grid > article.sheet { grid-column: wrap-start / span 6; }
+        .sheet > :last-child { margin-bottom: 0; }
+
+        /* Photograph beside the introduction: the bag in General, its label in Scholarly. The crops are
+           framed for RPM-UNIT-001; the label is turned here so its code reads upright (the file is not). */
+        .plate { grid-column: 7 / full-end; grid-row: 1; position: sticky; top: 0; align-self: start; height: calc(100vh - 11.75rem); min-height: 24rem; overflow: hidden; display: block; background: var(--nylon); }
+        .plate img { position: absolute; display: block; width: 218%; max-width: none; height: auto; left: 0; }
+        .plate .outside { top: 0; transform: translate(-26%, -13.5%); }
+        .plate .inside { bottom: 0; width: 270%; transform: translate(-25.2%, 30%) rotate(180deg); }
 
         /* Registers */
-        .search { margin: 1.25rem 0 0.5rem; }
-        .search input { display: block; width: 100%; max-width: 26rem; font-family: var(--sans); font-size: 1rem; color: var(--ink); background: #fff; border: 1px solid var(--rule); border-radius: 2px; padding: 0.5rem 0.7rem; }
+        .sheet-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; }
+        .sheet-head h1.page { margin: 0; }
+        .search { flex: 0 1 22rem; }
+        .search .label { margin-bottom: 0.35rem; }
+        .search input { display: block; width: 100%; height: var(--strap); font-family: var(--gothic); font-size: 1rem; color: var(--print); background: #fff; border: 2px solid var(--print); border-radius: 0; padding: 0 0.9rem; }
+        .search input::placeholder { color: var(--print-3); opacity: 1; }
         .table-wrap { overflow-x: auto; }
-        table.register { width: 100%; border-collapse: collapse; font-size: 0.97rem; font-variant-numeric: tabular-nums; }
-        .register th { text-align: left; font-family: var(--sans); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1px solid var(--ink); padding: 0 1rem 0.5rem 0; white-space: nowrap; }
-        .register th button { font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-        .register th button:hover, .register th[aria-sort="ascending"] button, .register th[aria-sort="descending"] button { color: var(--accent); }
-        .register td { padding: 0.55rem 1rem 0.55rem 0; border-bottom: 1px solid var(--rule-2); vertical-align: top; }
+        .table-wrap + .note { margin-top: 1.5rem; }
+        table.register { width: 100%; border-collapse: collapse; font-family: var(--gothic); font-size: 1rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+        .register th { text-align: left; font-size: 0.95rem; font-stretch: 85%; font-weight: 600; color: var(--print-2); border-bottom: 2px solid var(--print); padding: 0 1.25rem 0.5rem 0; white-space: nowrap; }
+        .register th button { font: inherit; font-stretch: inherit; color: inherit; background: none; border: 0; padding: 0.25rem 0; cursor: pointer; }
+        .register th button:hover, .register th[aria-sort="ascending"] button, .register th[aria-sort="descending"] button { color: var(--print); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+        .register td { padding: 0.8rem 1.25rem 0.8rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+        .register td.prose { font-family: var(--serif); font-size: 1.0625rem; }
         .register tbody tr[data-href] { cursor: pointer; }
-        .register tbody tr[data-href]:hover { background: var(--paper-2); }
+        .register tbody tr[data-href]:hover { background: var(--label-2); }
         .register td.nowrap { white-space: nowrap; }
-        .register td a { text-decoration: none; }
-        .register td a:hover { text-decoration: underline; }
+        .register td:first-child a { text-decoration: none; }
+        .register td a.mono, .register td .mono { font-size: 1em; font-weight: 600; white-space: nowrap; }
+        .register tr:hover td:first-child a.mono { text-decoration: underline; text-decoration-thickness: 2px; }
+        .specimen { display: flex; align-items: center; gap: 1.75rem; }
+        .register .specimen .mono { font-size: clamp(1.5rem, 1rem + 1.9vw, 2.4rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1; }
+        .thumb { flex: none; display: block; position: relative; width: clamp(7rem, 17vw, 12rem); aspect-ratio: 4 / 5; overflow: hidden; background: var(--nylon); }
+        .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        tr:has(.specimen) td { vertical-align: middle; font-size: 1.125rem; }
 
         /* Records */
-        dl.record { display: grid; grid-template-columns: 11rem 1fr; gap: 0.45rem 1.5rem; margin: 0; }
-        dl.record dt { font-family: var(--sans); font-size: 0.88rem; color: var(--ink-2); padding-top: 0.18rem; }
+        dl.record { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 0.55rem 1.5rem; margin: 0; font-family: var(--gothic); font-size: 1.0625rem; line-height: 1.5; }
+        dl.record dt { font-size: 0.97rem; font-stretch: 85%; font-weight: 500; color: var(--print-2); padding-top: 0.08rem; }
         dl.record dd { margin: 0; overflow-wrap: anywhere; }
-        .flag { display: inline-block; font-family: var(--sans); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--flag); background: var(--flag-bg); border-radius: 2px; padding: 0 0.35rem; vertical-align: 0.1em; }
-        .status { font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
-        .status-retracted { color: var(--accent); text-decoration: line-through; }
-        .banner { font-family: var(--sans); font-size: 0.95rem; color: var(--ink-2); background: var(--paper-2); border-left: 2px solid var(--rule); padding: 0.75rem 1rem; margin: 0 0 1.5rem; }
-        .linkish { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
-        .cite { font-size: 0.97rem; background: var(--paper-2); border-left: 2px solid var(--rule); padding: 0.85rem 1rem; overflow-wrap: anywhere; }
-        figure.photo { margin: 0 0 1.5rem; }
-        figure.photo img { display: block; max-width: 100%; height: auto; border: 1px solid var(--rule); }
-        figure.photo figcaption { font-family: var(--sans); font-size: 0.85rem; color: var(--ink-2); margin-top: 0.35rem; }
+        .argument dl.record dd { font-family: var(--serif); font-size: 1.125rem; }
+        .flag { display: inline-block; font-family: var(--gothic); font-size: 0.82rem; font-weight: 650; line-height: 1.35; color: #fff; background: var(--qc); border: 1.5px solid var(--qc); border-radius: 99px; padding: 0 0.55rem 0.05rem; vertical-align: 0.08em; white-space: nowrap; }
+        .flag-infer { color: #b5370b; background: transparent; }
+        .status { display: inline-block; font-family: var(--gothic); font-size: 0.9rem; font-weight: 600; line-height: 1.35; color: var(--print); border: 1.5px solid var(--print); padding: 0 0.45rem 0.05rem; white-space: nowrap; }
+        .status-speculative, .status-reported { border-style: dashed; border-color: var(--print-3); }
+        .status-supported, .status-attested, .status-closed { background: var(--print); color: var(--label); }
+        .status-retracted, .status-superseded { color: var(--print-2); border-color: transparent; padding-inline: 0; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+        .banner { font-family: var(--gothic); font-size: 1rem; line-height: 1.5; color: var(--print); background: repeating-linear-gradient(var(--paper-line) 0 2px, transparent 2px 6px) 0 0 / 10px 100% no-repeat, var(--paper); padding: 0.9rem 1.1rem 0.9rem 1.75rem; margin: 0 0 1.75rem; }
+        .linkish { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+        .linkish:hover { text-decoration-thickness: 2.5px; }
+        .cite { font-family: var(--gothic); font-size: 1rem; line-height: 1.5; border: 2px solid var(--print); padding: 0.9rem 1.1rem; overflow-wrap: anywhere; }
         ul.plain { list-style: none; padding: 0; margin: 0; }
-        ul.plain li { padding: 0.5rem 0; border-bottom: 1px solid var(--rule-2); }
-        nav.pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; font-family: var(--sans); font-size: 0.95rem; }
+        ul.plain li { padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
+        ul.plain li:first-child { padding-top: 0; }
+        ul.plain .note { display: block; margin-top: 0.4rem; }
+        ul.plain .lead-dot { display: none; }
+        nav.pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; font-family: var(--gothic); font-size: 1rem; }
+
+        /* A unit: record on the label, photographs on the cloth beside it */
+        .unit { display: contents; }
+        .unit .unit-head { grid-row: 1; padding-bottom: 0; }
+        .unit-head h1.page { margin-bottom: 1.75rem; }
+        .unit .unit-body { grid-row: 2; padding-top: 0; align-self: start; }
+        .unit-body > h3:first-child { margin-top: 0; }
+        .plates { grid-column: 7 / full-end; grid-row: 1 / span 2; max-width: 44rem; }
+        figure.photo { margin: 0; }
+        figure.photo img { display: block; width: 100%; height: auto; }
+        figure.photo figcaption { font-family: var(--gothic); font-size: 0.95rem; line-height: 1.4; color: var(--thread); background: var(--ground); padding: 0.7rem 1.25rem 0.9rem; overflow-wrap: anywhere; }
 
         /* Essays */
-        .essays { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 3rem; align-items: start; }
-        aside.index ol { list-style: none; margin: 0; padding: 0; font-family: var(--sans); font-size: 0.95rem; }
-        aside.index li a { display: block; padding: 0.4rem 0; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--rule-2); }
-        aside.index li a:hover { color: var(--ink); }
-        aside.index li a[aria-current="true"] { color: var(--accent); }
-        .subtitle { font-style: italic; color: var(--ink-2); margin: -0.75rem 0 1.5rem; }
-        .essay-body h4 { font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); margin: 2.25rem 0 0.7rem; }
-        .essay-body blockquote { margin: 1.75rem 0; padding: 0.1rem 0 0.1rem 1.2rem; border-left: 2px solid var(--accent); font-style: italic; color: var(--ink-2); }
-        .byline { font-family: var(--sans); font-size: 0.95rem; color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: 1rem; margin-top: 2.5rem; }
+        .essays { display: contents; }
+        .essays .sheet { grid-column: 4 / wrap-end; padding-inline: 3rem; }
+        .essays .sheet > *, .essay-body > * { max-width: 39rem; }
+        .essays .sheet > .essay-body { max-width: none; }
+        aside.index { grid-column: wrap-start / span 2; padding-right: 1.5rem; color: var(--label); }
+        aside.index .label { display: flex; align-items: center; height: var(--strap); margin: 0; color: var(--thread); }
+        aside.index ol { list-style: none; margin: 0; padding: 0; font-family: var(--gothic); font-size: 1rem; font-weight: 600; line-height: 1.35; }
+        aside.index li a { display: flex; align-items: center; min-height: var(--strap); padding: 0.25rem 1rem; margin-bottom: var(--strap); background: var(--webbing) 0 0 / 100% var(--strap); text-decoration: none; }
+        aside.index li a[aria-current="true"] { background: var(--label); color: var(--print); }
+        .subtitle { font-style: italic; font-size: 1.3rem; line-height: 1.4; color: var(--print-2); margin: -0.9rem 0 1.75rem; }
+        .essay-body h4 { font-family: var(--gothic); font-size: 1.15rem; font-weight: 700; line-height: 1.3; margin: 2.5rem 0 0.6rem; }
+        .essay-body blockquote { max-width: none; margin: 2.5rem -3rem; padding: 2rem 3rem; background: var(--nylon) var(--weave); color: var(--label); font-size: clamp(1.35rem, 1rem + 1.4vw, 1.85rem); line-height: 1.3; text-wrap: balance; }
+        .byline { font-family: var(--gothic); font-size: 1rem; color: var(--print-2); border-top: 2px solid var(--print); padding-top: 0.9rem; margin-top: 2.75rem; }
 
         /* Footer */
-        footer.site { border-top: 1px solid var(--rule); padding: 1.5rem 0 2.5rem; font-family: var(--sans); font-size: 0.88rem; color: var(--ink-2); }
+        footer.site { background: var(--ground) var(--weave); padding: 1.75rem 0 2.5rem; font-family: var(--gothic); font-size: 0.97rem; line-height: 1.5; color: var(--thread); }
+        footer.site a { text-decoration-color: currentColor; overflow-wrap: anywhere; }
         footer.site p { margin: 0 0 0.35rem; }
 
-        @media (max-width: 760px) { .essays { grid-template-columns: 1fr; gap: 1.5rem; } }
-        @media (max-width: 640px) {
+        @media (max-width: 70.5rem) {
+            :root { --panel-size: calc((100% - 2.5rem) / 8) 6rem; }
+            main { background-position-x: 1.25rem; }
+            nav.primary { background-position-x: 1.25rem; background-size: calc((100% - 2.5rem) / 8) var(--strap); font-stretch: 88%; }
+            nav.primary a { padding-inline: 0.7rem 0.25rem; }
+            .sheet { padding: 2.25rem 1.75rem 2.5rem; }
+            aside.index li a { padding-inline: 0.7rem 0.25rem; font-stretch: 85%; }
+            .essays .sheet { padding-inline: 2rem; }
+            .essay-body blockquote { margin-inline: -2rem; padding-inline: 2rem; }
+            dl.record { grid-template-columns: 8rem minmax(0, 1fr); gap: 0.5rem 1rem; }
+        }
+        @media (max-width: 47.5rem) {
             body { font-size: 1.0625rem; }
-            h1.page { font-size: 1.7rem; }
+            .lead { font-size: 1.25rem; }
+            .head-row { padding-block: 1.5rem 1.35rem; }
+            nav.primary { grid-template-columns: repeat(6, minmax(0, 1fr)); padding-inline: 0; background-position-x: 0; background-size: calc(100% / 6) var(--strap); }
+            nav.primary a { padding-inline-start: 1.25rem; }
+            .page-grid { display: flex; flex-direction: column; padding-bottom: 3rem; }
+            .sheet { padding: 2rem 1.25rem 2.25rem; }
+            .unit .unit-head { padding-bottom: 1.5rem; }
+            .unit-head h1.page { margin-bottom: 0; }
+            .unit .unit-body { padding-top: 1.75rem; }
+            .plate { order: -1; align-self: stretch; position: relative; height: 78vw; min-height: 0; max-height: 26rem; }
+            .unit .unit-body { align-self: stretch; }
+            .plate .outside { width: 150%; transform: translate(-16%, -13%); }
+            .plate .inside { width: 230%; transform: translate(-19%, 30%) rotate(180deg); }
+            .plates { max-width: none; }
+            aside.index { padding: 0 1.25rem; }
+            .essays .sheet { padding-inline: 1.25rem; }
+            .essay-body blockquote { margin-inline: -1.25rem; padding: 1.5rem 1.25rem; }
             .register .wide { display: none; }
             .register th:last-child, .register td:last-child { padding-right: 0; }
+        }
+        @media (max-width: 34rem) {
+            nav.primary { grid-template-columns: repeat(3, minmax(0, 1fr)); background-size: calc(100% / 3) var(--strap); font-stretch: 100%; }
+            .mode, .mode button { flex: 1; }
+            .specimen { gap: 1rem; }
+            .thumb { width: 5rem; }
+            .register .specimen .mono { font-size: 1.35rem; }
+            .register th, .register td { padding-right: 0.75rem; }
+            .stack, .stack thead, .stack tbody { display: block; }
+            .stack thead tr { display: flex; gap: 1.5rem; border-bottom: 2px solid var(--print); }
+            .stack tbody tr { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0.35rem 1rem; padding: 0.95rem 0; border-bottom: 1px solid var(--rule); }
+            .stack tbody tr[hidden] { display: none; }
+            .stack th, .stack td { border: 0; padding-right: 0; }
+            .stack td { padding-block: 0; }
+            .stack td.below { grid-column: 1 / -1; grid-row: 2; }
             dl.record { grid-template-columns: 1fr; gap: 0.1rem; }
             dl.record dt { margin-top: 0.8rem; }
         }
+
+        /* Switching mode turns the bag inside out, top to bottom */
+        @media (prefers-reduced-motion: no-preference) {
+            ::view-transition-old(root) { animation: none; }
+            ::view-transition-new(root) { animation: turn-out 520ms cubic-bezier(0.35, 0, 0.1, 1); }
+            @keyframes turn-out { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+        }
         @media print {
-            nav.primary, .mode, .search, nav.pager, aside.index { display: none; }
-            body { background: #fff; }
-            a { color: inherit; text-decoration: none; }
+            nav.primary, .mode, .search, nav.pager, aside.index, .plate, .thumb { display: none; }
+            html, body, main, footer.site, .sheet, .essay-body blockquote, figure.photo figcaption { background: none; }
+            header.site, .site-sub, footer.site, figure.photo figcaption, .essay-body blockquote { color: inherit; }
+            .page-grid { display: block; }
+            .wrap, .sheet, .essays .sheet { padding-inline: 0; }
+            .sheet, .unit .unit-head, .unit .unit-body { padding-block: 0.6cm 0; }
+            body { display: block; min-height: 0; }
+            .page-grid { padding-bottom: 0; }
+            .plates { display: flex; gap: 0.8cm; max-width: none; }
+            .plates figure.photo { flex: 1 1 0; max-width: 50%; break-inside: avoid; }
+            figure.photo figcaption { padding-inline: 0; }
+            h1, h2, h3, h4 { break-after: avoid; }
+            .essay-body blockquote { margin-inline: 0; padding-inline: 0; }
+            .flag { color: inherit; background: none; }
+            a { text-decoration: none; }
         }
     </style>
 </head>
 <body>
     <header class="site">
-        <div class="wrap">
-            <div class="head-row">
-                <div>
-                    <p class="site-title"><a href="#/">Nike SB RPM Archive</a></p>
-                    <p class="site-sub">A documentary corpus of the Nike SB bags line, 2007 to the present</p>
-                </div>
-                <div class="mode" role="group" aria-label="Reading mode">
-                    <button type="button" data-mode="general">General</button>
-                    <button type="button" data-mode="scholarly">Scholarly</button>
-                </div>
+        <div class="wrap head-row">
+            <div>
+                <p class="site-title"><a href="#/">Nike SB RPM Archive</a></p>
+                <p class="site-sub">A documentary corpus of the Nike SB bags line, 2007 to the present</p>
             </div>
-            <nav class="primary" id="nav" aria-label="Site"></nav>
+            <div class="mode" role="group" aria-label="Reading mode">
+                <button type="button" data-mode="general">General</button>
+                <button type="button" data-mode="scholarly">Scholarly</button>
+            </div>
         </div>
+        <nav class="primary" id="nav" aria-label="Site"></nav>
     </header>
 
-    <main class="wrap" id="main"><p class="note">Loading the corpus…</p></main>
+    <main id="main"><p class="note">Loading the corpus…</p></main>
 
     <footer class="site">
         <div class="wrap">
@@ -210,7 +354,7 @@
     const MARK = /\[(confirm|infer)\]/g;
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const clean = v => String(v == null ? '' : v).replace(MARK, '').replace(/\s+/g, ' ').trim();
-    const flagHtml = k => `<span class="flag" title="${k === 'confirm' ? 'Not yet read from evidence' : 'Taken from context, not from evidence'}">${k}</span>`;
+    const flagHtml = k => `<span class="flag flag-${k}" title="${k === 'confirm' ? 'Not yet read from evidence' : 'Taken from context, not from evidence'}">${k}</span>`;
     const fmt = v => esc(v).replace(MARK, (m, k) => flagHtml(k));
     const idList = v => clean(v).split(/[;,\s]+/).filter(Boolean);
     const DASH = '<span class="muted">—</span>';
@@ -237,7 +381,8 @@
     function setMode(m) {
         mode = m;
         try { localStorage.setItem('rpm-mode', m); } catch (e) { /* storage unavailable */ }
-        render();
+        if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { render(); return; }
+        document.startViewTransition(render).ready.catch(() => { /* drawn without the transition */ });
     }
     const scholarly = () => mode === 'scholarly';
 
@@ -267,6 +412,7 @@
         opts = opts || {};
         if (!rows.length) return opts.empty ? `<p class="note">${opts.empty}</p>` : '';
         const s = sorts[id] || {};
+        const role = r => (opts.stack ? ` role="${r}"` : ''); // stacking on phones drops table semantics; state them
         let list = rows;
         if (s.key) {
             const col = cols.find(c => c.key === s.key);
@@ -276,13 +422,13 @@
                 return av.localeCompare(bv, undefined, { numeric: true, sensitivity: 'base' }) * s.dir;
             });
         }
-        const head = cols.map(c => `<th class="${c.cls || ''}" scope="col" aria-sort="${s.key === c.key ? (s.dir === 1 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-sort="${id}|${c.key}">${esc(c.label)}${s.key === c.key ? (s.dir === 1 ? ' ↑' : ' ↓') : ''}</button></th>`).join('');
+        const head = cols.map(c => `<th${role('columnheader')} class="${c.cls || ''}" scope="col" aria-sort="${s.key === c.key ? (s.dir === 1 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-sort="${id}|${c.key}">${esc(c.label)}${s.key === c.key ? (s.dir === 1 ? ' ↑' : ' ↓') : ''}</button></th>`).join('');
         const body = list.map(row => {
             const href = opts.href ? opts.href(row) : '';
             const text = cols.map(c => clean(c.get(row))).join(' ').toLowerCase();
-            return `<tr${href ? ` data-href="${esc(href)}"` : ''} data-search="${esc(text)}">${cols.map(c => `<td class="${c.cls || ''}">${c.html ? c.html(row) : val(c.get(row))}</td>`).join('')}</tr>`;
+            return `<tr${role('row')}${href ? ` data-href="${esc(href)}"` : ''} data-search="${esc(text)}">${cols.map(c => `<td${role('cell')} class="${c.cls || ''}">${c.html ? c.html(row) : val(c.get(row))}</td>`).join('')}</tr>`;
         }).join('');
-        return `<div class="table-wrap"><table class="register"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+        return `<div class="table-wrap"><table${role('table')} class="register${opts.stack ? ' stack' : ''}"><thead${role('rowgroup')}><tr${role('row')}>${head}</tr></thead><tbody${role('rowgroup')}>${body}</tbody></table></div>`;
     }
     function applyFilter() {
         const q = query.trim().toLowerCase();
@@ -303,20 +449,24 @@
             : '';
         return `<h2>Cite this record</h2><p class="cite">${SITE}, ${what}, <span class="mono">${esc(permalink(path))}</span>${v}, accessed ${today()}.</p>`;
     };
+    const photoSrc = (value, folder) => { const v = clean(value); return v.includes('/') ? v : `photos/${folder}/${v}`; };
     function photo(value, folder, caption) {
         const v = clean(value);
         if (!v) return '';
-        const src = v.includes('/') ? v : `photos/${folder}/${v}`;
+        const src = photoSrc(v, folder);
         return `<figure class="photo"><img src="${esc(src)}" alt="${esc(caption)}" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>${esc(caption)} · <span class="mono">${esc(v)}</span></figcaption></figure>`;
     }
+    // Whole-bag photo by naming convention. A picture links to its unit and removes itself if the file is absent.
+    const bagSrc = id => `photos/construction/${id}-bag.jpg`;
+    const pictureLink = (id, cls, src, alt, side) => `<a class="${cls}" href="${H('unit/' + id)}"><img${side ? ` class="${side}"` : ' loading="lazy"'} src="${esc(src)}" alt="${alt}" decoding="async" onerror="this.closest('a').remove()"></a>`;
     const statusHtml = s => `<span class="status status-${esc(clean(s).toLowerCase())}">${esc(clean(s) || '—')}</span>`;
-    const notFound = (kind, id, back) => `<p class="note">There is no ${kind} <span class="mono">${esc(id)}</span>. ${a(back[0], back[1])}.</p>`;
+    const notFound = (kind, id, back) => `<div class="sheet"><p class="note">There is no ${kind} <span class="mono">${esc(id)}</span>. ${a(back[0], back[1])}.</p></div>`;
     function pager(list, key, index, prefix, back) {
         const prev = list[index - 1], next = list[index + 1];
         return `<nav class="pager" aria-label="Records"><span>${prev ? a(prefix + prev[key], '← ' + esc(prev[key])) : ''}</span>${a(back[0], back[1])}<span>${next ? a(prefix + next[key], esc(next[key]) + ' →') : ''}</span></nav>`;
     }
     const claimList = claims => claims.length
-        ? `<ul class="plain">${claims.map(c => `<li>${a('claim/' + c.claim_id, esc(clean(c.statement)))} <span class="note">· ${statusHtml(c.status)} · <span class="mono">${esc(c.claim_id)}</span></span></li>`).join('')}</ul>`
+        ? `<ul class="plain">${claims.map(c => `<li>${a('claim/' + c.claim_id, esc(clean(c.statement)))} <span class="note"><span class="lead-dot">· </span>${statusHtml(c.status)} · <span class="mono">${esc(c.claim_id)}</span></span></li>`).join('')}</ul>`
         : '';
 
     // ---------- Pages ----------
@@ -324,7 +474,12 @@
         const held = D.units.filter(u => clean(u.custody) === 'in_hand').length;
         const openGaps = D.gaps.filter(g => clean(g.status) !== 'closed').length;
         const year0 = byId(D.claims, 'claim_id', 'RPM-CLAIM-001');
-        return `<div class="measure">
+        // The first witness stands beside the text: outside in General, its interior label in Scholarly.
+        const first = D.units[0];
+        let plate = '';
+        if (first && scholarly() && clean(first.label_photo)) plate = pictureLink(first.unit_id, 'plate', photoSrc(first.label_photo, 'labels'), 'Interior label', 'inside');
+        else if (first && !scholarly() && inGeneral(first)) plate = pictureLink(first.unit_id, 'plate', bagSrc(first.unit_id), 'The bag', 'outside');
+        return `<div class="sheet argument">
             <h1 class="page">About this archive</h1>
             <p class="lead">This site documents the Nike SB bags line, the RPM backpack and the models released alongside it, from 2007 to the present. It is built from primary evidence: each bag is recorded as a physical unit, from a photograph of its interior label, and every dating or periodisation argument is kept apart as a claim that cites the units it rests on.</p>
             <p class="links">${a('catalog', 'Browse the catalog')} · ${a('essays/essay-01', 'Read the Year Zero essay')}</p>
@@ -342,7 +497,7 @@
 
             <h2>The data</h2>
             <p>The corpus is six CSV files in the project's public repository, in <a href="${REPO_URL}/tree/main/corpus"><span class="mono">corpus/</span></a>. This site reads them directly; corrections are made there.</p>
-        </div>`;
+        </div>${plate}`;
     }
 
     function pageCatalog() {
@@ -357,16 +512,16 @@
             const pointer = D.legacy.length
                 ? `<p class="note">${D.legacy.length} style codes from the catalog published before 1 October 2026 are awaiting a witness. They are listed, with what each still needs, in <button type="button" class="linkish" data-mode="scholarly">Scholarly mode</button>.</p>`
                 : '';
-            return `<h1 class="page">Catalog</h1>${units.length ? searchBox : ''}
+            return `<div class="sheet wide"><div class="sheet-head"><h1 class="page">Catalog</h1>${units.length ? searchBox : ''}</div>
                 <h2>Units</h2>
                 ${register('g-units', [
-                    { key: 'code', label: 'Code', cls: 'nowrap', get: unitCode, html: u => `<span class="mono">${esc(unitCode(u))}</span>` },
+                    { key: 'code', label: 'Code', cls: 'nowrap', get: unitCode, html: u => `<div class="specimen">${pictureLink(u.unit_id, 'thumb', bagSrc(u.unit_id), 'The bag')}<span class="mono">${esc(unitCode(u))}</span></div>` },
                     { key: 'title', label: 'Colourway', get: u => u.colorway_name },
                     { key: 'model', label: 'Model', cls: 'wide', get: u => u.model_name },
                 ], units, { href: u => H('unit/' + u.unit_id), empty: D.units.length ? 'No unit is described in general mode yet: a unit appears here once a claim cites it. Switch to Scholarly to see every logged unit.' : emptyUnits })}
-                ${pointer}`;
+                ${pointer}</div>`;
         }
-        return `<h1 class="page">Catalog</h1>${searchBox}
+        return `<div class="sheet wide"><div class="sheet-head"><h1 class="page">Catalog</h1>${searchBox}</div>
             <h2>Units</h2>
             ${register('s-units', [
                 { key: 'unit_id', label: 'Unit', cls: 'nowrap', get: u => u.unit_id, html: u => unitLink(u.unit_id) },
@@ -387,9 +542,9 @@
             ${register('s-legacy', [
                 { key: 'sku', label: 'Code', cls: 'nowrap', get: r => r.sku, html: r => a('legacy/' + r.sku, esc(r.sku), 'mono') },
                 { key: 'name', label: 'Name', get: r => r.name },
-                { key: 'status', label: 'Legacy status', cls: 'wide', get: r => r.status },
+                { key: 'status', label: 'Legacy status', cls: 'wide nowrap', get: r => r.status },
                 { key: 'note', label: 'Corpus note', cls: 'wide', get: r => r.corpus_note, html: r => linkIds(val(r.corpus_note)) },
-            ], D.legacy, { href: legacyHref })}`;
+            ], D.legacy, { href: legacyHref })}</div>`;
     }
 
     const UNIT_GROUPS = [
@@ -406,25 +561,24 @@
         const u = D.units[index];
         if (!u) return notFound('unit', id, ['catalog', 'Back to the catalog']);
         const code = unitCode(u);
-        // Whole-bag photo by naming convention; the figure removes itself if the file is absent.
-        const bagPhoto = `photos/construction/${id}-bag.jpg`;
+        const bagPhoto = bagSrc(id);
         const claims = claimsCiting(id);
         const live = claims.filter(isLive);
         const head = `<p class="label">Unit <span class="mono">${esc(id)}</span> · ${codeLink(code)}</p><h1 class="page">${esc(unitTitle(u))}</h1>`;
-        let body;
+        let body, photos = '';
         if (!scholarly()) {
             const period = live.filter(c => /period/i.test(c.claim_type));
+            if (live.length) photos = photo(bagPhoto, 'construction', 'The bag') + photo(u.label_photo, 'labels', 'Interior label');
             body = live.length
-                ? `${photo(bagPhoto, 'construction', 'The bag')}${photo(u.label_photo, 'labels', 'Interior label')}
-                   ${dl([['Model', esc(clean(u.model_name)) || DASH], ['Style code', `<span class="mono">${esc(code)}</span>`], ['Colourway', esc(clean(u.colorway_name)) || DASH]].concat(period.length ? [['Period', period.map(c => esc(clean(c.statement))).join('<br>')]] : []))}
+                ? `${dl([['Model', esc(clean(u.model_name)) || DASH], ['Style code', `<span class="mono">${esc(code)}</span>`], ['Colourway', esc(clean(u.colorway_name)) || DASH]].concat(period.length ? [['Period', period.map(c => esc(clean(c.statement))).join('<br>')]] : []))}
                    <h2>What the archive says about it</h2>${claimList(live)}`
                 : `<p class="banner">No claim cites this unit yet, so it has no general-mode description. <button type="button" class="linkish" data-mode="scholarly">Switch to Scholarly</button> for its witness record.</p>`;
         } else {
-            body = `${photo(u.label_photo, 'labels', 'Interior label')}${photo(bagPhoto, 'construction', 'The bag')}${photo(u.hangtag_photo, 'hangtags', 'Hangtag')}
-                ${UNIT_GROUPS.map(([title, fields]) => `<h3>${esc(title)}</h3>${dl(fields.map(([k, label]) => [label, k === 'source_ref' ? (clean(u[k]) ? linkIds(fmt(u[k])) : DASH) : val(u[k])]))}`).join('')}
+            photos = photo(u.label_photo, 'labels', 'Interior label') + photo(bagPhoto, 'construction', 'The bag') + photo(u.hangtag_photo, 'hangtags', 'Hangtag');
+            body = `${UNIT_GROUPS.map(([title, fields]) => `<h3>${esc(title)}</h3>${dl(fields.map(([k, label]) => [label, k === 'source_ref' ? (clean(u[k]) ? linkIds(fmt(u[k])) : DASH) : val(u[k])]))}`).join('')}
                 <h2>Claims citing this unit</h2>${claimList(claims) || '<p class="note">None yet.</p>'}`;
         }
-        return `<article class="measure">${head}${body}${cite(`unit ${id} (${code})`, 'unit/' + id)}${pager(D.units, 'unit_id', index, 'unit/', ['catalog', 'All records'])}</article>`;
+        return `<article class="unit"><div class="sheet unit-head">${head}</div>${photos ? `<div class="plates">${photos}</div>` : ''}<div class="sheet unit-body">${body}${cite(`unit ${id} (${code})`, 'unit/' + id)}${pager(D.units, 'unit_id', index, 'unit/', ['catalog', 'All records'])}</div></article>`;
     }
 
     function pageCode(base) {
@@ -447,7 +601,7 @@
                 ])}`
                 : `<p class="banner">Not in the code register: no logged unit with a label photograph and no dated source report it yet.</p>`;
         }
-        return `<article class="measure"><p class="label">Style code</p><h1 class="page mono">${esc(base)}</h1>
+        return `<article class="sheet"><p class="label">Style code</p><h1 class="page mono">${esc(base)}</h1>
             ${codeBlock}
             <h2>Units</h2>${register('code-units', [
                 { key: 'unit_id', label: 'Unit', cls: 'nowrap', get: u => u.unit_id, html: u => unitLink(u.unit_id) },
@@ -470,7 +624,7 @@
         const units = D.units.filter(u => unitCode(u) === sku);
         const pairs = [['Style code', codeLink(r.sku)], ['Name', val(r.name)], ['Colourway', val(r.colorway)]];
         if (scholarly()) pairs.push(['Legacy era', val(r.era)], ['Legacy status', val(r.status)], ['Legacy note', val(r.notes)], ['Corpus note', linkIds(val(r.corpus_note))]);
-        return `<article class="measure"><p class="label">Pre-corpus register · <span class="mono">${esc(r.sku)}</span></p>
+        return `<article class="sheet"><p class="label">Pre-corpus register · <span class="mono">${esc(r.sku)}</span></p>
             <h1 class="page">${esc(clean(r.name) || r.sku)}</h1>
             <p class="banner">Carried over from the catalog published before 1 October 2026. This is not a corpus record: no logged unit or dated source backs it yet.${scholarly() ? ' Legacy fields are shown as published and are unsourced.' : ''}</p>
             ${dl(pairs)}
@@ -480,14 +634,14 @@
     }
 
     function pageClaims() {
-        return `<h1 class="page">Claims</h1>
+        return `<div class="sheet wide"><h1 class="page">Claims</h1>
             <p class="note measure">Arguments about dating, sequence and attribution. Each cites the units it rests on; a claim with no units to cite is speculative. Retracted claims stay listed so that anything citing them can be traced.</p>
             ${register('claims', [
                 { key: 'id', label: 'Claim', cls: 'nowrap', get: c => c.claim_id, html: c => a('claim/' + c.claim_id, esc(c.claim_id), 'mono') },
-                { key: 'statement', label: 'Statement', get: c => c.statement },
+                { key: 'statement', label: 'Statement', cls: 'prose below', get: c => c.statement },
                 { key: 'status', label: 'Status', get: c => c.status, html: c => statusHtml(c.status) },
                 { key: 'units', label: 'Units cited', cls: 'wide', get: c => c.evidence_unit_ids, html: c => idList(c.evidence_unit_ids).map(refLink).join(', ') || DASH },
-            ], D.claims, { href: c => H('claim/' + c.claim_id), empty: 'No claims yet.' })}`;
+            ], D.claims, { href: c => H('claim/' + c.claim_id), empty: 'No claims yet.', stack: true })}</div>`;
     }
 
     function pageClaim(id) {
@@ -495,7 +649,7 @@
         const c = D.claims[index];
         if (!c) return notFound('claim', id, ['claims', 'All claims']);
         const units = idList(c.evidence_unit_ids), sources = idList(c.evidence_source_ids);
-        return `<article class="measure"><p class="label">Claim <span class="mono">${esc(id)}</span> · ${esc(clean(c.claim_type))}</p>
+        return `<article class="sheet argument"><p class="label">Claim <span class="mono">${esc(id)}</span> · ${esc(clean(c.claim_type))}</p>
             <h1 class="page${/retracted/i.test(c.status) ? ' muted' : ''}">${esc(clean(c.statement))}</h1>
             ${dl([
                 ['Status', statusHtml(c.status)],
@@ -512,21 +666,21 @@
     }
 
     function pageGaps() {
-        return `<h1 class="page">Gaps</h1>
+        return `<div class="sheet wide"><h1 class="page">Gaps</h1>
             <p class="note measure">What cannot yet be documented, where it has been looked for, and what would close it. A gap is retired only by citing the unit or source that closed it.</p>
             ${register('gaps', [
                 { key: 'id', label: 'Gap', cls: 'nowrap', get: g => g.gap_id, html: g => a('gap/' + g.gap_id, esc(g.gap_id), 'mono') },
                 { key: 'span', label: 'Span', cls: 'nowrap', get: g => g.span },
-                { key: 'desc', label: 'What is missing', get: g => g.description },
+                { key: 'desc', label: 'What is missing', cls: 'prose below', get: g => g.description },
                 { key: 'status', label: 'Status', cls: 'wide', get: g => g.status, html: g => statusHtml(g.status) },
-            ], D.gaps, { href: g => H('gap/' + g.gap_id), empty: 'No gaps recorded.' })}`;
+            ], D.gaps, { href: g => H('gap/' + g.gap_id), empty: 'No gaps recorded.', stack: true })}</div>`;
     }
 
     function pageGap(id) {
         const index = D.gaps.findIndex(g => g.gap_id === id);
         const g = D.gaps[index];
         if (!g) return notFound('gap', id, ['gaps', 'All gaps']);
-        return `<article class="measure"><p class="label">Gap <span class="mono">${esc(id)}</span> · ${esc(clean(g.gap_type))}</p>
+        return `<article class="sheet argument"><p class="label">Gap <span class="mono">${esc(id)}</span> · ${esc(clean(g.gap_type))}</p>
             <h1 class="page">${esc(clean(g.span))}</h1>
             ${dl([
                 ['What is missing', val(g.description)], ['What would close it', val(g.what_would_close_it)],
@@ -539,14 +693,14 @@
     }
 
     function pageSources() {
-        return `<h1 class="page">Sources</h1>
+        return `<div class="sheet wide"><h1 class="page">Sources</h1>
             <p class="note measure">Dated documentary evidence: shop pages, period media, catalogues, listings with label photographs.</p>
             ${register('sources', [
                 { key: 'id', label: 'Source', cls: 'nowrap', get: s => s.source_id, html: s => a('source/' + s.source_id, esc(s.source_id), 'mono') },
-                { key: 'publisher', label: 'Publisher', get: s => s.publisher },
+                { key: 'publisher', label: 'Publisher', cls: 'below', get: s => s.publisher },
                 { key: 'date', label: 'Published', cls: 'nowrap', get: s => s.publication_date },
                 { key: 'type', label: 'Type', cls: 'wide', get: s => s.source_type },
-            ], D.sources, { href: s => H('source/' + s.source_id), empty: 'No sources entered yet.' })}`;
+            ], D.sources, { href: s => H('source/' + s.source_id), empty: 'No sources entered yet.', stack: true })}</div>`;
     }
 
     function pageSource(id) {
@@ -554,7 +708,7 @@
         const s = D.sources[index];
         if (!s) return notFound('source', id, ['sources', 'All sources']);
         const url = v => { const c = clean(v); return /^https?:\/\//.test(c) ? `<a href="${esc(c)}" rel="noopener">${esc(c)}</a>` : val(v); };
-        return `<article class="measure"><p class="label">Source <span class="mono">${esc(id)}</span> · ${esc(clean(s.source_type))}</p>
+        return `<article class="sheet"><p class="label">Source <span class="mono">${esc(id)}</span> · ${esc(clean(s.source_type))}</p>
             <h1 class="page">${esc(clean(s.publisher) || id)}</h1>
             ${dl([
                 ['URL', url(s.url)], ['Archived copy', url(s.archived_url)],
@@ -612,7 +766,7 @@
         const essay = ESSAYS.find(e => e.id === id) || live[0];
         const index = `<aside class="index"><p class="label">Essays</p><ol>${live.map(e => `<li><a href="${H('essays/' + e.id)}"${e.id === essay.id ? ' aria-current="true"' : ''}>${esc(e.title)}</a></li>`).join('')}</ol></aside>`;
         if (essay.withdrawn) {
-            return `<div class="essays">${index}<article class="measure">
+            return `<div class="essays">${index}<article class="sheet argument">
                 <p class="label">Essay ${esc(essay.id.replace('essay-', ''))} · withdrawn</p>
                 <h1 class="page muted">${esc(essay.title)}</h1>
                 <p class="banner">Withdrawn ${esc(essay.withdrawn)}. ${linkIds(esc(essay.notice))}</p>
@@ -621,7 +775,7 @@
         const claims = essay.claims.map(cid => byId(D.claims, 'claim_id', cid)).filter(Boolean);
         return `<div class="essays">
             ${index}
-            <article class="measure">
+            <article class="sheet argument">
                 <p class="label">Essay ${esc(essay.id.replace('essay-', ''))} · ${esc(essay.date)}</p>
                 <h1 class="page">${esc(essay.title)}</h1>
                 <p class="subtitle">${esc(essay.subtitle)}</p>
@@ -651,6 +805,7 @@
         let route = parseHash();
         if (route.view === 'record' && loaded) { location.replace(H(resolveOldRecord(route.id))); return; }
 
+        document.documentElement.dataset.mode = mode;
         document.querySelectorAll('.mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
         const section = SECTION[route.view] || route.view;
         document.getElementById('nav').innerHTML = (scholarly() ? NAV_SCHOLARLY : NAV_GENERAL)
@@ -665,7 +820,7 @@
             essays: () => pageEssays(route.id),
         };
         const errors = loadErrors.length ? `<p class="banner">Some corpus files could not be loaded: ${loadErrors.map(esc).join('; ')}.</p>` : '';
-        main.innerHTML = errors + (pages[route.view] || pageIntro)();
+        main.innerHTML = `${errors}<div class="page-grid">${(pages[route.view] || pageIntro)()}</div>`;
         applyFilter();
 
         const titles = { catalog: 'Catalog', claims: 'Claims', gaps: 'Gaps', sources: 'Sources' };
@@ -707,7 +862,7 @@
             const c = list && list[0];
             if (!c || !c.sha) return;
             corpusVersion = { sha: c.sha, date: (c.commit && c.commit.committer && c.commit.committer.date || '').slice(0, 10) };
-            if (loaded) render();
+            if (loaded && document.querySelector('.cite')) render();
         })
         .catch(() => { /* citation falls back to permalink and access date */ });
     </script>
