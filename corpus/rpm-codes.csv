@@ -1,2 +1,10 @@
 style_code,model_name,status,release_date,release_source_id,first_documented,first_documented_source_id,color_suffixes_observed,production_dates_observed,factories_observed,unit_count,witness_unit_ids,period_assignment,notes
 BA2037,RPM [infer],attested,,,2007-07 [infer],RPM-SOURCE-001,089,06/2007,ESM,1,RPM-UNIT-001,,The Holiday 2007 dealer catalogue (RPM-SOURCE-001) lists BA2037 in Black (-089) and Loden (suffix read as 3?0 [confirm]). No release date: a catalogue season is not a retail release.
+BA4592,RPM,reported,,,2014-05-05 [infer],RPM-SOURCE-005,311,,,0,,,First documented by photograph: the 2014 post shows a matching bag but gives no code.
+BA5130,RPM,reported,,,2015-09-05,RPM-SOURCE-006,001; 682; 744,,,0,,,Nike's own store page names the model.
+BA5131,RPM,reported,,,2015-09-05,RPM-SOURCE-007,210; 222,,,0,,,Nike's own store page names the model.
+BA5403,RPM,reported,2017-06-01 [infer],RPM-SOURCE-008,2017-04 [infer],RPM-SOURCE-014,010; 013; 084; 216; 223; 234; 333; 384; 411; 418; 475; 638; 677,,,0,,,"Release date is the online sale date Nike US gives for -010; a London shop has it two months earlier. -084, -216, -223, -384, -411, -418 and -677 are entered from Nike pages only."
+BA5404,RPM,reported,,,2018-02 [infer],RPM-SOURCE-015,010; 011; 223,,,0,,,-010 is a tonal black all-over print; -011 is the floral; -223 is Iguana.
+CK5888,RPM,reported,2020-07-30 [infer],RPM-SOURCE-012,2021-03-06,RPM-SOURCE-012,010,,,0,,,Release date is the online sale date Nike US gives.
+DR5074,RPM,reported,2022-07-05 [infer],RPM-SOURCE-013,2022-08-30 [infer],RPM-SOURCE-032,410,,,0,,,Release date is the online sale date Nike US gives. Listings under DR5073-410 show a different bag.
+DR6426,RPM,reported,,,2025-12-17,RPM-SOURCE-030,482,,,0,,,Doernbecher Freestyle design by Catalina. Known only from listings so far.
