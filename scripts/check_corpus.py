@@ -129,6 +129,22 @@ def main():
         if ref.startswith("RPM-SOURCE-") and ref not in source_ids:
             err(where, f"source_ref '{ref}' does not exist")
 
+    # The site reads reported colourways out of these fields (README, "Adding a reported colourway").
+    for s in sources:
+        where = f"rpm-sources {s['source_id']}"
+        named = [x.strip() for x in s["style_codes_named"].split(";") if re.fullmatch(r"[A-Z]{2}\d{4}-\d{3}", x.strip())]
+        if re.search(r"\b(front|back): ", s["notes"]):
+            if not re.search(r"\bfront: https?://\S+ back: https?://\S+$", s["notes"]):
+                err(where, "photograph links must end the notes as 'front: <address> back: <address>'")
+            if len(named) != 1:
+                err(where, f"links photographs but names {len(named)} full style codes; it must name one")
+            if not re.search(r"\([^()]+\)$", clean(s["model_names_named"])):
+                err(where, "links photographs but gives no colourway in brackets after the model name")
+        if s["source_type"] == "manufacturer_page":
+            for code in named:
+                if not re.search(rf"\b{code[-3:]} [^;().]+( \(\d{{4}}-\d\d-\d\d\))?[;.]", s["attests"]):
+                    err(where, f"attests gives no colourway for {code} (expected '{code[-3:]} Colour/Colour/Colour')")
+
     for c in codes:
         where = f"rpm-codes {c['style_code'] or 'line ' + str(c['_line'])}"
         status = clean(c["status"])

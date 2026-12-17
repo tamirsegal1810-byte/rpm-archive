@@ -24,6 +24,8 @@
            Type follows the archive's split: gothic for what is read from an
            object, serif for what is argued about it. Orange is the QC sticker
            and is used only for fields not yet read from evidence.
+           A colourway known only from its sources has no photograph here, so
+           its cloth is drawn: the same webbing, in that bag's colours.
            ------------------------------------------------------------------ */
         :root {
             --nylon: #232228;
@@ -48,6 +50,7 @@
             --webbing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='48' preserveAspectRatio='none' viewBox='0 0 136 48'%3E%3Cpath fill='%23393843' d='M0 0h136v48H0z'/%3E%3Cpath d='M0 3.5h136M0 6.5h136M0 9.5h136M0 12.5h136M0 15.5h136M0 18.5h136M0 21.5h136M0 24.5h136M0 27.5h136M0 30.5h136M0 33.5h136M0 36.5h136M0 39.5h136M0 42.5h136' stroke='%2332313b'/%3E%3Cpath d='M0 .5h136M0 47.5h136' stroke='%234b4a57'/%3E%3Cpath d='M1.5 4v42' stroke='%238a8897' stroke-width='1.5' stroke-dasharray='4 3'/%3E%3C/svg%3E");
             --panel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='96' preserveAspectRatio='none' viewBox='0 0 136 96'%3E%3Cpath fill='%232b2a32' d='M0 48h136v48H0z'/%3E%3Cpath d='M0 51.5h136M0 54.5h136M0 57.5h136M0 60.5h136M0 63.5h136M0 66.5h136M0 69.5h136M0 72.5h136M0 75.5h136M0 78.5h136M0 81.5h136M0 84.5h136M0 87.5h136M0 90.5h136' stroke='%23282730'/%3E%3Cpath d='M0 48.5h136M0 95.5h136' stroke='%2336353f'/%3E%3Cpath d='M1.5 52v42' stroke='%23535260' stroke-width='1.5' stroke-dasharray='4 3'/%3E%3C/svg%3E");
             --panel-size: var(--cell) 6rem;
+            --warp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath d='M0 .5h2M2 2.5h2' stroke='%23fff' stroke-opacity='.07'/%3E%3Cpath d='M2 .5h2M0 2.5h2' stroke='%23000' stroke-opacity='.12'/%3E%3C/svg%3E");
         }
         :root[data-mode="scholarly"] {
             --ground: var(--lining);
@@ -100,7 +103,7 @@
         nav.primary a[aria-current="page"] { position: relative; height: calc(var(--strap) + 10px); margin: -7px 0 -3px; padding-top: 4px; background: var(--label); color: var(--print); }
 
         /* Page grid: margin, eight loops, margin */
-        main { flex: 1; background: var(--panel) calc(50% + var(--cell) / 2) 0 / var(--panel-size); }
+        main { position: relative; isolation: isolate; flex: 1; background: var(--panel) calc(50% + var(--cell) / 2) 0 / var(--panel-size); }
         main > .note { display: grid; place-items: center; height: var(--strap); margin: 0; color: var(--thread); }
         main > .banner { margin: 0; text-align: center; }
         .page-grid { display: grid; grid-template-columns: [full-start] minmax(1.25rem, 1fr) [wrap-start] repeat(8, minmax(0, var(--cell))) [wrap-end] minmax(1.25rem, 1fr) [full-end]; grid-template-rows: auto 1fr; padding-bottom: 4.5rem; }
@@ -176,6 +179,46 @@
         figure.photo img { display: block; width: 100%; height: auto; }
         figure.photo figcaption { font-family: var(--gothic); font-size: 0.95rem; line-height: 1.4; color: var(--thread); background: var(--ground); padding: 0.7rem 1.25rem 0.9rem; overflow-wrap: anywhere; }
 
+        /* Cloth of a reported colourway. The page supplies its colours and print (CLOTH, below). --k is
+           its scale against the page's own webbing, --loop the width between stitches, --lead where the
+           stitching starts. Straps are counted up from the bottom edge. */
+        .cloth { --k: 0.75; --loop: 4.3125rem; --lead: 0rem; display: block; background-color: var(--dye); background-image: var(--straps), var(--warp), var(--motif, none); background-size: var(--loop) calc(6rem * var(--rows) * var(--k)), 4px 4px, calc(42.5rem * var(--k)) calc(30rem * var(--k)); background-position: var(--lead) 100%, 0 0, 0 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .wall { --card: 9.75rem; --tab-loop: 4.3125rem; --tab-lead: 0.9rem; --tab-pad: 0.75rem; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(max(var(--card), 30%), 1fr)); gap: 2.5rem 1.25rem; margin: 1.75rem 0 0; padding: 0; font-family: var(--gothic); font-size: 1rem; line-height: 1.4; }
+        .wall .open { display: block; text-decoration: none; }
+        .wall .cloth { --loop: var(--tab-loop); --lead: var(--tab-lead); height: 13.5rem; }
+        /* The label comes up through two loops of the last strap, as the current section does in the header */
+        .wall .tab { position: relative; display: flex; align-items: center; width: calc(2 * var(--tab-loop)); height: calc(2.25rem + 6px); margin: calc(-2.25rem - 6px) 0 0 var(--tab-lead); padding-left: var(--tab-pad); background: var(--label); }
+        .wall .mono { font-size: 1.15rem; font-weight: 700; }
+        .wall .name { display: block; margin-top: 0.5rem; font-weight: 600; }
+        .wall .name, .wall .note { padding-left: calc(var(--tab-lead) + var(--tab-pad)); }
+        .wall .note { margin: 0.25rem 0 0; line-height: 1.45; }
+        .wall .open:hover .mono { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+        .wall.short { gap: 1.75rem 1.25rem; }
+        .wall.short .cloth { height: 9rem; }
+        .hold { white-space: nowrap; }
+        .wall + .note { margin-top: 2.25rem; }
+        .part + .note { margin-top: 2.5rem; border-top: 2px solid var(--print); padding-top: 0.9rem; }
+        #none:not(:empty) { margin-top: 2.5rem; }
+        .chip { display: flex; align-items: center; gap: 1rem; }
+        .chip .cloth { --k: 0.375; --loop: 2rem; flex: none; width: 4rem; height: 2.25rem; }
+        tr:has(.chip) td { vertical-align: middle; }
+        /* A register drops its lesser columns by its own width, not the window's */
+        .table-wrap { container-type: inline-size; }
+        @container (max-width: 43.5rem) { .register .roomy { display: none; } }
+        @container (max-width: 18rem) { .chip .cloth { display: none; } }
+
+        /* A colourway's own page: the label lies on its cloth */
+        .ground { --loop: var(--cell); position: absolute; inset: 0; z-index: -1; background-size: var(--loop) calc(6rem * var(--rows)), 4px 4px, 42.5rem 30rem; background-position: calc(50% + var(--cell) / 2) 0, 0 0, 50% 0; }
+        .page-grid > article.sheet.colourway { grid-column: wrap-start / span 5; }
+        .colourway h1.page { margin-bottom: 0.5rem; }
+        .colourway > .name { font-family: var(--gothic); font-size: 1.35rem; font-weight: 500; line-height: 1.35; margin: 0 0 1.5rem; }
+        .colourway dl + .note { margin-top: 1.5rem; }
+        .shots { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: 0 0 1.75rem; font-family: var(--gothic); font-size: 1rem; }
+        .shots span { display: inline-flex; }
+        .shots a { font-weight: 600; text-decoration: none; border: 2px solid var(--print); padding: 0.55rem 1.1rem; }
+        .shots a + a { border-left: 0; }
+        .shots a:hover { background: var(--print); color: var(--label); }
+
         /* Essays */
         .essays { display: contents; }
         .essays .sheet { grid-column: 4 / wrap-end; padding-inline: 3rem; }
@@ -199,6 +242,7 @@
         @media (max-width: 70.5rem) {
             :root { --panel-size: calc((100% - 2.5rem) / 8) 6rem; }
             main { background-position-x: 1.25rem; }
+            .ground { --loop: calc((100% - 2.5rem) / 8); background-position-x: 1.25rem, 0, 50%; }
             nav.primary { background-position-x: 1.25rem; background-size: calc((100% - 2.5rem) / 8) var(--strap); font-stretch: 88%; }
             nav.primary a { padding-inline: 0.7rem 0.25rem; }
             .sheet { padding: 2.25rem 1.75rem 2.5rem; }
@@ -220,6 +264,12 @@
             .unit .unit-body { padding-top: 1.75rem; }
             .plate { order: -1; align-self: stretch; position: relative; height: 78vw; min-height: 0; max-height: 26rem; }
             .unit .unit-body { align-self: stretch; }
+            .page-grid:has(> .ground) { padding-top: 9rem; }
+            .ground { --loop: calc(100% / 6); background-position-x: 0, 0, 50%; }
+            .wall, .wall.short { --card: 8.25rem; --tab-loop: 3.7rem; --tab-lead: 0.5rem; --tab-pad: 0.5rem; gap: 1.75rem 0.75rem; }
+            .wall .cloth, .wall.short .cloth { height: 9rem; }
+            .wall .mono { font-size: 1.05rem; }
+            .wall .name, .wall .note { font-size: 0.95rem; }
             .plate .outside { width: 150%; transform: translate(-16%, -13%); }
             .plate .inside { width: 230%; transform: translate(-19%, 30%) rotate(180deg); }
             .plates { max-width: none; }
@@ -232,6 +282,10 @@
         @media (max-width: 34rem) {
             nav.primary { grid-template-columns: repeat(3, minmax(0, 1fr)); background-size: calc(100% / 3) var(--strap); font-stretch: 100%; }
             .mode, .mode button { flex: 1; }
+            .ground { --loop: calc(100% / 3); }
+            .chip .cloth { width: 3rem; }
+            .chip { gap: 0.75rem; }
+            .stack td.nowrap { white-space: normal; }
             .specimen { gap: 1rem; }
             .thumb { width: 5rem; }
             .register .specimen .mono { font-size: 1.35rem; }
@@ -252,9 +306,18 @@
             ::view-transition-old(root) { animation: none; }
             ::view-transition-new(root) { animation: turn-out 520ms cubic-bezier(0.35, 0, 0.1, 1); }
             @keyframes turn-out { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+            /* Opening a colourway spreads its cloth from the card over the page; going back folds it up again */
+            .moving { view-transition-name: cloth; }
+            [data-spread] .colourway { view-transition-name: sheet; }
+            ::view-transition-group(cloth) { animation-duration: 480ms; animation-timing-function: cubic-bezier(0.35, 0, 0.1, 1); }
+            ::view-transition-old(cloth), ::view-transition-new(cloth) { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; animation-duration: 320ms; }
+            ::view-transition-old(sheet) { animation-duration: 140ms; }
+            ::view-transition-new(sheet) { animation-duration: 240ms; animation-delay: 240ms; }
+            [data-spread]::view-transition-new(root) { animation: spread 240ms both; }
+            @keyframes spread { from { opacity: 0; } }
         }
         @media print {
-            nav.primary, .mode, .search, nav.pager, aside.index, .plate, .thumb { display: none; }
+            nav.primary, .mode, .search, nav.pager, aside.index, .plate, .thumb, .ground { display: none; }
             html, body, main, footer.site, .sheet, .essay-body blockquote, figure.photo figcaption { background: none; }
             header.site, .site-sub, footer.site, figure.photo figcaption, .essay-body blockquote { color: inherit; }
             .page-grid { display: block; }
@@ -262,6 +325,8 @@
             .sheet, .unit .unit-head, .unit .unit-body { padding-block: 0.6cm 0; }
             body { display: block; min-height: 0; }
             .page-grid { padding-bottom: 0; }
+            .page-grid:has(> .ground) { padding-top: 0; }
+            .wall > li { break-inside: avoid; }
             .plates { display: flex; gap: 0.8cm; max-width: none; }
             .plates figure.photo { flex: 1 1 0; max-width: 50%; break-inside: avoid; }
             figure.photo figcaption { padding-inline: 0; }
@@ -375,6 +440,79 @@
     const unitsForBase = base => D.units.filter(u => baseOf(unitCode(u)) === base);
     const legacyForBase = base => D.legacy.filter(r => baseOf(r.sku) === base);
 
+    // ---------- Reported colourways ----------
+    // A colourway is reported when a source names its full style code with no [confirm] on it.
+    // Nothing about it is stored twice: it is read out of its source rows, which keep two habits.
+    // A Nike page's "attests" lists "333 Noble Green/Noble Green/Midnight Navy (2021-10-14)":
+    // suffix, colourway and, where the page gives it, the start of online sale. A shop or resale
+    // page names one code, puts the colourway in brackets after the model name, and gives its
+    // pictures in the notes as "front: <address> back: <address>".
+    let COLOURWAYS = [];
+    const SHOTS = /\s*\bfront: (\S+) back: (\S+)/;
+    const fullCodes = s => (s.style_codes_named || '').split(';').map(x => x.trim()).filter(x => /^[A-Z]{2}\d{4}-\d{3}$/.test(x));
+    const capitals = v => clean(v).split('/').map(part => part.trim().replace(/(^|\s)\S/g, ch => ch.toUpperCase())).join(' / ');
+    function readColourway(code) {
+        const sources = D.sources.filter(s => fullCodes(s).includes(code)), ids = sources.map(s => s.source_id);
+        const nike = [], shops = [];
+        sources.forEach(s => {
+            if (/^manufacturer/.test(s.source_type)) {
+                const m = new RegExp(`\\b${code.slice(-3)} ([^;().]+?)(?: \\((\\d{4}-\\d\\d-\\d\\d)\\))?[;.]`).exec(s.attests) || [];
+                nike.push({ source: s, name: m[1], date: m[2], model: clean(s.model_names_named) });
+            } else {
+                const [, model, name] = /^(.*?)\s*(?:\(([^()]+)\))?$/.exec(clean(s.model_names_named)), shots = SHOTS.exec(s.notes);
+                shops.push({ source: s, name, model, front: shots && shots[1], back: shots && shots[2] });
+            }
+        });
+        // A code with one known suffix shares its register row's first documentation.
+        const row = D.codes.find(r => baseOf(r.style_code) === baseOf(code));
+        const alone = row && idList(row.color_suffixes_observed).length === 1 && byId(D.sources, 'source_id', clean(row.first_documented_source_id));
+        const by = [...nike, ...shops.filter(x => x.front), ...shops];
+        return {
+            code, sources,
+            name: capitals((by.find(x => x.name) || {}).name),
+            model: (by.find(x => x.model) || {}).model || '',
+            sale: nike.find(x => x.date),
+            photos: shops.find(x => x.front),
+            first: [...sources, alone].filter(s => s && clean(s.publication_date)).sort((x, y) => clean(x.publication_date).localeCompare(clean(y.publication_date)))[0],
+            claims: D.claims.filter(c => idList(c.evidence_source_ids).some(id => ids.includes(id)) || clean(c.statement).includes(code)),
+            units: D.units.filter(u => unitCode(u) === code),
+        };
+    }
+    const readColourways = () => [...new Set(D.sources.flatMap(fullCodes))].sort().map(readColourway);
+    // General mode shows a colourway, as it shows a unit, only when a live claim stands behind it.
+    const shows = c => scholarly() || c.claims.some(isLive);
+    const reported = base => COLOURWAYS.filter(c => !c.units.length && shows(c) && (!base || baseOf(c.code) === base));
+
+    // Its cloth: webbing over ground, in colours read off the seller's photographs. Straps run from
+    // the top down; a print is a tile in cloth/. A drawing stands in for the photograph: it is not evidence.
+    const CLOTH = {
+        'BA4592-311': { ground: '#4a4a33', straps: ['#201f1e'], thread: ['#5a5852'], print: true },
+        'BA5130-744': { ground: '#b06f26', straps: ['#4b4743', '#c4842f', '#c4842f'], thread: ['#8b8680', '#8a5818', '#8a5818'] },
+        'BA5131-210': { ground: '#4c5238', straps: ['#1b1c1b'], thread: ['#4d4f49'], print: true },
+        'BA5403-010': { ground: '#1d2226', straps: ['#2b3136'], thread: ['#515a61'] },
+        'BA5403-013': { ground: '#1f1e20', straps: ['#2d2b2e'], thread: ['#c9d42f'], bold: true },
+        'BA5403-234': { ground: '#93531f', straps: ['#a9642c'], thread: ['#6b3b15'] },
+        'BA5403-333': { ground: '#1b3b30', straps: ['#27503f'], thread: ['#102820'] },
+        'BA5403-475': { ground: '#222731', straps: ['#f1f0eb', '#2d333f', '#4f9086'], thread: ['#b9b8b2', '#545d6d', '#2f665e'] },
+        'BA5403-638': { ground: '#561420', straps: ['#6e2030'], thread: ['#3a0b14'] },
+        'BA5404-010': { ground: '#1a1b19', straps: ['#232422'], thread: ['#454741'], print: true },
+        'BA5404-011': { ground: '#1c1b1d', straps: ['#1a1a1b'], thread: ['#46454a'], print: true },
+        'BA5404-223': { ground: '#27291c', straps: ['#161714'], thread: ['#40423a'], print: true },
+        'CK5888-010': { ground: '#3a2d20', straps: ['#1d1714'], thread: ['#4c423b'], print: true },
+        'DR5074-410': { ground: '#1a2742', straps: ['#1c2a48'], thread: ['#48608a'], print: true },
+        'DR6426-482': { ground: '#6fb6c9', straps: ['#eef1ef', '#86c8d8', '#1d2022'], thread: ['#b3bdbb', '#4b95a9', '#4a5055'] },
+    };
+    const UNDRAWN = { ground: '#55535c', straps: ['#6d6b75'], thread: ['#3c3a43'] };
+    function clothStyle(code) {
+        const c = CLOTH[code] || UNDRAWN, n = c.straps.length;
+        const rows = c.straps.map((colour, i) => {
+            const y = i * 96 + 48, ribs = Array.from({ length: 14 }, (_, k) => `M0 ${y + 3.5 + k * 3}h136`).join('');
+            return `<path fill="#000" fill-opacity=".3" d="M0 ${y - 48}h136v4H0z"/><path fill="${colour}" d="M0 ${y}h136v48H0z"/><path stroke="#000" stroke-opacity=".16" d="${ribs}"/><path stroke="#fff" stroke-opacity=".16" d="M0 ${y + 0.5}h136"/><path stroke="#000" stroke-opacity=".3" d="M0 ${y + 47.5}h136"/><path stroke="${c.thread[i]}" stroke-width="${c.bold ? 5 : 1.5}" stroke-dasharray="${c.bold ? '6 3' : '4 3'}" d="M${c.bold ? 3 : 1.5} ${y + 4}v42"/>`;
+        }).join('');
+        const tile = `<svg xmlns="http://www.w3.org/2000/svg" width="136" height="${96 * n}" viewBox="0 0 136 ${96 * n}" preserveAspectRatio="none">${rows}</svg>`;
+        return esc(`--dye:${c.ground};--rows:${n};--straps:url("data:image/svg+xml,${encodeURIComponent(tile)}")${c.print ? `;--motif:url(cloth/${code}.svg)` : ''}`);
+    }
+
     // ---------- Mode ----------
     let mode = 'general';
     try { const m = localStorage.getItem('rpm-mode'); if (m === 'general' || m === 'scholarly') mode = m; } catch (e) { /* storage unavailable */ }
@@ -390,7 +528,8 @@
     const H = path => '#/' + path.split('/').map(encodeURIComponent).join('/');
     const a = (path, html, cls) => `<a href="${H(path)}"${cls ? ` class="${cls}"` : ''}>${html}</a>`;
     const unitLink = id => a('unit/' + id, esc(id), 'mono');
-    const codeLink = code => a('code/' + baseOf(code), esc(clean(code)), 'mono');
+    const codePath = code => 'code/' + (COLOURWAYS.some(c => c.code === clean(code)) ? clean(code) : baseOf(code));
+    const codeLink = code => a(codePath(code), esc(clean(code)), 'mono');
     const refLink = id => {
         if (byId(D.units, 'unit_id', id)) return unitLink(id);
         if (byId(D.sources, 'source_id', id)) return a('source/' + id, esc(id), 'mono');
@@ -431,8 +570,13 @@
         return `<div class="table-wrap"><table${role('table')} class="register${opts.stack ? ' stack' : ''}"><thead${role('rowgroup')}><tr${role('row')}>${head}</tr></thead><tbody${role('rowgroup')}>${body}</tbody></table></div>`;
     }
     function applyFilter() {
-        const q = query.trim().toLowerCase();
-        document.querySelectorAll('tr[data-search]').forEach(tr => { tr.hidden = !!q && !tr.dataset.search.includes(q); });
+        // Only where the search box is: what was typed there must not hide rows on other pages.
+        const q = document.getElementById('q') ? query.trim().toLowerCase() : '';
+        document.querySelectorAll('[data-search]').forEach(el => { el.hidden = !el.dataset.search.includes(q); });
+        const parts = [...document.querySelectorAll('section.part')];
+        parts.forEach(part => { part.hidden = !!q && !part.querySelector('[data-search]:not([hidden])'); });
+        const none = document.getElementById('none');
+        if (none) none.textContent = q && parts.every(part => part.hidden) ? `Nothing here matches “${query.trim()}”.` : '';
     }
 
     // ---------- Shared record pieces ----------
@@ -469,6 +613,31 @@
         ? `<ul class="plain">${claims.map(c => `<li>${a('claim/' + c.claim_id, esc(clean(c.statement)))} <span class="note"><span class="lead-dot">· </span>${statusHtml(c.status)} · <span class="mono">${esc(c.claim_id)}</span></span></li>`).join('')}</ul>`
         : '';
 
+    const spell = (v, whole = true) => {
+        const [y, m, d] = clean(v).split('-').map(Number);
+        return new Date(Date.UTC(y, (m || 1) - 1, d || 1)).toLocaleDateString('en-GB', { year: 'numeric', month: m ? 'long' : undefined, day: d && whole ? 'numeric' : undefined, timeZone: 'UTC' });
+    };
+    const day = v => (scholarly() ? val(v) : esc(spell(v))); // as recorded, flags and all, or in words
+    const holdName = name => esc(name).split(' / ').map((part, i, all) => `<span class="hold">${part}${i < all.length - 1 ? ' /' : ''}</span>`).join(' ');
+    const namedCodes = (s, link) => s.style_codes_named.split(';').map(x => x.trim()).filter(Boolean)
+        .map(x => `<span class="hold">${link && fullCodes(s).includes(x) ? codeLink(x) : esc(clean(x))}</span>${fmt(x.slice(clean(x).length))}`).join('; ') || DASH;
+    const shopName = s => clean(s.publisher).replace(/ listing$|,.*$/, '');
+    const shotLink = (c, side, text) => `<a href="${esc(c.photos[side])}" rel="noopener" aria-label="${text}, ${c.code}">${text}</a>`;
+    const wall = (list, short) => `<ul class="wall${short ? ' short' : ''}" role="list">${list.map(c => {
+        const [what, when] = c.sale ? ['Nike sale date', c.sale.date] : c.first ? ['First documented', c.first.publication_date] : ['No dated source yet', ''];
+        return `<li data-search="${esc([c.code, c.name, c.model, when && spell(when), ...c.sources.map(s => s.publisher)].join(' ').toLowerCase())}">
+            <a class="open" href="${H('code/' + c.code)}"><span class="cloth" style="${clothStyle(c.code)}"></span> <span class="tab"><span class="mono">${c.code}</span></span> <span class="name">${holdName(c.name)}</span></a>
+            ${short ? '' : `<p class="note">${what}${when ? ` <span class="hold">${spell(when, false)}</span>` : ''}<br>${shotLink(c, 'front', 'Front')} and ${shotLink(c, 'back', 'back')} <span class="hold">at ${esc(shopName(c.photos.source))}</span></p>`}</li>`;
+    }).join('')}</ul>`;
+    // The same list as a register. Without photographs there is no cloth to show, so no column for either.
+    const colourwayTable = (id, list) => register(id, [
+        { key: 'code', label: 'Code', cls: 'nowrap', get: c => c.code, html: c => (list.some(x => x.photos) ? `<span class="chip"><span class="cloth"${c.photos ? ` style="${clothStyle(c.code)}"` : ''}></span>${codeLink(c.code)}</span>` : codeLink(c.code)) },
+        { key: 'name', label: 'Colourway', get: c => c.name, html: c => holdName(c.name) },
+        { key: 'sale', label: 'Nike sale date', cls: 'wide nowrap', get: c => (c.sale ? c.sale.date : ''), html: c => (c.sale ? day(c.sale.date) : DASH) },
+        { key: 'first', label: 'First documented', cls: 'wide roomy nowrap', get: c => (c.first ? c.first.publication_date : ''), html: c => (c.first ? day(c.first.publication_date) : DASH) },
+        ...(list.some(x => x.photos) ? [{ key: 'photos', label: 'Photographs', cls: 'wide roomy nowrap', get: c => (c.photos ? shopName(c.photos.source) : ''), html: c => (c.photos ? `${shotLink(c, 'front', 'Front')}, ${shotLink(c, 'back', 'back')}` : DASH) }] : []),
+    ], list, { href: c => H('code/' + c.code) });
+
     // ---------- Pages ----------
     function pageIntro() {
         const held = D.units.filter(u => clean(u.custody) === 'in_hand').length;
@@ -502,27 +671,33 @@
 
     function pageCatalog() {
         const searchBox = `<div class="search"><label for="q" class="label">Search</label><input id="q" type="search" value="${esc(query)}" placeholder="Code, name, colourway or note"></div>`;
-        const legacyIntro = `<p class="note">Style codes carried over from the catalog published before 1 October 2026. None is yet backed by a logged unit or a dated source; each leaves this list when its first unit is logged.</p>`;
+        const legacyIntro = `<p class="note">Style codes carried over from the catalog published before 1 October 2026. None is yet backed by a logged unit; where a source now reports one, its corpus note says so. Each leaves this list when its first unit is logged.</p>`;
         const emptyUnits = 'No unit has been logged yet. Each bag enters the archive from a photograph of its interior label, one per session.';
         const legacyHref = r => H('legacy/' + r.sku);
         if (!scholarly()) {
             // General mode shows only what a claim stands behind. The pre-corpus register has no
             // claims (and includes codes whose model line is unresolved), so it is Scholarly only.
-            const units = D.units.filter(inGeneral);
+            const units = D.units.filter(inGeneral), drawn = reported().filter(c => c.photos), bare = reported().filter(c => !c.photos);
             const pointer = D.legacy.length
                 ? `<p class="note">${D.legacy.length} style codes from the catalog published before 1 October 2026 are awaiting a witness. They are listed, with what each still needs, in <button type="button" class="linkish" data-mode="scholarly">Scholarly mode</button>.</p>`
                 : '';
-            return `<div class="sheet wide"><div class="sheet-head"><h1 class="page">Catalog</h1>${units.length ? searchBox : ''}</div>
-                <h2>Units</h2>
+            return `<div class="sheet wide"><div class="sheet-head"><h1 class="page">Catalog</h1>${units.length || drawn.length ? searchBox : ''}</div>
+                <p class="note" id="none" role="status"></p>
+                <section class="part"><h2>Units</h2>
                 ${register('g-units', [
                     { key: 'code', label: 'Code', cls: 'nowrap', get: unitCode, html: u => `<div class="specimen">${pictureLink(u.unit_id, 'thumb', bagSrc(u.unit_id), 'The bag')}<span class="mono">${esc(unitCode(u))}</span></div>` },
                     { key: 'title', label: 'Colourway', get: u => u.colorway_name },
                     { key: 'model', label: 'Model', cls: 'wide', get: u => u.model_name },
-                ], units, { href: u => H('unit/' + u.unit_id), empty: D.units.length ? 'No unit is described in general mode yet: a unit appears here once a claim cites it. Switch to Scholarly to see every logged unit.' : emptyUnits })}
+                ], units, { href: u => H('unit/' + u.unit_id), empty: D.units.length ? 'No unit is described in general mode yet: a unit appears here once a claim cites it. Switch to Scholarly to see every logged unit.' : emptyUnits })}</section>
+                ${drawn.length ? `<section class="part"><h2>Reported colourways</h2>
+                <p class="note measure">Style codes known from Nike, shop and resale pages. No bag with one of these codes has been logged here yet, so each is reported, not witnessed. The cloth is drawn after the seller’s photographs, which are linked, front and back.</p>
+                ${wall(drawn)}
+                ${bare.length ? `<p class="note">${bare.length} more are named on Nike’s pages with no photographs linked here yet: see ${[...new Set(bare.map(c => baseOf(c.code)))].map(base => a('code/' + base, base, 'mono')).join(', ')}.</p>` : ''}</section>` : ''}
                 ${pointer}</div>`;
         }
         return `<div class="sheet wide"><div class="sheet-head"><h1 class="page">Catalog</h1>${searchBox}</div>
-            <h2>Units</h2>
+            <p class="note" id="none" role="status"></p>
+            <section class="part"><h2>Units</h2>
             ${register('s-units', [
                 { key: 'unit_id', label: 'Unit', cls: 'nowrap', get: u => u.unit_id, html: u => unitLink(u.unit_id) },
                 { key: 'code', label: 'Code', cls: 'nowrap', get: unitCode, html: u => `<span class="mono">${fmt(unitCode(u))}</span>` },
@@ -530,21 +705,24 @@
                 { key: 'prod', label: 'Produced', cls: 'nowrap', get: u => u.production_date },
                 { key: 'factory', label: 'Factory', cls: 'wide', get: u => u.factory_code },
                 { key: 'custody', label: 'Custody', cls: 'wide', get: u => u.custody },
-            ], D.units, { href: u => H('unit/' + u.unit_id), empty: emptyUnits })}
-            <h2>Code register</h2>
+            ], D.units, { href: u => H('unit/' + u.unit_id), empty: emptyUnits })}</section>
+            <section class="part"><h2>Code register</h2>
             ${register('s-codes', [
                 { key: 'code', label: 'Code', cls: 'nowrap', get: c => c.style_code, html: c => codeLink(c.style_code) },
                 { key: 'model', label: 'Model', get: c => c.model_name },
                 { key: 'status', label: 'Status', get: c => c.status },
                 { key: 'count', label: 'Units', cls: 'wide', get: c => c.unit_count },
-            ], D.codes, { href: c => H('code/' + baseOf(c.style_code)), empty: 'Empty. A style code enters the register only when a logged unit carries a label photograph, or a dated source reports it.' })}
-            <h2>Pre-corpus register</h2>${legacyIntro}
+            ], D.codes, { href: c => H('code/' + baseOf(c.style_code)), empty: 'Empty. A style code enters the register only when a logged unit carries a label photograph, or a dated source reports it.' })}</section>
+            ${reported().length ? `<section class="part"><h2>Reported colourways</h2>
+            <p class="note measure">Full style codes named by a source, with no unit logged yet. The Nike sale date is the start of online sale Nike’s own page gives; it is not a release date. A row leaves this list when its first unit is logged.</p>
+            ${colourwayTable('s-reported', reported())}</section>` : ''}
+            <section class="part"><h2>Pre-corpus register</h2>${legacyIntro}
             ${register('s-legacy', [
                 { key: 'sku', label: 'Code', cls: 'nowrap', get: r => r.sku, html: r => a('legacy/' + r.sku, esc(r.sku), 'mono') },
                 { key: 'name', label: 'Name', get: r => r.name },
                 { key: 'status', label: 'Legacy status', cls: 'wide nowrap', get: r => r.status },
                 { key: 'note', label: 'Corpus note', cls: 'wide', get: r => r.corpus_note, html: r => linkIds(val(r.corpus_note)) },
-            ], D.legacy, { href: legacyHref })}</div>`;
+            ], D.legacy, { href: legacyHref })}</section></div>`;
     }
 
     const UNIT_GROUPS = [
@@ -581,11 +759,42 @@
         return `<article class="unit"><div class="sheet unit-head">${head}</div>${photos ? `<div class="plates">${photos}</div>` : ''}<div class="sheet unit-body">${body}${cite(`unit ${id} (${code})`, 'unit/' + id)}${pager(D.units, 'unit_id', index, 'unit/', ['catalog', 'All records'])}</div></article>`;
     }
 
+    function pageColourway(c) {
+        const base = baseOf(c.code), claims = scholarly() ? c.claims : c.claims.filter(isLive);
+        const list = COLOURWAYS.filter(x => shows(x) && (scholarly() || !c.photos || x.photos));
+        const kin = reported(base).filter(x => x !== c && x.photos);
+        const old = scholarly() && byId(D.legacy, 'sku', c.code);
+        const dated = (v, s) => `${day(v)}, ${refLink(s.source_id)}`;
+        const facts = [['Model', esc(c.model) || DASH]];
+        if (c.sale) facts.push(['Nike sale date', `${dated(c.sale.date, c.sale.source)}<br><span class="note">Start of online sale in Nike’s US store, not a release date.</span>`]);
+        facts.push(['First documented', c.first ? dated(c.first.publication_date, c.first) + (c.sources.includes(c.first) ? '' : '<br><span class="note">Matched by photograph: this source gives no style code.</span>') : 'No dated source yet']);
+        if (!c.photos) facts.push(['Photographs', 'None linked yet']);
+        facts.push(['Units', c.units.length ? c.units.map(u => unitLink(u.unit_id)).join(', ') : 'None logged: reported, not witnessed']);
+        if (old) facts.push(['Pre-corpus entry', a('legacy/' + old.sku, esc(clean(old.name) || old.sku))]);
+        const sources = [...new Set([...c.sources, c.first])].filter(Boolean);
+        return `${c.photos ? `<div class="ground cloth" style="${clothStyle(c.code)}"></div>` : ''}<article class="sheet colourway">
+            <p class="label">${c.units.length ? 'Colourway' : 'Reported colourway'} of ${a('code/' + base, base, 'mono')}</p>
+            <h1 class="page mono">${c.code}</h1>
+            <p class="name">${holdName(c.name)}</p>
+            ${c.photos ? `<p class="shots"><span>${shotLink(c, 'front', 'Front photograph')}${shotLink(c, 'back', 'Back photograph')}</span> at ${esc(shopName(c.photos.source))}</p>` : ''}
+            ${dl(facts)}
+            ${c.photos ? '<p class="note">The cloth around this page is drawn after the photographs linked above. It is an illustration, not evidence.</p>' : ''}
+            <h2>${scholarly() ? 'Claims about this code' : 'What the archive says about it'}</h2>${claimList(claims) || '<p class="note">None yet.</p>'}
+            <h2>Sources</h2><ul class="plain">${sources.map(s => `<li>${a('source/' + s.source_id, esc(clean(s.publisher)))} <span class="note">${esc(clean(s.attests).split(/\.(?:\s|$)/)[0])}.<br>${clean(s.publication_date) ? day(s.publication_date) : 'Undated'} · <span class="mono">${esc(s.source_id)}</span></span></li>`).join('')}</ul>
+            ${kin.length ? `<h2>Other colourways of ${base}</h2>${wall(kin, true)}` : ''}
+            ${cite(`reported colourway ${c.code}`, 'code/' + c.code)}
+            ${pager(list, 'code', list.indexOf(c), 'code/', ['catalog', 'All records'])}
+        </article>`;
+    }
+
     function pageCode(base) {
+        const colourway = COLOURWAYS.find(c => c.code === base);
+        if (colourway) return pageColourway(colourway);
+        const drawn = reported(base).filter(c => c.photos), bare = reported(base).filter(c => !c.photos);
         const row = D.codes.find(c => baseOf(c.style_code) === base);
         const units = unitsForBase(base);
         const legacy = legacyForBase(base);
-        if (!row && !units.length && !legacy.length) return notFound('style code', base, ['catalog', 'Back to the catalog']);
+        if (!row && !units.length && !legacy.length && !reported(base).length) return notFound('style code', base, ['catalog', 'Back to the catalog']);
         const shownUnits = scholarly() ? units : units.filter(inGeneral);
         let codeBlock = '';
         if (scholarly()) {
@@ -609,6 +818,7 @@
                 { key: 'prod', label: 'Produced', get: u => u.production_date },
                 { key: 'custody', label: 'Custody', cls: 'wide', get: u => u.custody },
             ], shownUnits, { href: u => H('unit/' + u.unit_id), empty: 'None logged' + (units.length && !scholarly() ? ' with a claim behind them; switch to Scholarly to see all.' : '.') })}
+            ${reported(base).length ? `<h2>Reported colourways</h2>${scholarly() ? colourwayTable('code-reported', reported(base)) : wall(drawn, true) + (bare.length ? `<h3>Named without photographs</h3>${colourwayTable('code-bare', bare)}` : '')}` : ''}
             ${legacy.length && scholarly() ? `<h2>In the pre-corpus register</h2>${register('code-legacy', [
                 { key: 'sku', label: 'Code', cls: 'nowrap', get: r => r.sku, html: r => a('legacy/' + r.sku, esc(r.sku), 'mono') },
                 { key: 'name', label: 'Name', get: r => r.name },
@@ -621,12 +831,12 @@
         const index = D.legacy.findIndex(r => r.sku === sku);
         const r = D.legacy[index];
         if (!r) return notFound('register entry', sku, ['catalog', 'Back to the catalog']);
-        const units = D.units.filter(u => unitCode(u) === sku);
+        const units = D.units.filter(u => unitCode(u) === sku), now = COLOURWAYS.find(c => c.code === sku);
         const pairs = [['Style code', codeLink(r.sku)], ['Name', val(r.name)], ['Colourway', val(r.colorway)]];
         if (scholarly()) pairs.push(['Legacy era', val(r.era)], ['Legacy status', val(r.status)], ['Legacy note', val(r.notes)], ['Corpus note', linkIds(val(r.corpus_note))]);
         return `<article class="sheet"><p class="label">Pre-corpus register · <span class="mono">${esc(r.sku)}</span></p>
             <h1 class="page">${esc(clean(r.name) || r.sku)}</h1>
-            <p class="banner">Carried over from the catalog published before 1 October 2026. This is not a corpus record: no logged unit or dated source backs it yet.${scholarly() ? ' Legacy fields are shown as published and are unsourced.' : ''}</p>
+            <p class="banner">Carried over from the catalog published before 1 October 2026. This is not a corpus record: no logged unit ${now ? `backs it yet. Sources do report the code: see ${codeLink(sku)}.` : 'or dated source backs it yet.'}${scholarly() ? ' Legacy fields are shown as published and are unsourced.' : ''}</p>
             ${dl(pairs)}
             ${units.length ? `<h2>Logged units with this code</h2><p>${units.map(u => unitLink(u.unit_id)).join(', ')}</p>` : ''}
             ${pager(D.legacy, 'sku', index, 'legacy/', ['catalog', 'All records'])}
@@ -694,12 +904,13 @@
 
     function pageSources() {
         return `<div class="sheet wide"><h1 class="page">Sources</h1>
-            <p class="note measure">Dated documentary evidence: shop pages, period media, catalogues, listings with label photographs.</p>
+            <p class="note measure">Documentary evidence, dated where a date could be read: Nike’s own pages, shop pages, period media, catalogues, listings.</p>
             ${register('sources', [
                 { key: 'id', label: 'Source', cls: 'nowrap', get: s => s.source_id, html: s => a('source/' + s.source_id, esc(s.source_id), 'mono') },
                 { key: 'publisher', label: 'Publisher', cls: 'below', get: s => s.publisher },
                 { key: 'date', label: 'Published', cls: 'nowrap', get: s => s.publication_date },
-                { key: 'type', label: 'Type', cls: 'wide', get: s => s.source_type },
+                { key: 'type', label: 'Type', cls: 'wide roomy', get: s => s.source_type, html: s => val(s.source_type).replace(/_/g, '_<wbr>') },
+                { key: 'codes', label: 'Style codes named', cls: 'wide', get: s => s.style_codes_named, html: s => namedCodes(s) },
             ], D.sources, { href: s => H('source/' + s.source_id), empty: 'No sources entered yet.', stack: true })}</div>`;
     }
 
@@ -708,14 +919,16 @@
         const s = D.sources[index];
         if (!s) return notFound('source', id, ['sources', 'All sources']);
         const url = v => { const c = clean(v); return /^https?:\/\//.test(c) ? `<a href="${esc(c)}" rel="noopener">${esc(c)}</a>` : val(v); };
+        const shots = SHOTS.exec(s.notes);
         return `<article class="sheet"><p class="label">Source <span class="mono">${esc(id)}</span> · ${esc(clean(s.source_type))}</p>
             <h1 class="page">${esc(clean(s.publisher) || id)}</h1>
             ${dl([
                 ['URL', url(s.url)], ['Archived copy', url(s.archived_url)],
                 ['Published', val(s.publication_date)], ['Accessed', val(s.accessed_date)],
-                ['Attests', val(s.attests)], ['Style codes named', val(s.style_codes_named)],
+                ['Attests', val(s.attests)], ['Style codes named', namedCodes(s, true)],
                 ['Models named', val(s.model_names_named)], ['Earliest known for', val(s.earliest_known_for)],
-                ['Notes', linkIds(val(s.notes))],
+                ...(shots ? [['Photographs', `<a href="${esc(shots[1])}" rel="noopener">Front</a>, <a href="${esc(shots[2])}" rel="noopener">back</a> (on the seller’s server)`]] : []),
+                ['Notes', linkIds(val(s.notes.replace(SHOTS, '')))],
             ])}
             ${cite(`source ${id}`, 'source/' + id)}
             ${pager(D.sources, 'source_id', index, 'source/', ['sources', 'All sources'])}
@@ -794,10 +1007,11 @@
 
     function resolveOldRecord(sku) {
         // #/record/<sku> addresses were published before units existed. Send them to the
-        // unit (one match), the code page (several), or the pre-corpus entry.
+        // unit (one match), the code page (several, or none but reported), or the pre-corpus entry.
         const units = D.units.filter(u => unitCode(u) === sku);
         if (units.length === 1) return 'unit/' + units[0].unit_id;
         if (units.length > 1) return 'code/' + baseOf(sku);
+        if (COLOURWAYS.some(c => c.code === sku)) return 'code/' + sku;
         return 'legacy/' + sku;
     }
 
@@ -847,7 +1061,34 @@
     document.addEventListener('input', e => {
         if (e.target.id === 'q') { query = e.target.value; applyFilter(); }
     });
-    window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+    // A new page opens at its top; going back returns to the place it was left at.
+    history.scrollRestoration = 'manual';
+    let resting;
+    const keepPlace = () => { clearTimeout(resting); history.replaceState({ y: Math.round(window.scrollY) }, ''); };
+    window.addEventListener('scroll', () => { clearTimeout(resting); resting = setTimeout(keepPlace, 120); }, { passive: true });
+    document.addEventListener('click', keepPlace, true);
+    const draw = () => { render(); window.scrollTo(0, history.state ? history.state.y : 0); };
+
+    // Between a colourway's card and its page the cloth itself moves; between two colourways it changes.
+    const clothOf = code => document.querySelector('.ground') || document.querySelector(`.wall a[href="${H('code/' + code)}"] .cloth`);
+    let shown = parseHash().id, turning = null;
+    window.addEventListener('hashchange', () => {
+        const from = shown, to = shown = parseHash().id, start = clothOf(to);
+        if (!start || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(); return; }
+        const moving = [start], root = document.documentElement;
+        start.classList.add('moving');
+        root.dataset.spread = '';
+        const turn = turning = document.startViewTransition(() => {
+            draw();
+            const end = clothOf(from);
+            if (end) { end.classList.add('moving'); moving.push(end); } else turn.skipTransition();
+        });
+        turn.ready.catch(() => { /* drawn without the transition */ });
+        turn.finished.finally(() => {
+            moving.forEach(el => el.classList.remove('moving'));
+            if (turning === turn) delete root.dataset.spread;
+        });
+    });
 
     render();
     Promise.all(Object.entries(FILES).map(([key, path]) =>
@@ -855,7 +1096,7 @@
             .then(res => { if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`); return res.text(); })
             .then(text => { const { header, body } = parseCSV(text); HEADERS[key] = header; D[key] = body; })
             .catch(err => loadErrors.push(err.message))
-    )).then(() => { loaded = true; render(); });
+    )).then(() => { loaded = true; COLOURWAYS = readColourways(); draw(); });
     fetch('https://api.github.com/repos/tamirsegal1810-byte/rpm-archive/commits?path=corpus&per_page=1')
         .then(res => res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`)))
         .then(list => {
