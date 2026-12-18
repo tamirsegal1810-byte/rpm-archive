@@ -151,13 +151,22 @@ def main():
             elif how and how[1] == "barcode" and not any(barcodes(s) & barcodes(o) for o in printed):
                 err(where, f"matched to {code} by barcode, but no source that prints {code} gives the same 'Barcode <number>' in its notes")
         if re.search(r"\b(front|back): ", s["notes"]):
-            if not re.search(r"\bfront: https?://\S+ back: https?://\S+$", s["notes"]):
-                err(where, "photograph links must end the notes as 'front: <address> back: <address>'")
+            if not re.search(r"\bfront: https?://\S+( back: https?://\S+)?$", s["notes"]):
+                err(where, "photograph links must end the notes as 'front: <address> back: <address>', or 'front: <address>' alone")
             if len(named) != 1:
                 err(where, f"links photographs but names {len(named)} full style codes; it must name one")
             if not re.search(r"\([^()]+\)$", clean(s["model_names_named"])):
                 err(where, "links photographs but gives no colourway in brackets after the model name")
-        if s["source_type"] == "manufacturer_page":
+        # A Nike page known by its archived address only: the address names the code, the rest is still to be read.
+        if "Address only" in s["notes"]:
+            if not s["archived_url"]:
+                err(where, "read by address only, but archived_url is empty")
+            if "[confirm]" not in s["attests"]:
+                err(where, "read by address only, so attests must mark the colourway [confirm]")
+            for code in named:
+                if code not in s["url"]:
+                    err(where, f"read by address only, but the address does not contain {code}")
+        elif s["source_type"] == "manufacturer_page":
             for code in named:
                 if not re.search(rf"\b{code[-3:]} [^;().]+( \(\d{{4}}-\d\d-\d\d( \[confirm\])?\))?[;.]", s["attests"]):
                     err(where, f"attests gives no colourway for {code} (expected '{code[-3:]} Colour/Colour/Colour')")

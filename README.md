@@ -35,9 +35,9 @@ Every record has one address, the same in both reading modes:
 - `#/legacy/BA2037-089`: a pre-corpus entry.
 - Old `#/record/<sku>` links redirect to the unit, the code page, or the legacy entry.
 
-**General** mode shows the bag, and only units that a live claim cites; below them, the reported colourways, under the same rule. **Scholarly** mode shows the full witness record, every unit, the claims, gaps and sources, and the `[confirm]` flags.
+**General** mode shows the bags, and only those a live claim stands behind. The catalog is a wall they hang on, and can be hung by date, style code or cloth. A sewn label marks a bag witnessed here, a swing tag a colourway known from its sources, a stitched outline one with no photograph to draw from. Hung by date, the wall leaves the years without a dated bag bare. A bag's place is the earliest date the corpus can cite for it, and the card says which kind of date that is. **Scholarly** mode shows the full witness record, every unit, the claims, gaps and sources, the `[confirm]` flags, and a chart of every dated record by base code.
 
-Label photographs go in `photos/labels/`, hangtags in `photos/hangtags/`, with the file named after the unit (`RPM-UNIT-001.jpg`). A whole-bag photo goes in `photos/construction/<unit_id>-bag.jpg` and shows on the unit page in both modes. The unit's `label_photo` field holds the file name. A code counts as `attested` only when a witness unit's label photograph is published here, so anyone can trace a claim to the unit, the photograph and the transcription without access to private storage. Full-resolution originals stay in Drive.
+Label photographs go in `photos/labels/`, hangtags in `photos/hangtags/`, with the file named after the unit (`RPM-UNIT-001.jpg`). A whole-bag photo goes in `photos/construction/<unit_id>-bag.jpg` and shows on the unit page in both modes. General mode also uses two cut-outs made from that photo, `<unit_id>-cutout.webp` and a brighter `<unit_id>-cutout-lit.webp`, both 873 × 1500. They are pictures for the page; the photo itself is the evidence. Without them the wall shows the photo and the unit page leaves out the lamp. Where the lamp goes for each part is in `LAMP` in `index.html`, in percent of the cut-out. The unit's `label_photo` field holds the file name. A code counts as `attested` only when a witness unit's label photograph is published here, so anyone can trace a claim to the unit, the photograph and the transcription without access to private storage. Full-resolution originals stay in Drive.
 
 ### Citing
 
@@ -57,14 +57,14 @@ A reported colourway cites its source fact by fact. `S009` is short for `RPM-SOU
 
 ## Adding a reported colourway
 
-A bag known from a page, not from a logged unit, enters through its source. No file lists colourways; the site reads them out of `corpus/rpm-sources.csv`.
+A bag known from a page, not from a logged unit, enters through its source. No file lists colourways; the site reads them out of `corpus/rpm-sources.csv`. The RPM that Nike sells as Nike Sportswear (BA5971, FD7544) stays out, even where a shop calls it SB.
 
 1. Add one source row per page, with the full code in `style_codes_named` (`BA5403-333`). A code marked `[confirm]` is not shown as a colourway until the reading is settled.
-2. For a shop or resale page, put the colourway in brackets after the model name in `model_names_named`: `Nike SB RPM (noble green/noble green/midnight navy)`. If it shows the bag front and back, end `notes` with `front: <image address> back: <image address>`. The site links to those photographs and does not copy them: they belong to the seller.
-3. For a Nike page (`manufacturer_page`), list each colourway in `attests` as `333 Noble Green/Noble Green/Midnight Navy (2021-10-14)`: suffix, colourway and, if the page gives it, the start of online sale. A date that looks like a placeholder takes a flag, `(2019-01-01 [confirm])`: it then shows with the flag and never as a card's date.
+2. For a shop or resale page, put the colourway in brackets after the model name in `model_names_named`: `Nike SB RPM (noble green/noble green/midnight navy)`. If it shows the bag, end `notes` with `front: <image address> back: <image address>`, or with the front alone if that is all it has. The site links to those photographs and does not copy them: they belong to the seller.
+3. For a Nike page (`manufacturer_page`), list each colourway in `attests` as `333 Noble Green/Noble Green/Midnight Navy (2021-10-14)`: suffix, colourway and, if the page gives it, the start of online sale. A date that looks like a placeholder takes a flag, `(2019-01-01 [confirm])`: it then shows with the flag and never as a card's date. If only the archived address of a Nike page could be read, not the page, write `Address only` in `notes`, give the `archived_url`, and leave the colourway `[confirm]` in `attests`: the address establishes the code and the capture date, nothing more.
 4. For a page that shows the colourway but prints no style code, mark the code `[infer]` (`BA5403-013 [infer]`) and say in `earliest_known_for` how it was matched: `BA5403-013 (by barcode, not by code)` or `(by photograph, not by code)`. Such a page can date the colourway but cannot establish the code, so another source must print it. For a barcode, write `Barcode 194501138154` in the notes of both; the check script compares them.
 5. Add the base code to `corpus/rpm-codes.csv` as `reported`, and a claim that cites the source. General mode shows a colourway only when a live claim stands behind it.
-6. Its cloth is drawn, not photographed: colours in `CLOTH` in `index.html`, prints as tiles in `cloth/` (`print: true`), and so is a figure woven into the webbing (`figure: true`). Without an entry the card shows plain grey cloth. The drawings illustrate; they are not evidence.
+6. Its bag is drawn, not photographed, on one outline that is the same for all. Colours read off the linked photographs go in `CLOTH` in `index.html` (`ground` is the cloth, `straps` the webbing from the top down, `thread` its stitching, `trim` the zip pulls), prints as tiles in `cloth/` (`print: true`), and so does a figure woven into the webbing (`figure: true`); `kind` is what it hangs under by cloth. Without an entry it shows as a stitched outline. The drawings illustrate; they are not evidence.
 
 When a unit with that code is logged, the colourway leaves the reported list. Its page stays at the same address and links to the unit.
 
@@ -82,6 +82,7 @@ The page loads the CSVs, so open it through a server; double-clicking `index.htm
 | Path | What it is |
 |---|---|
 | `cloth/` | Drawn prints for the reported colourways. Illustrations, not photographs. |
+| `photos/share.jpg` | The picture shown when a link to the site is shared. |
 | `docs/Methodology.md` | Research notes behind the Year Zero (BA2037) essay. |
 | `CITATION.cff` | How to cite the archive, for GitHub and reference managers. |
 | `CNAME` | Serves the site at rpmarchive.net (GitHub Pages). |

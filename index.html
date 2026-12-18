@@ -9,27 +9,42 @@
     <meta property="og:title" content="Nike SB RPM Archive">
     <meta property="og:description" content="A documentary corpus of the Nike SB bags line, built from interior labels.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://rpmarchive.net/">
+    <meta property="og:image" content="https://rpmarchive.net/photos/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Drawn backpacks in their own cloth, hung along black webbing rails, beside a photograph of a black Nike SB bag.">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#232228">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23232228' d='M0 0h32v32H0z'/%3E%3Cpath fill='%2355535f' d='M0 11h32v10H0z'/%3E%3Cpath fill='%23f8f8f5' d='M10 7h12v25H10z'/%3E%3C/svg%3E">
     <script>try { document.documentElement.dataset.mode = localStorage.getItem('rpm-mode') === 'scholarly' ? 'scholarly' : 'general'; } catch (e) { /* storage unavailable */ }</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85..116,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
     <style>
         /* ------------------------------------------------------------------
-           The look is taken from RPM-UNIT-001's own photographs. General mode
-           is the outside of the bag (black nylon, webbing); Scholarly mode is
-           the inside (plum lining). Records sit on a white printed label.
+           The look is taken from RPM-UNIT-001's own photographs and from where
+           such bags live. The header is the outside of the bag: black nylon and
+           webbing. General mode is the wall the bags hang on: webbing rails on
+           plaster, in daylight. Scholarly mode is the inside: plum lining, with
+           records on a white printed label.
            The webbing's stitch pitch is the layout grid: eight loops wide.
            Type follows the archive's split: gothic for what is read from an
            object, serif for what is argued about it. Orange is the QC sticker
            and is used only for fields not yet read from evidence.
-           A colourway known only from its sources has no photograph here, so
-           its cloth is drawn: the same webbing, in that bag's colours.
+           A colourway known only from its sources has no photograph here, so it
+           is drawn: its cloth and webbing, on one outline that is the same for
+           every bag. A sewn label marks a bag witnessed here, a swing tag one
+           known from its sources.
            ------------------------------------------------------------------ */
+        @property --x { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+        @property --y { syntax: "<percentage>"; inherits: true; initial-value: 40%; }
+        @property --reach { syntax: "<length>"; inherits: true; initial-value: 176px; }
+        @property --lamp { syntax: "<number>"; inherits: true; initial-value: 1; }
         :root {
             --nylon: #232228;
             --lining: #4d4553;
+            --plaster: #e1e0de;
             --label: #f8f8f5;
             --label-2: #ecebe8;
             --print: #17161a;
@@ -44,24 +59,45 @@
             --cell: 8.5rem;
             --strap: 3rem;
 
-            --ground: var(--nylon);
+            --shell: var(--nylon);
+            --shell-weave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath d='M0 .5h2M2 2.5h2' stroke='%232a2930'/%3E%3C/svg%3E");
+            --room: #18171b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath d='M0 .5h2M2 2.5h2' stroke='%23212026'/%3E%3C/svg%3E");
+            --ground: var(--plaster);
+            --weave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .12 0 0 0 .16 -.05'/%3E%3C/filter%3E%3Cpath filter='url(%23p)' d='M0 0h240v240H0z'/%3E%3C/svg%3E");
+            --on: var(--print);
+            --on-2: var(--print-2);
             --thread: #c3c1cc;
-            --weave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath d='M0 .5h2M2 2.5h2' stroke='%232a2930'/%3E%3C/svg%3E");
+            --page: var(--label);
             --webbing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='48' preserveAspectRatio='none' viewBox='0 0 136 48'%3E%3Cpath fill='%23393843' d='M0 0h136v48H0z'/%3E%3Cpath d='M0 3.5h136M0 6.5h136M0 9.5h136M0 12.5h136M0 15.5h136M0 18.5h136M0 21.5h136M0 24.5h136M0 27.5h136M0 30.5h136M0 33.5h136M0 36.5h136M0 39.5h136M0 42.5h136' stroke='%2332313b'/%3E%3Cpath d='M0 .5h136M0 47.5h136' stroke='%234b4a57'/%3E%3Cpath d='M1.5 4v42' stroke='%238a8897' stroke-width='1.5' stroke-dasharray='4 3'/%3E%3C/svg%3E");
-            --panel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='96' preserveAspectRatio='none' viewBox='0 0 136 96'%3E%3Cpath fill='%232b2a32' d='M0 48h136v48H0z'/%3E%3Cpath d='M0 51.5h136M0 54.5h136M0 57.5h136M0 60.5h136M0 63.5h136M0 66.5h136M0 69.5h136M0 72.5h136M0 75.5h136M0 78.5h136M0 81.5h136M0 84.5h136M0 87.5h136M0 90.5h136' stroke='%23282730'/%3E%3Cpath d='M0 48.5h136M0 95.5h136' stroke='%2336353f'/%3E%3Cpath d='M1.5 52v42' stroke='%23535260' stroke-width='1.5' stroke-dasharray='4 3'/%3E%3C/svg%3E");
-            --panel-size: var(--cell) 6rem;
             --warp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath d='M0 .5h2M2 2.5h2' stroke='%23fff' stroke-opacity='.07'/%3E%3Cpath d='M2 .5h2M0 2.5h2' stroke='%23000' stroke-opacity='.12'/%3E%3C/svg%3E");
+            --m-body: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 276' preserveAspectRatio='none'%3E%3Cpath d='M30 246V104C30 56 58 26 100 26s70 30 70 78v142c0 10-6 16-16 16H46c-10 0-16-6-16-16ZM31 160c-11 1-19 8-20 20l-2 58c0 9 5 14 13 14h9ZM169 160c11 1 19 8 20 20l2 58c0 9-5 14-13 14h-9Z'/%3E%3C/svg%3E");
+            --m-front: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 276' preserveAspectRatio='none'%3E%3Cpath d='M47 236V113c0-37 21-62 53-62s53 25 53 62v123Z'/%3E%3C/svg%3E");
+            --m-side: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 276' preserveAspectRatio='none'%3E%3Cpath d='M11 178h20v66H8ZM189 178h-20v66h23Z'/%3E%3C/svg%3E");
+            --m-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 276' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23000' stroke-width='7.5' d='M89 33C89 12 94 2 94-6M111 33C111 12 106 2 106-6'/%3E%3Cpath fill='none' stroke='%23000' stroke-width='3' d='M47 236V113c0-37 21-62 53-62s53 25 53 62v123'/%3E%3Cpath d='M47 235h106v3H47Z'/%3E%3C/svg%3E");
+            --m-base: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 276' preserveAspectRatio='none'%3E%3Cpath d='M30 238h140v8c0 10-6 16-16 16H46c-10 0-16-6-16-16Z'/%3E%3C/svg%3E");
+            --m-pull: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 276' preserveAspectRatio='none'%3E%3Cpath d='M84 49h5l2 15q-4 3-8 0ZM116 49h-5l-2 15q4 3 8 0Z'/%3E%3C/svg%3E");
+            --ribs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 136 96' preserveAspectRatio='none'%3E%3Cpath fill='%23000' fill-opacity='.3' d='M0 0h136v5H0z'/%3E%3Cpath stroke='%23000' stroke-opacity='.15' d='M0 51.5h136M0 54.5h136M0 57.5h136M0 60.5h136M0 63.5h136M0 66.5h136M0 69.5h136M0 72.5h136M0 75.5h136M0 78.5h136M0 81.5h136M0 84.5h136M0 87.5h136M0 90.5h136'/%3E%3Cpath stroke='%23fff' stroke-opacity='.2' stroke-width='2' d='M0 49h136'/%3E%3Cpath stroke='%23000' stroke-opacity='.34' stroke-width='2' d='M0 95h136'/%3E%3C/svg%3E");
+            --shade: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 276' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='v'%3E%3Cstop offset='0' stop-opacity='.5'/%3E%3Cstop offset='.16' stop-opacity='.12'/%3E%3Cstop offset='.34' stop-color='%23fff' stop-opacity='.13'/%3E%3Cstop offset='.52' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.84' stop-opacity='.2'/%3E%3Cstop offset='1' stop-opacity='.58'/%3E%3C/linearGradient%3E%3ClinearGradient id='t' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.2'/%3E%3Cstop offset='.22' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.72' stop-opacity='0'/%3E%3Cstop offset='1' stop-opacity='.34'/%3E%3C/linearGradient%3E%3ClinearGradient id='f'%3E%3Cstop offset='0' stop-opacity='.22'/%3E%3Cstop offset='.12' stop-color='%23fff' stop-opacity='.1'/%3E%3Cstop offset='.5' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='1' stop-opacity='.2'/%3E%3C/linearGradient%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.6'/%3E%3C/filter%3E%3CclipPath id='c'%3E%3Cpath d='M30 246V104C30 56 58 26 100 26s70 30 70 78v142c0 10-6 16-16 16H46c-10 0-16-6-16-16ZM31 160c-11 1-19 8-20 20l-2 58c0 9 5 14 13 14h9ZM169 160c11 1 19 8 20 20l2 58c0 9-5 14-13 14h-9Z'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Cpath fill='url(%23v)' d='M9 0h182v276H9Z'/%3E%3Cpath fill='url(%23t)' d='M9 26h182v236H9Z'/%3E%3Cpath d='M31 156v100M169 156v100' stroke='%23000' stroke-opacity='.55' stroke-width='5' filter='url(%23b)'/%3E%3Cpath fill='none' stroke='%23000' stroke-opacity='.5' stroke-width='7' filter='url(%23b)' d='M43 240V113c0-40 23-66 57-66s57 26 57 66v127'/%3E%3Cpath d='M30 238h140v26H30Z' fill-opacity='.26'/%3E%3Cpath d='M62 96q22 9 44 2t44 5M58 168q30-8 48 1t42-3' fill='none' stroke='%23000' stroke-opacity='.16' stroke-width='5' filter='url(%23b)'/%3E%3C/g%3E%3Cpath fill='url(%23f)' d='M47 236V113c0-37 21-62 53-62s53 25 53 62v123Z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-opacity='.28' d='M45.5 236V113c0-38 21.500-63.500 54.500-63.500S154.500 75 154.500 113'/%3E%3Cpath fill='none' stroke='%23000' stroke-opacity='.6' stroke-width='1.6' d='M38.500 240V108c0-44 25-71 61.500-71s61.500 27 61.500 71v132'/%3E%3Cpath fill='none' stroke='%23fff' stroke-opacity='.3' stroke-width='1.6' stroke-dasharray='1 1.600' d='M38.500 240V108c0-44 25-71 61.500-71s61.500 27 61.500 71v132'/%3E%3Cpath fill='none' stroke='%23000' stroke-opacity='.5' stroke-width='1.400' d='M12 177c6-3 12-4 19-4M188 177c-6-3-12-4-19-4'/%3E%3Cpath fill='none' stroke='%23000' stroke-opacity='.55' d='M30 246V104C30 56 58 26 100 26s70 30 70 78v142c0 10-6 16-16 16H46c-10 0-16-6-16-16Z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-opacity='.22' stroke-width='1.200' d='M32 110C32 60 59 28 100 28c30 0 52 16 62 42'/%3E%3Cpath fill='none' stroke='%23fff' stroke-opacity='.25' d='M91.500 33C91.500 14 96 4 96-4M108.500 33C108.500 14 104 4 104-4'/%3E%3C/svg%3E");
+            --cast: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 326' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='7'/%3E%3C/filter%3E%3C/defs%3E%3Cpath transform='translate(13 14)' fill-opacity='.46' filter='url(%23b)' d='M30 246V104C30 56 58 26 100 26s70 30 70 78v142c0 10-6 16-16 16H46c-10 0-16-6-16-16ZM31 160c-11 1-19 8-20 20l-2 58c0 9 5 14 13 14h9ZM169 160c11 1 19 8 20 20l2 58c0 9-5 14-13 14h-9Z'/%3E%3C/svg%3E");
+            --outline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 276' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' fill-opacity='.36' d='M30 246V104C30 56 58 26 100 26s70 30 70 78v142c0 10-6 16-16 16H46c-10 0-16-6-16-16ZM31 160c-11 1-19 8-20 20l-2 58c0 9 5 14 13 14h9ZM169 160c11 1 19 8 20 20l2 58c0 9-5 14-13 14h-9Z'/%3E%3Cpath fill='none' stroke='%2355535c' stroke-width='1.500' stroke-dasharray='6 4' d='M30 246V104C30 56 58 26 100 26s70 30 70 78v142c0 10-6 16-16 16H46c-10 0-16-6-16-16ZM31 160c-11 1-19 8-20 20l-2 58c0 9 5 14 13 14h9ZM169 160c11 1 19 8 20 20l2 58c0 9-5 14-13 14h-9ZM47 236V113c0-37 21-62 53-62s53 25 53 62v123M47 236h106M89 33C89 12 94 2 94-6M111 33C111 12 106 2 106-6'/%3E%3C/svg%3E");
+            --outline-duffle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 276' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' fill-opacity='.36' d='M34 96h132c14 0 22 9 22 24v76c0 15-8 24-22 24H34c-14 0-22-9-22-24v-76c0-15 8-24 22-24Z'/%3E%3Cpath fill='none' stroke='%2355535c' stroke-width='1.500' stroke-dasharray='6 4' d='M34 96h132c14 0 22 9 22 24v76c0 15-8 24-22 24H34c-14 0-22-9-22-24v-76c0-15 8-24 22-24ZM58 96C58 52 92 40 94-6M142 96C142 52 108 40 106-6M58 96v124M142 96v124M12 132h176'/%3E%3C/svg%3E");
+            --outline-waistpack: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 276' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' fill-opacity='.36' d='M62 112c24-9 52-9 76 0 13 5 20 16 18 30l-5 34c-2 14-11 22-25 22H74c-14 0-23-8-25-22l-5-34c-2-14 5-25 18-30Z'/%3E%3Cpath fill='none' stroke='%2355535c' stroke-width='1.500' stroke-dasharray='6 4' d='M62 112c24-9 52-9 76 0 13 5 20 16 18 30l-5 34c-2 14-11 22-25 22H74c-14 0-23-8-25-22l-5-34c-2-14 5-25 18-30ZM44 136C22 110 60 44 94-6M156 136C178 110 140 44 106-6M50 148h100'/%3E%3C/svg%3E");
         }
         :root[data-mode="scholarly"] {
+            --shell: var(--lining);
+            --shell-weave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M1 1.5l2 1M5 5.5l2 1' stroke='%235f5668' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
             --ground: var(--lining);
+            --weave: var(--shell-weave);
+            --on: var(--label);
+            --on-2: #dcd7e0;
             --thread: #dcd7e0;
-            --weave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M1 1.5l2 1M5 5.5l2 1' stroke='%235f5668' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
             --webbing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='48' preserveAspectRatio='none' viewBox='0 0 136 48'%3E%3Cpath fill='%232b2730' d='M0 0h136v48H0z'/%3E%3Cpath d='M0 3.5h136M0 6.5h136M0 9.5h136M0 12.5h136M0 15.5h136M0 18.5h136M0 21.5h136M0 24.5h136M0 27.5h136M0 30.5h136M0 33.5h136M0 36.5h136M0 39.5h136M0 42.5h136' stroke='%23252129'/%3E%3Cpath d='M0 .5h136M0 47.5h136' stroke='%233d3744'/%3E%3Cpath d='M1.5 4v42' stroke='%23847a8c' stroke-width='1.5' stroke-dasharray='4 3'/%3E%3C/svg%3E");
-            --panel: none;
         }
+        /* On the wall itself there is no sheet: the page is the plaster */
+        :root[data-surface="wall"] { --page: var(--plaster); }
 
         * { box-sizing: border-box; }
-        html { -webkit-text-size-adjust: 100%; background: var(--ground); }
+        html { -webkit-text-size-adjust: 100%; background: var(--shell); }
         body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--ground) var(--weave); color: var(--print); font-family: var(--serif); font-size: 1.125rem; line-height: 1.55; }
         .wrap { width: 100%; padding-inline: max(1.25rem, calc((100% - 8 * var(--cell)) / 2)); }
         a { color: inherit; text-decoration-thickness: 1.5px; text-decoration-color: var(--print-3); text-underline-offset: 0.2em; }
@@ -69,8 +105,8 @@
         :focus-visible { outline: 2.5px solid currentColor; outline-offset: 3px; }
         .mode button:focus-visible { position: relative; z-index: 1; outline-color: var(--label); }
         nav.primary a:focus-visible, aside.index a:focus-visible { outline-offset: -6px; }
-        .plate:focus-visible, .thumb:focus-visible { outline: none; }
-        .plate:focus-visible::after, .thumb:focus-visible::after { content: ""; position: absolute; inset: 6px; border: 3px solid var(--label); outline: 2px solid var(--print); }
+        .plate:focus-visible { outline: none; }
+        .plate:focus-visible::after { content: ""; position: absolute; inset: 6px; border: 3px solid var(--label); outline: 2px solid var(--print); }
         p { margin: 0 0 1.1rem; }
         .mono { font-family: var(--gothic); font-size: 0.94em; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
         .label { font-family: var(--gothic); font-size: 1rem; font-stretch: 85%; font-weight: 500; color: var(--print-2); margin: 0 0 0.6rem; }
@@ -82,10 +118,10 @@
         .argument h1.page { font-family: var(--serif); font-weight: 600; font-size: clamp(1.9rem, 1.3rem + 2vw, 2.75rem); line-height: 1.12; letter-spacing: -0.015em; }
         h1.page.mono { letter-spacing: 0; }
         h2 { font-family: var(--gothic); font-size: 1.3rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.005em; border-top: 2px solid var(--print); padding-top: 0.8rem; margin: 2.5rem 0 0.75rem; }
-        h3 { font-family: var(--gothic); font-size: 1.05rem; font-weight: 700; border-top: 2px solid var(--print); padding-top: 0.6rem; margin: 2rem 0 0.7rem; }
+        h2.minor { font-family: var(--gothic); font-size: 1.05rem; font-weight: 700; border-top: 2px solid var(--print); padding-top: 0.6rem; margin: 2rem 0 0.7rem; }
 
         /* Header: nameplate, mode switch, and the strap that carries the sections */
-        header.site { color: var(--label); }
+        header.site { position: relative; z-index: 2; background: var(--shell) var(--shell-weave); color: var(--label); }
         .head-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.1rem 2rem; padding-block: 2rem 1.75rem; }
         .site-title { font-family: var(--gothic); font-size: clamp(1.7rem, 1rem + 2.9vw, 3rem); font-weight: 800; font-stretch: 116%; line-height: 1; letter-spacing: -0.02em; margin: 0; }
         .site-title a { text-decoration: none; }
@@ -96,31 +132,51 @@
         .mode button[data-mode="general"] { background: var(--nylon); }
         .mode button[data-mode="scholarly"] { background: var(--lining); }
         .mode button[aria-pressed="true"] { background: var(--label); color: var(--print); }
-        nav.primary { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(8, minmax(0, var(--cell))); padding-inline: max(1.25rem, calc((100% - 8 * var(--cell)) / 2)); min-height: var(--strap); background: var(--webbing) calc(50% + var(--cell) / 2) 0 / var(--cell) var(--strap); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3); font-family: var(--gothic); font-size: 1rem; font-weight: 600; }
+        nav.primary { display: grid; grid-template-columns: repeat(8, minmax(0, var(--cell))); padding-inline: max(1.25rem, calc((100% - 8 * var(--cell)) / 2)); min-height: var(--strap); background: var(--webbing) calc(50% + var(--cell) / 2) 0 / var(--cell) var(--strap); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3); font-family: var(--gothic); font-size: 1rem; font-weight: 600; }
         nav.primary a { display: flex; align-items: center; height: var(--strap); padding-inline: 1rem 0.5rem; color: var(--label); text-decoration: none; }
         nav.primary a:hover { text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 2px; }
-        /* The current section: the page's label, threaded up through its loop */
-        nav.primary a[aria-current="page"] { position: relative; height: calc(var(--strap) + 10px); margin: -7px 0 -3px; padding-top: 4px; background: var(--label); color: var(--print); }
+        /* The current section: the page itself, threaded up through its loop */
+        nav.primary a[aria-current="page"] { position: relative; height: calc(var(--strap) + 10px); margin: -7px 0 -3px; padding-top: 4px; background: var(--page); color: var(--print); }
 
         /* Page grid: margin, eight loops, margin */
-        main { position: relative; isolation: isolate; flex: 1; background: var(--panel) calc(50% + var(--cell) / 2) 0 / var(--panel-size); }
-        main > .note { display: grid; place-items: center; height: var(--strap); margin: 0; color: var(--thread); }
+        main { position: relative; isolation: isolate; flex: 1; overflow-x: clip; }
+        main > .note { display: grid; place-items: center; height: var(--strap); margin: 0; color: var(--on-2); }
         main > .banner { margin: 0; text-align: center; }
         .page-grid { display: grid; grid-template-columns: [full-start] minmax(1.25rem, 1fr) [wrap-start] repeat(8, minmax(0, var(--cell))) [wrap-end] minmax(1.25rem, 1fr) [full-end]; grid-template-rows: auto 1fr; padding-bottom: 4.5rem; }
         .sheet { grid-column: wrap-start / span 5; min-width: 0; background: var(--label); padding: 2.75rem 2.5rem 3rem; }
+        :root[data-mode="general"] .sheet { box-shadow: 0 0.6rem 2rem rgba(23, 22, 26, 0.13); }
         .sheet.wide { grid-column: wrap-start / wrap-end; }
         .page-grid > article.sheet { grid-column: wrap-start / span 6; }
         .sheet > :last-child { margin-bottom: 0; }
+        .plain { grid-column: wrap-start / wrap-end; min-width: 0; }
+        .bleed { grid-column: full-start / full-end; min-width: 0; }
 
-        /* Photograph beside the introduction: the bag in General, its label in Scholarly. The crops are
-           framed for RPM-UNIT-001; the label is turned here so its code reads upright (the file is not). */
+        /* Scholarly introduction: the interior label beside the text. The crop is framed for RPM-UNIT-001,
+           whose label is turned here so its code reads upright (the file is not). */
         .plate { grid-column: 7 / full-end; grid-row: 1; position: sticky; top: 0; align-self: start; height: calc(100vh - 11.75rem); min-height: 24rem; overflow: hidden; display: block; background: var(--nylon); }
-        .plate img { position: absolute; display: block; width: 218%; max-width: none; height: auto; left: 0; }
-        .plate .outside { top: 0; transform: translate(-26%, -13.5%); }
+        .plate img { position: absolute; display: block; max-width: none; height: auto; left: 0; }
         .plate .inside { bottom: 0; width: 270%; transform: translate(-25.2%, 30%) rotate(180deg); }
 
+        /* General introduction: the first witness hangs from the header's own strap */
+        .entry { grid-column: wrap-start / span 5; padding: 3.25rem 2.5rem 3.5rem 0; }
+        .entry .lead { font-size: 1.45rem; }
+        :root[data-mode="general"] .entry h1.page, .wall-page h1.page { font-family: var(--gothic); font-weight: 850; font-stretch: 125%; font-size: clamp(2.2rem, 1rem + 4.4vw, 4.25rem); line-height: 0.98; letter-spacing: -0.035em; }
+        .doors { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 0; font-family: var(--gothic); font-size: 1rem; font-weight: 600; }
+        .doors a { padding: 0.7rem 1.15rem; border: 2px solid var(--print); text-decoration: none; }
+        .doors a:first-child { background: var(--print); color: var(--label); }
+        .doors a:hover { text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+        .hung { grid-column: 7 / span 3; grid-row: 1; justify-self: center; align-self: start; display: block; margin-top: -2.4rem; width: min(27.5rem, 112%); }
+        .hung img { display: block; width: 100%; height: auto; aspect-ratio: 873 / 1500; object-fit: cover; transform-origin: 52% 0; filter: drop-shadow(1.1rem 1.5rem 1.1rem rgba(23, 22, 26, 0.34)); }
+        .hung:focus-visible { outline-offset: -0.5rem; }
+        .by-date { margin: 0 0 1rem; }
+        .by-date h2, .by-date .note { border: 0; margin-top: 0; }
+        .strip { overflow-x: auto; overflow-y: hidden; scrollbar-color: var(--print-3) transparent; margin-top: 1rem; padding-top: 6px; }
+        .strip:focus-visible { outline-offset: -3px; }
+        .more { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4rem; align-items: start; padding-top: 1rem; }
+        .more .citation { grid-column: 1 / -1; }
+
         /* Registers */
-        .sheet-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; }
+        .sheet-head, .wall-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; }
         .sheet-head h1.page { margin: 0; }
         .search { flex: 0 1 22rem; }
         .search .label { margin-bottom: 0.35rem; }
@@ -140,11 +196,6 @@
         .register td:first-child a { text-decoration: none; }
         .register td a.mono, .register td .mono { font-size: 1em; font-weight: 600; white-space: nowrap; }
         .register tr:hover td:first-child a.mono { text-decoration: underline; text-decoration-thickness: 2px; }
-        .specimen { display: flex; align-items: center; gap: 1.75rem; }
-        .register .specimen .mono { font-size: clamp(1.5rem, 1rem + 1.9vw, 2.4rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1; }
-        .thumb { flex: none; display: block; position: relative; width: clamp(7rem, 17vw, 12rem); aspect-ratio: 4 / 5; overflow: hidden; background: var(--nylon); }
-        .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-        tr:has(.specimen) td { vertical-align: middle; font-size: 1.125rem; }
 
         /* Records */
         dl.record { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 0.55rem 1.5rem; margin: 0; font-family: var(--gothic); font-size: 1.0625rem; line-height: 1.5; }
@@ -170,7 +221,7 @@
         /* S009 is RPM-SOURCE-009: the siglum of the source a fact rests on */
         .sig { font-family: var(--gothic); font-size: 0.8em; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--print-2); text-decoration: none; margin-left: 0.15em; }
         .sig:hover { color: var(--print); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
-        .register td .sig { display: block; width: max-content; margin: 0.1rem 0 0; }
+        .register td .sig { display: block; width: max-content; margin: 0; padding-block: 0.16rem; }
         .refs { list-style: none; margin: 0; padding: 0; font-family: var(--gothic); font-size: 1rem; line-height: 1.45; }
         .refs li { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); padding: 0.7rem 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
         .refs .sig { font-size: 1rem; margin: 0; color: var(--print); }
@@ -179,11 +230,11 @@
         .cited summary { padding: 0.9rem 0; font-weight: 600; cursor: pointer; }
         .cited summary:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
         .cited .refs { border-top: 1px solid var(--rule); }
-        ul.plain { list-style: none; padding: 0; margin: 0; }
-        ul.plain li { padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
-        ul.plain li:first-child { padding-top: 0; }
-        ul.plain .note { display: block; margin-top: 0.4rem; }
-        ul.plain .lead-dot { display: none; }
+        ul.plainlist { list-style: none; padding: 0; margin: 0; }
+        ul.plainlist li { padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
+        ul.plainlist li:first-child { padding-top: 0; }
+        ul.plainlist .note { display: block; margin-top: 0.4rem; }
+        ul.plainlist .lead-dot { display: none; }
         nav.pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; font-family: var(--gothic); font-size: 1rem; }
 
         /* A unit: record on the label, photographs on the cloth beside it */
@@ -191,51 +242,206 @@
         .unit .unit-head { grid-row: 1; padding-bottom: 0; }
         .unit-head h1.page { margin-bottom: 1.75rem; }
         .unit .unit-body { grid-row: 2; padding-top: 0; align-self: start; }
-        .unit-body > h3:first-child { margin-top: 0; }
+        .unit-body > h2.minor:first-child { margin-top: 0; }
         .plates { grid-column: 7 / full-end; grid-row: 1 / span 2; max-width: 44rem; }
         figure.photo { margin: 0; }
         figure.photo img { display: block; width: 100%; height: auto; }
-        figure.photo figcaption { font-family: var(--gothic); font-size: 0.95rem; line-height: 1.4; color: var(--thread); background: var(--ground); padding: 0.7rem 1.25rem 0.9rem; overflow-wrap: anywhere; }
+        figure.photo figcaption { font-family: var(--gothic); font-size: 0.95rem; line-height: 1.4; color: var(--on-2); background: var(--ground); padding: 0.7rem 1.25rem 0.9rem; overflow-wrap: anywhere; }
 
-        /* Cloth of a reported colourway. The page supplies its colours and print (CLOTH, below). --k is
-           its scale against the page's own webbing, --loop the width between stitches, --lead where the
-           stitching starts. Straps are counted up from the bottom edge. */
-        .cloth { --k: 0.75; --loop: 4.3125rem; --lead: 0rem; display: block; background-color: var(--dye); background-image: var(--figure, none), var(--straps), var(--warp), var(--motif, none); background-size: var(--loop) calc(6rem * var(--k)), var(--loop) calc(6rem * var(--rows) * var(--k)), 4px 4px, calc(42.5rem * var(--k)) calc(30rem * var(--k)); background-position: var(--lead) 100%, var(--lead) 100%, 0 0, 0 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        .wall { --card: 9.75rem; --tab-loop: 4.3125rem; --tab-lead: 0.9rem; --tab-pad: 0.75rem; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(max(var(--card), 30%), 1fr)); gap: 2.5rem 1.25rem; margin: 1.75rem 0 0; padding: 0; font-family: var(--gothic); font-size: 1rem; line-height: 1.4; }
-        .wall .open { display: block; text-decoration: none; }
-        .wall .cloth { --loop: var(--tab-loop); --lead: var(--tab-lead); height: 13.5rem; }
-        /* The label comes up through two loops of the last strap, as the current section does in the header */
-        .wall .tab { position: relative; display: flex; align-items: center; width: calc(2 * var(--tab-loop)); height: calc(2.25rem + 6px); margin: calc(-2.25rem - 6px) 0 0 var(--tab-lead); padding-left: var(--tab-pad); background: var(--label); }
-        .wall .mono { font-size: 1.15rem; font-weight: 700; }
-        .wall .name { display: block; margin-top: 0.5rem; font-weight: 600; }
-        .wall .name, .wall .note { padding-left: calc(var(--tab-lead) + var(--tab-pad)); }
-        .wall .note { margin: 0.25rem 0 0; line-height: 1.45; }
-        .wall .open:hover .mono { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-        .wall.short { gap: 1.75rem 1.25rem; }
-        .wall.short .cloth { height: 9rem; }
+        /* ---------- The drawn cloth and the drawn bag ----------
+           The page supplies a colourway's colours and print (CLOTH, below). One unit of webbing is a gap and a
+           strap, --pitch high; --loop is the width between stitches. */
+        .cloth { display: block; background-color: var(--dye); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .webbed { background-image: var(--stitch), var(--figure, none), var(--ribs), var(--straps), var(--warp), var(--motif, none); background-size: var(--loop) var(--pitch), var(--loop) var(--pitch), var(--loop) var(--pitch), 100% calc(var(--pitch) * var(--rows)), 4px 4px, var(--tile); background-position: var(--from) var(--top), var(--from) var(--top), var(--from) var(--top), 0 var(--top), 0 0, var(--print-at, 0 0); }
+        .bag { position: relative; display: block; width: 100%; aspect-ratio: 200 / 276; container-type: inline-size; }
+        .bag > * { position: absolute; inset: 0; padding: 1px; background-clip: content-box; -webkit-mask: var(--shape) 0 0 / 100% 100% no-repeat; mask: var(--shape) 0 0 / 100% 100% no-repeat; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .bag::before { content: ""; position: absolute; left: 0; top: 0; width: 125%; height: 118.12%; background: var(--cast) 0 0 / 100% 100% no-repeat; }
+        .bag::after { content: ""; position: absolute; inset: 0; background: var(--shade) 0 0 / 100% 100% no-repeat; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .bag .body { --shape: var(--m-body); background-image: var(--warp), var(--motif, none); background-size: 3px 3px, 100cqw 70.59cqw; }
+        .bag .webbed { --shape: var(--m-front); --loop: 13.25cqw; --pitch: 12cqw; --from: 23.5cqw; --top: 24.5cqw; --tile: 100cqw 70.59cqw; }
+        .bag .side { --shape: var(--m-side); --rows: 1; --straps: linear-gradient(#0000 50%, var(--web) 0); }
+        .bag .base { --shape: var(--m-base); background-color: var(--foot); }
+        .bag .edge { --shape: var(--m-edge); background-color: var(--web); }
+        .bag .pull { --shape: var(--m-pull); background-color: var(--trim); }
+        .bag.unseen { background: var(--outline) 0 0 / 100% 100% no-repeat; }
+        .bag.unseen[data-kind="duffle"] { background-image: var(--outline-duffle); }
+        .bag.unseen[data-kind="waistpack"] { background-image: var(--outline-waistpack); }
+        .bag.unseen::before, .bag.unseen::after { content: none; }
+        .bag.mini { width: 2.35rem; flex: none; }
+        .bag.mini::before { content: none; }
+
+        /* ---------- The wall ----------
+           Each place on the wall draws its own length of rail, so the rails run on from edge to edge. */
+        .wall { --rail: 2.25rem; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(11rem, 50%), 1fr)); margin: 0; padding: 0; font-family: var(--gothic); font-size: 0.97rem; line-height: 1.4; text-align: center; }
+        .place { position: relative; min-width: 0; padding: var(--rail) 0.65rem 2.75rem; }
+        .rail { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; height: var(--rail); background: var(--webbing) 0 0 / 50% 100%; box-shadow: 0 3px 4px rgba(23, 22, 26, 0.24); }
+        .place:not(.witness) { container-type: inline-size; }
+        .place:last-child > .rail { width: 100vw; background-size: 50cqw 100%; }
+        .witness:last-child > .rail { width: 100vw; background-size: 11.25rem 100%; }
+        /* What the bags are hung by: a label threaded through the rail */
+        .peg { position: absolute; z-index: 3; top: -5px; left: 0.65rem; height: calc(var(--rail) + 10px); display: flex; align-items: center; padding: 0 0.75rem; background: var(--label); color: var(--print); font-weight: 750; font-stretch: 100%; font-variant-numeric: tabular-nums; text-decoration: none; box-shadow: 0 1px 3px rgba(23, 22, 26, 0.35); }
+        a.peg:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+        .place .open { display: block; text-decoration: none; }
+        .place .swing { display: block; width: min(100%, 10.5rem); margin: -4px auto 0; transform-origin: 50% 0; }
+        .tie { position: relative; display: block; width: max-content; margin: -2.1rem auto 0; filter: drop-shadow(0 1px 1.5px rgba(23, 22, 26, 0.45)); }
+        .tag { display: block; padding: 0.3rem 0.7rem 0.3rem 1.55rem; font-size: 1.02rem; font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: 0.005em; line-height: 1.35; color: var(--print); background: radial-gradient(circle at 0.82rem 50%, transparent 0.16rem, #fff 0.2rem); clip-path: polygon(0.45rem 0, 100% 0, 100% 100%, 0.45rem 100%, 0 calc(100% - 0.45rem), 0 0.45rem); }
+        .tie::before { content: ""; position: absolute; left: 0.45rem; bottom: 50%; width: 0.75rem; height: 1.75rem; border: 1.5px solid #f2f1ee; border-bottom: 0; border-radius: 50% 50% 0 0 / 80% 80% 0 0; transform: rotate(7deg); transform-origin: 50% 100%; }
+        .sewn .tag { padding-inline: 1.1rem; clip-path: none; background: repeating-linear-gradient(var(--print-3) 0 4px, transparent 4px 7px) 5px 3px / 1.5px 100% no-repeat, repeating-linear-gradient(var(--print-3) 0 4px, transparent 4px 7px) calc(100% - 5px) 3px / 1.5px 100% no-repeat, #fff; }
+        .sewn::before { content: none; }
+        .place .name { display: block; margin-top: 0.75rem; font-size: 1rem; font-weight: 650; line-height: 1.3; text-wrap: balance; }
+        .place .note { margin: 0.3rem 0 0; font-size: 0.95rem; line-height: 1.4; text-wrap: balance; }
+        .place .open:hover .tag { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
         .hold { white-space: nowrap; }
-        .wall + .note { margin-top: 2.25rem; }
+        .nothing { font-family: var(--gothic); font-size: 1.3rem; font-weight: 700; line-height: 1.35; margin: 0 0 0.75rem; }
+        /* The witness: the bag itself, two places wide and two rails tall */
+        .witness { grid-column: span 2; grid-row: span 2; display: grid; grid-template-rows: subgrid; padding-bottom: 0; }
+        .witness > .held { grid-row: 1 / -1; grid-column: 1; position: relative; z-index: 1; padding-bottom: 2rem; }
+        .witness > .rail.second { z-index: 0; grid-row: 2; grid-column: 1; position: relative; align-self: start; width: auto; margin: 0 -0.65rem; }
+        .witness > .rail:first-child { z-index: 2; }
+        .witness .swing { position: relative; width: min(96%, 22rem); margin-top: -1.1rem; }
+        .witness img { display: block; width: 100%; height: auto; aspect-ratio: 873 / 1500; object-fit: cover; filter: drop-shadow(0.7rem 1rem 0.8rem rgba(23, 22, 26, 0.32)); }
+        .witness .tie { position: absolute; top: 72%; left: 50%; margin: 0; translate: -50% 0; }
+        .witness .tag { font-size: 1.35rem; }
+        .witness .name { margin-top: 1.1rem; font-size: 1.1rem; }
+        /* A year with nothing in it: bare rail */
+        .bare { color: var(--on-2); }
+        .bare p { margin: 3.5rem auto 0; max-width: 9.5rem; font-size: 0.95rem; line-height: 1.4; text-wrap: balance; }
+        .wall-page { padding-top: 3rem; }
+        .wall-head h1.page { margin: 0; }
+        .wall-page > h1.page { margin-bottom: 1rem; }
+        .wall-note { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 4rem; margin: 1.5rem 0 2.5rem; }
+        .wall-note p { margin: 0; }
+        .signs { list-style: none; margin: 0; padding: 0; font-family: var(--gothic); font-size: 1rem; line-height: 1.45; color: var(--print-2); }
+        .signs li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; gap: 0.9rem; padding: 0.28rem 0; }
+        .signs b { color: var(--print); font-weight: 650; }
+        .signs .tie { margin: 0; width: 3.6rem; }
+        .signs .tie::before { content: none; }
+        .signs .tag { height: 1.45rem; padding: 0; }
+        .signs .dash { width: 3.6rem; height: 1.45rem; border: 1.7px dashed var(--print-2); }
+        .hang-by { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; font-family: var(--gothic); font-size: 1rem; }
+        .hang-by > span { color: var(--print-2); }
+        .choice { display: inline-flex; }
+        .choice button { font: inherit; font-weight: 600; white-space: nowrap; color: var(--print); background: transparent; border: 2px solid var(--print); height: var(--strap); padding: 0 1rem; cursor: pointer; }
+        .choice button + button { border-left: 0; }
+        .choice button[aria-pressed="true"] { background: var(--print); color: var(--label); }
+        .choice button:focus-visible { position: relative; z-index: 1; outline-offset: 2px; }
+        .wall-tools { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 2.25rem; }
+        .wall-foot { padding-top: 1rem; }
+        #none:not(:empty) { margin: 0 0 3rem; }
+        .sheet #none:not(:empty) { margin-top: 2.5rem; }
         .part + .note { margin-top: 2.5rem; border-top: 2px solid var(--print); padding-top: 0.9rem; }
-        #none:not(:empty) { margin-top: 2.5rem; }
-        .chip { display: flex; align-items: center; gap: 1rem; }
-        .chip .cloth { --k: 0.375; --loop: 2rem; flex: none; width: 4rem; height: 2.25rem; }
+        /* Along the introduction the same wall runs on one rail */
+        .strip .wall { display: flex; width: max-content; min-width: 100%; }
+        .strip .place { flex: none; width: 11.25rem; padding-bottom: 1.75rem; }
+        .strip .witness { display: block; width: 11.5rem; }
+        .strip .held { padding-bottom: 0; }
+        .strip .rail.second { display: none; }
+        .strip .witness .swing { width: 8.6rem; margin-top: -0.5rem; }
+        .strip .witness .tag { font-size: 1.02rem; }
+        .strip .witness .name { margin-top: 0.6rem; font-size: 1rem; }
+        .strip .bare { width: 7.5rem; }
+        .strip .place:last-child { flex: 1 0 11.25rem; }
+        .strip .place:last-child > .rail { width: 100%; background-size: 5.625rem 100%; }
+        /* On a sheet the rails run from edge to edge of the label */
+        .sheet .wall { margin-inline: -2.5rem; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 33.3%), 1fr)); overflow-x: clip; }
+        .sheet .place { padding-bottom: 1.75rem; }
+        .chip { display: flex; align-items: center; gap: 0.9rem; }
+        .chip .bag { margin-block: -0.35rem; }
         tr:has(.chip) td { vertical-align: middle; }
         /* A register drops its lesser columns by its own width, not the window's */
         .table-wrap { container-type: inline-size; }
         @container (max-width: 43.5rem) { .register .roomy { display: none; } }
-        @container (max-width: 18rem) { .chip .cloth { display: none; } }
+        @container (max-width: 18rem) { .chip .bag { display: none; } }
 
-        /* A colourway's own page: the label lies on its cloth */
-        .ground { --loop: var(--cell); position: absolute; inset: 0; z-index: -1; background-size: var(--loop) 6rem, var(--loop) calc(6rem * var(--rows)), 4px 4px, 42.5rem 30rem; background-position: calc(50% + var(--cell) / 2) 0, calc(50% + var(--cell) / 2) 0, 0 0, 50% 0; }
+        /* A colourway's own page: the label lies on its cloth, the bag hangs beside it */
+        .ground { --loop: var(--cell); --pitch: 6rem; --from: calc(50% + var(--cell) / 2); --top: 0; --tile: 42.5rem 30rem; --print-at: 50% 0; position: absolute; inset: 0; z-index: -1; }
         .page-grid > article.sheet.colourway { grid-column: wrap-start / span 5; }
-        .colourway h1.page { margin-bottom: 0.5rem; }
+        .colourway h1.page { font-weight: 800; font-stretch: 112%; margin-bottom: 0.5rem; }
         .colourway > .name { font-family: var(--gothic); font-size: 1.35rem; font-weight: 500; line-height: 1.35; margin: 0 0 1.5rem; }
         .colourway dl + .note { margin-top: 1.5rem; }
+        .beside { grid-column: 7 / span 3; grid-row: 1; position: sticky; top: 0; align-self: start; justify-self: center; width: min(21rem, 100%); }
+        .beside .bag { filter: drop-shadow(0 0 2.2rem rgba(0, 0, 0, 0.45)); }
+        .beside .bag.unseen { filter: none; }
         .shots { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: 0 0 1.75rem; font-family: var(--gothic); font-size: 1rem; }
         .shots .pair { display: inline-flex; }
         .shots .pair a { font-weight: 600; text-decoration: none; border: 2px solid var(--print); padding: 0.55rem 1.1rem; }
         .shots .pair a + a { border-left: 0; }
         .shots .pair a:hover { background: var(--print); color: var(--label); }
+
+        /* ---------- Under the lamp ----------
+           A witnessed bag in General mode: the room goes dark and the pointer is the light, raked across the
+           cloth as it is across a manuscript. Two exposures of one photograph; the lamp uncovers the brighter. */
+        .stage { --reach: 11rem; position: relative; background: var(--room); color: var(--label); overflow: hidden; overflow: clip; }
+        .stage-in { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3.2fr); gap: 2.5rem; align-items: start; padding-block: 3rem 3.5rem; }
+        .stage .label, .stage dl.record dt { color: var(--thread); }
+        .stage h1.page { font-weight: 850; font-stretch: 112%; letter-spacing: -0.03em; font-size: clamp(2rem, 1.1rem + 1.7vw, 2.75rem); line-height: 1.02; }
+        .stage dl.record { grid-template-columns: 1fr; gap: 0.1rem; }
+        .stage dl.record dd { font-size: 1.2rem; font-weight: 600; margin-bottom: 0.9rem; }
+        .bench { position: relative; width: min(100%, 27rem); margin: -3rem auto 0; aspect-ratio: 873 / 1500; cursor: crosshair; touch-action: pan-y; }
+        .bench img { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .bench .unlit { filter: brightness(0.6); }
+        .bench .lit { opacity: var(--lamp); filter: brightness(1.22); -webkit-mask: radial-gradient(circle var(--reach) at var(--x) var(--y), #000 18%, rgba(0, 0, 0, 0.7) 48%, transparent); mask: radial-gradient(circle var(--reach) at var(--x) var(--y), #000 18%, rgba(0, 0, 0, 0.7) 48%, transparent); }
+        .glow { position: absolute; z-index: -1; inset: -40% -80%; background: radial-gradient(circle 24rem at calc(30.77% + var(--x) * 0.3846) calc(22.22% + var(--y) * 0.5556), rgba(255, 238, 208, 0.3), rgba(255, 238, 208, 0.08) 42%, transparent 70%); pointer-events: none; }
+        .eyelet { position: absolute; width: 2.5rem; height: 2.5rem; margin: -1.25rem 0 0 -1.25rem; padding: 0; border: 0; background: radial-gradient(circle, transparent 0.2rem, var(--label) 0.23rem 0.36rem, rgba(23, 22, 26, 0.7) 0.4rem 0.5rem, transparent 0.54rem); cursor: pointer; }
+        .eyelet[aria-pressed="true"] { background: radial-gradient(circle, var(--print) 0.2rem, var(--label) 0.23rem 0.48rem, rgba(23, 22, 26, 0.7) 0.52rem 0.64rem, transparent 0.68rem); }
+        .parts { list-style: none; margin: 0; padding: 0; font-family: var(--gothic); font-size: 1rem; line-height: 1.5; }
+        .parts li { border-top: 1.5px solid #55535c; }
+        .parts button { display: block; width: 100%; text-align: left; font: inherit; color: var(--thread); background: none; border: 0; padding: 0.8rem 0 0.95rem; cursor: pointer; }
+        .parts b { display: block; margin-bottom: 0.15rem; font-size: 1.1rem; font-weight: 700; color: var(--label); }
+        .parts button[aria-pressed="true"] { color: var(--label); box-shadow: inset 0 2px 0 var(--label); }
+        .parts button:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+        .stage .flag-infer { color: #ff9a75; border-color: #ff9a75; }
+        .stage.unlit-only .bench, .stage.unlit-only .glow { display: none; }
+        .after-stage { display: contents; }
+        .after-stage .unit-body { grid-row: auto; padding-top: 2.5rem; margin-top: 3rem; }
+        .after-stage .unit-body > h2:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+        .after-stage .plates { grid-column: 7 / span 3; grid-row: auto; margin: 3rem 0 0 2rem; display: grid; gap: 1.75rem; }
+        .after-stage figure.photo figcaption { padding-inline: 0; background: none; }
+
+        /* An essay in General mode is read beside the bag it is about. The light is wide, and narrows to a part
+           of the bag when the reader reaches the words that name it. */
+        .reading { --reach: 46rem; --lamp: 0.5; --x: 52%; --y: 42%; padding-bottom: 4.5rem; }
+        .reading-in { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(8, minmax(0, var(--cell))); align-items: start; }
+        .reading .sheet { position: relative; z-index: 1; grid-column: 1 / span 5; color: var(--print); }
+        .reading .bench { grid-column: 6 / span 3; position: sticky; top: -1.4rem; width: min(27rem, 58vh, calc(100% - 1rem)); margin: -2.6rem 0 0 auto; }
+        .reading .sheet .label { color: var(--print-2); }
+        .reading h1.page { color: var(--print); font-stretch: normal; font-weight: 600; letter-spacing: -0.02em; font-size: clamp(2.3rem, 1.2rem + 3.4vw, 3.9rem); line-height: 1.04; margin-bottom: 1.4rem; }
+        .reading .subtitle { font-size: 1.45rem; margin-top: -0.5rem; }
+        .reading .essay-body blockquote { margin: 3rem -2.5rem; padding: 3rem 2.5rem; background: var(--room); }
+        .shown { transition: background-color 0.35s; border-radius: 1px; }
+        .shown.lit-now { background: #ffe3a3; box-shadow: 0 0 0 0.12em #ffe3a3; }
+        .reading aside.index { grid-column: 1 / span 3; padding-top: 2rem; }
+
+        /* ---------- Dated evidence, in Scholarly mode ----------
+           One row per base code. Shape alone tells the three kinds of date apart; the line through a mark is the
+           span its source allows, a day, a month or a year. */
+        .evidence { margin: 0 0 1rem; font-family: var(--gothic); font-size: 0.95rem; line-height: 1.4; }
+        .key { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; margin: 0 0 1.25rem; padding: 0; list-style: none; color: var(--print-2); }
+        .key li { display: flex; align-items: center; gap: 0.5rem; }
+        .key .mark { position: relative; flex: none; margin: 0; }
+        .chart-scroll { overflow-x: auto; }
+        .chart { --side: 5.75rem; position: relative; min-width: 44rem; padding-bottom: 1.9rem; }
+        .chart .years { position: absolute; inset: 0 0.5rem 0 var(--side); display: grid; grid-template-columns: repeat(var(--n), 1fr); }
+        .chart .years span { position: relative; border-left: 1px solid var(--label-2); }
+        .chart .years span i { position: absolute; left: 0; right: 0; bottom: 0; font-style: normal; font-size: 0.88rem; font-variant-numeric: tabular-nums; color: var(--print-2); text-align: center; }
+        .chart .hole { position: absolute; inset-block: 0 1.9rem; background: repeating-linear-gradient(135deg, rgba(77, 69, 83, 0.13) 0 2px, transparent 2px 7px); display: grid; place-items: center; text-align: center; }
+        .chart .hole a { background: var(--label); padding: 0.25rem 0.5rem; max-width: 92%; font-size: 0.9rem; line-height: 1.3; }
+        .line { position: relative; display: flex; align-items: center; min-height: calc(1.15rem * var(--lanes, 1) + 0.75rem); border-bottom: 1px solid var(--rule); }
+        .line:first-of-type { border-top: 1px solid var(--rule); }
+        .line > a { position: sticky; left: 0; z-index: 2; display: flex; align-items: center; align-self: stretch; margin-block: 1px; width: calc(var(--side) - 0.5rem); background: var(--label); font-weight: 600; text-decoration: none; }
+        .line > a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+        .track { position: absolute; inset: 0 0.5rem 0 var(--side); }
+        .mark { position: absolute; z-index: 1; display: block; width: 0.75rem; height: 0.75rem; margin: -0.375rem 0 0 -0.375rem; color: var(--print); }
+        .mark::before { content: ""; position: absolute; inset: -0.35rem; }
+        .mark::after { content: ""; position: absolute; inset: 0; box-sizing: border-box; box-shadow: 0 0 0 2px var(--label); }
+        .mark.made::after { background: currentColor; }
+        .mark.sale::after { background: currentColor; border-radius: 50%; }
+        .mark.seen::after { background: var(--label); border: 2.5px solid currentColor; border-radius: 50%; }
+        .mark:hover, .mark:focus-visible { color: #7b4d93; z-index: 3; }
+        .reach { position: absolute; height: 2px; margin-top: -1px; background: var(--print-3); opacity: 0.75; }
+        .tip { position: absolute; z-index: 5; max-width: 17rem; padding: 0.5rem 0.7rem; background: var(--print); color: var(--label); font-family: var(--gothic); font-size: 0.93rem; line-height: 1.4; pointer-events: none; }
+        .tip b { display: block; }
+        .tip[hidden] { display: none; }
 
         /* Essays */
         .essays { display: contents; }
@@ -243,27 +449,30 @@
         .essays .sheet > *, .essay-body > * { max-width: 39rem; }
         .essays .sheet > .essay-body { max-width: none; }
         aside.index { grid-column: wrap-start / span 2; padding-right: 1.5rem; color: var(--label); }
-        aside.index .label { display: flex; align-items: center; height: var(--strap); margin: 0; color: var(--thread); }
+        aside.index .label { display: flex; align-items: center; height: var(--strap); margin: 0; color: var(--on-2); }
         aside.index ol { list-style: none; margin: 0; padding: 0; font-family: var(--gothic); font-size: 1rem; font-weight: 600; line-height: 1.35; }
         aside.index li a { display: flex; align-items: center; min-height: var(--strap); padding: 0.25rem 1rem; margin-bottom: var(--strap); background: var(--webbing) 0 0 / 100% var(--strap); text-decoration: none; }
         aside.index li a[aria-current="true"] { background: var(--label); color: var(--print); }
         .subtitle { font-style: italic; font-size: 1.3rem; line-height: 1.4; color: var(--print-2); margin: -0.9rem 0 1.75rem; }
-        .essay-body h4 { font-family: var(--gothic); font-size: 1.15rem; font-weight: 700; line-height: 1.3; margin: 2.5rem 0 0.6rem; }
-        .essay-body blockquote { max-width: none; margin: 2.5rem -3rem; padding: 2rem 3rem; background: var(--nylon) var(--weave); color: var(--label); font-size: clamp(1.35rem, 1rem + 1.4vw, 1.85rem); line-height: 1.3; text-wrap: balance; }
+        .essay-body h2 { font-family: var(--gothic); font-size: 1.15rem; font-weight: 700; line-height: 1.3; border: 0; padding: 0; margin: 2.5rem 0 0.6rem; }
+        .essay-body blockquote { max-width: none; margin: 2.5rem -3rem; padding: 2rem 3rem; background: var(--nylon); color: var(--label); font-size: clamp(1.35rem, 1rem + 1.4vw, 1.85rem); line-height: 1.3; text-wrap: balance; }
         .byline { font-family: var(--gothic); font-size: 1rem; color: var(--print-2); border-top: 2px solid var(--print); padding-top: 0.9rem; margin-top: 2.75rem; }
 
         /* Footer */
-        footer.site { background: var(--ground) var(--weave); padding: 1.75rem 0 2.5rem; font-family: var(--gothic); font-size: 0.97rem; line-height: 1.5; color: var(--thread); }
+        footer.site { background: var(--shell) var(--shell-weave); padding: 1.75rem 0 2.5rem; font-family: var(--gothic); font-size: 0.97rem; line-height: 1.5; color: var(--thread); }
         footer.site a { text-decoration-color: currentColor; overflow-wrap: anywhere; }
         footer.site p { margin: 0 0 0.35rem; }
 
         @media (max-width: 70.5rem) {
-            :root { --panel-size: calc((100% - 2.5rem) / 8) 6rem; }
-            main { background-position-x: 1.25rem; }
-            .ground { --loop: calc((100% - 2.5rem) / 8); background-position-x: 1.25rem, 1.25rem, 0, 50%; }
+            .ground { --loop: calc((100% - 2.5rem) / 8); --from: 1.25rem; }
             nav.primary { background-position-x: 1.25rem; background-size: calc((100% - 2.5rem) / 8) var(--strap); font-stretch: 88%; }
             nav.primary a { padding-inline: 0.7rem 0.25rem; }
             .sheet { padding: 2.25rem 1.75rem 2.5rem; }
+            .chart .years span i { font-size: 0.85rem; font-stretch: 75%; }
+            .sheet .wall { margin-inline: -1.75rem; }
+            .entry { padding-right: 1.5rem; }
+            .stage-in { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+            .stage-in .parts { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
             aside.index li a { padding-inline: 0.7rem 0.25rem; font-stretch: 85%; }
             .essays .sheet { padding-inline: 2rem; }
             .essay-body blockquote { margin-inline: -2rem; padding-inline: 2rem; }
@@ -271,24 +480,44 @@
         }
         @media (max-width: 47.5rem) {
             body { font-size: 1.0625rem; }
-            .lead { font-size: 1.25rem; }
+            .lead, .entry .lead { font-size: 1.25rem; }
             .head-row { padding-block: 1.5rem 1.35rem; }
             nav.primary { grid-template-columns: repeat(6, minmax(0, 1fr)); padding-inline: 0; background-position-x: 0; background-size: calc(100% / 6) var(--strap); }
-            nav.primary a { padding-inline-start: 1.25rem; }
+            nav.primary a { padding-inline-start: 1.25rem; font-stretch: 75%; }
             .page-grid { display: flex; flex-direction: column; padding-bottom: 3rem; }
             .sheet { padding: 2rem 1.25rem 2.25rem; }
+            .sheet .wall { margin-inline: -1.25rem; }
+            .entry, .plain { padding-inline: 1.25rem; }
+            .entry { padding-block: 0 2.5rem; }
+            .hung { order: -1; align-self: center; width: min(66vw, 20rem); margin: -1.6rem 0 1.5rem; }
+            .more, .wall-note { grid-template-columns: 1fr; }
             .unit .unit-head { padding-bottom: 1.5rem; }
             .unit-head h1.page { margin-bottom: 0; }
-            .unit .unit-body { padding-top: 1.75rem; }
+            .unit .unit-body { padding-top: 1.75rem; align-self: stretch; }
             .plate { order: -1; align-self: stretch; position: relative; height: 78vw; min-height: 0; max-height: 26rem; }
-            .unit .unit-body { align-self: stretch; }
-            .page-grid:has(> .ground) { padding-top: 9rem; }
-            .ground { --loop: calc(100% / 6); background-position-x: 0, 0, 0, 50%; }
-            .wall, .wall.short { --card: 8.25rem; --tab-loop: 3.7rem; --tab-lead: 0.5rem; --tab-pad: 0.5rem; gap: 1.75rem 0.75rem; }
-            .wall .cloth, .wall.short .cloth { height: 9rem; }
-            .wall .mono { font-size: 1.05rem; }
-            .wall .name, .wall .note { font-size: 0.95rem; }
-            .plate .outside { width: 150%; transform: translate(-16%, -13%); }
+            .ground { --loop: calc(100% / 6); --from: 0px; }
+            .beside { order: -1; position: relative; align-self: center; width: min(52vw, 14rem); margin-bottom: 1.5rem; }
+            .wall { --rail: 2rem; }
+            .place { padding-inline: 0.4rem; padding-bottom: 2.25rem; }
+            .place .swing { width: min(88%, 9.5rem); }
+            .witness .swing { width: min(72%, 19rem); }
+            .reading { padding-bottom: 0; }
+            .reading .wrap { padding-inline: 0; }
+            .reading-in { display: flex; flex-direction: column; }
+            .reading .bench { position: relative; top: auto; width: min(62vw, 19rem); margin: -1.6rem auto 1.5rem; }
+            .reading .sheet { align-self: stretch; }
+            .reading .essay-body blockquote { margin-inline: -1.25rem; padding: 2.25rem 1.25rem; }
+            .shown.lit-now { background: none; box-shadow: none; }
+            .reading aside.index { align-self: stretch; padding-block: 0 2rem; }
+            .tag { font-size: 0.97rem; }
+            .sheet .wall { grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 50%), 1fr)); }
+            .stage-in { display: flex; flex-direction: column; align-items: stretch; gap: 1.5rem; padding-block: 0 2rem; }
+            .chart { --side: 5rem; min-width: 48rem; }
+            .bench { order: -1; width: min(76vw, 22rem); margin: -1.8rem auto 0; }
+            .stage { --reach: 8.5rem; }
+            .stage-in .parts { display: block; }
+            .after-stage .unit-body { margin-top: 0; }
+            .after-stage .plates { margin: 2rem 1.25rem 0; }
             .plate .inside { width: 230%; transform: translate(-19%, 30%) rotate(180deg); }
             .plates { max-width: none; }
             aside.index { padding: 0 1.25rem; }
@@ -298,15 +527,19 @@
             .register th:last-child, .register td:last-child { padding-right: 0; }
         }
         @media (max-width: 34rem) {
+            /* Two places to a rail: the witness has both, so one rail is enough */
+            #wall .witness, .bleed > .wall .witness { display: block; grid-row: auto; padding-bottom: 2.25rem; }
+            #wall .rail.second, .bleed > .wall .rail.second { display: none; }
             nav.primary { grid-template-columns: repeat(3, minmax(0, 1fr)); background-size: calc(100% / 3) var(--strap); font-stretch: 100%; }
+            nav.primary a { font-stretch: 100%; }
             .mode, .mode button { flex: 1; }
             .ground { --loop: calc(100% / 3); }
-            .chip .cloth { width: 3rem; }
-            .chip { gap: 0.75rem; }
+            .choice { flex: 1 1 100%; }
+            .choice button { flex: 1; padding: 0 0.5rem; }
+            .search { flex: 1 1 100%; }
+            .chip { gap: 0.6rem; }
+            .chip .bag { width: 1.9rem; }
             .stack td.nowrap { white-space: normal; }
-            .specimen { gap: 1rem; }
-            .thumb { width: 5rem; }
-            .register .specimen .mono { font-size: 1.35rem; }
             .register th, .register td { padding-right: 0.75rem; }
             .stack, .stack thead, .stack tbody { display: block; }
             .stack thead tr { display: flex; gap: 1.5rem; border-bottom: 2px solid var(--print); }
@@ -319,37 +552,63 @@
             dl.record dt { margin-top: 0.8rem; }
         }
 
-        /* Switching mode turns the bag inside out, top to bottom */
+        @media (max-width: 23rem) { nav.primary a { font-stretch: 80%; } }
+
         @media (prefers-reduced-motion: no-preference) {
+            /* A bag pushed on its rail swings and comes to rest */
+            .open:hover .swing, .hung:hover img, .arrive .hung img { animation: swing 1.5s cubic-bezier(0.3, 0, 0.5, 1); }
+            .arrive .hung img { animation-duration: 2.1s; animation-delay: 0.15s; animation-fill-mode: backwards; }
+            @keyframes swing { 0% { transform: rotate(0); } 18% { transform: rotate(2.1deg); } 42% { transform: rotate(-1.4deg); } 64% { transform: rotate(0.8deg); } 84% { transform: rotate(-0.3deg); } 100% { transform: rotate(0); } }
+            .stage { transition: --x 0.55s cubic-bezier(0.3, 0, 0.2, 1), --y 0.55s cubic-bezier(0.3, 0, 0.2, 1), --reach 0.7s cubic-bezier(0.3, 0, 0.2, 1), --lamp 0.7s; }
+            .stage.held { transition-duration: 0.09s; }
+            /* Switching mode turns the bag inside out, top to bottom */
             ::view-transition-old(root) { animation: none; }
             ::view-transition-new(root) { animation: turn-out 520ms cubic-bezier(0.35, 0, 0.1, 1); }
             @keyframes turn-out { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-            /* Opening a colourway spreads its cloth from the card over the page; going back folds it up again */
+            /* Opening a colourway spreads its cloth from the bag over the page; going back folds it up again */
             .moving { view-transition-name: cloth; }
             [data-spread] .colourway { view-transition-name: sheet; }
             ::view-transition-group(cloth) { animation-duration: 480ms; animation-timing-function: cubic-bezier(0.35, 0, 0.1, 1); }
-            ::view-transition-old(cloth), ::view-transition-new(cloth) { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; animation-duration: 320ms; }
+            ::view-transition-old(cloth), ::view-transition-new(cloth) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; animation-duration: 320ms; }
             ::view-transition-old(sheet) { animation-duration: 140ms; }
             ::view-transition-new(sheet) { animation-duration: 240ms; animation-delay: 240ms; }
-            [data-spread]::view-transition-new(root) { animation: spread 240ms both; }
+            [data-spread]::view-transition-new(root), [data-rehang]::view-transition-new(root) { animation: spread 240ms both; }
+            [data-rehang]::view-transition-old(root) { animation: spread 240ms both reverse; }
+            [data-rehang]::view-transition-group(*) { animation-duration: 560ms; animation-timing-function: cubic-bezier(0.35, 0, 0.1, 1); }
             @keyframes spread { from { opacity: 0; } }
         }
         @media print {
-            nav.primary, .mode, .search, nav.pager, aside.index, .plate, .thumb, .ground, .tools { display: none; }
-            html, body, main, footer.site, .sheet, .essay-body blockquote, figure.photo figcaption { background: none; }
-            header.site, .site-sub, footer.site, figure.photo figcaption, .essay-body blockquote { color: inherit; }
+            nav.primary, .mode, .search, nav.pager, aside.index, .plate, .ground, .beside, .tools, .wall-tools, .strip, .by-date, .doors, .signs, .bench, .tip { display: none; }
+            html, body, main, header.site, footer.site, .sheet, .stage, .essay-body blockquote, figure.photo figcaption { background: none; box-shadow: none !important; }
+            header.site, .site-sub, footer.site, figure.photo figcaption, .essay-body blockquote, .stage, .stage .label, .stage dl.record dt, .parts button, .parts button[aria-pressed="true"], .parts b { color: inherit; }
             .page-grid { display: block; }
-            .wrap, .sheet, .essays .sheet { padding-inline: 0; }
+            .wrap, .sheet, .plain, .entry, .essays .sheet { padding-inline: 0; }
             .sheet, .unit .unit-head, .unit .unit-body { padding-block: 0.6cm 0; }
             body { display: block; min-height: 0; }
             .page-grid { padding-bottom: 0; }
-            .page-grid:has(> .ground) { padding-top: 0; }
-            .wall > li, .refs li { break-inside: avoid; }
+            .hung { display: none; }
+            /* On paper the wall is a plain list in columns: no rails, and tags without their shadows */
+            .wall, .sheet .wall { grid-template-columns: repeat(4, 1fr); margin: 0.4cm 0 0; }
+            .wall .place { padding: 0 0.2cm 0.6cm; }
+            .wall .witness { display: block; grid-area: auto; }
+            .rail, .bag::before { display: none; }
+            .peg { position: static; height: auto; padding: 0 0 0.15cm; box-shadow: none; border-bottom: 1.5px solid; margin-bottom: 0.2cm; }
+            .place .swing, .witness .swing { width: 2.6cm; margin-top: 0; }
+            .tie, .witness .tie { position: static; margin: 0.1cm auto 0; translate: none; filter: none; }
+            .tie::before { content: none; }
+            .tag, .sewn .tag, .witness .tag { clip-path: none; background: none; padding: 0; font-size: 1.02rem; }
+            .witness img, .beside .bag { filter: none; }
+            .place .name, .witness .name { margin-top: 0.1cm; }
+            .bare p { margin-top: 0.2cm; }
+            .mark::after, .reach, .chart .hole, .bag.unseen { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .chart .hole a { background: #fff; }
+            .evidence { break-inside: avoid; }
+            .place, .refs li { break-inside: avoid; }
             .refs a[href^="http"]::after, .cite a[href^="http"]:not(.mono)::after { content: " <" attr(href) ">"; }
             .plates { display: flex; gap: 0.8cm; max-width: none; }
             .plates figure.photo { flex: 1 1 0; max-width: 50%; break-inside: avoid; }
             figure.photo figcaption { padding-inline: 0; }
-            h1, h2, h3, h4 { break-after: avoid; }
+            h1, h2 { break-after: avoid; }
             .essay-body blockquote { margin-inline: 0; padding-inline: 0; }
             .flag { color: inherit; background: none; }
             a { text-decoration: none; }
@@ -435,7 +694,7 @@
     // ---------- Values and markers ----------
     // "[confirm]" = not yet read from evidence; "[infer]" = taken from context. Both stay in the
     // CSV by design and render here as small flags.
-    const MARK = /\[(confirm|infer)\]/g;
+    const MARK = /\[(confirm|infer)(?: in hand)?\]/g;
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const clean = v => String(v == null ? '' : v).replace(MARK, '').replace(/\s+/g, ' ').trim();
     const flagHtml = k => `<span class="flag flag-${k}" title="${k === 'confirm' ? 'Not yet read from evidence' : 'Taken from context, not from evidence'}">${k}</span>`;
@@ -466,11 +725,12 @@
     // suffix, colourway and, where the page gives it, the start of online sale, with a [confirm] if it
     // looks like a placeholder. A shop or resale
     // page names one code, puts the colourway in brackets after the model name, and gives its
-    // pictures in the notes as "front: <address> back: <address>".
+    // pictures in the notes as "front: <address> back: <address>", or the front alone.
+    // A Nike page read by its archived address only names no colourway.
     // A code marked [infer] was matched, not printed: the page shows the colourway, and its barcode or
     // photograph ties it to the code. It can date the colourway; it cannot establish the code.
     let COLOURWAYS = [];
-    const SHOTS = /\s*\bfront: (\S+) back: (\S+)/;
+    const SHOTS = /\s*\bfront: (https?:\S+)(?: back: (https?:\S+))?$/;
     const fullCodes = s => (s.style_codes_named || '').split(';').map(x => x.trim()).filter(x => /^[A-Z]{2}\d{4}-\d{3}$/.test(x));
     const matchedCodes = s => [...(s.style_codes_named || '').matchAll(/\b([A-Z]{2}\d{4}-\d{3}) \[infer\]/g)].map(m => m[1]);
     const matchedBy = s => (/\(by (\w+), not by code\)/.exec(s.earliest_known_for) || [])[1];
@@ -490,14 +750,14 @@
             }
         });
         const matched = D.sources.filter(s => matchedCodes(s).includes(code));
-        // Nike's wording first, then the shop's that has the photographs; a full colourway before a single word.
-        const by = [...nike, ...shops.filter(x => x.front), ...shops], named = by.find(x => /\//.test(x.name)) || by.find(x => x.name) || {};
+        // Nike's wording first, then the shop's that has the photographs; a full colourway before a word or two.
+        const by = [...nike, ...shops.filter(x => x.front), ...shops], named = by.find(x => /\//.test(x.name)) || by.filter(x => x.name).sort((x, y) => y.name.length - x.name.length)[0] || {};
         return {
             code, sources, matched,
             name: capitals(named.name), nameFrom: named.source,
             model: (by.find(x => x.model) || {}).model || '', modelFrom: (by.find(x => x.model) || {}).source,
             sale: nike.find(x => x.date),
-            photos: shops.find(x => x.front),
+            photos: shops.find(x => x.back) || shops.find(x => x.front),
             first: [...sources, ...matched].filter(s => clean(s.publication_date)).sort((x, y) => latest(x).localeCompare(latest(y)))[0],
             claims: D.claims.filter(c => idList(c.evidence_source_ids).some(id => ids.includes(id)) || clean(c.statement).includes(code)),
             units: D.units.filter(u => unitCode(u) === code),
@@ -508,51 +768,62 @@
     const shows = c => scholarly() || c.claims.some(isLive);
     const reported = base => COLOURWAYS.filter(c => !c.units.length && shows(c) && (!base || baseOf(c.code) === base));
 
-    // Its cloth: webbing over ground, in colours read off the seller's photographs. Straps run from
-    // the top down; a print is a tile in cloth/, and so is a figure woven into the webbing. A drawing stands
-    // in for the photograph: it is not evidence.
+    // A drawn bag: cloth, webbing and print in colours read off the sellers' photographs, on one outline that is
+    // the same for every bag. "straps" runs from the top down; "web" is the plain webbing, "foot" the base,
+    // "trim" the zip pulls; a print is a tile in cloth/, and so is a figure woven into the webbing. "kind" is
+    // what the bag hangs under when the wall is hung by cloth. A drawing stands in for the photograph: it is
+    // not evidence.
     const CLOTH = {
-        'BA4592-311': { ground: '#4a4a33', straps: ['#201f1e'], thread: ['#5a5852'], print: true },
-        'BA4592-011': { ground: '#313236', straps: ['#2a2b29'], thread: ['#4b4c45'], print: true },
-        'BA5130-003': { ground: '#a3a7b0', straps: ['#484c54', '#aeb2bb', '#aeb2bb'], thread: ['#a2a6ae', '#646872', '#646872'] },
-        'BA5130-005': { ground: '#2a2d30', straps: ['#3b4248', '#1a1c1b', '#1a1c1b'], thread: ['#616b73', '#434846', '#434846'] },
-        'BA5130-451': { ground: '#262939', straps: ['#3f7fd0', '#2a2e40', '#2a2e40'], thread: ['#1d2c4d', '#57607c', '#57607c'] },
-        'BA5130-744': { ground: '#b06f26', straps: ['#4b4743', '#c4842f', '#c4842f'], thread: ['#8b8680', '#8a5818', '#8a5818'] },
-        'BA5131-013': { ground: '#252833', straps: ['#1b1c1e'], thread: ['#4a4c51'], print: true },
-        'BA5131-210': { ground: '#4c5238', straps: ['#1b1c1b'], thread: ['#4d4f49'], print: true },
-        'BA5403-010': { ground: '#1d2226', straps: ['#2b3136'], thread: ['#515a61'] },
-        'BA5403-013': { ground: '#1f1e20', straps: ['#2d2b2e'], thread: ['#c9d42f'], bold: true },
-        'BA5403-065': { ground: '#979ba2', straps: ['#8b919a'], thread: ['#4c5058'] },
-        'BA5403-084': { ground: '#5c6061', straps: ['#6a6e6f'], thread: ['#333637'] },
-        'BA5403-234': { ground: '#93531f', straps: ['#a9642c'], thread: ['#6b3b15'] },
-        'BA5403-320': { ground: '#726f67', straps: ['#66635b'], thread: ['#48453e'] },
-        'BA5403-333': { ground: '#1b3b30', straps: ['#27503f'], thread: ['#102820'] },
-        'BA5403-384': { ground: '#3a5b5d', straps: ['#466a6d'], thread: ['#7da3a5'] },
-        'BA5403-411': { ground: '#25334e', straps: ['#2c3c5b'], thread: ['#546b95'] },
-        'BA5403-475': { ground: '#222731', straps: ['#f1f0eb', '#2d333f', '#4f9086'], thread: ['#b9b8b2', '#545d6d', '#2f665e'] },
-        'BA5403-638': { ground: '#561420', straps: ['#6e2030'], thread: ['#3a0b14'] },
-        'BA5404-010': { ground: '#1a1b19', straps: ['#232422'], thread: ['#454741'], print: true },
-        'BA5404-011': { ground: '#1c1b1d', straps: ['#1a1a1b'], thread: ['#46454a'], print: true },
-        'BA5404-223': { ground: '#27291c', straps: ['#161714'], thread: ['#40423a'], print: true },
-        'BA6033-010': { ground: '#6e737e', straps: ['#1f2230'], thread: ['#3c5285'], print: true },
-        'BA6118-220': { ground: '#e2d4c1', straps: ['#ded2c1'], thread: ['#a58d6c'], print: true },
-        'BA6411-060': { ground: '#2a2e2f', straps: ['#313536'], thread: ['#151718'], figure: true },
-        'BA6564-010': { ground: '#2a2b2f', straps: ['#1e1e1d'], thread: ['#42423f'], print: true },
-        'CK5888-010': { ground: '#3a2d20', straps: ['#1d1714'], thread: ['#4c423b'], print: true },
-        'CN6809-010': { ground: '#232429', straps: ['#1c1c1c'], thread: ['#454543'], print: true },
-        'DR5074-410': { ground: '#1a2742', straps: ['#1c2a48'], thread: ['#48608a'], print: true },
-        'DR6426-482': { ground: '#6fb6c9', straps: ['#eef1ef', '#86c8d8', '#1d2022'], thread: ['#b3bdbb', '#4b95a9', '#4a5055'] },
+        'BA4592-007': { kind: 'Black', ground: '#212226', straps: ['#292a2f'], thread: '#484a51' },
+        'BA4592-011': { kind: 'Other prints', ground: '#202123', straps: ['#18191b'], thread: '#3d3e43', print: true, trim: '#e8e8ea' },
+        'BA4592-311': { kind: 'Camo', ground: '#4a4a33', straps: ['#201f1e'], thread: '#5a5852', print: true },
+        'BA5130-003': { kind: 'Grey', ground: '#9aa0ab', web: '#a7abb6', straps: ['#a7abb6', '#2b2d33', '#a7abb6', '#a7abb6', '#a7abb6', '#a7abb6', '#a7abb6'], thread: '#7d828e', trim: '#d6d9e0' },
+        'BA5130-005': { kind: 'Black', ground: '#1d1e1f', web: '#272829', straps: ['#272829', '#495058', '#272829', '#272829', '#272829', '#2f3336', '#272829'], thread: '#45474a' },
+        'BA5130-234': { kind: 'Brown', ground: '#8a6a3c', web: '#7b5d35', straps: ['#7b5d35', '#a57a2c', '#7b5d35', '#7b5d35', '#7b5d35', '#a57a2c', '#7b5d35'], thread: '#573f20' },
+        'BA5130-451': { kind: 'Blue', ground: '#232842', web: '#262c49', straps: ['#262c49', '#2c67c6', '#262c49', '#262c49', '#262c49', '#2e3c63', '#262c49'], thread: '#171b30', foot: '#17181b', trim: '#c9ccd6' },
+        'BA5130-744': { kind: 'Brown', ground: '#b5752a', web: '#c4842f', straps: ['#c4842f', '#4b4743', '#c4842f', '#c4842f', '#c4842f', '#d08f30', '#c4842f'], thread: '#8a5818', foot: '#1f1d1b' },
+        'BA5131-013': { kind: 'Flowers and leaves', ground: '#252833', straps: ['#1b1c1e'], thread: '#4a4c51', print: true },
+        'BA5131-210': { kind: 'Camo', ground: '#4c5238', straps: ['#1b1c1b'], thread: '#4d4f49', print: true },
+        'BA5341-021': { kind: 'Grey', ground: '#666873', straps: ['#1d1f1f'], thread: '#47494b', print: true },
+        'BA5403-010': { kind: 'Black', ground: '#1d2226', straps: ['#2b3136'], thread: '#515a61', trim: '#c9ccd0' },
+        'BA5403-013': { kind: 'Black', ground: '#1f1e20', straps: ['#2d2b2e'], thread: '#c9d42f', bold: true, trim: '#c9d42f' },
+        'BA5403-065': { kind: 'Grey', ground: '#979ba2', straps: ['#8b919a'], thread: '#4c5058', trim: '#1e1f21' },
+        'BA5403-084': { kind: 'Grey', ground: '#5c6061', straps: ['#6a6e6f'], thread: '#333637', trim: '#1e1f21' },
+        'BA5403-234': { kind: 'Brown', ground: '#93531f', straps: ['#a9642c'], thread: '#6b3b15', trim: '#1e1f21' },
+        'BA5403-320': { kind: 'Grey', ground: '#726f67', straps: ['#66635b'], thread: '#48453e', trim: '#1e1f21' },
+        'BA5403-333': { kind: 'Green', ground: '#1b3b30', straps: ['#27503f'], thread: '#102820', trim: '#16202e' },
+        'BA5403-353': { kind: 'Green', ground: '#a9afa9', straps: ['#97a08f'], thread: '#7d8676', trim: '#232425' },
+        'BA5403-384': { kind: 'Green', ground: '#3a5b5d', straps: ['#466a6d'], thread: '#7da3a5', trim: '#d9921f' },
+        'BA5403-411': { kind: 'Blue', ground: '#25334e', straps: ['#2c3c5b'], thread: '#546b95', trim: '#eeb01e' },
+        'BA5403-475': { kind: 'Blue', ground: '#222731', web: '#2d333f', straps: ['#2d333f', '#f1f0eb', '#2d333f', '#2d333f', '#2d333f', '#f1f0eb', '#4f9086'], thread: '#545d6d', trim: '#4f9086' },
+        'BA5403-638': { kind: 'Red', ground: '#561420', straps: ['#6e2030'], thread: '#3a0b14', trim: '#e2566b' },
+        'BA5404-010': { kind: 'Other prints', ground: '#1a1b19', straps: ['#232422'], thread: '#454741', print: true },
+        'BA5404-011': { kind: 'Flowers and leaves', ground: '#1c1b1d', straps: ['#1a1a1b'], thread: '#46454a', print: true },
+        'BA5404-223': { kind: 'Camo', ground: '#27291c', straps: ['#161714'], thread: '#40423a', print: true },
+        'BA6033-010': { kind: 'Blue', ground: '#6e737e', straps: ['#1f2230'], thread: '#3c5285', print: true },
+        'BA6118-220': { kind: 'Camo', ground: '#e2d4c1', straps: ['#ded2c1'], thread: '#a58d6c', print: true, trim: '#1e1f21' },
+        'BA6411-060': { kind: 'Black', ground: '#2a2e2f', straps: ['#313536'], thread: '#151718', figure: true, trim: '#f0b323' },
+        'BA6564-010': { kind: 'Other prints', ground: '#2a2b2f', straps: ['#1e1e1d'], thread: '#42423f', print: true },
+        'CK5888-010': { kind: 'Camo', ground: '#3a2d20', straps: ['#1d1714'], thread: '#4c423b', print: true },
+        'CN6809-010': { kind: 'Flowers and leaves', ground: '#232429', straps: ['#1c1c1c'], thread: '#454543', print: true },
+        'DR5074-410': { kind: 'Camo', ground: '#1a2742', straps: ['#1c2a48'], thread: '#48608a', print: true },
+        'DR6426-482': { kind: 'Blue', ground: '#6fb6c9', web: '#86c8d8', straps: ['#86c8d8', '#eef1ef', '#86c8d8', '#86c8d8', '#86c8d8', '#eef1ef', '#86c8d8'], thread: '#4b95a9', foot: '#1d2022', trim: '#f08a3c' },
     };
-    const UNDRAWN = { ground: '#55535c', straps: ['#6d6b75'], thread: ['#3c3a43'] };
-    function clothStyle(code) {
-        const c = CLOTH[code] || UNDRAWN, n = c.straps.length;
-        const rows = c.straps.map((colour, i) => {
-            const y = i * 96 + 48, ribs = Array.from({ length: 14 }, (_, k) => `M0 ${y + 3.5 + k * 3}h136`).join('');
-            return `<path fill="#000" fill-opacity=".3" d="M0 ${y - 48}h136v4H0z"/><path fill="${colour}" d="M0 ${y}h136v48H0z"/><path stroke="#000" stroke-opacity=".16" d="${ribs}"/><path stroke="#fff" stroke-opacity=".16" d="M0 ${y + 0.5}h136"/><path stroke="#000" stroke-opacity=".3" d="M0 ${y + 47.5}h136"/><path stroke="${c.thread[i]}" stroke-width="${c.bold ? 5 : 1.5}" stroke-dasharray="${c.bold ? '6 3' : '4 3'}" d="M${c.bold ? 3 : 1.5} ${y + 4}v42"/>`;
-        }).join('');
-        const tile = `<svg xmlns="http://www.w3.org/2000/svg" width="136" height="${96 * n}" viewBox="0 0 136 ${96 * n}" preserveAspectRatio="none">${rows}</svg>`;
-        return esc(`--dye:${c.ground};--rows:${n};--straps:url("data:image/svg+xml,${encodeURIComponent(tile)}")${c.print ? `;--motif:url(cloth/${code}.svg)` : ''}${c.figure ? `;--figure:url(cloth/${code}.svg)` : ''}`);
+    const KINDS = ['Black', 'Grey', 'Brown', 'Green', 'Blue', 'Red', 'Camo', 'Flowers and leaves', 'Other prints'];
+    // Colours as custom properties for .webbed and .bag. Stitches are drawn heavier on a bag, where a loop is small.
+    function clothStyle(code, small) {
+        const c = CLOTH[code], n = c.straps.length, pc = v => +(v * 100 / n).toFixed(2) + '%';
+        const straps = c.straps.map((colour, i) => `#0000 0 ${pc(i + 0.5)},${colour} 0 ${pc(i + 1)}`).join(',');
+        const [width, dash] = small ? (c.bold ? [9, '12 6'] : [5, '8 6']) : (c.bold ? [5, '6 3'] : [1.5, '4 3']);
+        const stitch = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 96" preserveAspectRatio="none"><path stroke="${c.thread}" stroke-width="${width}" stroke-dasharray="${dash}" d="M${width > 3 ? 4 : 1.5} 52v42"/></svg>`;
+        return esc(`--dye:${c.ground};--web:${c.web || c.straps[0]};--trim:${c.trim || '#8d8d90'};--foot:${c.foot || 'transparent'};--rows:${n};--straps:linear-gradient(${straps});--stitch:url("data:image/svg+xml,${encodeURIComponent(stitch)}")${c.print ? `;--motif:url(cloth/${code}.svg)` : ''}${c.figure ? `;--figure:url(cloth/${code}.svg)` : ''}`);
     }
+    const isDrawn = c => !!(c.photos && CLOTH[c.code]);
+    // Not yet drawn: a stitched outline, of the right sort of bag.
+    const sortOfBag = c => (/duffle/i.test(c.model) ? 'duffle' : /waist/i.test(c.model) ? 'waistpack' : 'backpack');
+    const bag = (c, cls = '') => (isDrawn(c)
+        ? `<span class="bag ${cls}" style="${clothStyle(c.code, true)}" aria-hidden="true"><span class="cloth body"></span><span class="cloth webbed"></span><span class="cloth webbed side"></span><span class="base"></span><span class="edge"></span><span class="pull"></span></span>`
+        : `<span class="bag unseen ${cls}" data-kind="${sortOfBag(c)}" aria-hidden="true"></span>`);
 
     // ---------- Mode ----------
     let mode = 'general';
@@ -642,7 +913,7 @@
             author: `{${SITE}}`, title: `{${tex(what ? what.replace(/^./, ch => ch.toUpperCase()) : 'A documentary corpus of the Nike SB bags line')}}`, year: corpusVersion ? corpusVersion.date.slice(0, 4) : String(new Date().getFullYear()),
             howpublished: `\\url{${url}}`, note: `${corpusVersion ? `Corpus version ${sha} (${corpusVersion.date}), accessed` : 'Accessed'} ${today()}`,
         });
-        return `<h2>${heading}</h2><div class="cite"><p>${SITE}${of}, <span class="mono">${esc(url)}</span>${v}, accessed ${today()}.</p>${copyTools(text, bib)}</div>`;
+        return `<section class="citation" data-cite="${esc(JSON.stringify([what, path, heading]))}"><h2>${heading}</h2><div class="cite"><p>${SITE}${of}, <span class="mono">${esc(url)}</span>${v}, accessed ${today()}.</p>${copyTools(text, bib)}</div></section>`;
     };
 
     // A source as a reference. The corpus records no page titles, so the page is described instead:
@@ -688,13 +959,13 @@
     const bagSrc = id => `photos/construction/${id}-bag.jpg`;
     const pictureLink = (id, cls, src, alt, side) => `<a class="${cls}" href="${H('unit/' + id)}"><img${side ? ` class="${side}"` : ' loading="lazy"'} src="${esc(src)}" alt="${alt}" decoding="async" onerror="this.closest('a').remove()"></a>`;
     const statusHtml = s => `<span class="status status-${esc(clean(s).toLowerCase())}">${esc(clean(s) || '—')}</span>`;
-    const notFound = (kind, id, back) => `<div class="sheet"><p class="note">There is no ${kind} <span class="mono">${esc(id)}</span>. ${a(back[0], back[1])}.</p></div>`;
+    const notFound = (kind, id, back) => `<div class="sheet"><h1 class="nothing">There is no ${kind} ${esc(id)}.</h1><p class="note">${a(back[0], back[1])}.</p></div>`;
     function pager(list, key, index, prefix, back) {
         const prev = list[index - 1], next = list[index + 1];
         return `<nav class="pager" aria-label="Records"><span>${prev ? a(prefix + prev[key], '← ' + esc(prev[key])) : ''}</span>${a(back[0], back[1])}<span>${next ? a(prefix + next[key], esc(next[key]) + ' →') : ''}</span></nav>`;
     }
     const claimList = claims => claims.length
-        ? `<ul class="plain">${claims.map(c => `<li>${a('claim/' + c.claim_id, esc(clean(c.statement)))} <span class="note"><span class="lead-dot">· </span>${statusHtml(c.status)} · <span class="mono">${esc(c.claim_id)}</span></span></li>`).join('')}</ul>`
+        ? `<ul class="plainlist">${claims.map(c => `<li>${a('claim/' + c.claim_id, esc(clean(c.statement)))} <span class="note"><span class="lead-dot">· </span>${statusHtml(c.status)} · <span class="mono">${esc(c.claim_id)}</span></span></li>`).join('')}</ul>`
         : '';
 
     const spell = (v, whole = true) => {
@@ -708,53 +979,177 @@
     const namedCodes = (s, link) => s.style_codes_named.split(';').map(x => x.trim()).filter(Boolean)
         .map(x => `<span class="hold">${link && [...fullCodes(s), ...matchedCodes(s)].includes(clean(x)) ? codeLink(x) : esc(clean(x))}</span>${fmt(x.slice(clean(x).length))}`).join('; ') || DASH;
     const shopName = s => clean(s.publisher).replace(/ listing$|,.*$/, '');
-    const atShop = s => `at ${esc(shopName(s)).replace(/\S+$/, last => `<span class="hold">${last}${siglum(s)}</span>`)}`;
     const shotLink = (c, side, text) => `<a href="${esc(c.photos[side])}" rel="noopener" aria-label="${text}, ${c.code}">${text}</a>`;
-    const wall = (list, short) => `<ul class="wall${short ? ' short' : ''}" role="list">${list.map(c => {
-        const [what, when, from] = c.sale && !doubtful(c.sale.date) ? ['Nike sale date', c.sale.date, c.sale.source] : c.first ? ['First documented', c.first.publication_date, c.first] : ['No dated source yet', ''];
-        return `<li data-search="${esc([c.code, c.name, c.model, when && spell(when), ...sourcesOf(c).flatMap(s => [s.publisher, sourceNames(s)])].join(' ').toLowerCase())}">
-            <a class="open" href="${H('code/' + c.code)}"><span class="cloth" style="${clothStyle(c.code)}"></span> <span class="tab"><span class="mono">${c.code}</span></span> <span class="name">${holdName(c.name)}</span></a>
-            ${short ? '' : `<p class="note">${what}${when ? ` <span class="hold">${spell(when, false)}</span>${siglum(from)}` : ''}<br>${shotLink(c, 'front', 'Front')} and ${shotLink(c, 'back', 'back')} ${atShop(c.photos.source)}</p>`}</li>`;
-    }).join('')}</ul>`;
-    // The same list as a register. Without photographs there is no cloth to show, so no column for either.
+    // The earliest date a colourway can cite, and what kind of date it is. The kinds are never merged.
+    const dated = c => (c.sale && !doubtful(c.sale.date) ? { what: 'Nike sale date', when: c.sale.date, from: c.sale.source } : c.first ? { what: 'First documented', when: c.first.publication_date, from: c.first } : null);
+    const colourwayText = c => [c.code, c.name, c.model, isDrawn(c) && CLOTH[c.code].kind, dated(c) && spell(dated(c).when), ...sourcesOf(c).flatMap(s => [s.publisher, sourceNames(s)])].join(' ').toLowerCase();
+    const unitText = u => [u.unit_id, unitCode(u), u.model_name, u.colorway_name, u.production_date, u.factory_code].map(clean).join(' ').toLowerCase();
+
+    // ---------- The wall ----------
+    // Every place is a list item with its own length of rail. A peg is the label threaded through the rail where
+    // a new year, style code or cloth begins.
+    const pegHtml = peg => (peg ? (peg.href ? `<a class="peg" href="${H(peg.href)}">${esc(peg.text)}</a>` : `<span class="peg">${esc(peg.text)}</span>`) : '');
+    const tag = (code, sewn) => `<span class="tie${sewn ? ' sewn' : ''}"><span class="tag">${esc(code)}</span></span>`;
+    const withSig = (text, s) => `${esc(text).replace(/\S+$/, '<span class="hold">$&')}${siglum(s)}</span>`; // a siglum never parts from the word it follows
+    function placeColourway(c, peg) {
+        const d = dated(c), shots = c.photos ? `<span class="hold">${shotLink(c, 'front', 'Front')}${c.photos.back ? ` and ${shotLink(c, 'back', 'back')}` : ''}</span> at ${withSig(shopName(c.photos.source), c.photos.source)}` : 'No photograph yet';
+        return `<li class="place" data-key="${c.code}"><span class="rail"></span>${pegHtml(peg)}
+            <a class="open" href="${H('code/' + c.code)}"><span class="swing">${bag(c)}${tag(c.code)}</span> <span class="name">${holdName(c.name)}</span></a>
+            <p class="note">${d ? `${d.what} ${withSig(spell(d.when, false), d.from)}` : 'No dated source yet'}<br>${shots}</p></li>`;
+    }
+    const cutSrc = (id, as = '') => `photos/construction/${id}-cutout${as}.webp`;
+    const cutImage = (id, as, alt) => `<img src="${cutSrc(id, as)}" alt="${alt}" width="873" height="1500" decoding="async" onerror="this.onerror=null;this.src='${bagSrc(id)}'">`;
+    function placeUnit(u, peg) {
+        const made = clean(u.production_date);
+        return `<li class="place witness" data-key="${esc(u.unit_id)}"><span class="rail"></span><span class="rail second"></span>${pegHtml(peg)}
+            <div class="held"><a class="open" href="${H('unit/' + u.unit_id)}"><span class="swing">${cutImage(u.unit_id, '', 'The bag')}${tag(unitCode(u), true)}</span> <span class="name">Witnessed here as ${esc(u.unit_id)}</span></a>
+            ${made ? `<p class="note">Label dated <span class="hold">${spell(made.replace(/^(\d{2})\/(\d{4}).*$/, '$2-$1'))}</span>${clean(u.factory_code) ? `, factory ${esc(clean(u.factory_code))}` : ''}</p>` : ''}</div></li>`;
+    }
+    const placeBare = b => `<li class="place bare"><span class="rail"></span>${pegHtml({ text: b.years })}<p>${b.gap ? `${a('gap/' + b.gap.gap_id, 'An open gap')}: no witnessed bag and no dated source.` : 'Nothing dated here yet.'}</p></li>`;
+
+    const yearOfUnit = u => Number((/(\d{4})\s*$/.exec(clean(u.production_date)) || [])[1]) || 0;
+    const yearOf = c => { const d = dated(c); return d ? Number(clean(d.when).slice(0, 4)) : 0; };
+    const sortDate = c => { const d = dated(c), [y, m = '99', day = '99'] = clean(d.when).split('-'); return `${y}-${m}-${day}`; };
+    // The years between two dates with nothing in them, split where the corpus records a gap.
+    function bareYears(from, to) {
+        const spans = D.gaps.filter(g => clean(g.status) !== 'closed').map(g => ({ gap: g, m: /^(\d{4})\D(\d{4})$/.exec(clean(g.span)) })).filter(x => x.m).map(x => ({ gap: x.gap, a: +x.m[1], b: +x.m[2] }));
+        const runs = [];
+        for (let y = from; y <= to; y++) {
+            const span = spans.find(s => y >= s.a && y <= s.b), last = runs[runs.length - 1];
+            if (last && last.gap === (span && span.gap)) last.b = y; else runs.push({ a: y, b: y, gap: span && span.gap });
+        }
+        return runs.map(r => ({ gap: r.gap, years: r.a === r.b ? String(r.a) : `${r.a}–${r.b}` }));
+    }
+    function arrange(units, list, by, bare) {
+        const places = [], group = (text, items, href) => items.forEach((x, i) => places.push((x.unit_id ? placeUnit : placeColourway)(x, i ? null : { text, href })));
+        if (by === 'date') {
+            const years = new Map(), put = (y, x) => years.set(y, [...(years.get(y) || []), x]);
+            units.forEach(u => put(yearOfUnit(u), u));
+            list.filter(yearOf).sort((x, y) => sortDate(x).localeCompare(sortDate(y)) || x.code.localeCompare(y.code)).forEach(c => put(yearOf(c), c));
+            let last = 0;
+            [...years.keys()].filter(Boolean).sort().forEach(y => {
+                if (bare && last && y > last + 1) bareYears(last + 1, y - 1).forEach(b => places.push(placeBare(b)));
+                group(String(y), years.get(y)); last = y;
+            });
+            group('No date yet', [...(years.get(0) || []), ...(bare === 'strip' ? [] : list.filter(c => !yearOf(c)))]);
+        } else if (by === 'cloth') {
+            group('Witnessed', units);
+            KINDS.forEach(k => group(k, list.filter(c => isDrawn(c) && CLOTH[c.code].kind === k)));
+            group('Not drawn yet', list.filter(c => !isDrawn(c)));
+        } else {
+            [...new Set([...units.map(u => baseOf(unitCode(u))), ...list.map(c => baseOf(c.code))])].sort().forEach(base => group(base, [...units.filter(u => baseOf(unitCode(u)) === base), ...list.filter(c => baseOf(c.code) === base)], 'code/' + base));
+        }
+        return places.join('');
+    }
+    const wall = places => `<ul class="wall" role="list">${places}</ul>`;
+    const HANGS = [['date', 'Date'], ['code', 'Style code'], ['cloth', 'Cloth']];
+    let hang = 'date';
+    try { const h = localStorage.getItem('rpm-hang'); if (HANGS.some(x => x[0] === h)) hang = h; } catch (e) { /* storage unavailable */ }
+    function drawWall() {
+        const box = document.getElementById('wall');
+        if (!box) return;
+        const q = query.trim().toLowerCase();
+        const units = D.units.filter(inGeneral).filter(u => unitText(u).includes(q)), list = reported().filter(c => colourwayText(c).includes(q));
+        box.innerHTML = units.length || list.length ? wall(arrange(units, list, hang, !q)) : '';
+        document.getElementById('none').textContent = box.innerHTML ? '' : `Nothing here matches “${query.trim()}”.`;
+        document.querySelectorAll('[data-hang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hang === hang)));
+    }
+    // Hanging the wall another way: the bags in view travel to their new places.
+    function rehang(by) {
+        if (by === hang) return;
+        const root = document.documentElement, go = () => { hang = by; try { localStorage.setItem('rpm-hang', by); } catch (e) { /* storage unavailable */ } drawWall(); };
+        if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { go(); return; }
+        const name = () => document.querySelectorAll('#wall .place[data-key]').forEach(li => {
+            const r = li.getBoundingClientRect();
+            if (r.bottom > 0 && r.top < innerHeight) li.querySelector('.open').style.viewTransitionName = 'hang-' + li.dataset.key;
+        });
+        root.dataset.rehang = ''; name();
+        const turn = document.startViewTransition(() => { go(); name(); });
+        turn.ready.catch(() => { /* drawn without the transition */ });
+        turn.finished.finally(() => { delete root.dataset.rehang; document.querySelectorAll('#wall .open').forEach(el => { el.style.viewTransitionName = ''; }); });
+    }
+
+    // The same list as a register, in Scholarly mode.
     const colourwayTable = (id, list) => register(id, [
-        { key: 'code', label: 'Code', cls: 'nowrap', get: c => c.code, html: c => (list.some(x => x.photos) ? `<span class="chip"><span class="cloth"${c.photos ? ` style="${clothStyle(c.code)}"` : ''}></span>${codeLink(c.code)}</span>` : codeLink(c.code)) },
+        { key: 'code', label: 'Code', cls: 'nowrap', get: c => c.code, html: c => `<span class="chip">${bag(c, 'mini')}${codeLink(c.code)}</span>` },
         { key: 'name', label: 'Colourway', get: c => c.name, html: c => holdName(c.name) + siglum(c.nameFrom) },
         { key: 'sale', label: 'Nike sale date', cls: 'wide', get: c => (c.sale ? c.sale.date : ''), html: c => (c.sale ? day(c.sale.date) + siglum(c.sale.source) : DASH) },
         { key: 'first', label: 'First documented', cls: 'wide roomy', get: c => (c.first ? c.first.publication_date : ''), html: c => (c.first ? day(c.first.publication_date) + siglum(c.first) : DASH) },
-        ...(list.some(x => x.photos) ? [{ key: 'photos', label: 'Photographs', cls: 'wide roomy nowrap', get: c => (c.photos ? shopName(c.photos.source) : ''), html: c => (c.photos ? `${shotLink(c, 'front', 'Front')}, ${shotLink(c, 'back', 'back')}${siglum(c.photos.source)}` : DASH) }] : []),
+        { key: 'photos', label: 'Photographs', cls: 'wide roomy nowrap', get: c => (c.photos ? shopName(c.photos.source) : ''), html: c => (c.photos ? `${shotLink(c, 'front', 'Front')}${c.photos.back ? `, ${shotLink(c, 'back', 'back')}` : ''}${siglum(c.photos.source)}` : DASH) },
     ], list, { href: c => H('code/' + c.code), search: c => sourcesOf(c).map(sourceNames).join(' ') });
+
+    // ---------- Dated evidence, one row per base code ----------
+    // A date is drawn at the middle of the span its source allows; the line through it is that span.
+    const MARKS = { made: 'Production date, from a label', sale: 'Nike sale date', seen: 'First documented' };
+    function span(v) {
+        const [y, m, d] = v.split('-').map(Number), days = new Date(y, m || 12, 0).getDate();
+        return m ? (d ? [y + (m - 1 + (d - 1) / days) / 12, y + (m - 1 + d / days) / 12] : [y + (m - 1) / 12, y + m / 12]) : [y, y + 1];
+    }
+    function evidence() {
+        const rows = D.codes.map(row => {
+            const base = baseOf(row.style_code), marks = [], add = (kind, v, href, who, s) => marks.push({ kind, v, href, who, s });
+            unitsForBase(base).forEach(u => { const m = /^(\d{2})\/(\d{4})/.exec(clean(u.production_date)); if (m) add('made', `${m[2]}-${m[1]}`, 'unit/' + u.unit_id, `${unitCode(u)}, ${u.unit_id}`); });
+            COLOURWAYS.filter(c => baseOf(c.code) === base).forEach(c => {
+                if (c.sale && !doubtful(c.sale.date)) add('sale', clean(c.sale.date), 'code/' + c.code, c.code, c.sale.source);
+                if (c.first) add('seen', clean(c.first.publication_date), 'code/' + c.code, c.code, c.first);
+            });
+            const s = byId(D.sources, 'source_id', clean(row.first_documented_source_id));
+            if (s && !marks.some(m => m.kind === 'seen' && m.s === s)) add('seen', clean(row.first_documented), 'code/' + base, base, s);
+            return { base, marks };
+        }).filter(r => r.marks.length);
+        if (!rows.length) return '';
+        const all = rows.flatMap(r => r.marks.map(m => Number(m.v.slice(0, 4)))), from = Math.min(...all), n = Math.max(...all) - from + 1, at = v => (v - from) / n * 100;
+        let first = true; // one mark takes the Tab key; the arrow keys go on from it
+        const body = rows.map(r => {
+            const ends = [];
+            const marks = r.marks.map(m => { const [a0, b0] = span(m.v); return { ...m, a: at(a0), b: at(b0), x: at((a0 + b0) / 2) }; }).sort((p, q) => p.x - q.x || p.kind.localeCompare(q.kind));
+            marks.forEach(m => { const left = Math.min(m.x - 1.25, m.b - m.a > 0.6 ? m.a : 100); let lane = ends.findIndex(e => e <= left); if (lane < 0) lane = ends.length; ends[lane] = Math.max(m.x + 1.35, m.b - m.a > 0.6 ? m.b + 0.15 : 0); m.lane = lane; });
+            const top = lane => `calc(50% + ${((lane - (ends.length - 1) / 2) * 1.15).toFixed(3)}rem)`;
+            return `<div class="line" style="--lanes:${ends.length}">${a('code/' + r.base, r.base, 'mono')}<div class="track">${marks.map(m => {
+                const words = `${MARKS[m.kind]}: ${spell(m.v)}${m.s ? `, ${author(m.s)}, S${m.s.source_id.slice(-3)}` : ''}`;
+                return `${m.b - m.a > 0.6 ? `<span class="reach" style="left:${m.a.toFixed(2)}%;width:${(m.b - m.a).toFixed(2)}%;top:${top(m.lane)}"></span>` : ''}<a class="mark ${m.kind}" href="${H(m.href)}" style="left:${m.x.toFixed(2)}%;top:${top(m.lane)}" data-tip="${esc(m.who)}|${esc(words)}" aria-label="${esc(`${m.who}. ${words}`)}" tabindex="${first ? (first = false, 0) : -1}"></a>`;
+            }).join('')}</div></div>`;
+        }).join('');
+        const holes = D.gaps.filter(g => clean(g.status) !== 'closed').map(g => [g, /^(\d{4})\D(\d{4})$/.exec(clean(g.span))]).filter(x => x[1])
+            .map(([g, m]) => `<div class="hole" style="left:calc(var(--side) + (100% - var(--side) - 0.5rem) * ${(at(+m[1]) / 100).toFixed(4)});width:calc((100% - var(--side) - 0.5rem) * ${((+m[2] + 1 - +m[1]) / n).toFixed(4)})">${a('gap/' + g.gap_id, `Open gap, <span class="hold">${esc(clean(g.span))}</span>`)}</div>`).join('');
+        const key = Object.entries(MARKS).map(([k, text]) => `<li><span class="mark ${k}"></span>${text}</li>`).join('');
+        return `<div class="evidence"><ul class="key">${key}</ul><div class="chart-scroll" tabindex="0" role="region" aria-label="Dated evidence by base code and year. The arrow keys move between the marks."><div class="chart" style="--n:${n}"><div class="years" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<span><i>${from + i}</i></span>`).join('')}</div>${body}${holes}<div class="tip" hidden></div></div></div></div>`;
+    }
 
     // ---------- Pages ----------
     function pageIntro() {
         const held = D.units.filter(u => clean(u.custody) === 'in_hand').length;
         const openGaps = D.gaps.filter(g => clean(g.status) !== 'closed').length;
         const year0 = byId(D.claims, 'claim_id', 'RPM-CLAIM-001');
-        // The first witness stands beside the text: outside in General, its interior label in Scholarly.
+        // The first witness stands beside the text: hanging from the header in General, its interior label in Scholarly.
         const first = D.units[0];
-        let plate = '';
-        if (first && scholarly() && clean(first.label_photo)) plate = pictureLink(first.unit_id, 'plate', photoSrc(first.label_photo, 'labels'), 'Interior label', 'inside');
-        else if (first && !scholarly() && inGeneral(first)) plate = pictureLink(first.unit_id, 'plate', bagSrc(first.unit_id), 'The bag', 'outside');
-        return `<div class="sheet argument">
-            <h1 class="page">About this archive</h1>
-            <p class="lead">This site documents the Nike SB bags line, the RPM backpack and the models released alongside it, from 2007 to the present. It is built from primary evidence: each bag is recorded as a physical unit, from a photograph of its interior label, and every dating or periodisation argument is kept apart as a claim that cites the units it rests on.</p>
-            <p class="links">${a('catalog', 'Browse the catalog')} · ${a('essays/essay-01', 'Read the Year Zero essay')}</p>
-
-            <h2>Current position: Year Zero</h2>
+        const about = `<h1 class="page">About this archive</h1>
+            <p class="lead">This site documents the Nike SB bags line, the RPM backpack and the models released alongside it, from 2007 to the present. It is built from primary evidence: each bag is recorded as a physical unit, from a photograph of its interior label, and every dating or periodisation argument is kept apart as a claim that cites the units it rests on.</p>`;
+        const zero = `<h2>Current position: Year Zero</h2>
             <p>This archive takes <strong>BA2037</strong> as the first publicly sold Nike SB RPM chassis. While incubation prototypes existed in 2006, BA2037 established the "fixed feature map"—board straps, laptop sleeve, MOLLE webbing—that defined the line for the next two decades.</p>
-            ${year0 ? `<p class="note">Recorded as claim ${a('claim/RPM-CLAIM-001', 'RPM-CLAIM-001', 'mono')}, status: ${statusHtml(year0.status)}. It becomes citable once BA2037 units are logged.</p>` : ''}
-
-            <h2>How the record works</h2>
+            ${year0 ? `<p class="note">Recorded as claim ${a('claim/RPM-CLAIM-001', 'RPM-CLAIM-001', 'mono')}, status: ${statusHtml(year0.status)}. It becomes citable once BA2037 units are logged.</p>` : ''}`;
+        const record = `<h2>How the record works</h2>
             <p><strong>Units</strong> are physical bags, one row each, transcribed from the interior label (style code, production date, factory) and recorded for construction. <strong>Claims</strong> are arguments about dating, sequence and attribution; each cites the units it rests on, and a claim with nothing to cite is marked speculative. <strong>Gaps</strong> record what cannot yet be documented, where it has been looked for, and what would close it.</p>
-            <p>Read in <em>General</em> mode for the bags. Switch to <em>Scholarly</em> for each unit's witness record, the claims and gaps, and the fields not yet read from evidence, which are marked ${flagHtml('confirm')}.</p>
-
-            <h2>Current state</h2>
-            <p>${D.units.length} ${D.units.length === 1 ? 'unit' : 'units'} logged (${held} in hand), ${D.codes.length} style ${D.codes.length === 1 ? 'code' : 'codes'} in the register, ${D.claims.filter(isLive).length} live claims, ${openGaps} open ${openGaps === 1 ? 'gap' : 'gaps'}. ${D.legacy.length} style codes carried over from the earlier catalog are awaiting a witness; Scholarly mode lists them.</p>
-
-            <h2>The data</h2>
-            <p>The corpus is six CSV files in the project's public repository, in <a href="${REPO_URL}/tree/main/corpus"><span class="mono">corpus/</span></a>. This site reads them directly; corrections are made there.</p>
-            ${cite('', '', 'Cite the archive')}
-        </div>${plate}`;
+            <p>Read in <em>General</em> mode for the bags. Switch to <em>Scholarly</em> for each unit's witness record, the claims and gaps, and the fields not yet read from evidence, which are marked ${flagHtml('confirm')}.</p>`;
+        const state = `<h2>Current state</h2>
+            <p>${D.units.length} ${D.units.length === 1 ? 'unit' : 'units'} logged (${held} in hand), ${D.codes.length} style ${D.codes.length === 1 ? 'code' : 'codes'} in the register, ${D.claims.filter(isLive).length} live claims, ${openGaps} open ${openGaps === 1 ? 'gap' : 'gaps'}. ${D.legacy.length} style codes carried over from the earlier catalog are awaiting a witness; Scholarly mode lists them.</p>`;
+        const data = `<h2>The data</h2>
+            <p>The corpus is six CSV files in the project's public repository, in <a href="${REPO_URL}/tree/main/corpus"><span class="mono">corpus/</span></a>. This site reads them directly; corrections are made there.</p>`;
+        if (scholarly()) {
+            const plate = first && clean(first.label_photo) ? pictureLink(first.unit_id, 'plate', photoSrc(first.label_photo, 'labels'), 'Interior label', 'inside') : '';
+            return `<div class="sheet argument">${about}
+                <p class="links">${a('catalog', 'Browse the catalog')} · ${a('essays/essay-01', 'Read the Year Zero essay')}</p>
+                ${zero}${record}${state}${data}${cite('', '', 'Cite the archive')}</div>${plate}`;
+        }
+        const units = D.units.filter(inGeneral), list = reported(), undated = list.filter(c => !yearOf(c)).length;
+        return `<div class="entry argument">${about}
+                <p class="doors">${a('catalog', 'Browse the catalog')}${a('essays/essay-01', 'Read the Year Zero essay')}</p>
+                ${zero}</div>
+            ${units.length ? `<a class="hung" href="${H('unit/' + units[0].unit_id)}">${cutImage(units[0].unit_id, '', `The bag: ${esc(units[0].unit_id)}, ${esc(unitCode(units[0]))}`)}</a>` : ''}
+            ${units.length || list.length ? `<section class="by-date bleed"><div class="wrap"><h2 id="by-date">The line by date</h2>
+                <p class="note measure">Each bag hangs at the earliest date the archive can cite for it: the date printed on its label, the start of online sale Nike gives, or the first dated source. ${undated ? `${undated} more have no date yet; ${a('catalog', 'the catalog')} has them all.` : ''}</p></div>
+                <div class="strip" tabindex="0" role="region" aria-labelledby="by-date">${wall(arrange(units, list, 'date', 'strip'))}</div></section>` : ''}
+            <div class="plain more"><div>${record}</div><div>${state}${data}</div>${cite('', '', 'Cite the archive')}</div>`;
     }
 
     function pageCatalog() {
@@ -765,24 +1160,18 @@
         if (!scholarly()) {
             // General mode shows only what a claim stands behind. The pre-corpus register has no
             // claims (and includes codes whose model line is unresolved), so it is Scholarly only.
-            const units = D.units.filter(inGeneral), drawn = reported().filter(c => c.photos), bare = reported().filter(c => !c.photos);
+            const units = D.units.filter(inGeneral), list = reported();
             const pointer = D.legacy.length
                 ? `<p class="note">${D.legacy.length} style codes from the catalog published before 1 October 2026 are awaiting a witness. They are listed, with what each still needs, in <button type="button" class="linkish" data-mode="scholarly">Scholarly mode</button>.</p>`
                 : '';
-            return `<div class="sheet wide"><div class="sheet-head"><h1 class="page">Catalog</h1>${units.length || drawn.length ? searchBox : ''}</div>
-                <p class="note" id="none" role="status"></p>
-                <section class="part"><h2>Units</h2>
-                ${register('g-units', [
-                    { key: 'code', label: 'Code', cls: 'nowrap', get: unitCode, html: u => `<div class="specimen">${pictureLink(u.unit_id, 'thumb', bagSrc(u.unit_id), 'The bag')}<span class="mono">${esc(unitCode(u))}</span></div>` },
-                    { key: 'title', label: 'Colourway', get: u => u.colorway_name },
-                    { key: 'model', label: 'Model', cls: 'wide', get: u => u.model_name },
-                ], units, { href: u => H('unit/' + u.unit_id), empty: D.units.length ? 'No unit is described in general mode yet: a unit appears here once a claim cites it. Switch to Scholarly to see every logged unit.' : emptyUnits })}</section>
-                ${drawn.length ? `<section class="part"><h2>Reported colourways</h2>
-                <p class="note measure">Style codes known from Nike, shop and resale pages. No bag with one of these codes has been logged here yet, so each is reported, not witnessed. The cloth is drawn after the seller’s photographs, which are linked, front and back. <span class="hold">S-numbers</span> cite the source of each fact; the references follow the list.</p>
-                ${wall(drawn)}
-                ${bare.length ? `<p class="note">${bare.length} more are named by sources with no photographs linked here yet: see ${[...new Set(bare.map(c => baseOf(c.code)))].map(base => a('code/' + base, base, 'mono')).join(', ')}.</p>` : ''}
-                ${cited(drawn)}</section>` : ''}
-                ${pointer}${cite('catalog', 'catalog', 'Cite the catalog')}</div>`;
+            return `<div class="plain wall-page"><div class="wall-head"><h1 class="page">Catalog</h1></div>
+                <div class="wall-note"><p class="note">${units.length} ${units.length === 1 ? 'bag' : 'bags'} witnessed here and ${list.length} colourways known from Nike, shop and resale pages. The cloth is drawn after the sellers’ photographs, which are linked. The outline is the same for every bag and says nothing about its construction. <span class="hold">S-numbers</span> cite the source of each fact; the references follow the wall.</p>
+                    <ul class="signs"><li><span class="tie sewn"><span class="tag"></span></span><span><b>Sewn label:</b> witnessed, from its interior label</span></li>
+                        <li><span class="tie"><span class="tag"></span></span><span><b>Swing tag:</b> reported, no bag logged yet</span></li>
+                        <li><span class="dash"></span><span><b>Stitched outline:</b> not drawn, no photograph linked yet</span></li></ul></div>
+                <div class="wall-tools"><div class="hang-by" role="group" aria-label="Hang the bags by"><span>Hang by</span><span class="choice">${HANGS.map(([key, text]) => `<button type="button" data-hang="${key}">${text}</button>`).join('')}</span></div>${searchBox}</div></div>
+                <div class="bleed"><div id="wall"></div></div>
+                <div class="plain wall-foot"><p class="note" id="none" role="status"></p>${cited(list)}${pointer}${cite('catalog', 'catalog', 'Cite the catalog')}</div>`;
         }
         return `<div class="sheet wide"><div class="sheet-head"><h1 class="page">Catalog</h1>${searchBox}</div>
             <p class="note" id="none" role="status"></p>
@@ -795,6 +1184,9 @@
                 { key: 'factory', label: 'Factory', cls: 'wide', get: u => u.factory_code },
                 { key: 'custody', label: 'Custody', cls: 'wide', get: u => u.custody },
             ], D.units, { href: u => H('unit/' + u.unit_id), empty: emptyUnits })}</section>
+            <section class="part"><h2>Dated evidence</h2>
+            <p class="note measure">Every date the corpus can cite, by base code. The three kinds of date are kept apart by shape. A line through a mark is the span its source allows: a month, or a whole year. The registers below give the same dates with their sources.</p>
+            ${evidence()}</section>
             <section class="part"><h2>Code register</h2>
             ${register('s-codes', [
                 { key: 'code', label: 'Code', cls: 'nowrap', get: c => c.style_code, html: c => codeLink(c.style_code) },
@@ -834,26 +1226,48 @@
         const claims = claimsCiting(id);
         const live = claims.filter(isLive);
         const head = `<p class="label">Unit <span class="mono">${esc(id)}</span> · ${codeLink(code)}</p><h1 class="page">${esc(unitTitle(u))}</h1>`;
+        if (!scholarly()) return pageUnitUnderLamp(u, code, live, index);
         let body, photos = '';
-        if (!scholarly()) {
-            const period = live.filter(c => /period/i.test(c.claim_type));
-            if (live.length) photos = photo(bagPhoto, 'construction', 'The bag') + photo(u.label_photo, 'labels', 'Interior label');
-            body = live.length
-                ? `${dl([['Model', esc(clean(u.model_name)) || DASH], ['Style code', `<span class="mono">${esc(code)}</span>`], ['Colourway', esc(clean(u.colorway_name)) || DASH]].concat(period.length ? [['Period', period.map(c => esc(clean(c.statement))).join('<br>')]] : []))}
-                   <h2>What the archive says about it</h2>${claimList(live)}`
-                : `<p class="banner">No claim cites this unit yet, so it has no general-mode description. <button type="button" class="linkish" data-mode="scholarly">Switch to Scholarly</button> for its witness record.</p>`;
-        } else {
+        {
             photos = photo(u.label_photo, 'labels', 'Interior label') + photo(bagPhoto, 'construction', 'The bag') + photo(u.hangtag_photo, 'hangtags', 'Hangtag');
-            body = `${UNIT_GROUPS.map(([title, fields]) => `<h3>${esc(title)}</h3>${dl(fields.map(([k, label]) => [label, k === 'source_ref' ? (clean(u[k]) ? linkIds(fmt(u[k])) : DASH) : val(u[k])]))}`).join('')}
+            body = `${UNIT_GROUPS.map(([title, fields]) => `<h2 class="minor">${esc(title)}</h2>${dl(fields.map(([k, label]) => [label, k === 'source_ref' ? (clean(u[k]) ? linkIds(fmt(u[k])) : DASH) : val(u[k])]))}`).join('')}
                 <h2>Claims citing this unit</h2>${claimList(claims) || '<p class="note">None yet.</p>'}`;
         }
         return `<article class="unit"><div class="sheet unit-head">${head}</div>${photos ? `<div class="plates">${photos}</div>` : ''}<div class="sheet unit-body">${body}${cite(`unit ${id} (${code})`, 'unit/' + id)}${pager(D.units, 'unit_id', index, 'unit/', ['catalog', 'All records'])}</div></article>`;
     }
 
+    // A witnessed bag in General mode: cut out of its photograph and laid under a lamp that follows the pointer.
+    // Each part is the record's own wording; the positions are read off the cut-out, in percent.
+    const PARTS = [['molle', 'MOLLE'], ['print_motif', 'Print motif'], ['hardware', 'Hardware'], ['body_material', 'Body material']];
+    const LAMP = { 'RPM-UNIT-001': { molle: [60, 49.5], print_motif: [62, 75], hardware: [41.5, 38], body_material: [50, 30.5], straps: [58, 34.5], pockets: [92, 59], strips: [82, 62.5] } };
+    function light(stage, key) {
+        const spot = LAMP[stage.dataset.unit] && LAMP[stage.dataset.unit][key];
+        stage.dataset.part = key;
+        stage.classList.remove('held');
+        if (spot) { stage.style.setProperty('--x', spot[0] + '%'); stage.style.setProperty('--y', spot[1] + '%'); }
+        stage.querySelectorAll('[data-part]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.part === key)));
+    }
+    const bench = (id, marks = '') => `<div class="bench"><span class="glow"></span><img class="unlit" src="${cutSrc(id)}" alt="The bag, cut out of its photograph" width="873" height="1500" onerror="this.closest('.stage').classList.add('unlit-only')"><img class="lit" src="${cutSrc(id, '-lit')}" alt="" width="873" height="1500">${marks}</div>`;
+    function pageUnitUnderLamp(u, code, live, index) {
+        const id = u.unit_id, spots = LAMP[id] || {}, period = live.filter(c => /period/i.test(c.claim_type));
+        const parts = live.length ? PARTS.filter(([k]) => clean(u[k])) : [], at = parts.length ? parts[0][0] : '', [x, y] = spots[at] || [50, 40];
+        const facts = [['Model', esc(clean(u.model_name)) || DASH], ['Style code', `<span class="mono">${esc(code)}</span>`], ['Colourway', esc(clean(u.colorway_name)) || DASH]]
+            .concat(period.length ? [['Period', period.map(c => esc(clean(c.statement))).join('<br>')]] : []);
+        const photos = live.length ? photo(bagSrc(id), 'construction', 'The photograph the cut-out is made from') + photo(u.label_photo, 'labels', 'Interior label') : '';
+        return `<article class="unit"><section class="stage bleed" data-unit="${esc(id)}" style="--x:${x}%;--y:${y}%">
+                <div class="wrap stage-in"><div><p class="label">Unit <span class="mono">${esc(id)}</span> · ${codeLink(code)}</p><h1 class="page">${esc(unitTitle(u)).replace(/\S+-\S+/g, '<span class="hold">$&</span>')}</h1>${live.length ? dl(facts) : ''}</div>
+                ${live.length ? `${bench(id, parts.filter(([k]) => spots[k]).map(([k, text]) => `<button type="button" class="eyelet" data-part="${k}" aria-pressed="${k === at}" aria-label="Light: ${text}" style="left:${spots[k][0]}%;top:${spots[k][1]}%"></button>`).join(''))}
+                <ul class="parts">${parts.map(([k, text]) => `<li><button type="button" data-part="${k}" aria-pressed="${k === at}"><b>${text}</b>${fmt(u[k].replace(/^present: /, '').replace(/^./, ch => ch.toUpperCase()))}</button></li>`).join('')}</ul>` : ''}</div></section>
+            <div class="after-stage"><div class="sheet unit-body">${live.length
+                ? `<h2>What the archive says about it</h2>${claimList(live)}`
+                : `<p class="banner">No claim cites this unit yet, so it has no general-mode description. <button type="button" class="linkish" data-mode="scholarly">Switch to Scholarly</button> for its witness record.</p>`}
+                ${cite(`unit ${id} (${code})`, 'unit/' + id)}${pager(D.units, 'unit_id', index, 'unit/', ['catalog', 'All records'])}</div>${photos ? `<div class="plates">${photos}</div>` : ''}</div></article>`;
+    }
+
     function pageColourway(c) {
         const base = baseOf(c.code), claims = scholarly() ? c.claims : c.claims.filter(isLive);
-        const list = COLOURWAYS.filter(x => shows(x) && (scholarly() || !c.photos || x.photos));
-        const kin = reported(base).filter(x => x !== c && x.photos);
+        const list = COLOURWAYS.filter(shows), drawn = isDrawn(c);
+        const kin = reported(base).filter(x => x !== c);
         const old = scholarly() && byId(D.legacy, 'sku', c.code);
         const dated = (v, s) => day(v) + siglum(s);
         const facts = [['Model', c.model ? esc(c.model) + siglum(c.modelFrom) : DASH]];
@@ -862,44 +1276,48 @@
         if (!c.photos) facts.push(['Photographs', 'None linked yet']);
         facts.push(['Units', c.units.length ? c.units.map(u => unitLink(u.unit_id)).join(', ') : 'None logged: reported, not witnessed']);
         if (old) facts.push(['Pre-corpus entry', a('legacy/' + old.sku, esc(clean(old.name) || old.sku))]);
-        return `${c.photos ? `<div class="ground cloth" style="${clothStyle(c.code)}"></div>` : ''}<article class="sheet colourway">
+        return `${drawn ? `<div class="ground cloth webbed" style="${clothStyle(c.code)}"></div>` : ''}<article class="sheet colourway">
             <p class="label">${c.units.length ? 'Colourway' : 'Reported colourway'} of ${a('code/' + base, base, 'mono')}</p>
             <h1 class="page mono">${c.code}</h1>
             <p class="name">${holdName(c.name)}${siglum(c.nameFrom)}</p>
-            ${c.photos ? `<p class="shots"><span class="pair">${shotLink(c, 'front', 'Front photograph')}${shotLink(c, 'back', 'Back photograph')}</span> <span>at ${esc(shopName(c.photos.source))}${siglum(c.photos.source)}</span></p>` : ''}
+            ${c.photos ? `<p class="shots"><span class="pair">${shotLink(c, 'front', 'Front photograph')}${c.photos.back ? shotLink(c, 'back', 'Back photograph') : ''}</span> <span>at ${esc(shopName(c.photos.source))}${siglum(c.photos.source)}</span></p>` : ''}
             ${dl(facts)}
-            ${c.photos ? '<p class="note">The cloth around this page is drawn after the photographs linked above. It is an illustration, not evidence.</p>' : ''}
+            <p class="note">${drawn ? `The cloth around this page is drawn after the ${c.photos.back ? 'photographs' : 'photograph'} linked above, and the outline of the bag is the same for all. They are illustrations, not evidence.` : 'This bag is not drawn yet: no photograph of it is linked. The outline stands for any bag.'}</p>
             <h2>${scholarly() ? 'Claims about this code' : 'What the archive says about it'}</h2>${claimList(claims) || '<p class="note">None yet.</p>'}
             <h2>Sources</h2>${references(sourcesOf(c), true)}
-            ${kin.length ? `<h2>Other colourways of ${base}</h2>${wall(kin, true)}` : ''}
+            ${kin.length ? `<h2>Other colourways of ${base}</h2>${scholarly() ? colourwayTable('kin', kin) : wall(kin.map(x => placeShort(x)).join(''))}` : ''}
             ${cite(`reported colourway ${c.code}`, 'code/' + c.code)}
             ${pager(list, 'code', list.indexOf(c), 'code/', ['catalog', 'All records'])}
-        </article>`;
+        </article><div class="beside">${bag(c)}</div>`;
     }
+    // On a colourway's own page its kin hang with their tags and names only.
+    const placeShort = c => `<li class="place"><span class="rail"></span><a class="open" href="${H('code/' + c.code)}"><span class="swing">${bag(c)}${tag(c.code)}</span> <span class="name">${holdName(c.name)}</span></a></li>`;
 
     function pageCode(base) {
         const colourway = COLOURWAYS.find(c => c.code === base);
         if (colourway) return pageColourway(colourway);
-        const drawn = reported(base).filter(c => c.photos), bare = reported(base).filter(c => !c.photos);
         const row = D.codes.find(c => baseOf(c.style_code) === base);
         const units = unitsForBase(base);
         const legacy = legacyForBase(base);
         if (!row && !units.length && !legacy.length && !reported(base).length) return notFound('style code', base, ['catalog', 'Back to the catalog']);
-        const shownUnits = scholarly() ? units : units.filter(inGeneral);
-        let codeBlock = '';
-        if (scholarly()) {
-            codeBlock = row
-                ? `<h2>Code register</h2>${dl([
-                    ['Model', val(row.model_name)], ['Status', statusHtml(row.status)],
-                    ['Release date', val(row.release_date)], ['Release source', clean(row.release_source_id) ? refLink(clean(row.release_source_id)) : DASH],
-                    ['First documented', val(row.first_documented)], ['First documented in', clean(row.first_documented_source_id) ? refLink(clean(row.first_documented_source_id)) : DASH],
-                    ['Suffixes observed', val(row.color_suffixes_observed)], ['Production dates observed', val(row.production_dates_observed)],
-                    ['Factories observed', val(row.factories_observed)], ['Units', val(row.unit_count)],
-                    ['Witnesses', idList(row.witness_unit_ids).map(refLink).join(', ') || DASH],
-                    ['Period assignment', val(row.period_assignment)], ['Notes', linkIds(val(row.notes))],
-                ])}`
-                : `<p class="banner">Not in the code register: no logged unit with a label photograph and no dated source report it yet.</p>`;
+        if (!scholarly()) {
+            const shown = units.filter(inGeneral), list = reported(base);
+            return `<div class="plain wall-page"><p class="label">Style code</p><h1 class="page mono">${esc(base)}</h1>
+                <p class="note measure">${[shown.length ? `${shown.length} ${shown.length === 1 ? 'bag' : 'bags'} witnessed here` : 'No bag witnessed here yet', list.length ? `${list.length} ${list.length === 1 ? 'colourway' : 'colourways'} reported` : ''].filter(Boolean).join(', ')}.${units.length > shown.length ? ' Some units have no claim behind them yet; switch to Scholarly to see all.' : ''}</p></div>
+                ${shown.length || list.length ? `<div class="bleed">${wall([...shown.map(u => placeUnit(u)), ...list.map(c => placeColourway(c))].join(''))}</div>` : ''}
+                <div class="plain">${list.length ? cited(list) : ''}${cite(`style code ${base}`, 'code/' + base)}</div>`;
         }
+        const codeBlock = row
+            ? `<h2>Code register</h2>${dl([
+                ['Model', val(row.model_name)], ['Status', statusHtml(row.status)],
+                ['Release date', val(row.release_date)], ['Release source', clean(row.release_source_id) ? refLink(clean(row.release_source_id)) : DASH],
+                ['First documented', val(row.first_documented)], ['First documented in', clean(row.first_documented_source_id) ? refLink(clean(row.first_documented_source_id)) : DASH],
+                ['Suffixes observed', val(row.color_suffixes_observed)], ['Production dates observed', val(row.production_dates_observed)],
+                ['Factories observed', val(row.factories_observed)], ['Units', val(row.unit_count)],
+                ['Witnesses', idList(row.witness_unit_ids).map(refLink).join(', ') || DASH],
+                ['Period assignment', val(row.period_assignment)], ['Notes', linkIds(val(row.notes))],
+            ])}`
+            : `<p class="banner">Not in the code register: no logged unit with a label photograph and no dated source report it yet.</p>`;
         return `<article class="sheet"><p class="label">Style code</p><h1 class="page mono">${esc(base)}</h1>
             ${codeBlock}
             <h2>Units</h2>${register('code-units', [
@@ -907,9 +1325,9 @@
                 { key: 'code', label: 'Code', cls: 'nowrap', get: unitCode, html: u => `<span class="mono">${fmt(unitCode(u))}</span>` },
                 { key: 'prod', label: 'Produced', get: u => u.production_date },
                 { key: 'custody', label: 'Custody', cls: 'wide', get: u => u.custody },
-            ], shownUnits, { href: u => H('unit/' + u.unit_id), empty: 'None logged' + (units.length && !scholarly() ? ' with a claim behind them; switch to Scholarly to see all.' : '.') })}
-            ${reported(base).length ? `<h2>Reported colourways</h2>${scholarly() ? colourwayTable('code-reported', reported(base)) : wall(drawn, true) + (bare.length ? `<h3>Named without photographs</h3>${colourwayTable('code-bare', bare)}` : '')}` : ''}
-            ${legacy.length && scholarly() ? `<h2>In the pre-corpus register</h2>${register('code-legacy', [
+            ], units, { href: u => H('unit/' + u.unit_id), empty: 'None logged.' })}
+            ${reported(base).length ? `<h2>Reported colourways</h2>${colourwayTable('code-reported', reported(base))}` : ''}
+            ${legacy.length ? `<h2>In the pre-corpus register</h2>${register('code-legacy', [
                 { key: 'sku', label: 'Code', cls: 'nowrap', get: r => r.sku, html: r => a('legacy/' + r.sku, esc(r.sku), 'mono') },
                 { key: 'name', label: 'Name', get: r => r.name },
                 { key: 'colorway', label: 'Colourway', cls: 'wide', get: r => r.colorway },
@@ -1021,7 +1439,7 @@
                 ['Published', val(s.publication_date)], ['Accessed', val(s.accessed_date)],
                 ['Attests', val(s.attests)], ['Style codes named', namedCodes(s, true)],
                 ['Models named', val(s.model_names_named)], ['Earliest known for', val(s.earliest_known_for)],
-                ...(shots ? [['Photographs', `<a href="${esc(shots[1])}" rel="noopener">Front</a>, <a href="${esc(shots[2])}" rel="noopener">back</a> (on the seller’s server)`]] : []),
+                ...(shots ? [['Photographs', `<a href="${esc(shots[1])}" rel="noopener">Front</a>${shots[2] ? `, <a href="${esc(shots[2])}" rel="noopener">back</a>` : ''} (on the seller’s server)`]] : []),
                 ['Notes', linkIds(val(s.notes.replace(SHOTS, '')))],
             ])}
             <h2>Claims citing this source</h2>${claimList(D.claims.filter(c => idList(c.evidence_source_ids).includes(id) && (scholarly() || isLive(c)))) || '<p class="note">None yet.</p>'}
@@ -1040,21 +1458,24 @@
             date: 'Jan 2026',
             author: 'T. Segal',
             claims: ['RPM-CLAIM-001', 'RPM-CLAIM-002', 'RPM-CLAIM-003', 'RPM-CLAIM-004'],
+            // The bag shown beside it in General mode, and the words that send the lamp to a part of that bag.
+            beside: 'RPM-UNIT-001',
+            shows: [['board-carry straps', 'straps'], ['a practical pocket configuration', 'pockets'], ['a durable woven body', 'body_material'], ['MOLLE webbing for attachments', 'molle'], ['the bottom panel', 'print_motif'], ['two narrow reinforcement strips on the lower front straps', 'strips']],
             notice: 'Written in January 2026, before the corpus existed. Its historical statements are held as claims RPM-CLAIM-001 to RPM-CLAIM-004, all speculative until units and dated sources are logged to cite. The essay will be rewritten once they are.',
             html: `<div class="essay-body">
                 <p class="lead">The Nike SB RPM Year Zero model, formally cataloged as <strong>BA2037-089/222</strong>, represents the pivotal moment when the RPM backpack transitioned from a conceptual idea to a tangible, repeatable product accessible to skateboarders everywhere.</p>
-                <h4>I. Introduction: The Significance of BA2037</h4>
+                <h2>I. Introduction: The Significance of BA2037</h2>
                 <p>In the simplest terms, BA2037 is recognized as the first Nike SB RPM chassis to be made available for public sale—unless credible evidence emerges identifying an earlier, widely retailed RPM release. Framing BA2037 as "Year Zero" provides both honesty and clarity to the story, offering researchers and collectors a definitive reference point from which all subsequent developments can be measured.</p>
-                <h4>II. Pre-History: Incubation and Early Previews</h4>
+                <h2>II. Pre-History: Incubation and Early Previews</h2>
                 <p>Before the release of BA2037, there was an important period of incubation. In 2006, media previews surfaced showing elephant or cement-print SB backpacks and similar layouts designed for skate functionality. These early sightings should be seen as experimental hints—important precursors but not yet representing the finalized, retail-proven RPM system.</p>
-                <h4>III. The Gold Box Era and Public Launch</h4>
+                <h2>III. The Gold Box Era and Public Launch</h2>
                 <p>By late 2007 and early 2008, coinciding with Nike SB’s "Gold Box" era, the production-ready RPM arrived in the form of BA2037-089 (black) and BA2037-222 (tan/olive). These two models launched simultaneously, signaling the introduction of a stable and repeatable platform rather than a one-off novelty. Early shop coverage from 2008 confirms that these backpacks were widely available, which validates BA2037’s claim as the first publicly sold RPM.</p>
-                <h4>IV. The BA2037 Chassis: Defining Features</h4>
+                <h2>IV. The BA2037 Chassis: Defining Features</h2>
                 <p>What sets BA2037 apart as a true chassis, rather than just a style, is its consistent feature set. The backpack includes board-carry straps, a padded laptop sleeve, a practical pocket configuration, a durable woven body, and MOLLE webbing for attachments—all specifically designed for the demands of daily skateboarding. The iconic elephant print is utilized with restraint, appearing only on the bottom panel and as two narrow reinforcement strips on the lower front straps.</p>
                 <blockquote>"BA2037 is the first publicly sold Nike SB RPM chassis—until credible evidence shows an earlier, publicly retailed RPM."</blockquote>
-                <h4>V. From Year Zero: Evolution and Experimentation</h4>
+                <h2>V. From Year Zero: Evolution and Experimentation</h2>
                 <p>BA2037’s foundational role is evident in the subsequent evolution of the RPM line. The next iteration, BA2318-089, experimented with synthetic-leather elephant panels, exploring both finish and premium feel. Following that, BA2449-089 expanded the print coverage and enhanced hardware, reflecting growing confidence in the platform.</p>
-                <h4>VI. Cultural Impact</h4>
+                <h2>VI. Cultural Impact</h2>
                 <p>By 2007–2008, Nike SB accessories were not merely afterthoughts; they were central components of skateboarding identity. BA2037 exemplifies how a sneaker icon can be faithfully transformed into a rugged, functional tool, preserving both the spirit of the original and the demands of skateboarding.</p>
             </div>`,
         },
@@ -1074,7 +1495,7 @@
         const url = permalink('essays/' + e.id), title = `${e.title}: ${e.subtitle}`;
         const text = `${e.author}, “${title}”, ${SITE}, ${e.date}, ${url}, accessed ${today()}.`;
         const bib = bibtex(`rpm-archive-${e.id}`, { author: e.author, title: `{${tex(title)}}`, year: e.date.slice(-4), howpublished: `${SITE}, \\url{${url}}`, note: `Accessed ${today()}` });
-        return `<h3>Cite this essay</h3><div class="cite"><p>${esc(text)}</p>${copyTools(text, bib)}</div>`;
+        return `<h2 class="minor">Cite this essay</h2><div class="cite"><p>${esc(text)}</p>${copyTools(text, bib)}</div>`;
     }
 
     function pageEssays(id) {
@@ -1089,18 +1510,25 @@
             </article></div>`;
         }
         const claims = essay.claims.map(cid => byId(D.claims, 'claim_id', cid)).filter(Boolean);
-        return `<div class="essays">
-            ${index}
-            <article class="sheet argument">
+        // In General mode the essay is read beside the bag it is about, once that bag is logged and a claim cites it.
+        const beside = !scholarly() && essay.beside && D.units.filter(inGeneral).find(u => u.unit_id === essay.beside);
+        // The words stay as they are in the essay; those that name a part are marked with the part they name.
+        const text = beside ? essay.shows.reduce((html, [words, part]) => html.replace(words, `<span class="shown" data-shows="${part}">$&</span>`), essay.html) : essay.html;
+        const article = `<article class="sheet argument">
                 <p class="label">Essay ${esc(essay.id.replace('essay-', ''))} · ${esc(essay.date)}</p>
                 <h1 class="page">${esc(essay.title)}</h1>
                 <p class="subtitle">${esc(essay.subtitle)}</p>
                 ${essay.notice ? `<p class="banner">${linkIds(esc(essay.notice))}</p>` : ''}
-                ${essay.html}
-                ${claims.length ? `<h3>Claims this essay makes</h3>${claimList(claims)}` : ''}
+                ${text}
+                ${claims.length ? `<h2 class="minor">Claims this essay makes</h2>${claimList(claims)}` : ''}
                 <p class="byline">${esc(essay.author)}, ${esc(essay.date)}</p>
                 ${citeEssay(essay)}
-            </article>
+            </article>`;
+        return beside
+            ? `<div class="stage reading bleed" data-unit="${esc(beside.unit_id)}"><div class="wrap reading-in">${article}${bench(beside.unit_id)}${live.length > 1 ? index : ''}</div></div>`
+            : `<div class="essays">
+            ${index}
+            ${article}
         </div>`;
     }
 
@@ -1139,7 +1567,9 @@
         };
         const errors = loadErrors.length ? `<p class="banner">Some corpus files could not be loaded: ${loadErrors.map(esc).join('; ')}.</p>` : '';
         main.innerHTML = `${errors}<div class="page-grid">${(pages[route.view] || pageIntro)()}</div>`;
-        applyFilter();
+        // Where the page is the wall itself, with no sheet on it, the current section's tab is plaster too.
+        document.documentElement.dataset.surface = main.querySelector('.entry, .wall-page') ? 'wall' : 'label';
+        if (document.getElementById('wall')) drawWall(); else applyFilter();
 
         const titles = { catalog: 'Catalog', claims: 'Claims', gaps: 'Gaps', sources: 'Sources' };
         const essay = route.view === 'essays' ? (ESSAYS.find(e => e.id === route.id) || ESSAYS[0]).title : null;
@@ -1159,6 +1589,10 @@
             render();
             return;
         }
+        const hangBtn = e.target.closest('button[data-hang]');
+        if (hangBtn) { rehang(hangBtn.dataset.hang); return; }
+        const part = e.target.closest('button[data-part]');
+        if (part) { light(part.closest('.stage'), part.dataset.part); return; }
         const copy = e.target.closest('button[data-copy]');
         if (copy) {
             const label = copy.dataset.label = copy.dataset.label || copy.textContent;
@@ -1174,7 +1608,61 @@
     window.addEventListener('beforeprint', () => document.querySelectorAll('.cited:not([open])').forEach(d => { d.open = d.dataset.printed = true; }));
     window.addEventListener('afterprint', () => document.querySelectorAll('.cited[data-printed]').forEach(d => { d.open = false; delete d.dataset.printed; }));
     document.addEventListener('input', e => {
-        if (e.target.id === 'q') { query = e.target.value; applyFilter(); }
+        if (e.target.id === 'q') { query = e.target.value; if (document.getElementById('wall')) drawWall(); else applyFilter(); }
+    });
+    // The lamp: it follows the pointer over the bag, and goes back to the chosen part when the pointer leaves.
+    const carry = e => {
+        const bench = e.target.closest && e.target.closest('.bench');
+        if (!bench || (e.type === 'pointerdown' && e.target.closest('.eyelet'))) return;
+        const stage = bench.closest('.stage'), r = bench.getBoundingClientRect();
+        stage.classList.add('held');
+        stage.style.setProperty('--x', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+        stage.style.setProperty('--y', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    };
+    document.addEventListener('pointermove', carry, { passive: true });
+    document.addEventListener('pointerdown', carry, { passive: true });
+    document.addEventListener('pointerout', e => {
+        const bench = e.target.closest && e.target.closest('.bench');
+        if (bench && e.pointerType === 'mouse' && !bench.contains(e.relatedTarget)) { const stage = bench.closest('.stage'), on = stage.querySelector('.parts [aria-pressed="true"]'); if (on) light(stage, on.dataset.part); else read(); }
+    });
+    // Beside an essay the lamp follows the reader: it goes to a part as the words that name it pass the middle of
+    // the window, and opens out again after them.
+    function read() {
+        const stage = document.querySelector('.reading');
+        if (!stage || stage.querySelector('.bench:hover')) return;
+        const line = innerHeight / 2, words = [...stage.querySelectorAll('.shown')], para = words[0] && words[0].closest('p').getBoundingClientRect();
+        const on = para && para.top < line && para.bottom > line ? words.filter(w => w.getClientRects()[0].top < line).pop() || words[0] : null;
+        words.forEach(w => w.classList.toggle('lit-now', w === on));
+        const spot = on && LAMP[stage.dataset.unit][on.dataset.shows];
+        stage.classList.remove('held');
+        [['--x', spot && spot[0] + '%'], ['--y', spot && spot[1] + '%'], ['--reach', spot && '9rem'], ['--lamp', spot && '1']].forEach(([k, v]) => (v ? stage.style.setProperty(k, v) : stage.style.removeProperty(k)));
+    }
+    let reading = 0;
+    ['scroll', 'resize'].forEach(type => addEventListener(type, () => { if (!reading) reading = requestAnimationFrame(() => { reading = 0; read(); }); }, { passive: true }));
+    // The chart's marks say what they are when pointed at or focused.
+    const tell = e => {
+        const mark = e.target.closest && e.target.closest('.mark[data-tip]'), tip = document.querySelector('.chart .tip');
+        if (!tip) return;
+        if (!mark || e.type === 'pointerout' || e.type === 'focusout') { tip.hidden = true; return; }
+        const [who, words] = mark.dataset.tip.split('|');
+        tip.innerHTML = `<b>${esc(who)}</b>${esc(words)}`; tip.hidden = false;
+        const chart = tip.parentNode, c = chart.getBoundingClientRect(), m = mark.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+        tip.style.left = Math.max(0, Math.min(m.left - c.left + m.width / 2 - w / 2, c.width - w)) + 'px';
+        tip.style.top = (m.top - c.top > h + 10 ? m.top - c.top - h - 8 : m.bottom - c.top + 8) + 'px';
+    };
+    ['pointerover', 'pointerout', 'focusin', 'focusout'].forEach(type => document.addEventListener(type, tell));
+    document.addEventListener('keydown', e => {
+        const here = e.target.closest && e.target.closest('.mark[data-tip]'), step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!here || !step || e.altKey || e.ctrlKey || e.metaKey) return;
+        const marks = [...here.closest('.chart').querySelectorAll('.mark[data-tip]')], next = marks[marks.indexOf(here) + step];
+        e.preventDefault();
+        if (next) { here.tabIndex = -1; next.tabIndex = 0; next.focus(); }
+    });
+    // Left and right arrows turn the page between neighbouring records.
+    document.addEventListener('keydown', e => {
+        if (!/^Arrow(Left|Right)$/.test(e.key) || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (document.activeElement && document.activeElement !== document.body)) return;
+        const link = document.querySelector(`nav.pager span:${e.key === 'ArrowLeft' ? 'first' : 'last'}-child a`);
+        if (link) location.hash = link.getAttribute('href');
     });
     // A new page opens at its top; going back returns to the place it was left at.
     history.scrollRestoration = 'manual';
@@ -1185,7 +1673,7 @@
     const draw = () => { render(); window.scrollTo(0, history.state ? history.state.y : 0); };
 
     // Between a colourway's card and its page the cloth itself moves; between two colourways it changes.
-    const clothOf = code => document.querySelector('.ground') || document.querySelector(`.wall a[href="${H('code/' + code)}"] .cloth`);
+    const clothOf = code => document.querySelector('.ground') || document.querySelector(`.wall a[href="${H('code/' + code)}"] .bag:not(.unseen)`);
     let shown = parseHash().id, turning = null;
     window.addEventListener('hashchange', () => {
         const from = shown, to = shown = parseHash().id, start = clothOf(to);
@@ -1211,14 +1699,19 @@
             .then(res => { if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`); return res.text(); })
             .then(text => { const { header, body } = parseCSV(text); HEADERS[key] = header; D[key] = body; })
             .catch(err => loadErrors.push(err.message))
-    )).then(() => { loaded = true; COLOURWAYS = readColourways(); draw(); });
+    )).then(() => {
+        loaded = true; COLOURWAYS = readColourways(); draw();
+        // Once, on arriving: the bag on the introduction settles on its strap.
+        const root = document.documentElement;
+        root.classList.add('arrive'); setTimeout(() => root.classList.remove('arrive'), 2600);
+    });
     fetch('https://api.github.com/repos/tamirsegal1810-byte/rpm-archive/commits?path=corpus&per_page=1')
         .then(res => res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`)))
         .then(list => {
             const c = list && list[0];
             if (!c || !c.sha) return;
             corpusVersion = { sha: c.sha, date: (c.commit && c.commit.committer && c.commit.committer.date || '').slice(0, 10) };
-            if (loaded && document.querySelector('.cite')) render();
+            document.querySelectorAll('.citation').forEach(el => { el.outerHTML = cite(...JSON.parse(el.dataset.cite)); });
         })
         .catch(() => { /* citation falls back to permalink and access date */ });
     </script>
