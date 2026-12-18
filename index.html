@@ -200,7 +200,7 @@
         /* Cloth of a reported colourway. The page supplies its colours and print (CLOTH, below). --k is
            its scale against the page's own webbing, --loop the width between stitches, --lead where the
            stitching starts. Straps are counted up from the bottom edge. */
-        .cloth { --k: 0.75; --loop: 4.3125rem; --lead: 0rem; display: block; background-color: var(--dye); background-image: var(--straps), var(--warp), var(--motif, none); background-size: var(--loop) calc(6rem * var(--rows) * var(--k)), 4px 4px, calc(42.5rem * var(--k)) calc(30rem * var(--k)); background-position: var(--lead) 100%, 0 0, 0 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .cloth { --k: 0.75; --loop: 4.3125rem; --lead: 0rem; display: block; background-color: var(--dye); background-image: var(--figure, none), var(--straps), var(--warp), var(--motif, none); background-size: var(--loop) calc(6rem * var(--k)), var(--loop) calc(6rem * var(--rows) * var(--k)), 4px 4px, calc(42.5rem * var(--k)) calc(30rem * var(--k)); background-position: var(--lead) 100%, var(--lead) 100%, 0 0, 0 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .wall { --card: 9.75rem; --tab-loop: 4.3125rem; --tab-lead: 0.9rem; --tab-pad: 0.75rem; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(max(var(--card), 30%), 1fr)); gap: 2.5rem 1.25rem; margin: 1.75rem 0 0; padding: 0; font-family: var(--gothic); font-size: 1rem; line-height: 1.4; }
         .wall .open { display: block; text-decoration: none; }
         .wall .cloth { --loop: var(--tab-loop); --lead: var(--tab-lead); height: 13.5rem; }
@@ -226,7 +226,7 @@
         @container (max-width: 18rem) { .chip .cloth { display: none; } }
 
         /* A colourway's own page: the label lies on its cloth */
-        .ground { --loop: var(--cell); position: absolute; inset: 0; z-index: -1; background-size: var(--loop) calc(6rem * var(--rows)), 4px 4px, 42.5rem 30rem; background-position: calc(50% + var(--cell) / 2) 0, 0 0, 50% 0; }
+        .ground { --loop: var(--cell); position: absolute; inset: 0; z-index: -1; background-size: var(--loop) 6rem, var(--loop) calc(6rem * var(--rows)), 4px 4px, 42.5rem 30rem; background-position: calc(50% + var(--cell) / 2) 0, calc(50% + var(--cell) / 2) 0, 0 0, 50% 0; }
         .page-grid > article.sheet.colourway { grid-column: wrap-start / span 5; }
         .colourway h1.page { margin-bottom: 0.5rem; }
         .colourway > .name { font-family: var(--gothic); font-size: 1.35rem; font-weight: 500; line-height: 1.35; margin: 0 0 1.5rem; }
@@ -260,7 +260,7 @@
         @media (max-width: 70.5rem) {
             :root { --panel-size: calc((100% - 2.5rem) / 8) 6rem; }
             main { background-position-x: 1.25rem; }
-            .ground { --loop: calc((100% - 2.5rem) / 8); background-position-x: 1.25rem, 0, 50%; }
+            .ground { --loop: calc((100% - 2.5rem) / 8); background-position-x: 1.25rem, 1.25rem, 0, 50%; }
             nav.primary { background-position-x: 1.25rem; background-size: calc((100% - 2.5rem) / 8) var(--strap); font-stretch: 88%; }
             nav.primary a { padding-inline: 0.7rem 0.25rem; }
             .sheet { padding: 2.25rem 1.75rem 2.5rem; }
@@ -283,7 +283,7 @@
             .plate { order: -1; align-self: stretch; position: relative; height: 78vw; min-height: 0; max-height: 26rem; }
             .unit .unit-body { align-self: stretch; }
             .page-grid:has(> .ground) { padding-top: 9rem; }
-            .ground { --loop: calc(100% / 6); background-position-x: 0, 0, 50%; }
+            .ground { --loop: calc(100% / 6); background-position-x: 0, 0, 0, 50%; }
             .wall, .wall.short { --card: 8.25rem; --tab-loop: 3.7rem; --tab-lead: 0.5rem; --tab-pad: 0.5rem; gap: 1.75rem 0.75rem; }
             .wall .cloth, .wall.short .cloth { height: 9rem; }
             .wall .mono { font-size: 1.05rem; }
@@ -509,21 +509,37 @@
     const reported = base => COLOURWAYS.filter(c => !c.units.length && shows(c) && (!base || baseOf(c.code) === base));
 
     // Its cloth: webbing over ground, in colours read off the seller's photographs. Straps run from
-    // the top down; a print is a tile in cloth/. A drawing stands in for the photograph: it is not evidence.
+    // the top down; a print is a tile in cloth/, and so is a figure woven into the webbing. A drawing stands
+    // in for the photograph: it is not evidence.
     const CLOTH = {
         'BA4592-311': { ground: '#4a4a33', straps: ['#201f1e'], thread: ['#5a5852'], print: true },
+        'BA4592-011': { ground: '#313236', straps: ['#2a2b29'], thread: ['#4b4c45'], print: true },
+        'BA5130-003': { ground: '#a3a7b0', straps: ['#484c54', '#aeb2bb', '#aeb2bb'], thread: ['#a2a6ae', '#646872', '#646872'] },
+        'BA5130-005': { ground: '#2a2d30', straps: ['#3b4248', '#1a1c1b', '#1a1c1b'], thread: ['#616b73', '#434846', '#434846'] },
+        'BA5130-451': { ground: '#262939', straps: ['#3f7fd0', '#2a2e40', '#2a2e40'], thread: ['#1d2c4d', '#57607c', '#57607c'] },
         'BA5130-744': { ground: '#b06f26', straps: ['#4b4743', '#c4842f', '#c4842f'], thread: ['#8b8680', '#8a5818', '#8a5818'] },
+        'BA5131-013': { ground: '#252833', straps: ['#1b1c1e'], thread: ['#4a4c51'], print: true },
         'BA5131-210': { ground: '#4c5238', straps: ['#1b1c1b'], thread: ['#4d4f49'], print: true },
         'BA5403-010': { ground: '#1d2226', straps: ['#2b3136'], thread: ['#515a61'] },
         'BA5403-013': { ground: '#1f1e20', straps: ['#2d2b2e'], thread: ['#c9d42f'], bold: true },
+        'BA5403-065': { ground: '#979ba2', straps: ['#8b919a'], thread: ['#4c5058'] },
+        'BA5403-084': { ground: '#5c6061', straps: ['#6a6e6f'], thread: ['#333637'] },
         'BA5403-234': { ground: '#93531f', straps: ['#a9642c'], thread: ['#6b3b15'] },
+        'BA5403-320': { ground: '#726f67', straps: ['#66635b'], thread: ['#48453e'] },
         'BA5403-333': { ground: '#1b3b30', straps: ['#27503f'], thread: ['#102820'] },
+        'BA5403-384': { ground: '#3a5b5d', straps: ['#466a6d'], thread: ['#7da3a5'] },
+        'BA5403-411': { ground: '#25334e', straps: ['#2c3c5b'], thread: ['#546b95'] },
         'BA5403-475': { ground: '#222731', straps: ['#f1f0eb', '#2d333f', '#4f9086'], thread: ['#b9b8b2', '#545d6d', '#2f665e'] },
         'BA5403-638': { ground: '#561420', straps: ['#6e2030'], thread: ['#3a0b14'] },
         'BA5404-010': { ground: '#1a1b19', straps: ['#232422'], thread: ['#454741'], print: true },
         'BA5404-011': { ground: '#1c1b1d', straps: ['#1a1a1b'], thread: ['#46454a'], print: true },
         'BA5404-223': { ground: '#27291c', straps: ['#161714'], thread: ['#40423a'], print: true },
+        'BA6033-010': { ground: '#6e737e', straps: ['#1f2230'], thread: ['#3c5285'], print: true },
+        'BA6118-220': { ground: '#e2d4c1', straps: ['#ded2c1'], thread: ['#a58d6c'], print: true },
+        'BA6411-060': { ground: '#2a2e2f', straps: ['#313536'], thread: ['#151718'], figure: true },
+        'BA6564-010': { ground: '#2a2b2f', straps: ['#1e1e1d'], thread: ['#42423f'], print: true },
         'CK5888-010': { ground: '#3a2d20', straps: ['#1d1714'], thread: ['#4c423b'], print: true },
+        'CN6809-010': { ground: '#232429', straps: ['#1c1c1c'], thread: ['#454543'], print: true },
         'DR5074-410': { ground: '#1a2742', straps: ['#1c2a48'], thread: ['#48608a'], print: true },
         'DR6426-482': { ground: '#6fb6c9', straps: ['#eef1ef', '#86c8d8', '#1d2022'], thread: ['#b3bdbb', '#4b95a9', '#4a5055'] },
     };
@@ -535,7 +551,7 @@
             return `<path fill="#000" fill-opacity=".3" d="M0 ${y - 48}h136v4H0z"/><path fill="${colour}" d="M0 ${y}h136v48H0z"/><path stroke="#000" stroke-opacity=".16" d="${ribs}"/><path stroke="#fff" stroke-opacity=".16" d="M0 ${y + 0.5}h136"/><path stroke="#000" stroke-opacity=".3" d="M0 ${y + 47.5}h136"/><path stroke="${c.thread[i]}" stroke-width="${c.bold ? 5 : 1.5}" stroke-dasharray="${c.bold ? '6 3' : '4 3'}" d="M${c.bold ? 3 : 1.5} ${y + 4}v42"/>`;
         }).join('');
         const tile = `<svg xmlns="http://www.w3.org/2000/svg" width="136" height="${96 * n}" viewBox="0 0 136 ${96 * n}" preserveAspectRatio="none">${rows}</svg>`;
-        return esc(`--dye:${c.ground};--rows:${n};--straps:url("data:image/svg+xml,${encodeURIComponent(tile)}")${c.print ? `;--motif:url(cloth/${code}.svg)` : ''}`);
+        return esc(`--dye:${c.ground};--rows:${n};--straps:url("data:image/svg+xml,${encodeURIComponent(tile)}")${c.print ? `;--motif:url(cloth/${code}.svg)` : ''}${c.figure ? `;--figure:url(cloth/${code}.svg)` : ''}`);
     }
 
     // ---------- Mode ----------
@@ -692,12 +708,13 @@
     const namedCodes = (s, link) => s.style_codes_named.split(';').map(x => x.trim()).filter(Boolean)
         .map(x => `<span class="hold">${link && [...fullCodes(s), ...matchedCodes(s)].includes(clean(x)) ? codeLink(x) : esc(clean(x))}</span>${fmt(x.slice(clean(x).length))}`).join('; ') || DASH;
     const shopName = s => clean(s.publisher).replace(/ listing$|,.*$/, '');
+    const atShop = s => `at ${esc(shopName(s)).replace(/\S+$/, last => `<span class="hold">${last}${siglum(s)}</span>`)}`;
     const shotLink = (c, side, text) => `<a href="${esc(c.photos[side])}" rel="noopener" aria-label="${text}, ${c.code}">${text}</a>`;
     const wall = (list, short) => `<ul class="wall${short ? ' short' : ''}" role="list">${list.map(c => {
         const [what, when, from] = c.sale && !doubtful(c.sale.date) ? ['Nike sale date', c.sale.date, c.sale.source] : c.first ? ['First documented', c.first.publication_date, c.first] : ['No dated source yet', ''];
         return `<li data-search="${esc([c.code, c.name, c.model, when && spell(when), ...sourcesOf(c).flatMap(s => [s.publisher, sourceNames(s)])].join(' ').toLowerCase())}">
             <a class="open" href="${H('code/' + c.code)}"><span class="cloth" style="${clothStyle(c.code)}"></span> <span class="tab"><span class="mono">${c.code}</span></span> <span class="name">${holdName(c.name)}</span></a>
-            ${short ? '' : `<p class="note">${what}${when ? ` <span class="hold">${spell(when, false)}</span>${siglum(from)}` : ''}<br>${shotLink(c, 'front', 'Front')} and ${shotLink(c, 'back', 'back')} <span class="hold">at ${esc(shopName(c.photos.source))}${siglum(c.photos.source)}</span></p>`}</li>`;
+            ${short ? '' : `<p class="note">${what}${when ? ` <span class="hold">${spell(when, false)}</span>${siglum(from)}` : ''}<br>${shotLink(c, 'front', 'Front')} and ${shotLink(c, 'back', 'back')} ${atShop(c.photos.source)}</p>`}</li>`;
     }).join('')}</ul>`;
     // The same list as a register. Without photographs there is no cloth to show, so no column for either.
     const colourwayTable = (id, list) => register(id, [

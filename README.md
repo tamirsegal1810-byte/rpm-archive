@@ -64,7 +64,7 @@ A bag known from a page, not from a logged unit, enters through its source. No f
 3. For a Nike page (`manufacturer_page`), list each colourway in `attests` as `333 Noble Green/Noble Green/Midnight Navy (2021-10-14)`: suffix, colourway and, if the page gives it, the start of online sale. A date that looks like a placeholder takes a flag, `(2019-01-01 [confirm])`: it then shows with the flag and never as a card's date.
 4. For a page that shows the colourway but prints no style code, mark the code `[infer]` (`BA5403-013 [infer]`) and say in `earliest_known_for` how it was matched: `BA5403-013 (by barcode, not by code)` or `(by photograph, not by code)`. Such a page can date the colourway but cannot establish the code, so another source must print it. For a barcode, write `Barcode 194501138154` in the notes of both; the check script compares them.
 5. Add the base code to `corpus/rpm-codes.csv` as `reported`, and a claim that cites the source. General mode shows a colourway only when a live claim stands behind it.
-6. Its cloth is drawn, not photographed: colours in `CLOTH` in `index.html`, prints as tiles in `cloth/`. Without an entry the card shows plain grey cloth. The drawings illustrate; they are not evidence.
+6. Its cloth is drawn, not photographed: colours in `CLOTH` in `index.html`, prints as tiles in `cloth/` (`print: true`), and so is a figure woven into the webbing (`figure: true`). Without an entry the card shows plain grey cloth. The drawings illustrate; they are not evidence.
 
 When a unit with that code is logged, the colourway leaves the reported list. Its page stays at the same address and links to the unit.
 
