@@ -66,6 +66,8 @@ A bag known from a page, not from a logged unit, enters through its source. No f
 5. Add the base code to `corpus/rpm-codes.csv` as `reported`, and a claim that cites the source. General mode shows a colourway only when a live claim stands behind it.
 6. Its bag is drawn, not photographed, on one outline that is the same for all. Colours read off the linked photographs go in `CLOTH` in `index.html` (`ground` is the cloth, `straps` the webbing from the top down, `thread` its stitching, `trim` the zip pulls), prints as tiles in `cloth/` (`print: true`), and so does a figure woven into the webbing (`figure: true`); `kind` is what it hangs under by cloth. Without an entry it shows as a stitched outline. The drawings illustrate; they are not evidence.
 
+A barcode database (`barcode_database`) is entered like a shop page, dated by the earliest shop price it keeps. A hangtag read from a seller's photograph goes in the `attests` and `notes` of its source; it is not counted under `production_dates_observed`, which belongs to logged units.
+
 When a unit with that code is logged, the colourway leaves the reported list. Its page stays at the same address and links to the unit.
 
 ## Checking changes
