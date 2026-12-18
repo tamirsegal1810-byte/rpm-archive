@@ -395,6 +395,15 @@
         .after-stage { display: contents; }
         .after-stage .unit-body { grid-row: auto; padding-top: 2.5rem; margin-top: 3rem; }
         .after-stage .unit-body > h2:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+        /* The label turned upright, and each line printed on it over what that line is read as */
+        .label-read { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.75rem; align-items: center; font-family: var(--gothic); margin-top: 1rem; }
+        .label-read img { display: block; width: 100%; height: auto; }
+        .label-read ol { list-style: none; margin: 0; padding: 0; }
+        .label-read li { border-top: 1.5px solid var(--print); padding: 0.7rem 0 1.1rem; line-height: 1.45; }
+        .label-read li:last-child { border-bottom: 1.5px solid var(--print); }
+        .label-read span { display: block; }
+        .label-read .printed { font-size: 1.5rem; font-weight: 500; font-stretch: 112%; letter-spacing: 0.06em; line-height: 1.3; margin-bottom: 0.3rem; }
+        .label-read + .note { margin-top: 0.9rem; }
         .after-stage .plates { grid-column: 7 / span 3; grid-row: auto; margin: 3rem 0 0 2rem; display: grid; gap: 1.75rem; }
         .after-stage figure.photo figcaption { padding-inline: 0; background: none; }
 
@@ -517,6 +526,7 @@
             .stage { --reach: 8.5rem; }
             .stage-in .parts { display: block; }
             .after-stage .unit-body { margin-top: 0; }
+            .label-read { grid-template-columns: 1fr; }
             .after-stage .plates { margin: 2rem 1.25rem 0; }
             .plate .inside { width: 230%; transform: translate(-19%, 30%) rotate(180deg); }
             .plates { max-width: none; }
@@ -1251,6 +1261,18 @@
         stage.querySelectorAll('[data-part]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.part === key)));
     }
     const bench = (id, marks = '') => `<div class="bench"><span class="glow"></span><img class="unlit" src="${cutSrc(id)}" alt="The bag, cut out of its photograph" width="873" height="1500" onerror="this.closest('.stage').classList.add('unlit-only')"><img class="lit" src="${cutSrc(id, '-lit')}" alt="" width="873" height="1500">${marks}</div>`;
+    // What the label says, line by line. The printed forms are the ones quoted in the unit's label_form_notes; a
+    // reading that is not quoted there stands without one. photos/web/ holds the label cropped and turned upright.
+    function labelHtml(u) {
+        const month = u.production_date, whole = photoSrc(u.label_photo, 'labels');
+        const made = /^\d\d\/\d{4}$/.test(month) ? esc(spell(month.split('/').reverse().join('-'))) : val(month);
+        const quoted = [...clean(u.label_form_notes).matchAll(/'([^']+)'/g)].map(m => m[1]), lines = new Map();
+        [[clean(u.style_code), `Style code <b>${esc(unitCode(u))}</b>`], [clean(month).replace('/', ''), `Produced <b>${made}</b>`], [clean(u.factory_code), `Factory <b>${val(u.factory_code)}</b>`]]
+            .filter(([part]) => part).forEach(([part, reading]) => { const line = quoted.find(q => q.includes(part)) || ''; lines.set(line, [...(lines.get(line) || []), reading]); });
+        return `<h2>What the label says</h2><div class="label-read"><img src="photos/web/${esc(u.unit_id)}-label.jpg" alt="The interior label, turned upright" width="530" height="478" onerror="this.parentElement.style.display = 'block'; this.remove()">
+            <ol>${[...lines].map(([line, readings]) => `<li>${line ? `<span class="printed">${esc(line)}</span>` : ''}${readings.map(r => `<span>${r}</span>`).join('')}</li>`).join('')}</ol></div>
+            ${clean(u.label_photo) ? `<p class="note">Cropped and turned upright here. <a href="${esc(whole)}">The whole photograph</a></p>` : ''}`;
+    }
     function pageUnitUnderLamp(u, code, live, index) {
         const id = u.unit_id, spots = LAMP[id] || {}, period = live.filter(c => /period/i.test(c.claim_type));
         const parts = live.length ? PARTS.filter(([k]) => clean(u[k])) : [], at = parts.length ? parts[0][0] : '', [x, y] = spots[at] || [50, 40];
@@ -1262,7 +1284,7 @@
                 ${live.length ? `${bench(id, parts.filter(([k]) => spots[k]).map(([k, text]) => `<button type="button" class="eyelet" data-part="${k}" aria-pressed="${k === at}" aria-label="Light: ${text}" style="left:${spots[k][0]}%;top:${spots[k][1]}%"></button>`).join(''))}
                 <ul class="parts">${parts.map(([k, text]) => `<li><button type="button" data-part="${k}" aria-pressed="${k === at}"><b>${text}</b>${fmt(u[k].replace(/^present: /, '').replace(/^./, ch => ch.toUpperCase()))}</button></li>`).join('')}</ul>` : ''}</div></section>
             <div class="after-stage"><div class="sheet unit-body">${live.length
-                ? `<h2>What the archive says about it</h2>${claimList(live)}`
+                ? `${labelHtml(u)}<h2>What the archive says about it</h2>${claimList(live)}`
                 : `<p class="banner">No claim cites this unit yet, so it has no general-mode description. <button type="button" class="linkish" data-mode="scholarly">Switch to Scholarly</button> for its witness record.</p>`}
                 ${cite(`unit ${id} (${code})`, 'unit/' + id)}${pager(D.units, 'unit_id', index, 'unit/', ['catalog', 'All records'])}</div>${photos ? `<div class="plates">${photos}</div>` : ''}</div></article>`;
     }
