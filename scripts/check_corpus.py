@@ -150,8 +150,19 @@ def main():
                 err(where, f"{code} is marked [infer], but no source prints that code")
             elif how and how[1] == "barcode" and not any(barcodes(s) & barcodes(o) for o in printed):
                 err(where, f"matched to {code} by barcode, but no source that prints {code} gives the same 'Barcode <number>' in its notes")
-        if re.search(r"\b(front|back): ", s["notes"]):
-            if not re.search(r"\bfront: https?://\S+( back: https?://\S+)?$", s["notes"]):
+        # Photograph links end the notes. A shop page shows one colourway; a Nike page can show several, so
+        # each of its pairs starts with the suffix.
+        pair = r"front: https?://[^\s;]+(?: back: https?://[^\s;]+)?"
+        if s["source_type"] == "manufacturer_page" and re.search(r"\b(front|back): ", s["notes"]):
+            tail = re.search(rf"(?:^|\s)(\d{{3}} {pair}(?:; \d{{3}} {pair})*)$", s["notes"])
+            if not tail:
+                err(where, "photograph links on a Nike page must end the notes as '216 front: <address> back: <address>; 223 front: ...'")
+            shown = re.findall(r"(\d{3}) front: ", tail[1]) if tail else []
+            for suffix in shown:
+                if shown.count(suffix) > 1 or not any(code.endswith("-" + suffix) for code in named):
+                    err(where, f"links photographs of -{suffix}, which must be one of the codes named, and only once")
+        elif re.search(r"\b(front|back): ", s["notes"]):
+            if not re.search(rf"\b{pair}$", s["notes"]):
                 err(where, "photograph links must end the notes as 'front: <address> back: <address>', or 'front: <address>' alone")
             if len(named) != 1:
                 err(where, f"links photographs but names {len(named)} full style codes; it must name one")
