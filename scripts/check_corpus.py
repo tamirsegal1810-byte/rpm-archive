@@ -142,7 +142,7 @@ def main():
                 err(where, "links photographs but gives no colourway in brackets after the model name")
         if s["source_type"] == "manufacturer_page":
             for code in named:
-                if not re.search(rf"\b{code[-3:]} [^;().]+( \(\d{{4}}-\d\d-\d\d\))?[;.]", s["attests"]):
+                if not re.search(rf"\b{code[-3:]} [^;().]+( \(\d{{4}}-\d\d-\d\d( \[confirm\])?\))?[;.]", s["attests"]):
                     err(where, f"attests gives no colourway for {code} (expected '{code[-3:]} Colour/Colour/Colour')")
 
     for c in codes:
