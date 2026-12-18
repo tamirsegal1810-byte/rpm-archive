@@ -404,6 +404,8 @@
         .label-read span { display: block; }
         .label-read .printed { font-size: 1.5rem; font-weight: 500; font-stretch: 112%; letter-spacing: 0.06em; line-height: 1.3; margin-bottom: 0.3rem; }
         .label-read + .note { margin-top: 0.9rem; }
+        .label-read.bare { display: block; }
+        .label-read.bare + .note span { display: none; } /* no crop yet: only the reading and the photograph */
         .after-stage .plates { grid-column: 7 / span 3; grid-row: auto; margin: 3rem 0 0 2rem; display: grid; gap: 1.75rem; }
         .after-stage figure.photo figcaption { padding-inline: 0; background: none; }
 
@@ -1269,9 +1271,9 @@
         const quoted = [...clean(u.label_form_notes).matchAll(/'([^']+)'/g)].map(m => m[1]), lines = new Map();
         [[clean(u.style_code), `Style code <b>${esc(unitCode(u))}</b>`], [clean(month).replace('/', ''), `Produced <b>${made}</b>`], [clean(u.factory_code), `Factory <b>${val(u.factory_code)}</b>`]]
             .filter(([part]) => part).forEach(([part, reading]) => { const line = quoted.find(q => q.includes(part)) || ''; lines.set(line, [...(lines.get(line) || []), reading]); });
-        return `<h2>What the label says</h2><div class="label-read"><img src="photos/web/${esc(u.unit_id)}-label.jpg" alt="The interior label, turned upright" width="530" height="478" onerror="this.parentElement.style.display = 'block'; this.remove()">
+        return `<h2>What the label says</h2><div class="label-read"><img src="photos/web/${esc(u.unit_id)}-label.jpg" alt="The interior label, turned upright" width="530" height="478" onerror="this.parentElement.classList.add('bare'); this.remove()">
             <ol>${[...lines].map(([line, readings]) => `<li>${line ? `<span class="printed">${esc(line)}</span>` : ''}${readings.map(r => `<span>${r}</span>`).join('')}</li>`).join('')}</ol></div>
-            ${clean(u.label_photo) ? `<p class="note">Cropped and turned upright here. <a href="${esc(whole)}">The whole photograph</a></p>` : ''}`;
+            ${clean(u.label_photo) ? `<p class="note"><span>Cropped and turned upright here. </span><a href="${esc(whole)}">The whole photograph</a></p>` : ''}`;
     }
     function pageUnitUnderLamp(u, code, live, index) {
         const id = u.unit_id, spots = LAMP[id] || {}, period = live.filter(c => /period/i.test(c.claim_type));
