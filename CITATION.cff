@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "To cite one record, use the citation on its page at rpmarchive.net: it pins the corpus version. To cite the archive as a whole, use this."
+title: "Nike SB RPM Archive: a documentary corpus of the Nike SB bags line"
+type: dataset
+authors:
+  - name: "Nike SB RPM Archive"
+    website: "https://rpmarchive.net"
+url: "https://rpmarchive.net"
+repository-code: "https://github.com/tamirsegal1810-byte/rpm-archive"
+abstract: "A documentary corpus of the Nike SB bags line (the RPM backpack and the models released alongside it), built from primary evidence: interior labels, construction, and dated sources."
+keywords:
+  - Nike SB
+  - RPM backpack
+  - style codes
+  - material culture
+license: MIT

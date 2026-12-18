@@ -161,6 +161,24 @@
         .linkish { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
         .linkish:hover { text-decoration-thickness: 2.5px; }
         .cite { font-family: var(--gothic); font-size: 1rem; line-height: 1.5; border: 2px solid var(--print); padding: 0.9rem 1.1rem; overflow-wrap: anywhere; }
+        .cite p { margin: 0; }
+        .tools { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }
+        .tools > * { font: 600 0.95rem/1.2 var(--gothic); color: var(--print); background: none; border: 1.5px solid var(--print); padding: 0.45rem 0.85rem; text-decoration: none; cursor: pointer; }
+        .tools > *:hover { background: var(--print); color: var(--label); }
+        .tools + .table-wrap { margin-top: 1.6rem; }
+        .record a.mono { white-space: nowrap; }
+        /* S009 is RPM-SOURCE-009: the siglum of the source a fact rests on */
+        .sig { font-family: var(--gothic); font-size: 0.8em; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--print-2); text-decoration: none; margin-left: 0.15em; }
+        .sig:hover { color: var(--print); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+        .register td .sig { display: block; width: max-content; margin: 0.1rem 0 0; }
+        .refs { list-style: none; margin: 0; padding: 0; font-family: var(--gothic); font-size: 1rem; line-height: 1.45; }
+        .refs li { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); padding: 0.7rem 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+        .refs .sig { font-size: 1rem; margin: 0; color: var(--print); }
+        .refs .note { display: block; margin-top: 0.25rem; }
+        .cited { margin-top: 2.25rem; font-family: var(--gothic); border-top: 2px solid var(--print); }
+        .cited summary { padding: 0.9rem 0; font-weight: 600; cursor: pointer; }
+        .cited summary:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+        .cited .refs { border-top: 1px solid var(--rule); }
         ul.plain { list-style: none; padding: 0; margin: 0; }
         ul.plain li { padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
         ul.plain li:first-child { padding-top: 0; }
@@ -214,10 +232,10 @@
         .colourway > .name { font-family: var(--gothic); font-size: 1.35rem; font-weight: 500; line-height: 1.35; margin: 0 0 1.5rem; }
         .colourway dl + .note { margin-top: 1.5rem; }
         .shots { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: 0 0 1.75rem; font-family: var(--gothic); font-size: 1rem; }
-        .shots span { display: inline-flex; }
-        .shots a { font-weight: 600; text-decoration: none; border: 2px solid var(--print); padding: 0.55rem 1.1rem; }
-        .shots a + a { border-left: 0; }
-        .shots a:hover { background: var(--print); color: var(--label); }
+        .shots .pair { display: inline-flex; }
+        .shots .pair a { font-weight: 600; text-decoration: none; border: 2px solid var(--print); padding: 0.55rem 1.1rem; }
+        .shots .pair a + a { border-left: 0; }
+        .shots .pair a:hover { background: var(--print); color: var(--label); }
 
         /* Essays */
         .essays { display: contents; }
@@ -317,7 +335,7 @@
             @keyframes spread { from { opacity: 0; } }
         }
         @media print {
-            nav.primary, .mode, .search, nav.pager, aside.index, .plate, .thumb, .ground { display: none; }
+            nav.primary, .mode, .search, nav.pager, aside.index, .plate, .thumb, .ground, .tools { display: none; }
             html, body, main, footer.site, .sheet, .essay-body blockquote, figure.photo figcaption { background: none; }
             header.site, .site-sub, footer.site, figure.photo figcaption, .essay-body blockquote { color: inherit; }
             .page-grid { display: block; }
@@ -326,7 +344,8 @@
             body { display: block; min-height: 0; }
             .page-grid { padding-bottom: 0; }
             .page-grid:has(> .ground) { padding-top: 0; }
-            .wall > li { break-inside: avoid; }
+            .wall > li, .refs li { break-inside: avoid; }
+            .refs a[href^="http"]::after, .cite a[href^="http"]:not(.mono)::after { content: " <" attr(href) ">"; }
             .plates { display: flex; gap: 0.8cm; max-width: none; }
             .plates figure.photo { flex: 1 1 0; max-width: 50%; break-inside: avoid; }
             figure.photo figcaption { padding-inline: 0; }
@@ -444,7 +463,8 @@
     // A colourway is reported when a source names its full style code with no [confirm] on it.
     // Nothing about it is stored twice: it is read out of its source rows, which keep two habits.
     // A Nike page's "attests" lists "333 Noble Green/Noble Green/Midnight Navy (2021-10-14)":
-    // suffix, colourway and, where the page gives it, the start of online sale. A shop or resale
+    // suffix, colourway and, where the page gives it, the start of online sale, with a [confirm] if it
+    // looks like a placeholder. A shop or resale
     // page names one code, puts the colourway in brackets after the model name, and gives its
     // pictures in the notes as "front: <address> back: <address>".
     let COLOURWAYS = [];
@@ -456,7 +476,7 @@
         const nike = [], shops = [];
         sources.forEach(s => {
             if (/^manufacturer/.test(s.source_type)) {
-                const m = new RegExp(`\\b${code.slice(-3)} ([^;().]+?)(?: \\((\\d{4}-\\d\\d-\\d\\d)\\))?[;.]`).exec(s.attests) || [];
+                const m = new RegExp(`\\b${code.slice(-3)} ([^;().]+?)(?: \\((\\d{4}-\\d\\d-\\d\\d(?: \\[confirm\\])?)\\))?[;.]`).exec(s.attests) || [];
                 nike.push({ source: s, name: m[1], date: m[2], model: clean(s.model_names_named) });
             } else {
                 const [, model, name] = /^(.*?)\s*(?:\(([^()]+)\))?$/.exec(clean(s.model_names_named)), shots = SHOTS.exec(s.notes);
@@ -469,8 +489,8 @@
         const by = [...nike, ...shops.filter(x => x.front), ...shops];
         return {
             code, sources,
-            name: capitals((by.find(x => x.name) || {}).name),
-            model: (by.find(x => x.model) || {}).model || '',
+            name: capitals((by.find(x => x.name) || {}).name), nameFrom: (by.find(x => x.name) || {}).source,
+            model: (by.find(x => x.model) || {}).model || '', modelFrom: (by.find(x => x.model) || {}).source,
             sale: nike.find(x => x.date),
             photos: shops.find(x => x.front),
             first: [...sources, alone].filter(s => s && clean(s.publication_date)).sort((x, y) => clean(x.publication_date).localeCompare(clean(y.publication_date)))[0],
@@ -564,7 +584,7 @@
         const head = cols.map(c => `<th${role('columnheader')} class="${c.cls || ''}" scope="col" aria-sort="${s.key === c.key ? (s.dir === 1 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-sort="${id}|${c.key}">${esc(c.label)}${s.key === c.key ? (s.dir === 1 ? ' ↑' : ' ↓') : ''}</button></th>`).join('');
         const body = list.map(row => {
             const href = opts.href ? opts.href(row) : '';
-            const text = cols.map(c => clean(c.get(row))).join(' ').toLowerCase();
+            const text = [...cols.map(c => clean(c.get(row))), opts.search ? opts.search(row) : ''].join(' ').toLowerCase();
             return `<tr${role('row')}${href ? ` data-href="${esc(href)}"` : ''} data-search="${esc(text)}">${cols.map(c => `<td${role('cell')} class="${c.cls || ''}">${c.html ? c.html(row) : val(c.get(row))}</td>`).join('')}</tr>`;
         }).join('');
         return `<div class="table-wrap"><table${role('table')} class="register${opts.stack ? ' stack' : ''}"><thead${role('rowgroup')}><tr${role('row')}>${head}</tr></thead><tbody${role('rowgroup')}>${body}</tbody></table></div>`;
@@ -587,11 +607,53 @@
     // change. The corpus version (the last commit that touched corpus/) pins the exact text cited;
     // its link opens that commit's frozen copy of the files. Omitted if GitHub cannot be reached.
     let corpusVersion = null;
-    const cite = (what, path) => {
+    const tex = v => v.replace(/[&%$#_]/g, '\\$&');
+    const bibtex = (key, fields) => `@misc{${key},\n${Object.entries(fields).filter(([, v]) => v).map(([k, v]) => `  ${k} = {${v}}`).join(',\n')}\n}`;
+    const copyTools = (text, bib) => `<div class="tools"><button type="button" data-copy="${esc(text)}">Copy citation</button><button type="button" data-copy="${esc(bib)}">Copy BibTeX</button></div>`;
+    const cite = (what, path, heading = 'Cite this record') => {
+        const url = path ? permalink(path) : location.href.split('#')[0], sha = corpusVersion && corpusVersion.sha.slice(0, 7), of = what ? `, ${what}` : '';
         const v = corpusVersion
-            ? `, corpus version <a class="mono" href="${REPO_URL}/tree/${esc(corpusVersion.sha)}/corpus">${esc(corpusVersion.sha.slice(0, 7))}</a> (${esc(corpusVersion.date)})`
+            ? `, corpus version <a class="mono" href="${REPO_URL}/tree/${esc(corpusVersion.sha)}/corpus">${esc(sha)}</a> <span class="hold">(${esc(corpusVersion.date)})</span>`
             : '';
-        return `<h2>Cite this record</h2><p class="cite">${SITE}, ${what}, <span class="mono">${esc(permalink(path))}</span>${v}, accessed ${today()}.</p>`;
+        const text = `${SITE}${of}, ${url}${corpusVersion ? `, corpus version ${sha} (${corpusVersion.date})` : ''}, accessed ${today()}.`;
+        const bib = bibtex(`rpm-archive${path && '-' + path.replace(/[^A-Za-z0-9]+/g, '-')}`, {
+            author: `{${SITE}}`, title: `{${tex(what ? what.replace(/^./, ch => ch.toUpperCase()) : 'A documentary corpus of the Nike SB bags line')}}`, year: corpusVersion ? corpusVersion.date.slice(0, 4) : String(new Date().getFullYear()),
+            howpublished: `\\url{${url}}`, note: `${corpusVersion ? `Corpus version ${sha} (${corpusVersion.date}), accessed` : 'Accessed'} ${today()}`,
+        });
+        return `<h2>${heading}</h2><div class="cite"><p>${SITE}${of}, <span class="mono">${esc(url)}</span>${v}, accessed ${today()}.</p>${copyTools(text, bib)}</div>`;
+    };
+
+    // A source as a reference. The corpus records no page titles, so the page is described instead:
+    // who published it, what it is, the codes it names. A page dated by its Wayback capture says so.
+    const KIND = { manufacturer_page: 'product page for', shop_page: 'product page for', listing: 'listing for', web_article: 'article naming', catalogue: 'catalogue naming' };
+    const sourceUrl = v => (/^https?:\/\//.test(clean(v)) ? clean(v) : '');
+    function describe(s) {
+        const codes = fullCodes(s).map((code, i, all) => (i && baseOf(code) === baseOf(all[i - 1]) ? code.slice(-4) : code)).join(', ');
+        const kind = KIND[clean(s.source_type)] || clean(s.source_type).replace(/_/g, ' ') + ' naming';
+        return `${kind} ${clean(s.model_names_named).split(';').map(x => x.trim()).join(', ')}${codes ? `, ${codes}` : ''}`;
+    }
+    const isCapture = s => /capture date/.test(s.notes);
+    const datedAs = s => (clean(s.publication_date) ? `${isCapture(s) ? 'captured ' : ''}${spell(s.publication_date)}` : 'undated');
+    const author = s => clean(s.publisher).replace(/ listing$/, '');
+    const unsure = s => /\[confirm\]/.test(s.url);
+    const referenceText = s => [author(s), describe(s), datedAs(s) + (/\[infer\]/.test(s.publication_date) ? ' [inferred]' : ''), sourceUrl(s.url) + (unsure(s) ? ' [address to be confirmed]' : ''),
+        sourceUrl(s.archived_url) && `archived at ${sourceUrl(s.archived_url)}`, clean(s.accessed_date) && `accessed ${spell(s.accessed_date)}`].filter(Boolean).join(', ') + `. ${SITE}, ${s.source_id}.`;
+    const referenceBib = s => bibtex(s.source_id, {
+        author: `{${tex(author(s))}}`, title: `{[${tex(describe(s).replace(/^./, ch => ch.toUpperCase()))}]}`, year: clean(s.publication_date).slice(0, 4),
+        howpublished: sourceUrl(s.url) && `\\url{${sourceUrl(s.url)}}`,
+        note: [datedAs(s).replace(/^./, ch => ch.toUpperCase()) + (/\[infer\]/.test(s.publication_date) ? ' (inferred)' : ''), unsure(s) && 'address to be confirmed', sourceUrl(s.archived_url) && `archived at \\url{${sourceUrl(s.archived_url)}}`, clean(s.accessed_date) && `accessed ${spell(s.accessed_date)}`].filter(Boolean).join(', '),
+    });
+    const referenceHtml = s => `${esc(author(s))}, ${esc(describe(s)).replace(/([A-Z]{2}\d{4})?-\d{3}\b/g, '<span class="hold">$&</span>')}, ${esc(datedAs(s))}${fmt(s.publication_date.slice(clean(s.publication_date).length))}. ${[
+        sourceUrl(s.url) && `<a href="${esc(sourceUrl(s.url))}" rel="noopener">Page</a>${unsure(s) ? ' ' + flagHtml('confirm') : ''}`, sourceUrl(s.archived_url) && `<a href="${esc(sourceUrl(s.archived_url))}" rel="noopener">archived copy</a>`,
+    ].filter(Boolean).join(', ')}${clean(s.accessed_date) ? `, accessed ${esc(spell(s.accessed_date))}` : ''}.`;
+    const siglum = s => (s ? ` <a class="sig" href="${H('source/' + s.source_id)}" title="${esc(`${s.source_id}, ${author(s)}`)}">S${esc(s.source_id.slice(-3))}</a>` : '');
+    const sourceNames = s => `${s.source_id} S${s.source_id.slice(-3)}`;
+    const references = (list, attests) => `<ul class="refs">${list.map(s => `<li>${siglum(s)}<span>${referenceHtml(s)}${attests ? `<span class="note">${esc(clean(s.attests).split(/\.(?:\s|$)/)[0])}.</span>` : ''}</span></li>`).join('')}</ul>`;
+    const sourcesOf = c => [...new Set([...c.sources, c.first])].filter(Boolean);
+    let citedOpen = false;
+    const cited = list => {
+        const all = D.sources.filter(s => list.some(c => sourcesOf(c).includes(s)));
+        return `<details class="cited"${citedOpen ? ' open' : ''}><summary>References: the ${all.length} sources cited here</summary>${references(all)}</details>`;
     };
     const photoSrc = (value, folder) => { const v = clean(value); return v.includes('/') ? v : `photos/${folder}/${v}`; };
     function photo(value, folder, caption) {
@@ -617,26 +679,28 @@
         const [y, m, d] = clean(v).split('-').map(Number);
         return new Date(Date.UTC(y, (m || 1) - 1, d || 1)).toLocaleDateString('en-GB', { year: 'numeric', month: m ? 'long' : undefined, day: d && whole ? 'numeric' : undefined, timeZone: 'UTC' });
     };
-    const day = v => (scholarly() ? val(v) : esc(spell(v))); // as recorded, flags and all, or in words
+    const doubtful = v => /\[confirm\]/.test(v);
+    // as recorded, flags and all, or in words; the date itself never breaks
+    const day = v => (scholarly() || doubtful(v) ? `<span class="hold">${esc(clean(v))}</span>${fmt(v.slice(clean(v).length))}` : `<span class="hold">${esc(spell(v))}</span>`);
     const holdName = name => esc(name).split(' / ').map((part, i, all) => `<span class="hold">${part}${i < all.length - 1 ? ' /' : ''}</span>`).join(' ');
     const namedCodes = (s, link) => s.style_codes_named.split(';').map(x => x.trim()).filter(Boolean)
         .map(x => `<span class="hold">${link && fullCodes(s).includes(x) ? codeLink(x) : esc(clean(x))}</span>${fmt(x.slice(clean(x).length))}`).join('; ') || DASH;
     const shopName = s => clean(s.publisher).replace(/ listing$|,.*$/, '');
     const shotLink = (c, side, text) => `<a href="${esc(c.photos[side])}" rel="noopener" aria-label="${text}, ${c.code}">${text}</a>`;
     const wall = (list, short) => `<ul class="wall${short ? ' short' : ''}" role="list">${list.map(c => {
-        const [what, when] = c.sale ? ['Nike sale date', c.sale.date] : c.first ? ['First documented', c.first.publication_date] : ['No dated source yet', ''];
-        return `<li data-search="${esc([c.code, c.name, c.model, when && spell(when), ...c.sources.map(s => s.publisher)].join(' ').toLowerCase())}">
+        const [what, when, from] = c.sale && !doubtful(c.sale.date) ? ['Nike sale date', c.sale.date, c.sale.source] : c.first ? ['First documented', c.first.publication_date, c.first] : ['No dated source yet', ''];
+        return `<li data-search="${esc([c.code, c.name, c.model, when && spell(when), ...sourcesOf(c).flatMap(s => [s.publisher, sourceNames(s)])].join(' ').toLowerCase())}">
             <a class="open" href="${H('code/' + c.code)}"><span class="cloth" style="${clothStyle(c.code)}"></span> <span class="tab"><span class="mono">${c.code}</span></span> <span class="name">${holdName(c.name)}</span></a>
-            ${short ? '' : `<p class="note">${what}${when ? ` <span class="hold">${spell(when, false)}</span>` : ''}<br>${shotLink(c, 'front', 'Front')} and ${shotLink(c, 'back', 'back')} <span class="hold">at ${esc(shopName(c.photos.source))}</span></p>`}</li>`;
+            ${short ? '' : `<p class="note">${what}${when ? ` <span class="hold">${spell(when, false)}</span>${siglum(from)}` : ''}<br>${shotLink(c, 'front', 'Front')} and ${shotLink(c, 'back', 'back')} <span class="hold">at ${esc(shopName(c.photos.source))}${siglum(c.photos.source)}</span></p>`}</li>`;
     }).join('')}</ul>`;
     // The same list as a register. Without photographs there is no cloth to show, so no column for either.
     const colourwayTable = (id, list) => register(id, [
         { key: 'code', label: 'Code', cls: 'nowrap', get: c => c.code, html: c => (list.some(x => x.photos) ? `<span class="chip"><span class="cloth"${c.photos ? ` style="${clothStyle(c.code)}"` : ''}></span>${codeLink(c.code)}</span>` : codeLink(c.code)) },
-        { key: 'name', label: 'Colourway', get: c => c.name, html: c => holdName(c.name) },
-        { key: 'sale', label: 'Nike sale date', cls: 'wide nowrap', get: c => (c.sale ? c.sale.date : ''), html: c => (c.sale ? day(c.sale.date) : DASH) },
-        { key: 'first', label: 'First documented', cls: 'wide roomy nowrap', get: c => (c.first ? c.first.publication_date : ''), html: c => (c.first ? day(c.first.publication_date) : DASH) },
-        ...(list.some(x => x.photos) ? [{ key: 'photos', label: 'Photographs', cls: 'wide roomy nowrap', get: c => (c.photos ? shopName(c.photos.source) : ''), html: c => (c.photos ? `${shotLink(c, 'front', 'Front')}, ${shotLink(c, 'back', 'back')}` : DASH) }] : []),
-    ], list, { href: c => H('code/' + c.code) });
+        { key: 'name', label: 'Colourway', get: c => c.name, html: c => holdName(c.name) + siglum(c.nameFrom) },
+        { key: 'sale', label: 'Nike sale date', cls: 'wide', get: c => (c.sale ? c.sale.date : ''), html: c => (c.sale ? day(c.sale.date) + siglum(c.sale.source) : DASH) },
+        { key: 'first', label: 'First documented', cls: 'wide roomy', get: c => (c.first ? c.first.publication_date : ''), html: c => (c.first ? day(c.first.publication_date) + siglum(c.first) : DASH) },
+        ...(list.some(x => x.photos) ? [{ key: 'photos', label: 'Photographs', cls: 'wide roomy nowrap', get: c => (c.photos ? shopName(c.photos.source) : ''), html: c => (c.photos ? `${shotLink(c, 'front', 'Front')}, ${shotLink(c, 'back', 'back')}${siglum(c.photos.source)}` : DASH) }] : []),
+    ], list, { href: c => H('code/' + c.code), search: c => sourcesOf(c).map(sourceNames).join(' ') });
 
     // ---------- Pages ----------
     function pageIntro() {
@@ -666,6 +730,7 @@
 
             <h2>The data</h2>
             <p>The corpus is six CSV files in the project's public repository, in <a href="${REPO_URL}/tree/main/corpus"><span class="mono">corpus/</span></a>. This site reads them directly; corrections are made there.</p>
+            ${cite('', '', 'Cite the archive')}
         </div>${plate}`;
     }
 
@@ -690,10 +755,11 @@
                     { key: 'model', label: 'Model', cls: 'wide', get: u => u.model_name },
                 ], units, { href: u => H('unit/' + u.unit_id), empty: D.units.length ? 'No unit is described in general mode yet: a unit appears here once a claim cites it. Switch to Scholarly to see every logged unit.' : emptyUnits })}</section>
                 ${drawn.length ? `<section class="part"><h2>Reported colourways</h2>
-                <p class="note measure">Style codes known from Nike, shop and resale pages. No bag with one of these codes has been logged here yet, so each is reported, not witnessed. The cloth is drawn after the seller’s photographs, which are linked, front and back.</p>
+                <p class="note measure">Style codes known from Nike, shop and resale pages. No bag with one of these codes has been logged here yet, so each is reported, not witnessed. The cloth is drawn after the seller’s photographs, which are linked, front and back. <span class="hold">S-numbers</span> cite the source of each fact; the references follow the list.</p>
                 ${wall(drawn)}
-                ${bare.length ? `<p class="note">${bare.length} more are named on Nike’s pages with no photographs linked here yet: see ${[...new Set(bare.map(c => baseOf(c.code)))].map(base => a('code/' + base, base, 'mono')).join(', ')}.</p>` : ''}</section>` : ''}
-                ${pointer}</div>`;
+                ${bare.length ? `<p class="note">${bare.length} more are named on Nike’s pages with no photographs linked here yet: see ${[...new Set(bare.map(c => baseOf(c.code)))].map(base => a('code/' + base, base, 'mono')).join(', ')}.</p>` : ''}
+                ${cited(drawn)}</section>` : ''}
+                ${pointer}${cite('catalog', 'catalog', 'Cite the catalog')}</div>`;
         }
         return `<div class="sheet wide"><div class="sheet-head"><h1 class="page">Catalog</h1>${searchBox}</div>
             <p class="note" id="none" role="status"></p>
@@ -714,15 +780,17 @@
                 { key: 'count', label: 'Units', cls: 'wide', get: c => c.unit_count },
             ], D.codes, { href: c => H('code/' + baseOf(c.style_code)), empty: 'Empty. A style code enters the register only when a logged unit carries a label photograph, or a dated source reports it.' })}</section>
             ${reported().length ? `<section class="part"><h2>Reported colourways</h2>
-            <p class="note measure">Full style codes named by a source, with no unit logged yet. The Nike sale date is the start of online sale Nike’s own page gives; it is not a release date. A row leaves this list when its first unit is logged.</p>
-            ${colourwayTable('s-reported', reported())}</section>` : ''}
+            <p class="note measure">Full style codes named by a source, with no unit logged yet. The Nike sale date is the start of online sale Nike’s own page gives; it is not a release date. <span class="hold">S-numbers</span> cite the source of each fact. A row leaves this list when its first unit is logged.</p>
+            ${colourwayTable('s-reported', reported())}
+            ${cited(reported())}</section>` : ''}
             <section class="part"><h2>Pre-corpus register</h2>${legacyIntro}
             ${register('s-legacy', [
                 { key: 'sku', label: 'Code', cls: 'nowrap', get: r => r.sku, html: r => a('legacy/' + r.sku, esc(r.sku), 'mono') },
                 { key: 'name', label: 'Name', get: r => r.name },
                 { key: 'status', label: 'Legacy status', cls: 'wide nowrap', get: r => r.status },
                 { key: 'note', label: 'Corpus note', cls: 'wide', get: r => r.corpus_note, html: r => linkIds(val(r.corpus_note)) },
-            ], D.legacy, { href: legacyHref })}</section></div>`;
+            ], D.legacy, { href: legacyHref })}</section>
+            ${cite('catalog', 'catalog', 'Cite the catalog')}</div>`;
     }
 
     const UNIT_GROUPS = [
@@ -764,23 +832,22 @@
         const list = COLOURWAYS.filter(x => shows(x) && (scholarly() || !c.photos || x.photos));
         const kin = reported(base).filter(x => x !== c && x.photos);
         const old = scholarly() && byId(D.legacy, 'sku', c.code);
-        const dated = (v, s) => `${day(v)}, ${refLink(s.source_id)}`;
-        const facts = [['Model', esc(c.model) || DASH]];
+        const dated = (v, s) => day(v) + siglum(s);
+        const facts = [['Model', c.model ? esc(c.model) + siglum(c.modelFrom) : DASH]];
         if (c.sale) facts.push(['Nike sale date', `${dated(c.sale.date, c.sale.source)}<br><span class="note">Start of online sale in Nike’s US store, not a release date.</span>`]);
         facts.push(['First documented', c.first ? dated(c.first.publication_date, c.first) + (c.sources.includes(c.first) ? '' : '<br><span class="note">Matched by photograph: this source gives no style code.</span>') : 'No dated source yet']);
         if (!c.photos) facts.push(['Photographs', 'None linked yet']);
         facts.push(['Units', c.units.length ? c.units.map(u => unitLink(u.unit_id)).join(', ') : 'None logged: reported, not witnessed']);
         if (old) facts.push(['Pre-corpus entry', a('legacy/' + old.sku, esc(clean(old.name) || old.sku))]);
-        const sources = [...new Set([...c.sources, c.first])].filter(Boolean);
         return `${c.photos ? `<div class="ground cloth" style="${clothStyle(c.code)}"></div>` : ''}<article class="sheet colourway">
             <p class="label">${c.units.length ? 'Colourway' : 'Reported colourway'} of ${a('code/' + base, base, 'mono')}</p>
             <h1 class="page mono">${c.code}</h1>
-            <p class="name">${holdName(c.name)}</p>
-            ${c.photos ? `<p class="shots"><span>${shotLink(c, 'front', 'Front photograph')}${shotLink(c, 'back', 'Back photograph')}</span> at ${esc(shopName(c.photos.source))}</p>` : ''}
+            <p class="name">${holdName(c.name)}${siglum(c.nameFrom)}</p>
+            ${c.photos ? `<p class="shots"><span class="pair">${shotLink(c, 'front', 'Front photograph')}${shotLink(c, 'back', 'Back photograph')}</span> <span>at ${esc(shopName(c.photos.source))}${siglum(c.photos.source)}</span></p>` : ''}
             ${dl(facts)}
             ${c.photos ? '<p class="note">The cloth around this page is drawn after the photographs linked above. It is an illustration, not evidence.</p>' : ''}
             <h2>${scholarly() ? 'Claims about this code' : 'What the archive says about it'}</h2>${claimList(claims) || '<p class="note">None yet.</p>'}
-            <h2>Sources</h2><ul class="plain">${sources.map(s => `<li>${a('source/' + s.source_id, esc(clean(s.publisher)))} <span class="note">${esc(clean(s.attests).split(/\.(?:\s|$)/)[0])}.<br>${clean(s.publication_date) ? day(s.publication_date) : 'Undated'} · <span class="mono">${esc(s.source_id)}</span></span></li>`).join('')}</ul>
+            <h2>Sources</h2>${references(sourcesOf(c), true)}
             ${kin.length ? `<h2>Other colourways of ${base}</h2>${wall(kin, true)}` : ''}
             ${cite(`reported colourway ${c.code}`, 'code/' + c.code)}
             ${pager(list, 'code', list.indexOf(c), 'code/', ['catalog', 'All records'])}
@@ -824,6 +891,8 @@
                 { key: 'name', label: 'Name', get: r => r.name },
                 { key: 'colorway', label: 'Colourway', cls: 'wide', get: r => r.colorway },
             ], legacy, { href: r => H('legacy/' + r.sku) })}` : ''}
+            ${reported(base).length ? `<h2>Sources</h2>${references(D.sources.filter(s => reported(base).some(c => sourcesOf(c).includes(s))))}` : ''}
+            ${cite(`style code ${base}`, 'code/' + base)}
         </article>`;
     }
 
@@ -870,6 +939,7 @@
                 ['Superseded by', clean(c.superseded_by) ? refLink(clean(c.superseded_by)) : DASH],
                 ['Notes', linkIds(val(c.notes))],
             ])}
+            ${sources.length ? `<h2>Sources</h2>${references(sources.map(x => byId(D.sources, 'source_id', x)).filter(Boolean), true)}` : ''}
             ${cite(`claim ${id}`, 'claim/' + id)}
             ${pager(D.claims, 'claim_id', index, 'claim/', ['claims', 'All claims'])}
         </article>`;
@@ -904,7 +974,8 @@
 
     function pageSources() {
         return `<div class="sheet wide"><h1 class="page">Sources</h1>
-            <p class="note measure">Documentary evidence, dated where a date could be read: Nike’s own pages, shop pages, period media, catalogues, listings.</p>
+            <p class="note measure">Documentary evidence, dated where a date could be read: Nike’s own pages, shop pages, period media, catalogues, listings. S009, on a card or in a register, is short for <span class="hold">RPM-SOURCE-009</span>.</p>
+            <div class="tools"><a download="rpm-sources.bib" href="data:text/x-bibtex;charset=utf-8,${encodeURIComponent(D.sources.map(referenceBib).join('\n\n') + '\n')}">Download all ${D.sources.length} as BibTeX</a></div>
             ${register('sources', [
                 { key: 'id', label: 'Source', cls: 'nowrap', get: s => s.source_id, html: s => a('source/' + s.source_id, esc(s.source_id), 'mono') },
                 { key: 'publisher', label: 'Publisher', cls: 'below', get: s => s.publisher },
@@ -930,6 +1001,8 @@
                 ...(shots ? [['Photographs', `<a href="${esc(shots[1])}" rel="noopener">Front</a>, <a href="${esc(shots[2])}" rel="noopener">back</a> (on the seller’s server)`]] : []),
                 ['Notes', linkIds(val(s.notes.replace(SHOTS, '')))],
             ])}
+            <h2>Claims citing this source</h2>${claimList(D.claims.filter(c => idList(c.evidence_source_ids).includes(id) && (scholarly() || isLive(c)))) || '<p class="note">None yet.</p>'}
+            <h2>Cite the source itself</h2><div class="cite"><p>${referenceHtml(s)}</p>${copyTools(referenceText(s), referenceBib(s))}</div>
             ${cite(`source ${id}`, 'source/' + id)}
             ${pager(D.sources, 'source_id', index, 'source/', ['sources', 'All sources'])}
         </article>`;
@@ -974,6 +1047,13 @@
         },
     ];
 
+    function citeEssay(e) {
+        const url = permalink('essays/' + e.id), title = `${e.title}: ${e.subtitle}`;
+        const text = `${e.author}, “${title}”, ${SITE}, ${e.date}, ${url}, accessed ${today()}.`;
+        const bib = bibtex(`rpm-archive-${e.id}`, { author: e.author, title: `{${tex(title)}}`, year: e.date.slice(-4), howpublished: `${SITE}, \\url{${url}}`, note: `Accessed ${today()}` });
+        return `<h3>Cite this essay</h3><div class="cite"><p>${esc(text)}</p>${copyTools(text, bib)}</div>`;
+    }
+
     function pageEssays(id) {
         const live = ESSAYS.filter(e => !e.withdrawn);
         const essay = ESSAYS.find(e => e.id === id) || live[0];
@@ -996,6 +1076,7 @@
                 ${essay.html}
                 ${claims.length ? `<h3>Claims this essay makes</h3>${claimList(claims)}` : ''}
                 <p class="byline">${esc(essay.author)}, ${esc(essay.date)}</p>
+                ${citeEssay(essay)}
             </article>
         </div>`;
     }
@@ -1055,9 +1136,20 @@
             render();
             return;
         }
+        const copy = e.target.closest('button[data-copy]');
+        if (copy) {
+            const label = copy.dataset.label = copy.dataset.label || copy.textContent;
+            const say = word => { copy.textContent = word; setTimeout(() => { copy.textContent = label; }, 1800); };
+            (navigator.clipboard ? navigator.clipboard.writeText(copy.dataset.copy) : Promise.reject(new Error('no clipboard'))).then(() => say('Copied'), () => window.prompt('Copy this text:', copy.dataset.copy));
+            return;
+        }
         const row = e.target.closest('tr[data-href]');
         if (row && !e.target.closest('a')) location.hash = row.dataset.href;
     });
+    // The reference list stays as the reader left it, and is printed in full either way.
+    document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('.cited')) citedOpen = e.target.open; }, true);
+    window.addEventListener('beforeprint', () => document.querySelectorAll('.cited:not([open])').forEach(d => { d.open = d.dataset.printed = true; }));
+    window.addEventListener('afterprint', () => document.querySelectorAll('.cited[data-printed]').forEach(d => { d.open = false; delete d.dataset.printed; }));
     document.addEventListener('input', e => {
         if (e.target.id === 'q') { query = e.target.value; applyFilter(); }
     });

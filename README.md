@@ -41,7 +41,11 @@ Label photographs go in `photos/labels/`, hangtags in `photos/hangtags/`, with t
 
 ### Citing
 
-Each record page gives a citation with its address, the corpus version (the last commit that changed `corpus/`, linked to that commit's frozen copy of the files) and the access date. The version is what pins the exact text cited. A tagged release with a Zenodo DOI will follow once the first units are logged.
+Each record page gives a citation with its address, the corpus version (the last commit that changed `corpus/`, linked to that commit's frozen copy of the files) and the access date. The version is what pins the exact text cited. The catalog, the essay and the archive as a whole have one too. Each can be copied as text or as BibTeX. A tagged release with a Zenodo DOI will follow once the first units are logged.
+
+A reported colourway cites its source fact by fact. `S009` is short for `RPM-SOURCE-009` and links to it; the full references stand at the foot of the list or page. A source page also cites the document itself, apart from the archive's record of it, and the Sources page downloads all of them as one `.bib` file. References are built from `corpus/rpm-sources.csv`, so a correction there corrects the citation. The corpus records no page titles: a reference describes the page (who published it, what it is, the codes it names) and puts that description in square brackets in BibTeX.
+
+`CITATION.cff` gives GitHub its "Cite this repository" entry.
 
 ## Logging a unit
 
@@ -57,7 +61,7 @@ A bag known from a page, not from a logged unit, enters through its source. No f
 
 1. Add one source row per page, with the full code in `style_codes_named` (`BA5403-333`). A code marked `[confirm]` is not shown as a colourway until the reading is settled.
 2. For a shop or resale page, put the colourway in brackets after the model name in `model_names_named`: `Nike SB RPM (noble green/noble green/midnight navy)`. If it shows the bag front and back, end `notes` with `front: <image address> back: <image address>`. The site links to those photographs and does not copy them: they belong to the seller.
-3. For a Nike page (`manufacturer_page`), list each colourway in `attests` as `333 Noble Green/Noble Green/Midnight Navy (2021-10-14)`: suffix, colourway and, if the page gives it, the start of online sale.
+3. For a Nike page (`manufacturer_page`), list each colourway in `attests` as `333 Noble Green/Noble Green/Midnight Navy (2021-10-14)`: suffix, colourway and, if the page gives it, the start of online sale. A date that looks like a placeholder takes a flag, `(2019-01-01 [confirm])`: it then shows with the flag and never as a card's date.
 4. Add the base code to `corpus/rpm-codes.csv` as `reported`, and a claim that cites the source. General mode shows a colourway only when a live claim stands behind it.
 5. Its cloth is drawn, not photographed: colours in `CLOTH` in `index.html`, prints as tiles in `cloth/`. Without an entry the card shows plain grey cloth. The drawings illustrate; they are not evidence.
 
@@ -78,6 +82,7 @@ The page loads the CSVs, so open it through a server; double-clicking `index.htm
 |---|---|
 | `cloth/` | Drawn prints for the reported colourways. Illustrations, not photographs. |
 | `docs/Methodology.md` | Research notes behind the Year Zero (BA2037) essay. |
+| `CITATION.cff` | How to cite the archive, for GitHub and reference managers. |
 | `CNAME` | Serves the site at rpmarchive.net (GitHub Pages). |
 
 An independent collector's archive, not affiliated with Nike, Inc.
