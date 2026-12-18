@@ -130,9 +130,26 @@ def main():
             err(where, f"source_ref '{ref}' does not exist")
 
     # The site reads reported colourways out of these fields (README, "Adding a reported colourway").
+    def codes_in(source, flag=""):
+        return [m[1] for m in (re.fullmatch(r"([A-Z]{2}\d{4}-\d{3})" + re.escape(flag), x.strip()) for x in source["style_codes_named"].split(";")) if m]
+
+    def barcodes(source):
+        return {x.lstrip("0") for x in re.findall(r"\b[Bb]arcode (\d{11,14})\b", source["notes"])}
+
     for s in sources:
         where = f"rpm-sources {s['source_id']}"
-        named = [x.strip() for x in s["style_codes_named"].split(";") if re.fullmatch(r"[A-Z]{2}\d{4}-\d{3}", x.strip())]
+        named = codes_in(s)
+        # A code marked [infer] was matched to the page, not printed on it. Another source must print
+        # it, and a match by barcode must be one that can be checked.
+        for code in codes_in(s, " [infer]"):
+            how = re.search(r"\(by (photograph|barcode), not by code\)", s["earliest_known_for"])
+            printed = [o for o in sources if code in codes_in(o)]
+            if not how:
+                err(where, f"{code} is marked [infer], but earliest_known_for does not say '(by photograph, not by code)' or '(by barcode, not by code)'")
+            if not printed:
+                err(where, f"{code} is marked [infer], but no source prints that code")
+            elif how and how[1] == "barcode" and not any(barcodes(s) & barcodes(o) for o in printed):
+                err(where, f"matched to {code} by barcode, but no source that prints {code} gives the same 'Barcode <number>' in its notes")
         if re.search(r"\b(front|back): ", s["notes"]):
             if not re.search(r"\bfront: https?://\S+ back: https?://\S+$", s["notes"]):
                 err(where, "photograph links must end the notes as 'front: <address> back: <address>'")
