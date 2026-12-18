@@ -24,7 +24,7 @@ The three dates never share a column: `production_date` (from the label, on the 
 
 ## The site
 
-`index.html` is a catalog of the bags. It reads `corpus/rpm-sources.csv` and `corpus/rpm-units.csv` in the browser and needs no build step. It says things in plain words and leaves out everything else the corpus holds: ids, statuses, claims, gaps, and the `[confirm]` and `[infer]` markers, which stay in the files. The version with the full scholarly layer (General and Scholarly modes, claims, gaps, sources, citations) is kept under the git tag `academic-2026-12-18`; to bring it back, restore `index.html` from that tag.
+`index.html` is a catalog of the bags. It reads `corpus/rpm-sources.csv` and `corpus/rpm-units.csv` in the browser and needs no build step. It says things in plain words and leaves out everything else the corpus holds: ids, statuses, claims, gaps, and the `[confirm]` and `[infer]` markers, which stay in the files. The version with the full scholarly layer (General and Scholarly modes, claims, gaps, sources, citations) is commit `67e7b02` of 18 December 2026. To bring it back: `git checkout 67e7b02 -- index.html`.
 
 | Address | Page |
 |---|---|
