@@ -21,13 +21,16 @@
     const fonts = document.fonts.load('900 100px Archivo', '0123456789').catch(() => {});
 
     // ---------- Where things hang ----------
-    const SIZE = { pack: [96, 161], duffle: [126, 124], waist: [86, 106], photo: [88, 147] };    // a bag with its loose ends, in the scene's units
-    const sizeOf = b => SIZE[(b.look && (b.look.photo ? 'photo' : b.look.shape)) || 'pack'], small = b => b.look && b.look.shape;
+    const SIZE = { pack: [96, 161], duffle: [126, 124], waist: [86, 106] };    // a bag with its loose ends, in the scene's units
+    const photo = b => b.look && b.look.photo && b.look.reach, sizeOf = b => (photo(b) ? [88, photo(b)[1]] : SIZE[(b.look && b.look.shape) || 'pack']), small = b => b.look && b.look.shape;
     // A number set in whichever width fills its box best.
     const setNumber = (text, w, h, widths = [62, 75, 87, 100]) => widths.map(s => Scene.fit(text, w, h, s)).sort((a, b) => b.width * b.height - a.width * a.height)[0];
+    // On the first wall the number runs from one edge of the column to the other, its binding included, like the words under it.
+    const binding = h => 0.7 + h / 144;
+    function flush(text, w, h) { let n, r = 0; for (let i = 0; i < 3; i++) { n = [62, 75, 87, 100, 112, 125].map(s => Scene.fit(text, w - 2 * r, 1e5, s)).find(n => n.height + 2 * r <= h * 1.005) || setNumber(text, w - 2 * r, h - 2 * r); r = binding(n.height); } return { ...n, edge: r }; }
     function tilePlan(b, w, h) {                                               // the words at the foot, the number on them, the bag down to the number's shoulders
         const [bw, bh] = sizeOf(b), number = setNumber(b.text || b.no, w * 0.87, h * 0.225), top = h * 0.8 - number.height, hang = h * 0.03;
-        return { w, h, number, at: { x: (w - number.width) / 2, y: top }, bag: { x: w / 2, y: hang, scale: Math.min((top + number.height * 0.2 - hang) / (b.look && b.look.photo ? 129 : small(b) ? bh : 144), w * 0.84 / bw) }, peg: true, lamp: { x: w * 0.28, y: h * 0.16, z: h * 0.4 }, glow: h * 0.86 };
+        return { w, h, number, at: { x: (w - number.width) / 2, y: top }, bag: { x: w / 2, y: hang, scale: Math.min((top + number.height * 0.2 - hang) / (photo(b) ? Math.max(photo(b)[0] * 1.06, Math.min(129, bh * 0.97)) : small(b) ? bh : 144), w * 0.84 / bw) }, peg: true, lamp: { x: w * 0.28, y: h * 0.16, z: h * 0.4 }, glow: h * 0.86 };
     }
     function widePlan(b, w, h) {                                               // the number on the left, the bag as tall as the wall on the right
         const [bw, bh] = sizeOf(b), hang = h * 0.035, scale = Math.min((h * 0.975 - hang) / bh, w * 0.36 / bw), x = w - Math.max(bw * scale * 0.58, Math.min(w * 0.2, h * 0.75)), left = h * 0.07;
@@ -37,12 +40,21 @@
     function placed(b, w, h, el) {                                             // the page says where the number and the bag go, and the drawing follows it
         const box = el.getBoundingClientRect(), spot = $('.num', el), hook = $('.hook', el).getBoundingClientRect(), [bw, bh] = sizeOf(b);
         let number = null, at = { x: 0, y: 0 };
-        if (spot) { const num = spot.getBoundingClientRect(), left = num.left - box.left, centred = getComputedStyle(spot).textAlign === 'center'; number = setNumber(b.text || b.no, num.width, num.height); at = { x: centred ? left + (num.width - number.width) / 2 : left, y: num.top - box.top + (num.height - number.height) / 2 }; }
+        if (spot) {
+            const num = spot.getBoundingClientRect(), left = num.left - box.left, top = num.top - box.top, text = b.text || b.no;
+            if (el.classList.contains('cover')) { number = flush(text, num.width, num.height); at = { x: left + (num.width - number.width) / 2, y: top + num.height - number.height - number.edge }; }
+            else { number = setNumber(text, num.width, num.height); at = { x: getComputedStyle(spot).textAlign === 'center' ? left + (num.width - number.width) / 2 : left, y: top + (num.height - number.height) / 2 }; }
+        }
         return { box, hook, number, at, bw, bh };
     }
     function stagePlan(b, w, h, el) {
         const { box, hook, number, at, bw, bh } = placed(b, w, h, el), rail = $('.rail').offsetHeight;
-        return { w, h, number, at, bag: { x: hook.left - box.left + hook.width / 2, y: rail - 7, scale: Math.min((hook.bottom - box.top - rail) * 0.99 / bh, hook.width * (small(b) ? (phone ? 0.72 : 0.86) : 0.96) / bw) } };
+        const x = hook.left - box.left + hook.width / 2, y = rail - 7;
+        if (el.classList.contains('cover')) {                                  // over its number the bag itself ends where the number begins, and its straps hang down between the digits; beside it, it fills the wall
+            const over = hook.bottom <= at.y + box.top + number.height, deep = over ? (at.y - y) * 0.985 / photo(b)[0] : (h - y) * 0.955 / photo(b)[1];
+            const scale = Math.min(deep, hook.width * (over ? 0.8 : 0.9) / bw); return { w, h, number, at, bag: { x: x + (photo(b)[2] || 0) * scale, y, scale } };
+        }
+        return { w, h, number, at, bag: { x, y, scale: Math.min((hook.bottom - box.top - rail) * 0.99 / bh, hook.width * (small(b) ? (phone ? 0.72 : 0.86) : 0.96) / bw) } };
     }
     function wallPlan(b, w, h, el) {                                           // a wall further down the page: the bag hangs in from the top, in the place the page keeps for it
         const { box, hook, number, at, bw, bh } = placed(b, w, h, el), scale = Math.min(hook.height * 0.97 / bh, hook.width * (small(b) ? 0.84 : 0.94) / bw, h * 0.94 / bh);
@@ -272,7 +284,7 @@
         function tile(el, e) {
             if (calm.matches || !roomy.matches) return; let s = state.get(el);
             if (!s) {
-                if (!open()) return; const era = el.dataset.era && el.dataset.era.split(':'), bag = era ? { ...bagOf.get(era[1]), text: era[0] } : bagOf.get(el.dataset.code); if (!bag || !bag.look) return;
+                if (!open()) return; const bag = bagOf.get(el.dataset.code); if (!bag || !bag.look) return;
                 s = { el, bag, tile: true, lay: tilePlan, canvas: document.createElement('canvas'), swing: new Swing(), lamp: {}, aim: {}, tilt: 0 }; s.canvas.setAttribute('aria-hidden', 'true'); $('img', el).after(s.canvas); state.set(el, s); size.observe(el);
                 el.addEventListener('pointerleave', () => { s.over = false; if (s.plan) Object.assign(s.aim, s.plan.lamp); });
             }
@@ -289,7 +301,7 @@
     function tell(b) {                                                         // the words, and the place along the strips
         const el = stage.section, bar = $('.spectrum input', el), i = WALL.indexOf(b); if (!bar) return;
         el.style.cssText = `${coat(b)};--cut:${cutAt(i)}`; $('[data-is="name"]', el).innerHTML = nameHtml(b); $('[data-is="what"]', el).textContent = [b.look.note, b.told].filter(Boolean).join(' ');
-        const a = $('[data-is="link"]', el), all = $('[data-is="more"]', el), c = $('[data-is="code"]', el), t = $('[data-is="tab"]', el); if (a) { a.href = `/bags/${b.code}/`; a.textContent = `See ${b.code}`; } if (all) { const many = (MODELS[b.base] || {}).n > 1; all.href = many ? `/bags/${b.base}/` : '/bags/'; all.textContent = many ? `All ${b.base}` : 'All bags'; } if (c) c.textContent = b.code; if (t) t.textContent = b.look.photo ? 'Photograph' : 'Drawing';
+        const all = $('[data-is="more"]', el), c = $('[data-is="code"]', el), t = $('[data-is="tab"]', el); if (all) { const many = (MODELS[b.base] || {}).n > 1; all.href = many ? `/bags/${b.base}/` : '/bags/'; all.textContent = many ? `All ${b.base}` : 'All bags'; } if (c) c.textContent = b.code; if (t) t.textContent = b.look.photo ? 'Photograph' : 'Drawing';
         $('.still', el).src = `/pictures/share/${b.code}.jpg`; $$('.spectrum i', el).forEach((x, n) => x.classList.toggle('at', n === i)); bar.value = i + 1; bar.setAttribute('aria-valuetext', `${b.no}, ${b.parts.join(', ')}`);
     }
     function show(b, how, way) {

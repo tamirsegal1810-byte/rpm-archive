@@ -23,6 +23,7 @@ Then commit everything, the written pages too, and push to `main`: GitHub Pages 
 | A fact about a bag | `corpus/` (see below), then run `build.py` |
 | What a bag looks like, its wall, its one-line note | `cloth/look.js`, then `build.py` and `draw.js` |
 | The words on the home, history, essay and about pages, the line for each model | `pages/`, then `build.py` |
+| The bag on the home page | `{{cover:…}}` in `pages/home.html`, then `build.py` and `draw.js` without a code: the four fronts take the color of its wall. The description of `photos/share.jpg` is in `build.py` |
 | Type, color, spacing | `site.css`; the sizes are each set once, at the top |
 | What moves, the search, the filters | `site.js` |
 | How a bag is drawn | `cloth/scene.js` |
@@ -51,7 +52,7 @@ The three dates never share a column: `production_date` (from the label, on the 
 
 | Address | Page |
 |---|---|
-| `/` | One bag at a time on its wall, the search, what an RPM is, the four fronts, the colors, a few to start with, the essay |
+| `/` | One bag on its wall, all the colors, what an RPM is, the field for a code, the four fronts |
 | `/bags/` | All of them, hung by color, model or year, and narrowed by a word or a code. `/bags/?color=blue`, `?model=BA5403`, `?year=2019`, `?q=camo` open it that way |
 | `/bags/BA5403-333/` | One bag: what is known of it, where that comes from, links to photos of the real one, its relatives |
 | `/bags/BA5403/` | One model |
@@ -84,7 +85,7 @@ Label photographs go in `photos/labels/`, hangtags in `photos/hangtags/`, with t
 3. If this is the first photographed unit of its code, add or update the code's row in `corpus/rpm-codes.csv`.
 4. If the code was in `legacy/catalog.csv`, delete that row. If the bag went by another number here before its label was read, add the old number to `WAS` in `scripts/build.py`: its address and a search for it then lead to the right one.
 5. Add a session row.
-6. Give it a wall in `cloth/look.js`, and a line in `pages/models.json` if its base code is new. Sources that bear on it without printing its code go there under `besides`, with what they show. The wall takes its cut-out as `photo` and the cloth and webbing of its number read off the photograph.
+6. Give it a wall in `cloth/look.js`, and a line in `pages/models.json` if its base code is new. Sources that bear on it without printing its code go there under `besides`, with what they show. The wall takes its cut-out as `photo`, how far the bag and its longest strap hang down in it as `reach`, and the cloth and webbing of its number read off the photograph.
 7. Run `python3 scripts/build.py`, and `node scripts/draw.js <code>` for its pictures.
 
 ## Adding a reported colourway
@@ -108,8 +109,8 @@ When a unit with that code is logged, its page stays at the same address and tak
 | Path | What it is |
 |---|---|
 | `cloth/` | How each bag looks (`look.js`), the scene that draws it (`scene.js`), the prints, the webbing and the nylon. Illustrations, not photographs. |
-| `pictures/` | Stills of every bag, written by `scripts/draw.js`; `pictures/share/` is what a shared link shows. |
-| `photos/share.jpg` | The picture shown when a link to the home page is shared. |
+| `pictures/` | Stills of every bag, written by `scripts/draw.js`; `pictures/share/` is what a shared link shows, `era-*.webp` are the four fronts on the home page, drawn on the flat paint of its first wall. |
+| `photos/share.jpg` | The picture shown when a link to the home page is shared: its first wall, written by `scripts/draw.js` too. |
 | `fonts/` | Archivo and Source Serif 4, with their licenses (SIL Open Font License). |
 | `docs/Methodology.md` | Research notes behind the Year Zero (BA2037) essay. |
 | `docs/roadmap.md` | What was put off on purpose, for later. |

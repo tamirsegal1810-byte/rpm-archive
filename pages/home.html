@@ -1,46 +1,33 @@
-{{stage:BA2037-089}}
+{{cover:BA2449-089}}
 
-<section class="seek band" aria-label="Find a bag">
-    <form action="/bags/" role="search" data-seek>
-        <label for="seek">Have one? Type the code on its label.</label>
-        <span class="field"><input id="seek" type="search" name="q" placeholder="BA5403 010" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search"><button type="submit" aria-label="Search">{{icon-find}}</button></span>
-    </form>
-    <div class="hits" role="status" hidden></div>
+<section class="racks" aria-labelledby="colors">
+    <div class="wall-top band"><h2 id="colors">All {{colors}}, by color</h2></div>
+    <div class="rack">{{rack}}</div>
 </section>
 
-<section class="info" id="rpm">
-    <div><h2 class="big">What is an RPM?</h2>
-        <p class="say">A skateboarder’s backpack by Nike SB. Rows of webbing, the kind you see on army packs, cover the front, and two straps across it can hold a board.</p>
-        <p class="say">The big number on each wall is the bag’s color code. So far {{colors}} colors in {{models}} models have turned up. The earliest, <a href="/bags/BA2037-330/">a tan one</a>, was made in April 2007; the latest, <a href="/bags/FN4765-010/">with JAPAN woven into it</a>, in May 2023.</p></div>
-    <figure class="label"><a href="/photos/web/RPM-UNIT-001-label-whole.jpg" data-zoom><img src="/photos/web/RPM-UNIT-001-label.jpg" width="530" height="478" alt="A white label sewn inside a bag, printed BA2037 089 and 062007 ESM" loading="lazy"></a>
-        <dl><dt>BA2037</dt><dd>the model</dd><dt>089</dt><dd>the color</dd><dt>062007</dt><dd>made in June 2007</dd><dt>ESM</dt><dd>the factory</dd></dl></figure>
+<section class="what-is" id="rpm" aria-label="What an RPM is">
+    <p>The RPM is a skateboarder’s backpack by Nike&nbsp;SB: rows of webbing across the front, and two straps that can hold a board. So far {{colors}}&nbsp;colors in {{models}}&nbsp;models have turned up, from 2007 to&nbsp;2023.</p>
+</section>
+
+<section class="have" aria-labelledby="have">
+    <div><h2 class="big" id="have">Have one?</h2>
+        <p class="say">The code is on the white label inside. Part of it is enough.</p>
+        <form action="/bags/" role="search" data-seek>
+            <span class="field"><input type="search" name="q" aria-label="The code on the label" placeholder="BA2449 089" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search"><button type="submit" aria-label="Search">{{icon-find}}</button></span>
+        </form>
+        <div class="hits" role="status" hidden></div></div>
+    <dl class="sewn" aria-label="How to read the label">
+        <div><dt>BA2449</dt><dd>the model</dd></div><div><dt>089</dt><dd>the color</dd></div>
+        <div><dt>082008</dt><dd>made in August 2008</dd></div><div><dt>ESM</dt><dd>the factory</dd></div>
+    </dl>
 </section>
 
 <section class="eras" aria-labelledby="fronts">
     <div class="wall-top band"><h2 id="fronts">Four fronts in ten years</h2><a href="/history/">The history</a></div>
-    <ul class="wall four">
-        <li><a class="tile" href="/history/#y2007" style="{{coat:BA2037-330}}" data-era="2007:BA2037-330"><img src="/pictures/era-2007.webp" width="720" height="1052" alt="" loading="lazy" decoding="async"><span class="tag"><b>On the diagonal</b>Buckles and elephant print</span></a></li>
-        <li><a class="tile" href="/history/#y2013" style="{{coat:BA4592-893}}" data-era="2013:BA4592-893"><img src="/pictures/era-2013.webp" width="720" height="1052" alt="" loading="lazy" decoding="async"><span class="tag"><b>Buckles</b>Two straps, straight across</span></a></li>
-        <li><a class="tile" href="/history/#y2015" style="{{coat:BA5130-744}}" data-era="2015:BA5130-744"><img src="/pictures/era-2015.webp" width="720" height="1052" alt="" loading="lazy" decoding="async"><span class="tag"><b>Plates</b>Stitched on, no buckles</span></a></li>
-        <li><a class="tile" href="/history/#y2017" style="{{coat:BA5403-333}}" data-era="2017:BA5403-333"><img src="/pictures/era-2017.webp" width="720" height="1052" alt="" loading="lazy" decoding="async"><span class="tag"><b>Wide straps</b>And a small patch</span></a></li>
+    <ul class="wall four one" style="{{paint}}">
+        <li><a class="tile" href="/history/#y2007"><img src="/pictures/era-2007.webp" width="720" height="1052" alt="" loading="lazy" decoding="async"><span class="tag"><b>On the diagonal</b>Buckles and elephant print</span></a></li>
+        <li><a class="tile" href="/history/#y2013"><img src="/pictures/era-2013.webp" width="720" height="1052" alt="" loading="lazy" decoding="async"><span class="tag"><b>Buckles</b>Two straps, straight across</span></a></li>
+        <li><a class="tile" href="/history/#y2015"><img src="/pictures/era-2015.webp" width="720" height="1052" alt="" loading="lazy" decoding="async"><span class="tag"><b>Plates</b>Stitched on, no buckles</span></a></li>
+        <li><a class="tile" href="/history/#y2017"><img src="/pictures/era-2017.webp" width="720" height="1052" alt="" loading="lazy" decoding="async"><span class="tag"><b>Wide straps</b>And a small patch</span></a></li>
     </ul>
 </section>
-
-<section class="racks" aria-labelledby="colors">
-    <div class="wall-top band"><h2 id="colors">All {{colors}}, by color</h2><a href="/bags/">See them all</a></div>
-    <div class="rack">{{rack}}</div>
-</section>
-
-<section class="picks" aria-labelledby="picks">
-    <div class="picks-head"><h2 class="big" id="picks">Start with these</h2></div>
-    {{tile:FN4765-010|JAPAN woven along one row. No page that shows one has turned up.}}
-    {{tile:BA5403-013|Black, with every stitch in cyber yellow.}}
-    {{tile:DR6426-482|Designed by Catalina for Doernbecher Freestyle.}}
-    {{tile:BA6118-220|Desert camo with sand webbing.}}
-    {{tile:BA5404-011|Red, orange and yellow flowers on black.}}
-    {{tile:BA6564-010|Blue and pink stripes, bent like a thumbprint.}}
-</section>
-
-<section class="teaser" style="{{coat:BA2037-089}}" data-wall="BA2037-089"><div class="words"><h2 class="big">Nike SB RPM Year Zero</h2><p class="sub">The Foundational Chassis (BA2037)</p>
-    <p class="say">An essay by T. Segal on the first of them, with the archive’s notes beside it.</p>
-    <p class="go"><a class="button" href="/essay/">Read the essay</a></p></div><div class="hook"></div></section>

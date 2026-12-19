@@ -207,7 +207,7 @@ def tile(bag, line="", tag="li", cls=""):
     return f'<{tag}{cls and f" class={chr(34)}{cls}{chr(34)}"}><a class="tile{blank}" href="/bags/{bag["code"]}/"{style} data-code="{bag["code"]}">{picture(bag)}<span class="tag"><b>{name_html(bag)}</b>{under}</span></a></{tag}>'
 
 
-ICON = {"prev": "M15 4 7 12l8 8", "next": "M9 4l8 8-8 8", "random": "M3 6h4l10 12h4M3 18h4l3-3.6M14 9.6 17 6h4M18 3l3 3-3 3M18 15l3 3-3 3", "find": "M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.300 15.300 21 21", "close": "M5 5l14 14M19 5 5 19"}
+ICON = {"prev": "M15 4 7 12l8 8", "next": "M9 4l8 8-8 8", "random": "M3 6h4l10 12h4M3 18h4l3-3.6M14 9.6 17 6h4M18 3l3 3-3 3M18 15l3 3-3 3", "find": "M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.300 15.300 21 21", "close": "M5 5l14 14M19 5 5 19", "on": "M3 12h17M13 5l7 7-7 7"}
 
 
 def icon(which):
@@ -223,34 +223,36 @@ def still(bag):
     return f'<img class="still" src="/pictures/share/{bag["code"]}.jpg" width="1200" height="630" alt="" loading="lazy">'
 
 
-def stage(bag, wall, own):
-    """The painted wall with one bag on it. The script hangs the bag and its number."""
+def stage(bag, wall):
+    """The painted wall on a bag's own page. The script hangs the bag and its number."""
     look = bag["look"]
     what = " ".join(x for x in [look["note"] if look else "No photo of this one has turned up yet, so only its outline hangs here.", bag["told"]] if x)
     turns = ((-1, "Previous bag", "prev"), (1, "Next bag", "next"), (0, "Any bag", "random"))
     steps = "".join(f'<button class="button icon" type="button" data-step="{n}" aria-label="{t}">{icon(i)}</button>' for n, t, i in turns) if look else ""
     sides = "".join(f'<button class="side {i}" type="button" data-step="{n}" aria-label="{t}">{icon(i)}</button>' for n, t, i in turns[:2]) if look else ""      # on a phone, either side of the bag
-    head = f'<p class="line" data-is="code">{bag["code"]}</p>' if own else '<h1 class="line">Every Nike SB RPM backpack found so far</h1>'
-    level = "h1" if own else "h2"
-    if own:
-        family = (f'/bags/{bag["base"]}/', f'All {bag["base"]}') if bag["kin"] > 1 else ("/bags/", "All bags")
-        main = ("" if look else f'<a class="button" href="{send_link(bag["code"])}">Send a photo</a>') + f'<a class="button{"" if look else " quiet"}" data-is="more" href="{family[0]}">{family[1]}</a>'
-    else:
-        main = f'<a class="button" href="/bags/">All {bag["all"]} bags</a><a class="button quiet" data-is="link" href="/bags/{bag["code"]}/">See {bag["code"]}</a>'
-    kind = "photo" if look and look.get("photo") else "drawing" if look else "outline"
-    tab = {"photo": "Photograph", "drawing": "Drawing", "outline": "Outline"}[kind]
-    below = "#photos" if own and look else "/about/#drawings"
-    note = f'<a class="tab" data-is="tab" href="{below}">{tab}</a>'
-    return f"""<section class="stage{'' if look else ' blank'}"{f' style="{coat(bag)}"' if look else ''} data-stage="{bag['code']}"{' data-own' if own else ''} aria-label="{'One bag' if own else 'The bags, one at a time'}">{still(bag)}<div class="stage-in"><div class="left">
-    {head}<div class="num"></div>
-    <div class="words"><div aria-live="polite"><{level} class="name" data-is="name">{name_html(bag)}</{level}><p class="what" data-is="what">{esc(what)}</p></div>
+    family = (f'/bags/{bag["base"]}/', f'All {bag["base"]}') if bag["kin"] > 1 else ("/bags/", "All bags")
+    main = ("" if look else f'<a class="button" href="{send_link(bag["code"])}">Send a photo</a>') + f'<a class="button{"" if look else " quiet"}" data-is="more" href="{family[0]}">{family[1]}</a>'
+    tab = "Outline" if not look else "Photograph" if look.get("photo") else "Drawing"
+    note = f'<a class="tab" data-is="tab" href="{"#photos" if look else "/about/#drawings"}">{tab}</a>'
+    return f"""<section class="stage{'' if look else ' blank'}"{f' style="{coat(bag)}"' if look else ''} data-stage="{bag['code']}" data-own aria-label="One bag">{still(bag)}<div class="stage-in"><div class="left">
+    <p class="line" data-is="code">{bag["code"]}</p><div class="num"></div>
+    <div class="words"><div aria-live="polite"><h1 class="name" data-is="name">{name_html(bag)}</h1><p class="what" data-is="what">{esc(what)}</p></div>
     <div class="go">{main}{steps}</div></div></div><div class="hook">{sides}</div></div>{note}{spectrum(bag, wall) if look else ''}</section>"""
+
+
+def cover(bag):
+    """The first wall a visitor sees: one bag, its number, what this is, and the way in. Nothing else."""
+    said = f'{bag["code"]}, {spell(bag["made"])}' if bag["made"] else bag["code"]
+    return f"""<section class="stage cover" style="{coat(bag)}" data-stage="{bag['code']}" aria-labelledby="title">{still(bag)}<div class="stage-in"><div class="left">
+    <div class="num"></div>
+    <div class="words"><h1 id="title"><span>Every Nike SB RPM</span> <span>backpack found so far</span></h1>
+    <a class="button" href="/bags/">See all {bag['all']} bags{icon("on")}</a></div></div><a class="hook" href="/bags/{bag['code']}/" draggable="false" aria-label="{esc(said)}"></a></div></section>"""
 
 
 def page(path, title, description, body, *, picture_=None, extra="", here="", cls="", data=None, index=True):
     """The frame every page shares: head, the webbing, the search, the foot."""
     url = f"{SITE}/{path}"
-    img = picture_ or ("/photos/share.jpg", "The number 089, cut from black nylon and webbing, beside a black Nike SB backpack on a yellow wall.")
+    img = picture_ or ("/photos/share.jpg", "The number 089, cut from elephant print and black webbing, beside a black Nike SB backpack on a light grey wall.")
     nav = "".join(f'<a href="/{p}/"{" aria-current=page" if here == p else ""}>{t}</a>' for p, t in (("bags", "Bags"), ("history", "History"), ("about", "About")))
     ld = f'\n    <script type="application/ld+json">{json.dumps(data, ensure_ascii=False, separators=(",", ":"))}</script>' if data else ""
     return f"""<!DOCTYPE html>
@@ -415,7 +417,7 @@ def bag_page(bag, bags, wall, models):
                            "image": {"@type": "ImageObject", "contentUrl": f'{SITE}/pictures/{bag["code"]}.webp', "caption": "Photograph" if bag["unit"] else "Drawing, not a photograph"} if bag["look"] else None,
                            "isVariantOf": {"@type": "ProductGroup", "productGroupID": bag["base"], "name": f'Nike SB RPM {bag["base"]}', "url": f'{SITE}/bags/{bag["base"]}/'}}.items() if v},
         crumbs([("Bags", "/bags/"), (bag["base"], f'/bags/{bag["base"]}/'), (bag["code"], f'/bags/{bag["code"]}/')])]}
-    body = f"""{stage(bag, wall, True)}
+    body = f"""{stage(bag, wall)}
 <div id="below">
 <section class="facts" id="photos"><div class="card"><p class="code">{bag["base"]} <span>{bag["no"]}</span></p><dl>{facts(bag, models)}</dl>{trail(bag)}</div>
 <div class="real">{photos(bag)}</div></section>
@@ -430,7 +432,8 @@ def early(bag):
     if not (bag["look"] or {}).get("photo"):
         return ""
     full = bag["look"]["photo"]
-    return "".join(f'\n    <link rel="preload" as="image" href="{p.replace(".webp", lit + ".webp")}" media="({width})">' for p, width in ((full.replace("/construction/", "/web/"), "max-width: 47.99rem"), (full, "min-width: 48rem")) for lit in ("", "-lit"))
+    cloth = f'\n    <link rel="preload" as="image" href="/cloth/{bag["code"]}.svg">' if bag["look"].get("print") is True else ""
+    return cloth + "".join(f'\n    <link rel="preload" as="image" href="{p.replace(".webp", lit + ".webp")}" media="({width})">' for p, width in ((full.replace("/construction/", "/web/"), "max-width: 47.99rem"), (full, "min-width: 48rem")) for lit in ("", "-lit"))
 
 
 def crumbs(steps):
@@ -543,8 +546,8 @@ def build():
             if key == "tile":
                 code, _, line = arg.partition("|")
                 return tile(by_code[code], line, "div")
-            if key == "stage":
-                return stage(by_code[arg], wall, False)
+            if key == "cover":
+                return cover(by_code[arg])
             if key == "coat":
                 return coat(by_code[arg])
             if key == "still":
@@ -559,12 +562,14 @@ def build():
         return re.sub(r"\{\{([\w-]+)(?::([^}]*))?\}\}", put, text_)
 
     out = {}
-    home = fill(load("home.html"))
+    first = by_code[re.search(r"\{\{cover:([\w-]+)", load("home.html"))[1]]        # the bag on the first wall; the four fronts hang on the same paint
+    home = fill(load("home.html"), paint=coat(first))
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": "RPM Archive", "alternateName": "Nike SB RPM Archive", "url": SITE + "/", "potentialAction": {"@type": "SearchAction", "target": SITE + "/bags/?q={q}", "query-input": "required name=q"}}
     # addresses from before every page had its own
     old = """
     <script>(f => { f(); addEventListener('hashchange', f); })(() => { const h = location.hash; if (!/^#\\/./.test(h)) return; const [v, id = ''] = h.slice(2).split('/'), code = decodeURIComponent(id).toUpperCase(); location.replace(/^(code|bag|record|legacy)$/.test(v) && code ? `/bags/${code}/` : v === 'unit' ? '/bags/BA2037-089/' : /^essay/.test(v) ? '/essay/' : /^(claim|source|gap|intro|method)/.test(v) ? '/research/' + h : v === 'rpm' ? '/#rpm' : '/bags/'); })</script>"""
-    out["index.html"] = page("", "RPM Archive: every Nike SB RPM backpack found so far", f"The Nike SB RPM backpack, color by color: {len(bags)} colors in {len(models)} models since 2007. Find yours by the code on its label, and see how the bag changed.", home, data=site, extra=old + early(by_code["BA2037-089"]), cls="home")
+    first_things = "\n    <script>addEventListener('load', () => document.documentElement.classList.add('in'));</script>"        # then the rack under the wall may ask for its cloth
+    out["index.html"] = page("", "RPM Archive: every Nike SB RPM backpack found so far", f"The Nike SB RPM backpack, color by color: {len(bags)} colors in {len(models)} models since 2007. Find yours by the code on its label, and see how the bag changed.", home, data=site, extra=old + first_things + early(first), cls="home")
     out["bags/index.html"] = page("bags/", f"{len(bags)} Nike SB RPM bags by color, model and year | RPM Archive", f"All {len(bags)} colors of the Nike SB RPM found so far. Browse them by color, model or year, or search by the code on the label.", fill(load("bags.html")), here="bags", cls="collection", data={"@context": "https://schema.org", "@type": "CollectionPage", "name": "The bags", "url": SITE + "/bags/"})
     out["history/index.html"] = page("history/", "How the Nike SB RPM changed, 2006 to 2023 | RPM Archive", "Buckles, plates, wide straps: the story of the Nike SB RPM backpack, told from labels, catalogs and old shop pages. Where the trail goes cold, it says so.", fill(load("history.html")), here="history", cls="history")
     out["essay/index.html"] = page("essay/", "Nike SB RPM Year Zero: The Foundational Chassis (BA2037) | RPM Archive", "An essay by T. Segal on the first Nike SB RPM, with the archive’s notes beside it.", fill(load("essay.html"), essay=annotate(load("essay-01.html"), json.loads(load("essay-01-notes.json")))), cls="essays", extra=early(by_code["BA2037-089"]))
