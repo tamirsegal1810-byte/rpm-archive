@@ -102,6 +102,19 @@ A bag known from a page, not from a logged unit, enters through its source. No f
 6. To draw it, read the colors off the linked photographs and add an entry to `cloth/look.js`, where every setting is explained at the top: `front` is what crosses the front (`buckles`, `plates`, or wide straps if left out), `ground` the cloth, `straps` the webbing from the top down, `thread` its stitching, `kind` the group it hangs in, `paint` the color of its wall and `note` a line on what you see. The maker's patch is drawn as a plain bar, never the logo. Without an entry the bag hangs as an outline; give its color group in `UNSEEN` in `scripts/build.py`. A new base code needs a line in `pages/models.json`.
 7. Run `python3 scripts/build.py`, and `node scripts/draw.js <code>` for its pictures.
 
+## Keeping a source
+
+Shop pages disappear, so every source should have a copy at the Internet Archive.
+
+1. Look the address up at `web.archive.org`. The oldest good copy is the best one: if it is older than the date in the row, it is also the new `publication_date`, with a word on that in `notes`.
+2. If there is none, ask for one at `web.archive.org/save`. No account is needed.
+3. Open the copy. It counts only if it shows the bag: some sites hand the archive a page that asks whether it is human, or send it on to their front page. Then put its address in `archived_url`.
+4. A copy of a page often lacks the photographs. Ask for those separately, by the addresses after `front:` and `back:`. Once all of them are in, write `Photographs kept by the Internet Archive (2026-12-19).` in `notes`, before `front:`, and the bag's page links to the copies too.
+
+What could not be copied is listed in the session row of the day.
+
+## Barcodes and hangtags
+
 A barcode database (`barcode_database`) is entered like a shop page, dated by the earliest shop price it keeps. A hangtag read from a seller's photograph goes in the `attests` and `notes` of its source; it is not counted under `production_dates_observed`, which belongs to logged units.
 
 When a unit with that code is logged, its page stays at the same address and takes the unit's label, date and photographs.

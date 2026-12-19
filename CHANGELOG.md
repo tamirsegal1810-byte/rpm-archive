@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-19: saving the sources
+
+Most of what this archive knows comes from shop pages, and shop pages disappear. Until today 24 of its 123 sources had a copy at the Internet Archive. Now 88 have one.
+
+- 24 of the new links lead to copies that were there already, some of them for more than ten years. The other 40 were asked for today, among them the page of the Holiday 2007 catalog that shows the first two bags. Each was opened before it was linked.
+- The old copies date five colors that had no date: BA5130-021, BA5130-234, BA5130-235, BA5130-677 and BA5131-011, all first seen in 2016. BA4592-462 goes back from July to March 2015.
+- One of them kept a photo of BA4592-462 that the shop itself has lost. The bag hangs in color now, instead of as an outline.
+- BA5130-234 had been drawn after one seller's dim photo. It is redrawn after the shop's own, front and back, which the Internet Archive kept: a warmer brown.
+- 35 sources are still without a copy. eBay, Supersklep, Super-Shop, bol.com and Nike Brazil turn the Internet Archive away, and some pages are already gone.
+
+**Corrected**
+
+- The page for BA4592-462 said that a Czech shop's page was gone. Only its photo is.
+
 ## 2026-12-19: the essay, second edition
 
 The Year Zero essay said more than the archive can show, and seven notes in its margin said so. Now the text itself says what is known.

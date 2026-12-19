@@ -30,7 +30,7 @@ FRONTS = {
 }
 # Bags nobody has photographed yet, hung by what their color is called.
 UNSEEN = {
-    "BA4592-030": "Black", "BA4592-033": "Grey", "BA4592-036": "Grey", "BA4592-462": "Blue", "BA4592-661": "Red", "BA4592-677": "Red",
+    "BA4592-030": "Black", "BA4592-033": "Grey", "BA4592-036": "Grey", "BA4592-661": "Red", "BA4592-677": "Red",
     "BA5130-001": "Black", "BA5130-021": "Grey", "BA5130-235": "Brown", "BA5130-464": "Blue", "BA5130-677": "Red", "BA5130-682": "Red",
     "BA5131-010": "Camo", "BA5131-222": "Camo", "BA5403-365": "Green", "BA5403-611": "Red",
 }
@@ -358,7 +358,11 @@ def photos(bag):
     s = bag["shot"]["from"]
     whose = "Nike’s own" if s["source_type"] == "manufacturer_page" else "the seller’s" if s["source_type"] == "listing" else "the shop’s"
     links = [(bag["shot"]["front"], "Front"), (bag["shot"]["back"], "Back"), (bag["hangtag"], "Hangtag")]
-    return "<h2>Photos of the real one</h2>" + '<ul class="links">' + "".join(f'<li><a href="{esc(u)}" rel="noopener" target="_blank"><span>{t}</span><span>{esc(shop(s))} ↗</span></a></li>' for u, t in links if u) + f"</ul><p>The bag above is a drawing. Its colors were read by eye off {whose} photos, and bags with the same front share one outline.</p>"
+    kept, safe = re.search(r"Photographs kept by the Internet Archive \((\d{4})-(\d\d)-(\d\d)\)", s["notes"]), ""
+    if kept:                                               # the copy nearest to that day: the archive finds it by the date
+        copies = [f'<a href="https://web.archive.org/web/{"".join(kept.groups())}/{esc(u)}" rel="noopener" target="_blank">{t.lower()}</a>' for u, t in links if u]
+        safe = f" If {'one' if len(copies) > 1 else 'it'} no longer loads, the Internet Archive has a copy: {', '.join(copies)}."
+    return "<h2>Photos of the real one</h2>" + '<ul class="links">' + "".join(f'<li><a href="{esc(u)}" rel="noopener" target="_blank"><span>{t}</span><span>{esc(shop(s))} ↗</span></a></li>' for u, t in links if u) + f"</ul><p>The bag above is a drawing. Its colors were read by eye off {whose} photos, and bags with the same front share one outline.{safe}</p>"
 
 
 def trail(bag):
