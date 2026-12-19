@@ -25,7 +25,6 @@ uniform vec4 uBox;                             // the number: left, top, width, 
 uniform vec4 uBag;                             // where the bag hangs, px per unit, angle
 uniform float uTail;                           // how far its loose ends trail behind
 uniform vec2 uLabelAt;
-uniform float uRail;                           // how far down the header's webbing reaches, for its shadow
 uniform float uScale, uRow, uRim;              // the number's cloth: scale, height of a row; width of its binding
 out vec4 colour;
 
@@ -200,13 +199,12 @@ void main() {
         if (numberIn < 1.) {
             vec2 r = p * .55 + 7.; float n = noise(r), plaster = noise(p * .9) * .5 + noise(p * .21) * .8 + noise(p * vec2(.012, .03)) * 1.4;
             c = light(p, wall * (.92 + .055 * plaster) * bagShade * numberShade, vec2(n - noise(r + vec2(.5, 0.)), n - noise(r + vec2(0., .5))) * .16 - vec2(ridge, 0.), 1.4, .10, 10., vec3(0.));
-            if (uRail > 0.) c *= 1. - .5 * exp(-max(p.y - uRail, 0.) / 9.);
         }
         if (numberIn > 0.) c = mix(c, drawNumber(p, d, uRim, bagShade, bounce), numberIn);
         if (uPeg && q.y < 8.) { vec2 m = (p - uBag.xy - vec2(0., 3.2 * px)) / (3.1 * px); float in_ = smoothstep(1., 1. - 1. / px, length(m)); if (in_ > 0.) c = mix(c, light(p, vec3(.42), m * 1.1, 1., 1.6, 14., bounce), in_); }
     }
     if (bagIn > 0.) {
-        vec3 b; if (uKind == 4) { vec4 lit = tile(uCutLit, uv, 87.3 * px); float near = 1. / (1. + sq(length(uLamp - vec3(p, 0.)) / (uGlow * .62))); b = mix(lin(cut.rgb / max(cut.a, .01)), lin(lit.rgb / max(lit.a, .01)), clamp(near * 1.5, 0., 1.)); }
+        vec3 b; if (uKind == 4) { vec4 lit = tile(uCutLit, uv, 87.3 * px); float near = 1. / (1. + sq(length(uLamp - vec3(p, 0.)) / (uGlow * .62))); b = mix(lin(cut.rgb / max(cut.a, .01)), lin(lit.rgb / max(lit.a, .01)), clamp(near * 0.92, 0., 1.)); }
         else b = drawBag(p, q, s, bounce);
         c = mix(c, b, bagIn);
     }
@@ -275,10 +273,10 @@ void main() {
         const picture = src => { const i = new Image(); i.src = src; return i.decode().then(() => i); };
         const tile = (code, width, height, clear) => keep(code, () => picture(`${base}${code}.svg`).then(i => { const c = Object.assign(document.createElement('canvas'), { width, height }); c.getContext('2d').drawImage(i, 0, 0, width, height); return texture(c, { premultiply: clear }); }));
         const photo = src => keep(src, () => picture(src).then(i => texture(i, { clamp: true, premultiply: true })));
-        // What a bag needs before it can be drawn: its print, and for a photographed bag its two exposures.
-        async function maps(code) {
-            const c = cloth[code]; await compiled;
-            const [print, figure, cut, lit] = await Promise.all([c.print ? tile(c.print === true ? code : c.print, 1.5 * fine * 680, 1.5 * fine * 480) : blank, c.figure ? tile(code, 272, 192, true) : c.tape ? tile(code, 1088, 1344, true) : blank, c.photo ? photo(c.photo) : blank, c.photo ? photo(c.photo.replace('.webp', '-lit.webp')) : blank]);
+        // What a bag needs before it can be drawn: its print, and for a photographed bag its two exposures (its cloth alone does without).
+        async function maps(code, clothOnly) {
+            const c = cloth[code], shot = !clothOnly && c.photo; await compiled;
+            const [print, figure, cut, lit] = await Promise.all([c.print ? tile(c.print === true ? code : c.print, 1.5 * fine * 680, 1.5 * fine * 480) : blank, c.figure ? tile(code, 272, 192, true) : c.tape ? tile(code, 1088, 1344, true) : blank, shot ? photo(shot) : blank, shot ? photo(shot.replace('.webp', '-lit.webp')) : blank]);
             return { print, figure, cut, lit };
         }
         // A fitted number as a distance field, and the thread round its edge. Seven straps fit its height, as on the bag.
@@ -295,6 +293,9 @@ void main() {
             const n = { pad, width, height, scale, row, rim, field: texture(field, { float: true, w, h }), edge: texture(y.canvas, { clamp: true }) };
             numbers.set(key, n); if (numbers.size > numbersKept) { const [old, t] = numbers.entries().next().value; gl.deleteTexture(t.field); gl.deleteTexture(t.edge); numbers.delete(old); } return n;
         }
+        // The same cloth with nothing cut from it: a length seven straps deep.
+        const whole = { field: texture(new Float32Array([60]), { float: true, w: 1, h: 1 }), edge: texture(new ImageData(new Uint8ClampedArray([0, 255, 255, 255]), 1, 1)) };
+        const length = (width, height) => ({ ...whole, pad: 0, width, height, scale: height / 616, row: height / 7, rim: 0 });
         function draw(o) {
             const c = cloth[o.code], w = Math.round(o.width * o.dpr), h = Math.round(o.height * o.dpr), f1 = (n, v) => gl.uniform1f(at(n), v), i1 = (n, v) => gl.uniform1i(at(n), v), f4 = (n, v) => gl.uniform4f(at(n), ...v), hue = (n, v) => gl.uniform3fv(at(n), rgb(v));
             if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } gl.viewport(0, 0, w, h);
@@ -306,10 +307,9 @@ void main() {
             bind(0, o.maps.print); bind(1, o.maps.figure); bind(4, o.maps.cut); bind(5, o.maps.lit); bind(2, o.number ? o.number.field : none); bind(3, o.number ? o.number.edge : blank);
             if (o.number) { f4('uBox', [o.at.x - o.number.pad, o.at.y - o.number.pad, o.number.width, o.number.height]); f1('uScale', o.number.scale); f1('uRow', o.number.row); f1('uRim', o.number.rim); } else f1('uScale', 1);
             if (o.bag) { f4('uBag', [o.bag.x, o.bag.y, o.bag.scale, o.bag.angle || 0]); f1('uTail', o.bag.tail || 0); }
-            f1('uRail', o.rail || 0);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
         }
-        Object.assign(scene, { gl, canvas, compiled, maps, number, draw });
+        Object.assign(scene, { gl, canvas, compiled, maps, number, cloth: length, draw });
         return scene;
     }
     return { make, fit };

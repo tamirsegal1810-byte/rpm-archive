@@ -43,7 +43,9 @@ What the page works out for itself:
 - **Its date** is the first of these it has: "Made" (a unit's label, or a hangtag quoted in `attests` as `made 02/2014, factory ESM`), "On sale" (the date in a Nike page's `attests`), "First spotted" (the earliest dated page). A date marked `[infer]` is given as "around"; one marked `[confirm]` is not used; nor is the date of a resale listing, which says nothing about when the bag was new.
 - **The photos** are links to the shop's own. Only photographs of logged units are shown.
 
-The bags are drawn, not photographed, all but logged units: `cloth/scene.js` draws the painted wall, the number cut from the bag's cloth and the bag itself as one lit scene. Where the browser cannot do that, the page draws a flat version. `cloth/` also holds the prints and the webbing of the header. When `cloth/scene.js` changes, raise the number after it in `index.html` (`cloth/scene.js?1`), so that no browser pairs an old copy with a new page.
+The bags are drawn, not photographed, all but logged units: `cloth/scene.js` draws the painted wall, the number cut from the bag's cloth and the bag itself as one lit scene, and in the same light the strips of cloth on the group cards and along the foot of the stage. A bag with no photo is drawn in dashed outline. Where the browser cannot light the scene, and on paper, the page draws a flat version. `cloth/` also holds the prints, the webbing (`rail.webp` with the header's loops, `strap.webp` plain) and the nylon behind whatever is not a painted wall (`nylon.webp`). When `cloth/scene.js` changes, raise the number after it in `index.html` (`cloth/scene.js?2`), so that no browser pairs an old copy with a new page.
+
+The sizes of type, the height of anything to press and the space round a section are each set once, at the top of the styles in `index.html`.
 
 Label photographs go in `photos/labels/`, hangtags in `photos/hangtags/`, with the file named after the unit (`RPM-UNIT-001.jpg`), and whole-bag photographs in `photos/construction/`. For a logged unit the page also uses two cut-outs, `photos/construction/<unit_id>-cutout.webp` and a brighter `-cutout-lit.webp` (873 × 1500, named in the bag's `CLOTH` entry as `photo`), and two smaller copies in `photos/web/`: `<unit_id>-label.jpg`, the label cropped and turned upright, and `<unit_id>-bag.jpg`. A code counts as `attested` only when a witness unit's label photograph is published here. Full-resolution originals stay in Drive.
 
@@ -85,7 +87,7 @@ The page loads the CSVs, so open it through a server; double-clicking `index.htm
 
 | Path | What it is |
 |---|---|
-| `cloth/` | The scene the page draws, the prints on the drawn bags, and the header's webbing. Illustrations, not photographs. |
+| `cloth/` | The scene the page draws, the prints on the drawn bags, the webbing and the nylon. Illustrations, not photographs. |
 | `photos/share.jpg` | The picture shown when a link to the site is shared. |
 | `docs/Methodology.md` | Research notes behind the Year Zero (BA2037) essay. |
 | `CITATION.cff` | How to cite the archive, for GitHub and reference managers. |

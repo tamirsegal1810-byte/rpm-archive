@@ -14,7 +14,7 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="The number 089, cut from black nylon and webbing, beside a black Nike SB backpack on a yellow wall.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#26252c">
+    <meta name="theme-color" content="#4b4955">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffc20e' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23000' d='M8 14a8 10 0 0 1 16 0v14H8z'/%3E%3Cpath fill='none' stroke='%23000' stroke-width='2' d='M13 6V3h6v3'/%3E%3Cpath stroke='%23ffc20e' stroke-width='2' d='M11 15h10M11 19h10M11 23h10'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,59 +26,90 @@
         :root {
             --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
             --serif: "Source Serif 4", "Iowan Old Style", Palatino, Georgia, serif;
-            --rail: 4rem;
+            /* one scale of type: text, lines, headings, a bag's name, and the big heads */
+            --text: 1.0625rem;
+            --line: clamp(1.125rem, 1.4vw, 1.25rem);
+            --head: clamp(1.25rem, 1.75vw, 1.6rem);
+            --name: clamp(1.65rem, 1.05rem + 2vw, 3rem);
+            --big: clamp(3rem, 8vw, 7.5rem);
+            --rail: 4rem;                                                        /* the width of the webbing */
+            --tap: 3rem;                                                         /* the height of anything to press, and of a row in a list */
             --gutter: clamp(1.15rem, 4.5vw, 4.5rem);
+            --air: clamp(3rem, 7vw, 6.5rem);
             --paint: #ffc20e;
             --on: #000;
+            --nylon: #2a2831;
+            --weave: url(cloth/nylon.webp) 0 0 / 24px;
+            --stitches: repeating-linear-gradient(#b5b3bf 0 5.5px, #35333e 5.5px 9.35px);
+            --glow: radial-gradient(circle farthest-side at 28% 0, #c9c2e82e, #c9c2e800);      /* the same lamp as on the walls */
+            --shadow: linear-gradient(#0000007a, #0000002e 34%, #0000000d 66%, #0000);          /* what a strap throws on whatever hangs under it */
         }
         * { box-sizing: border-box; }
-        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: var(--rail); }
-        body { margin: 0; background: #fff; color: #000; font: 450 1.0625rem/1.5 var(--sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        html { background: var(--nylon); scrollbar-color: #8f8b9d #2a2831; font-size: clamp(100%, 0.5rem + 0.5556vw, 150%); /* a big screen gets a bigger page */ -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: var(--rail); }
+        body { margin: 0; background: #fff; color: #000; font: 450 var(--text)/1.5 var(--sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
         h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
         ul, ol { list-style: none; }
         a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 0.09em; }
         button, input { font: inherit; color: inherit; }
         button { cursor: pointer; }
+        ::selection { background: #ffc20e; color: #000; }
+        .stage ::selection, .teaser ::selection, .tile ::selection { background: var(--on); color: var(--paint); }
         :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
         [tabindex="-1"]:focus { outline: none; }
         [hidden] { display: none !important; }
-        .hush { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
         .whole { white-space: nowrap; }
-        .big { font-weight: 900; font-stretch: 75%; line-height: 0.88; letter-spacing: -0.005em; font-size: clamp(3rem, 8.2vw, 7.5rem); text-wrap: balance; }
+        .big { font-weight: 900; font-stretch: 75%; line-height: 0.88; letter-spacing: -0.005em; font-size: var(--big); text-wrap: balance; }
+        .say { max-width: 30em; font-size: var(--head); line-height: 1.4; font-weight: 500; text-wrap: pretty; }
+        .big + .say { margin-top: 1.5rem; }
+        .say + .say { margin-top: 1em; }
+        .sub { margin-top: 1.1rem; font-size: var(--head); line-height: 1.25; font-weight: 700; }
+        .lead { max-width: 30em; font: 400 var(--head)/1.45 var(--serif); text-wrap: pretty; }
+        .lead strong { white-space: nowrap; }
 
         /* ---------- The rail: a length of webbing that everything hangs from. Each link sits in a loop of its own ---------- */
-        .rail { position: sticky; z-index: 10; top: 0; container-type: inline-size; opacity: 0.999; /* at 1, Chrome takes its height off the bottom of the canvas under it */ }
-        .strap { --n: 4; --in: clamp(0.4rem, 2cqw, 0.8rem); --loop: calc((100cqw - 2 * (var(--gutter) - var(--in))) / var(--n)); display: grid; grid-template-columns: repeat(var(--n), var(--loop)); height: var(--rail); padding-left: calc(var(--gutter) - var(--in)); color: #fff; background: #2f2e37 url(cloth/rail.webp) calc(var(--gutter) - var(--in)) 0 / calc(var(--loop) * 2) 100%; }
+        .rail, .hangs { container-type: inline-size; }
+        .rail { position: sticky; z-index: 10; top: 0; opacity: 0.999; /* at 1, Chrome takes its height off the bottom of the canvas under it */ view-transition-name: rail; }
+        .shade { position: sticky; z-index: 4; top: var(--rail); height: 0; /* takes no room */ pointer-events: none; view-transition-name: shade; }
+        .shade::after, .band::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 1.6rem; background: var(--shadow); pointer-events: none; }
+        .strap, .band { --n: 4; --in: clamp(0.4rem, 2cqw, 0.8rem); --loop: calc((100cqw - 2 * (var(--gutter) - var(--in))) / var(--n)); color: #fff; }
+        .strap { background: #45434f url(cloth/rail.webp) calc(var(--gutter) - var(--in)) 0 / calc(var(--loop) * 2) 100%; }
+        .band { --at: calc(var(--gutter) - var(--in) - 1px); background: var(--stitches) left var(--at) top / 2px 100% no-repeat, var(--stitches) right var(--at) top / 2px 100% no-repeat, #45434f url(cloth/strap.webp) 0 0 / auto var(--rail); }
+        .strap { display: grid; grid-template-columns: repeat(var(--n), var(--loop)); height: var(--rail); padding-left: calc(var(--gutter) - var(--in)); }
         .strap nav { display: contents; }
-        .strap a { display: flex; align-items: center; justify-content: center; grid-row: 1; text-decoration: none; font-weight: 650; white-space: nowrap; }
-        .strap a:hover, .strap a[aria-current] { text-decoration: underline; text-underline-offset: 0.4em; text-decoration-thickness: 2px; }
-        .strap a:focus-visible { outline-offset: -5px; }
+        .strap a, .band > a { display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 650; white-space: nowrap; }
+        .strap a { grid-row: 1; }
+        .band > a { align-self: stretch; min-width: var(--loop); margin-right: calc(-1 * var(--in)); padding: 0 var(--in); background: var(--stitches) left top / 2px 100% no-repeat; }
+        .strap a:hover, .strap a[aria-current], .band > a:hover { text-decoration: underline; text-underline-offset: 0.4em; text-decoration-thickness: 2px; }
+        .strap a:focus-visible, .band > a:focus-visible { outline-offset: -5px; }
         .strap nav a:nth-child(1) { grid-column: calc(var(--n) - 2); }
         .strap nav a:nth-child(2) { grid-column: calc(var(--n) - 1); }
         .strap nav a:nth-child(3) { grid-column: var(--n); }
         .strap .brand { justify-content: flex-start; padding-left: var(--in); font-weight: 900; font-stretch: 75%; font-size: clamp(0.74rem, 3.6cqw, 1.4rem); letter-spacing: 0.005em; }
-        .strap a:not(.brand) { font-size: clamp(0.85rem, 4cqw, 1.0625rem); }
-        @container (min-width: 54rem) { .strap { --n: 5; } }
-        @container (min-width: 64rem) { .strap { --n: 6; } }
-        @container (min-width: 72rem) { .strap { --n: 7; } }
-        @container (min-width: 84rem) { .strap { --n: 9; } }
-        @container (min-width: 104rem) { .strap { --n: 11; } }
+        .strap a:not(.brand), .band > a { font-size: clamp(0.85rem, 4cqw, var(--text)); }
+        @container (min-width: 54rem) { .strap, .band { --n: 5; } }
+        @container (min-width: 64rem) { .strap, .band { --n: 6; } }
+        @container (min-width: 72rem) { .strap, .band { --n: 7; } }
+        @container (min-width: 84rem) { .strap, .band { --n: 9; } }
+        @container (min-width: 104rem) { .strap, .band { --n: 11; } }
 
         /* ---------- The stage: one bag and its number, as tall as the window ---------- */
         .stage { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: max(100vh, 34rem); min-height: max(100svh, 34rem); margin-top: calc(-1 * var(--rail)); padding-top: var(--rail); background: var(--paint); color: var(--on); view-transition-name: stage; }
         .stage canvas, .stage > svg { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; display: block; }
         .stage-in { display: grid; grid-template-columns: minmax(0, 60fr) minmax(0, 40fr); }
         .left { display: flex; flex-direction: column; min-width: 0; padding: clamp(1rem, 3.4vh, 2.2rem) 0 clamp(1rem, 3vh, 2rem) var(--gutter); }
-        .deep main > .stage:only-of-type:not([style]) { background: #fff; color: #fff; }
-        .line { font-size: clamp(1rem, 1.5vw, 1.3rem); font-weight: 650; line-height: 1.25; }
+        .deep main > .stage:only-of-type { color: transparent; }
+        .deep main > .stage:only-of-type:not([style]) { background: var(--weave), var(--nylon); }
+        .deep.reads main > .stage:only-of-type { background: linear-gradient(90deg, var(--paint) 43%, #fff 0); }
+        .line { font-size: var(--line); font-weight: 650; line-height: 1.25; }
         .num { flex: 1 1 8rem; min-height: 7rem; margin: clamp(0.8rem, 2.6vh, 1.6rem) 0 clamp(1rem, 3vh, 1.9rem); }
-        .name { font-weight: 800; font-size: clamp(1.7rem, 3.3vw, 3.1rem); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
-        .what { margin-top: 0.7rem; max-width: 36em; font-size: 1.125rem; line-height: 1.4; font-weight: 500; text-wrap: pretty; }
+        .name { font-weight: 800; font-size: var(--name); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+        .what { margin-top: 0.7rem; max-width: 34em; font-size: var(--line); line-height: 1.4; font-weight: 500; text-wrap: pretty; }
         .go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1.1rem; }
-        .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; min-width: 3rem; padding: 0 1.25rem; border: 0; border-radius: 0; background: var(--on); color: var(--paint); font-weight: 700; text-decoration: none; }
+        .button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); min-width: var(--tap); padding: 0 1.25rem; border: 0; border-radius: 0; background: var(--on); color: var(--paint); font-weight: 700; text-decoration: none; }
+        .button:focus-visible { outline-color: var(--on); }                    /* its own color is the wall's */
         .button.icon { padding: 0; }
         .button svg { display: block; width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.6; }
-        .button:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+        .button:hover, .sorts button:hover { text-decoration: underline; text-underline-offset: 0.25em; }
         .button.icon:hover svg { stroke-width: 3.6; }
         .hook { min-width: 0; min-height: 14rem; }
         .stage.over { cursor: grab; }
@@ -87,67 +118,76 @@
 
         /* Every bag on the wall as a strip of its own cloth: drag along it to run through the colors */
         .spectrum { position: relative; height: 3.4rem; display: flex; align-items: flex-end; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-        .spectrum i { flex: 1 1 0; height: 1.9rem; background-color: var(--g); background-size: 100% 100%, 13rem auto; background-position: 0 0, 50% 50%; pointer-events: none; }
-        .spectrum i.at + i, .spectrum i:has(+ i.at) { height: 2.5rem; }
+        .spectrum i { height: 57%; pointer-events: none; }
+        .spectrum i.at + i, .spectrum i:has(+ i.at) { height: 76%; }
         .spectrum i.at { height: 100%; }
+        .spectrum canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; clip-path: polygon(var(--cut)); opacity: 0; transition: clip-path 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s; }
+        .spectrum.lit canvas { opacity: 1; }
+        .spectrum.lit i { opacity: 0; transition: opacity 0s 0.4s; }
         .spectrum input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
         .spectrum:has(input:focus-visible) { outline: 3px solid var(--on); outline-offset: 3px; }
 
         /* ---------- What it is ---------- */
-        .info { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: center; padding: clamp(3.5rem, 9vw, 8rem) var(--gutter); }
-        .info .big { margin-bottom: 1.8rem; }
-        .info .say { font-size: clamp(1.25rem, 2.05vw, 1.85rem); line-height: 1.34; font-weight: 500; letter-spacing: -0.008em; text-wrap: pretty; }
-        .info .say + .say { margin-top: 1em; }
+        .info { display: grid; grid-template-columns: minmax(0, 60fr) minmax(0, 40fr); align-items: center; padding: var(--air) 0; }
+        .info > div { padding: 0 clamp(2rem, 6vw, 6rem) 0 var(--gutter); }
+        .info > .label { padding: 0 var(--gutter) 0 0; }
         .label img { display: block; width: 100%; height: auto; }
-        .label dl, .facts dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.35rem 1.4rem; }
+        .label dl, .facts dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+        .label dt, .label dd, .facts dt, .facts dd, .facts p { padding-block: calc((var(--tap) - 1.5em) / 2); }
+        .label dt, .label dd, .facts dt, .facts dd, .facts p, .facts li { border-top: 2px solid #000; }
+        .label dt, .facts dt { padding-right: 1.4rem; font-weight: 750; }
         .label dl { margin-top: 1.1rem; }
-        .label dt { font-weight: 800; font-size: 1.2rem; line-height: 1.4; }
-        .label dd { line-height: 1.68rem; }
 
         /* ---------- The wall ---------- */
-        .wall-top { position: sticky; z-index: 5; top: var(--rail); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 2rem; padding: 0.7rem var(--gutter); background: #000; color: #fff; }
-        .wall-top h2 { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.01em; }
+        .wall-top { position: sticky; z-index: 5; top: var(--rail); display: flex; align-items: center; justify-content: space-between; gap: 0 2rem; height: var(--rail); padding: 0 var(--gutter); }
+        .wall-top h2 { font-weight: 800; font-size: var(--line); letter-spacing: -0.01em; white-space: nowrap; }
         .wall-top form { display: flex; flex: 1 1 14rem; max-width: 26rem; }
-        .wall-top input[type="search"] { flex: 1; min-width: 0; height: 2.75rem; padding: 0 0.9rem; border: 2px solid #fff; border-radius: 0; background: #000; color: #fff; -webkit-appearance: none; appearance: none; }
-        .wall-top input[type="search"]::placeholder { color: #b5b5b5; opacity: 1; }
+        .wall-top input[type="search"] { flex: 1; min-width: 0; height: var(--tap); padding: 0 0.9rem; border: 2px solid #fff; border-radius: 0; background: var(--nylon); color: #fff; -webkit-appearance: none; appearance: none; }
+        .wall-top input[type="search"]::placeholder { color: #c4c1cf; opacity: 1; }
         .sorts { display: flex; }
-        .sorts button { height: 2.75rem; padding: 0 1rem; border: 2px solid #fff; margin-left: -2px; background: #000; color: #fff; font-weight: 650; }
+        .sorts button { height: var(--tap); padding: 0 1rem; border: 2px solid #fff; border-radius: 0; margin-left: -2px; background: var(--nylon); color: #fff; font-weight: 650; }
+        .sorts button:first-child { margin-left: 0; }
         .sorts button[aria-pressed="true"] { background: #fff; color: #000; }
-        .wall { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-        .wall > li { min-width: 0; aspect-ratio: 5 / 7; container-type: inline-size; }
+        .wall { --cols: 5; --cell: calc(100cqw / var(--cols)); display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); container-type: inline-size; background: var(--nylon); }
+        .wall > li { min-width: 0; height: calc(var(--cell) * var(--tall, 1.4)); container-type: inline-size; }
+        .wall > .wide { container-type: normal; }                              /* the last bag, hung across what is left of its row */
         .tile { position: relative; isolation: isolate; display: block; height: 100%; overflow: hidden; background: var(--paint); color: var(--on); text-decoration: none; }
         .tile canvas, .tile svg { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; display: block; }
         .tile:focus-visible { outline: 4px solid var(--on); outline-offset: -10px; }
         .tile .tag { position: absolute; left: 6.5cqw; right: 6.5cqw; bottom: 5cqw; font-size: clamp(0.8rem, 5cqw, 1.15rem); line-height: 1.22; font-weight: 500; }
+        .wide .tag { left: calc(6.5cqw / var(--cols)); right: 50%; bottom: calc(5cqw / var(--cols)); font-size: clamp(0.8rem, calc(5cqw / var(--cols)), 1.15rem); }
         .tile b { display: block; font-weight: 750; }
         .tile:hover b { text-decoration: underline; text-underline-offset: 0.18em; }
-        .mark { background: #000; color: #fff; }
-        .mark > div { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 6.5cqw; }
-        .mark h3 { font-weight: 900; font-stretch: 75%; line-height: 0.86; font-size: 31cqw; letter-spacing: -0.005em; }
+        .mark { position: relative; display: flex; flex-direction: column; color: #fff; background: var(--glow), var(--weave), var(--nylon); }
+        .mark h3 { padding: 6.5cqw 6.5cqw 0; font-weight: 900; font-stretch: 75%; line-height: 0.86; font-size: 31cqw; letter-spacing: -0.005em; }
         .mark h3.long { font-size: 23.5cqw; }
         .mark h3.code { font-size: 27cqw; }
-        .filler { container-type: normal !important; }
-        .filler h3.long { font-size: clamp(2.6rem, 8vw, 8rem); }
-        .filler > div { padding: 1.2rem; }
-        .mark p { font-size: clamp(0.85rem, 5.6cqw, 1.2rem); line-height: 1.28; font-weight: 550; }
-        .none { padding: 4rem var(--gutter) 5rem; background: #000; color: #fff; font-size: clamp(1.3rem, 2.4vw, 2rem); font-weight: 650; }
+        .mark p { padding: 3.6cqw 6.5cqw 0; font-size: clamp(0.8rem, 5cqw, 1.15rem); line-height: 1.22; font-weight: 500; text-wrap: balance; }
+        /* The cloths of the group, side by side, as they run along the foot of the stage */
+        .cloths { position: relative; display: flex; flex: 1 1 0; min-height: 0; margin-top: 8cqw; }
+        .cloths i, .spectrum i { flex: 1 1 0; background-color: var(--g); background-size: 100% 100%, 13rem auto; background-position: 0 0, 50% 50%; }
+        .cloths canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .cloths i + i { box-shadow: inset 1px 0 #0007; }
+        .mark .pattern { flex: 1 1 0; min-height: 0; margin: 4cqw auto 6cqw; width: auto; }
+        .none { padding: 4rem var(--gutter) 5rem; background: var(--glow), var(--weave), var(--nylon); color: #fff; font-size: var(--head); font-weight: 650; }
 
-        /* ---------- Colors with no photo yet: the number as a pattern, not yet cut ---------- */
-        .missing { padding: clamp(3.5rem, 9vw, 8rem) var(--gutter); }
-        .missing .say { max-width: 34em; margin-top: 1.4rem; font-size: 1.2rem; line-height: 1.45; }
-        .patterns { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(11rem, 44%), 1fr)); gap: 2.2rem 1.6rem; margin-top: 2.8rem; }
-        .patterns a { display: block; text-decoration: none; line-height: 1.3; }
+        /* ---------- Colors with no photo yet: the number chalked on dark cloth, not yet cut ---------- */
+        .missing { padding: var(--air) var(--gutter); color: #fff; background: var(--glow), var(--weave), var(--nylon); }
+        .patterns { --cols: 8; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 2.4rem clamp(1.2rem, 2vw, 2rem); margin-top: 3rem; }
+        .patterns a { display: block; text-decoration: none; font-size: 0.9rem; line-height: 1.25; font-weight: 500; }
         .pattern { display: block; width: 100%; height: auto; overflow: visible; margin-bottom: 0.6rem; }
-        .pattern text { font: 900 100px var(--sans); font-stretch: 75%; fill: none; stroke: #000; stroke-width: 1.5; stroke-dasharray: 5 3.4; }
-        .patterns a:hover .pattern text { fill: #000; }
+        .pattern text, .chalk text { font: 900 100px var(--sans); font-stretch: 75%; fill: none; stroke: #fff; stroke-width: 1.4; stroke-dasharray: 4.6 3.2; }
+        .pattern path, .chalk path { fill: none; stroke: #fff; stroke-width: 1.2; stroke-dasharray: 4 2.8; }
+        .patterns a:hover .pattern text { fill: #fff; stroke-dasharray: none; }
         .patterns a:hover b { text-decoration: underline; text-underline-offset: 0.18em; }
         .patterns b { display: block; font-weight: 750; }
 
         /* ---------- The essay ---------- */
-        .teaser { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem clamp(2.5rem, 7vw, 7rem); align-items: end; padding: clamp(3.5rem, 9vw, 8rem) var(--gutter); background: var(--paint); color: var(--on); }
-        .teaser h2 { font-size: clamp(3.4rem, 12.4vw, 12rem); line-height: 0.82; }
-        .teaser .sub { margin-top: 1.1rem; font-size: clamp(1.15rem, 1.9vw, 1.6rem); font-weight: 700; }
-        .teaser .lead { font: 400 clamp(1.2rem, 1.75vw, 1.5rem)/1.45 var(--serif); text-wrap: pretty; }
+        .teaser { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 60fr) minmax(0, 40fr); padding-left: var(--gutter); background: var(--paint); color: var(--on); }
+        .teaser .words { padding: var(--air) 0; }
+        .teaser canvas, .teaser > svg { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; display: block; }
+        .teaser .lead { margin-top: 1.5rem; }
+        .teaser .go { margin-top: 1.5rem; }
         .reading { display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); }
         .reading .stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; grid-template-rows: 1fr; }
         .reading .stage-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
@@ -155,73 +195,125 @@
         .reading .hook { grid-area: 1 / 1; }
         .reading .num { grid-area: 2 / 1; height: 21vh; min-height: 0; margin: -7vh 1.6rem 1.8rem; text-align: center; }
         .essay { padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.15rem, 6vw, 6.5rem) clamp(4rem, 9vw, 8rem); max-width: 60rem; }
-        .essay h1 { font-size: clamp(3rem, 6.6vw, 6.4rem); line-height: 0.86; }
-        .essay .sub { margin-top: 1.1rem; font-size: clamp(1.15rem, 1.7vw, 1.45rem); font-weight: 700; }
         .essay .by { margin-top: 0.3rem; }
-        .essay-body { margin-top: clamp(2rem, 4vw, 3.4rem); font: 400 clamp(1.14rem, 1.35vw, 1.28rem)/1.62 var(--serif); }
+        .essay-body { margin-top: clamp(2rem, 4vw, 3.4rem); font: 400 max(1.125rem, var(--line))/1.62 var(--serif); }
         .essay-body > * { max-width: 34em; }
         .essay-body p + p { margin-top: 1em; }
-        .essay-body .lead { font-size: 1.24em; line-height: 1.46; }
-        .essay-body h2 { margin: 2.1em 0 0.55em; font: 800 1.36em/1.12 var(--sans); letter-spacing: -0.015em; text-wrap: balance; }
-        .essay-body blockquote { margin: 1.6em 0 0; font: 900 clamp(1.7rem, 2.9vw, 2.7rem)/1.02 var(--sans); font-stretch: 75%; text-wrap: balance; }
+        .essay-body h2 { margin: 2.1em 0 0.55em; font: 800 var(--head)/1.12 var(--sans); letter-spacing: -0.015em; text-wrap: balance; }
+        .essay-body blockquote { margin: 1.6em 0 0; font: 900 var(--name)/1.02 var(--sans); font-stretch: 75%; text-wrap: balance; }
 
         /* ---------- One bag ---------- */
-        .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.8rem clamp(2rem, 5vw, 5rem); padding: clamp(3rem, 6vw, 5.5rem) var(--gutter); }
-        .facts h2, .inside h2 { font-weight: 800; font-size: 1.5rem; line-height: 1.1; letter-spacing: -0.015em; margin-bottom: 1rem; }
-        .facts dt { font-weight: 700; }
-        .facts li + li { margin-top: 0.35rem; }
-        .facts .photos a { display: flex; align-items: center; justify-content: space-between; min-height: 3.5rem; padding: 0.5rem 1.1rem; background: #000; color: #fff; text-decoration: none; font-weight: 650; }
-        .facts .photos a:hover { background: var(--paint); color: var(--on); }
-        .facts .photos li + li { margin-top: 2px; }
-        .facts p { margin-top: 1rem; }
-        .inside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.4rem clamp(2rem, 5vw, 5rem); align-items: center; padding: 0 var(--gutter) clamp(3rem, 6vw, 5.5rem); }
-        .more { padding: 0 var(--gutter) 1.4rem; }
-        .more h2 { font-size: clamp(2.2rem, 5vw, 4.4rem); }
-        .blank { background: #000; color: #fff; --on: #fff; --paint: #000; }
-        .blank .pattern { max-width: 100%; max-height: 100%; width: auto; height: 100%; margin: 0; }
-        .blank .pattern text { stroke: #fff; }
-        .blank .hook { position: relative; }
-        .blank .bag { position: absolute; inset: 0; width: 100%; padding: 0 1rem 1.5rem; }
-        .blank .bag path { fill: none; stroke: #fff; stroke-width: 0.75; stroke-dasharray: 2.5 1.7; }
+        .facts, .inside { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem clamp(2rem, 5vw, 5rem); padding: var(--air) var(--gutter); }
+        .facts h2, .inside h2 { font-weight: 800; font-size: var(--head); line-height: 1.1; letter-spacing: -0.015em; margin-bottom: 1rem; }
+        .facts li a { display: flex; align-items: center; justify-content: space-between; min-height: var(--tap); }
+        .facts .photos a { padding: 0 1.1rem; color: #fff; background: var(--stitches) left 0.4rem top / 2px 100% no-repeat, var(--stitches) right 0.4rem top / 2px 100% no-repeat, #45434f url(cloth/strap.webp) 0 0 / auto 100%; text-decoration: none; font-weight: 650; }
+        .facts .photos a:hover span { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
+        .inside { align-items: center; padding-top: 0; }
+        .inside > div { grid-column: span 2; }
+        .blank { --on: #fff; --paint: var(--nylon); color: #fff; background: var(--glow), var(--weave), var(--nylon); }
 
-        footer { padding: 2.6rem var(--gutter) 3.2rem; background: #000; color: #fff; }
+        footer { padding: 2.6rem var(--gutter) 3.2rem; background: var(--weave), var(--nylon); color: #fff; }
         footer p { max-width: 46em; }
         footer p + p { margin-top: 0.7rem; }
-        .trouble { padding: 5rem var(--gutter); font-size: 1.3rem; max-width: 40em; }
+        footer a { padding-block: 0.7em; }
+        .trouble { padding: 5rem var(--gutter); font-size: var(--line); max-width: 40em; }
 
-        @media (min-width: 112rem) { .wall { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-        @media (max-width: 68rem) { .wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-        @media (max-width: 52rem) { .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (min-width: 112rem) { .wall { --cols: 6; } }
+        @media (max-width: 68rem) {
+            .wall, .patterns { --cols: 4; }
+            .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .facts > :first-child { grid-row: span 2; }
+            .inside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .inside > div { grid-column: auto; }
+        }
+        @media (max-width: 52rem) { .wall { --cols: 3; } }
         /* Taller than wide: the bag hangs over its number */
         @media (max-width: 47.99rem), (max-aspect-ratio: 1 / 1) {
-            :root { --rail: 3.4rem; }
             .stage { min-height: max(100svh, 39rem); }
             .stage-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(13rem, 1fr) auto auto auto; }
             .left { display: contents; }
             .left > * { margin-inline: var(--gutter); }
             .hook { order: 1; min-height: 13rem; }
             .num { order: 2; height: clamp(7rem, 23svh, 15rem); min-height: 0; margin-block: -2.4rem 0; text-align: center; }
-            .left > .line { order: 3; margin-top: 0.9rem; font-size: 0.98rem; }
+            .left > .line { order: 3; margin-top: 0.9rem; font-size: min(var(--line), 4.4vw); }
             .left > .words { order: 4; padding: 0.3rem 0 0.9rem; }
-            .name { font-size: clamp(1.45rem, 6.6vw, 2.6rem); }
-            .what { font-size: 1rem; margin-top: 0.4rem; }
+            .what { font-size: var(--text); margin-top: 0.4rem; }
             .go { margin-top: 0.8rem; }
-            .info, .teaser, .facts, .inside { grid-template-columns: minmax(0, 1fr); }
+            .deep.reads main > .stage:only-of-type { background: linear-gradient(var(--paint) 70svh, #fff 0); }
             .reading { grid-template-columns: minmax(0, 1fr); }
+            .essay { padding-inline: var(--gutter); }
             .reading .stage { position: relative; height: 70svh; min-height: 26rem; }
             .spectrum { height: 2.6rem; }
-            .spectrum i { height: 1.5rem; }
-            .spectrum i.at + i, .spectrum i:has(+ i.at) { height: 1.95rem; }
         }
-        @media (max-width: 36rem) { .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wall > li { aspect-ratio: 5 / 7.5; } .wall-top { position: static; gap: 0.55rem; } .wall-top h2 { flex: 1 1 100%; } .wall-top form { flex: 1 1 9rem; } .sorts button { padding: 0 0.7rem; } }
+        @media (max-width: 47.99rem) {
+            :root { --rail: 3.5rem; --tap: 2.75rem; }
+            .info, .teaser, .facts, .inside { grid-template-columns: minmax(0, 1fr); }
+            .facts > :first-child { grid-row: auto; }
+            .info { row-gap: 2.4rem; }
+            .info > div, .info > .label { padding: 0 var(--gutter); }
+            .go { flex-wrap: nowrap; gap: clamp(0.3rem, 7.4vw - 1.2rem, 0.6rem); }
+            .go .button { flex: none; font-size: min(var(--text), 4.6vw); }
+            .go .button:not(.icon) { padding-inline: min(1.25rem, 3.4vw); }
+            .teaser { padding-right: var(--gutter); }
+            .teaser .hook { order: -1; height: min(104vw, 34rem); }
+            .teaser .words { padding-top: 1rem; }
+        }
+        @media (max-width: 36rem) {
+            .wall { --cols: 2; --tall: 1.5; }
+            .patterns { --cols: 2; }
+            .wall-top:has(form) { position: relative; top: 0; flex-wrap: wrap; align-content: start; height: calc(2 * var(--rail)); }      /* two straps: the orders on one, the search on the other */
+            .wall-top:has(form) > * { margin-block: calc((var(--rail) - var(--tap)) / 2); }
+            .wall-top h2 { line-height: var(--tap); }
+            .wall-top form { order: 1; flex: 1 1 100%; max-width: none; }
+            .sorts button { padding: 0 0.75rem; }
+        }
+        /* A phone on its side: the whole stage in one look */
+        @media (max-height: 30rem) and (min-aspect-ratio: 1 / 1) {
+            :root { --rail: 3rem; --tap: 2.75rem; --name: 1.65rem; --air: 2.6rem; }
+            .stage { min-height: 100svh; }
+            .stage .line { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+            .stage-in .left { padding-block: 0 0.7rem; }
+            .num { min-height: 4rem; margin: 0.9rem 0; }
+            .what { font-size: 1rem; line-height: 1.3; margin-top: 0.25rem; }
+            .stage .go { margin-top: 0.7rem; }
+            .hook { min-height: 0; }
+            .spectrum { height: 1.9rem; }
+            .wall-top { position: relative; top: 0; }
+        }
 
         ::view-transition-group(*) { animation-duration: 0.42s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
         ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; }
         ::view-transition-group(stage) { overflow: clip; background: var(--wall, transparent); }
         ::view-transition-old(stage), ::view-transition-new(stage) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; mix-blend-mode: normal; animation-duration: 0.2s; }
         ::view-transition-new(stage) { animation-delay: 0.1s; }
-        @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
-        @media print { .rail { position: static; } .strap { background: none; color: #000; } .spectrum, .go, .wall-top { display: none; } .stage { min-height: 0; } .wall { grid-template-columns: repeat(4, 1fr); } * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+        @media (prefers-reduced-motion: reduce) { .spectrum canvas { transition: none; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+        .paper { display: none; }
+        @media print {
+            :root { font-size: 10.5pt; --gutter: 0rem; --air: 1.5rem; --nylon: #fff; --weave: none; --glow: none; --rail: 2.4rem; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .rail { position: static; }
+            .strap { display: block; padding: 0; background: none; color: #000; }
+            .strap nav, .shade, .spectrum, .go, .wall-top, .num, .hook, .stage canvas, .stage > svg, .teaser canvas, .teaser > svg { display: none; }
+            .stage, .stage-in, .reading, .teaser, .info { display: block; }
+            .stage, .reading .stage { position: static; height: auto; min-height: 0; margin: 0; padding: 0 0 1rem; }
+            .paper, .paper svg { display: block; width: 100%; height: auto; }
+            .left, .reading .left { display: block; padding: 0; }
+            .stage .line, .stage .words { margin: 0; padding: 0.4rem 1rem 0; }
+            .stage.blank, .missing, .none, .mark, .tile.blank, footer { color: #000; }
+            .stage.blank { --on: #000; }
+            .pattern text, .pattern path, .chalk text, .chalk path { stroke: #000; }
+            .info > div, .info > .label, .teaser, .essay { padding-inline: 0; }
+            .info > .label { max-width: 20rem; margin-top: 1.5rem; }
+            .teaser { margin-top: 1.5rem; padding-inline: 1rem; }
+            .essay { max-width: none; padding-block: 1.5rem; }
+            .essay-body h2, .facts h2 { break-after: avoid; }
+            .essay-body p { orphans: 3; widows: 3; }
+            .wall { --cols: 4; margin-top: 1rem; }
+            .wall > li, .facts > div, .inside, .patterns li, .teaser, blockquote, footer { break-inside: avoid; }
+            .tile .tag, .mark p { font-size: 5.4cqw; }
+            .wide .tag { font-size: calc(5.4cqw / var(--cols)); }
+            .mark { border: 1px solid #000; }
+        }
     </style>
 </head>
 <body>
@@ -229,9 +321,10 @@
         <a class="brand" href="#/">RPM Archive</a>
         <nav aria-label="Site"><a href="#/bags">Bags</a><a href="#/rpm">The RPM</a><a href="#/essays/essay-01">Essay</a></nav>
     </div></header>
+    <div class="shade"></div>
 
     <main id="main">
-        <script>if (location.hash.length > 2) document.documentElement.className = 'deep';</script>
+        <script>if (location.hash.length > 2) document.documentElement.className = /^#\/essay/.test(location.hash) ? 'deep reads' : 'deep';</script>
         <section class="stage"><div class="stage-in"><div class="left"><h1 class="line">The Nike SB RPM backpack, color by color</h1><div class="num"></div><div class="words"><h2 class="name">Black</h2></div></div><div class="hook"></div></div></section>
         <noscript><p class="trouble">This catalog is drawn in the browser, so it needs JavaScript. The list behind it is <a href="https://github.com/tamirsegal1810-byte/rpm-archive/tree/main/corpus">on GitHub</a>.</p></noscript>
     </main>
@@ -241,7 +334,7 @@
         <p>The bags here are drawn from shop photos, all but the black BA2037-089, which is a photo of the real one. Each bag’s page links to its photos. The list behind the site is on <a href="https://github.com/tamirsegal1810-byte/rpm-archive">GitHub</a>.</p>
     </footer>
 
-    <script src="cloth/scene.js?1"></script>
+    <script src="cloth/scene.js?2"></script>
     <script>
     'use strict';
 
@@ -263,53 +356,54 @@
          note    what you see, in a line */
     const CLOTH = {
         'BA2037-089': { kind: 'Black', paint: '#ffc20e', photo: 'photos/construction/RPM-UNIT-001-cutout.webp', name: 'Black', note: 'The first one. Black on black, with elephant print across the bottom.', ground: '#232228', straps: ['#2c2b32'], thread: '#5b5967', bind: '#1b1a1f' },
-        'BA4592-007': { kind: 'Black', paint: '#ff9dbb', note: 'Black from top to bottom.', ground: '#212226', straps: ['#292a2f'], thread: '#484a51' },
+        'BA4592-007': { kind: 'Black', paint: '#16a45a', note: 'Black from top to bottom.', ground: '#212226', straps: ['#292a2f'], thread: '#484a51' },
         'BA4592-011': { kind: 'Other prints', paint: '#ff4433', note: 'Black with small white dots.', ground: '#202123', straps: ['#18191b'], thread: '#3d3e43', print: true },
-        'BA4592-220': { kind: 'Brown', paint: '#ff9dbb', note: 'Khaki cloth, brown webbing, two orange straps and a teal handle.', ground: '#7d5730', web: '#4a3a34', straps: ['#4a3a34', '#e9623f', '#4a3a34', '#4a3a34', '#4a3a34', '#e9623f', '#4a3a34'], thread: '#7a5c52', bind: '#6b4826', handle: '#1fae98', label: '#e4e1da', row: 1 },
+        'BA4592-220': { kind: 'Brown', paint: '#ffb27d', note: 'Khaki cloth, brown webbing, two orange straps and a teal handle.', ground: '#7d5730', web: '#4a3a34', straps: ['#4a3a34', '#e9623f', '#4a3a34', '#4a3a34', '#4a3a34', '#e9623f', '#4a3a34'], thread: '#7a5c52', bind: '#6b4826', handle: '#1fae98', label: '#e4e1da', row: 1 },
         'BA4592-311': { kind: 'Camo', paint: '#ff7a1a', note: 'Green camo with black webbing.', ground: '#4a4a33', straps: ['#201f1e'], thread: '#5a5852', print: true },
-        'BA4592-444': { kind: 'Blue', paint: '#ffc20e', note: 'Photo Blue, webbing and all.', ground: '#2a70b1', straps: ['#2a78bb'], thread: '#184f85', foot: '#1f5f9e' },
+        'BA4592-444': { kind: 'Blue', paint: '#c3dc2b', note: 'Photo Blue, webbing and all.', ground: '#2a70b1', straps: ['#2a78bb'], thread: '#184f85', foot: '#1f5f9e' },
         'BA4592-893': { kind: 'Red', paint: '#0f9aa0', note: 'Orange-red, with two teal straps and a pale one on top.', ground: '#cb3524', web: '#d8361f', straps: ['#b9b0af', '#0a9aa5', '#d8361f', '#d8361f', '#d8361f', '#0a9aa5', '#d8361f'], thread: '#8a1a12', foot: '#b02c1c' },
         'BA5130-003': { kind: 'Grey', paint: '#ff4433', note: 'Pale grey with one black strap.', ground: '#9aa0ab', web: '#a7abb6', straps: ['#a7abb6', '#2b2d33', '#a7abb6', '#a7abb6', '#a7abb6', '#a7abb6', '#a7abb6'], thread: '#7d828e' },
         'BA5130-005': { kind: 'Black', paint: '#45aef0', note: 'Black with one grey strap.', ground: '#1d1e1f', web: '#272829', straps: ['#272829', '#495058', '#272829', '#272829', '#272829', '#2f3336', '#272829'], thread: '#45474a' },
         'BA5130-234': { kind: 'Brown', paint: '#45aef0', note: 'Ale Brown with two golden straps.', ground: '#8a6a3c', web: '#7b5d35', straps: ['#7b5d35', '#a57a2c', '#7b5d35', '#7b5d35', '#7b5d35', '#a57a2c', '#7b5d35'], thread: '#573f20' },
-        'BA5130-451': { kind: 'Blue', paint: '#c3dc2b', note: 'Navy with one bright blue strap.', ground: '#232842', web: '#262c49', straps: ['#262c49', '#2c67c6', '#262c49', '#262c49', '#262c49', '#2e3c63', '#262c49'], thread: '#171b30', foot: '#17181b' },
+        'BA5130-451': { kind: 'Blue', paint: '#ff9dbb', note: 'Navy with one bright blue strap.', ground: '#232842', web: '#262c49', straps: ['#262c49', '#2c67c6', '#262c49', '#262c49', '#262c49', '#2e3c63', '#262c49'], thread: '#171b30', foot: '#17181b' },
         'BA5130-744': { kind: 'Brown', paint: '#6c43d6', note: 'Ochre with one grey strap and a black base.', ground: '#b5752a', web: '#c4842f', straps: ['#c4842f', '#4b4743', '#c4842f', '#c4842f', '#c4842f', '#d08f30', '#c4842f'], thread: '#8a5818', foot: '#1f1d1b' },
         'BA5131-011': { kind: 'Other prints', paint: '#6c43d6', note: 'Black, flecked with white.', ground: '#1f2329', web: '#2a2b2d', straps: ['#2a2b2d', '#4c5056', '#2a2b2d', '#2a2b2d', '#2a2b2d', '#202124', '#2a2b2d'], thread: '#141517', print: true, foot: '#101113' },
         'BA5131-013': { kind: 'Flowers and leaves', paint: '#0f9aa0', note: 'White hibiscus on near-black.', ground: '#252833', web: '#1b1c1e', straps: ['#1b1c1e', '#33373d', '#1b1c1e', '#1b1c1e', '#1b1c1e', '#26292d', '#1b1c1e'], thread: '#4a4c51', print: true, foot: '#121316' },
-        'BA5131-210': { kind: 'Camo', paint: '#f54590', note: 'A tight green camo on a black base.', ground: '#4c5238', web: '#1b1c1b', straps: ['#1b1c1b', '#343639', '#1b1c1b', '#1b1c1b', '#1b1c1b', '#242627', '#1b1c1b'], thread: '#4d4f49', print: true, foot: '#18191a' },
+        'BA5131-210': { kind: 'Camo', paint: '#c3dc2b', note: 'A tight green camo on a black base.', ground: '#4c5238', web: '#1b1c1b', straps: ['#1b1c1b', '#343639', '#1b1c1b', '#1b1c1b', '#1b1c1b', '#242627', '#1b1c1b'], thread: '#4d4f49', print: true, foot: '#18191a' },
         'BA5341-021': { kind: 'Grey', paint: '#c3dc2b', note: 'Grey ripstop with black webbing.', ground: '#666873', web: '#1d1f1f', straps: ['#1d1f1f', '#35373a', '#1d1f1f', '#1d1f1f', '#1d1f1f', '#2a2c2d', '#1d1f1f'], thread: '#47494b', print: true, foot: '#1b1c1e' },
         'BA5403-010': { kind: 'Black', paint: '#ff4433', note: 'Black on black, with a pale patch on the front.', ground: '#1d2226', straps: ['#2b3136'], thread: '#515a61', label: '#cfd2d5' },
         'BA5403-013': { kind: 'Black', paint: '#6c43d6', note: 'Black, with every stitch in cyber yellow.', ground: '#1f1e20', straps: ['#2d2b2e'], thread: '#c9d42f', bold: true, foot: '#17181a', label: '#c9d42f' },
         'BA5403-065': { kind: 'Grey', paint: '#f54590', note: 'Solid grey on a black base.', ground: '#979ba2', straps: ['#8b919a'], thread: '#4c5058', foot: '#222326', label: '#f0f0ee' },
         'BA5403-084': { kind: 'Grey', paint: '#ff9dbb', note: 'Smoke grey with a pale pink patch.', ground: '#5c6061', straps: ['#6a6e6f'], thread: '#333637', label: '#ecd9dd' },
         'BA5403-216': { kind: 'Brown', paint: '#0f9aa0', note: 'Golden Beige on a black base.', ground: '#85562f', straps: ['#96663f'], thread: '#5f381e', foot: '#1d1918', label: '#f0f0ee' },
-        'BA5403-223': { kind: 'Green', paint: '#ffb27d', note: 'Dark olive, two lighter straps and a coral patch.', ground: '#3c3628', web: '#433b29', straps: ['#433b29', '#7a634b', '#433b29', '#433b29', '#433b29', '#7a634b', '#433b29'], thread: '#221d14', foot: '#2e2626', label: '#f48184' },
+        'BA5403-223': { kind: 'Green', paint: '#45aef0', note: 'Dark olive, two lighter straps and a coral patch.', ground: '#3c3628', web: '#433b29', straps: ['#433b29', '#7a634b', '#433b29', '#433b29', '#433b29', '#7a634b', '#433b29'], thread: '#221d14', foot: '#2e2626', label: '#f48184' },
         'BA5403-234': { kind: 'Brown', paint: '#93dcb8', note: 'Ale Brown on a black base.', ground: '#93531f', straps: ['#a9642c'], thread: '#6b3b15', foot: '#1b1a1a', label: '#f0f0ee' },
-        'BA5403-320': { kind: 'Grey', paint: '#ff7a1a', note: 'A dusty army grey with a cream patch.', ground: '#726f67', straps: ['#66635b'], thread: '#48453e', label: '#f2eee1' },
+        'BA5403-320': { kind: 'Grey', paint: '#93dcb8', note: 'A dusty army grey with a cream patch.', ground: '#726f67', straps: ['#66635b'], thread: '#48453e', label: '#f2eee1' },
         'BA5403-333': { kind: 'Green', paint: '#ff9dbb', note: 'Deep green with a navy patch.', ground: '#1b3b30', straps: ['#27503f'], thread: '#102820', label: '#34436b' },
         'BA5403-353': { kind: 'Green', paint: '#f54590', note: 'Sage with a white patch.', ground: '#5f6f5b', straps: ['#6b7c67'], thread: '#41503d', foot: '#4e604e', label: '#f0f0ee' },
         'BA5403-384': { kind: 'Green', paint: '#ffc20e', note: 'Slate green with pale stitching and a yellow patch.', ground: '#3a5b5d', straps: ['#466a6d'], thread: '#7da3a5', label: '#e39a1f' },
         'BA5403-410': { kind: 'Blue', paint: '#f54590', note: 'Navy, with lime tape running along the straps.', ground: '#2c3b58', web: '#2f425f', straps: ['#2f425f', '#374966', '#2f425f', '#2f425f', '#2f425f', '#374966', '#2f425f'], thread: '#182338', tape: true, foot: '#212f49', label: '#4b4850' },
-        'BA5403-411': { kind: 'Blue', paint: '#ff4433', note: 'Navy with a yellow patch.', ground: '#25334e', straps: ['#2c3c5b'], thread: '#546b95', foot: '#1c2947', label: '#efab1f' },
+        'BA5403-411': { kind: 'Blue', paint: '#ffc20e', note: 'Navy with a yellow patch.', ground: '#25334e', straps: ['#2c3c5b'], thread: '#546b95', foot: '#1c2947', label: '#efab1f' },
         'BA5403-418': { kind: 'Blue', paint: '#ffb27d', note: 'Storm blue on a black base.', ground: '#445a6f', straps: ['#50667b'], thread: '#2a4055', foot: '#1a1a1a', label: '#f0f0ee' },
         'BA5403-451': { kind: 'Blue', paint: '#93dcb8', note: 'Dark navy, stitched in blue, on a black base.', ground: '#2b3650', straps: ['#39445f'], thread: '#4a6796', foot: '#232224', label: '#f0f0ee' },
         'BA5403-475': { kind: 'Blue', paint: '#ff7a1a', note: 'Nearly black navy, two white straps and one in sea green.', ground: '#222731', web: '#2d333f', straps: ['#2d333f', '#f1f0eb', '#2d333f', '#2d333f', '#2d333f', '#f1f0eb', '#4f9086'], thread: '#545d6d', foot: '#1b2129', label: '#f0f0ee' },
         'BA5403-638': { kind: 'Red', paint: '#c3dc2b', note: 'Beetroot with a bright red patch.', ground: '#561420', straps: ['#6e2030'], thread: '#3a0b14', label: '#e0323c' },
-        'BA5403-677': { kind: 'Red', paint: '#45aef0', note: 'Deep red with navy straps and a lighter base.', ground: '#6c1f2b', web: '#7a2e38', straps: ['#7a2e38', '#282c32', '#7a2e38', '#7a2e38', '#7a2e38', '#282c32', '#1d1e23'], thread: '#4e151d', foot: '#9c2740', handle: '#a8505c', label: '#f0f0ee' },
+        'BA5403-677': { kind: 'Red', paint: '#ff9dbb', note: 'Deep red with navy straps and a lighter base.', ground: '#6c1f2b', web: '#7a2e38', straps: ['#7a2e38', '#282c32', '#7a2e38', '#7a2e38', '#7a2e38', '#282c32', '#1d1e23'], thread: '#4e151d', foot: '#9c2740', handle: '#a8505c', label: '#f0f0ee' },
         'BA5404-010': { kind: 'Other prints', paint: '#16a45a', note: 'A black print on black, all over.', ground: '#1a1b19', straps: ['#232422'], thread: '#454741', print: true, label: '#b9bbbd' },
         'BA5404-011': { kind: 'Flowers and leaves', paint: '#f54590', note: 'Red, orange and yellow flowers on black.', ground: '#1c1b1d', straps: ['#1a1a1b'], thread: '#46454a', print: true, foot: '#232426', label: '#f0f0ee' },
         'BA5404-223': { kind: 'Camo', paint: '#ffc20e', note: 'Camo so dark it is almost black.', ground: '#27291c', straps: ['#161714'], thread: '#40423a', print: true, foot: '#17181a', label: '#d9dadb' },
-        'BA6033-010': { kind: 'Blue', paint: '#ff9dbb', note: 'Sold as black. It is heather grey with navy webbing.', ground: '#6e737e', straps: ['#1f2230'], thread: '#3c5285', print: true, foot: '#1f2a3a', label: '#f0f0ee' },
+        'BA6033-010': { kind: 'Blue', paint: '#ff7a1a', note: 'Sold as black. It is heather grey with navy webbing.', ground: '#6e737e', straps: ['#1f2230'], thread: '#3c5285', print: true, foot: '#1f2a3a', label: '#f0f0ee' },
         'BA6118-220': { kind: 'Camo', paint: '#2a55e5', note: 'Desert camo with sand webbing.', ground: '#e2d4c1', straps: ['#ded2c1'], thread: '#a58d6c', print: true, foot: '#dccdb6', label: '#f0f0ee' },
         'BA6411-060': { kind: 'Black', paint: '#ff7a1a', note: 'Near-black, with a pattern woven into the webbing itself.', ground: '#2a2e2f', straps: ['#313536'], thread: '#151718', figure: true, foot: '#17181a', label: '#f0b323' },
         'BA6564-010': { kind: 'Other prints', paint: '#c3dc2b', note: 'Blue and pink stripes, bent like a thumbprint.', ground: '#2a2b2f', straps: ['#1e1e1d'], thread: '#42423f', print: true, foot: '#141415', label: '#f0f0ee' },
         'CK5888-010': { kind: 'Camo', paint: '#ff4433', note: 'Nike called it black. It is camo.', ground: '#3a2d20', straps: ['#1d1714'], thread: '#4c423b', print: true, foot: '#1a1615', label: '#f0f0ee' },
         'CN6809-010': { kind: 'Flowers and leaves', paint: '#ffc20e', note: 'Blue and white flowers with a flash of lime.', ground: '#232429', straps: ['#1c1c1c'], thread: '#454543', print: true, foot: '#151517', label: '#f0f0ee' },
-        'CZ1863-010': { kind: 'Camo', paint: '#c3dc2b', shape: 'duffle', note: 'Not a backpack: the RPM as a duffle bag, in camo.', ground: '#43342e', straps: ['#202022', '#202022'], thread: '#3a3b3e', print: true, foot: '#2d2e31', label: '#f0f0ee' },
+        'CZ1863-010': { kind: 'Camo', paint: '#93dcb8', shape: 'duffle', note: 'Not a backpack: the RPM as a duffle bag, in camo.', ground: '#43342e', straps: ['#202022', '#202022'], thread: '#3a3b3e', print: true, foot: '#2d2e31', label: '#f0f0ee' },
         'CZ1865-010': { kind: 'Camo', paint: '#45aef0', shape: 'waist', note: 'Not a backpack: the RPM as a waist pack, in camo.', ground: '#43342e', straps: ['#202022', '#202022'], thread: '#3a3b3e', print: 'CZ1863-010', label: '#f0f0ee' },
         'DR5074-410': { kind: 'Camo', paint: '#ffb27d', note: 'Navy all round, with a pale blue camo front.', ground: '#6f97b1', straps: ['#1f2b45'], thread: '#10182b', print: true, plain: '#1b2640', foot: '#151e34', label: '#7fb0c4' },
         'DR6426-482': { kind: 'Blue', paint: '#ff4433', note: 'Sky blue and white, designed by Catalina for Doernbecher Freestyle.', ground: '#6fb6c9', web: '#86c8d8', straps: ['#86c8d8', '#eef1ef', '#86c8d8', '#86c8d8', '#86c8d8', '#eef1ef', '#86c8d8'], thread: '#4b95a9', bind: '#eef2f0', foot: '#1d2022' },
     };
+    { const [, code] = /^#\/\w+\/([A-Z]{2}\d{4}-\d{3})$/i.exec(location.hash) || [], bag = code && CLOTH[code.toUpperCase()]; if (bag) document.querySelector('.stage').style.setProperty('--paint', bag.paint); }   // its wall is painted before the list has loaded
     const KINDS = ['Black', 'Grey', 'Blue', 'Green', 'Brown', 'Red', 'Camo', 'Flowers and leaves', 'Other prints'];
 
     const ESSAY = {
@@ -399,6 +493,7 @@
     const ink = paint => (shade(paint) > 0.179 ? '#000' : '#fff');             // black or white, whichever reads better on the paint
     let BAGS = [], WALL = [], MISSING = [], DATED = new Set();                 // all; those with a drawing, in order of color; those without; years with anything in them
     const find = code => BAGS.find(b => b.code === code);
+    const essayBag = () => find('BA2037-089') || WALL[0];                      // the bag the essay is about
     const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
     const nameHtml = b => b.parts.map((p, i, all) => `<span class="whole">${esc(p)}${i < all.length - 1 ? ' /' : ''}</span>`).join(' ');
 
@@ -416,29 +511,63 @@
     const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
     const calm = matchMedia('(prefers-reduced-motion: reduce)'), H = path => `#/${path}`;
     const SIZE = { pack: [100, 151], duffle: [128, 123], waist: [84, 98], photo: [86, 147] };    // a bag with its loose ends, in the scene's units
-    const sizeOf = b => SIZE[b.look.photo ? 'photo' : b.look.shape || 'pack'];
+    const sizeOf = b => SIZE[(b.look && (b.look.photo ? 'photo' : b.look.shape)) || 'pack'], small = b => b.look && b.look.shape;
     // A number set in whichever width fills its box best.
-    const setNumber = (text, w, h) => [62, 75, 87, 100].map(s => Scene.fit(text, w, h, s)).sort((a, b) => b.width * b.height - a.width * a.height)[0];
+    const setNumber = (text, w, h, widths = [62, 75, 87, 100]) => widths.map(s => Scene.fit(text, w, h, s)).sort((a, b) => b.width * b.height - a.width * a.height)[0];
     function tilePlan(b, w, h) {                                               // the words at the foot, the number on them, the bag down to the number's shoulders
+        if (w > h * 1.15) return widePlan(b, w, h);
         const [bw, bh] = sizeOf(b), number = setNumber(b.no, w * 0.87, h * 0.235), top = h - Math.max(h * 0.185, w < 180 ? 78 : 66) - number.height, hang = h * 0.035;
-        return { w, h, number, at: { x: (w - number.width) / 2, y: top }, bag: { x: w / 2, y: hang, scale: Math.min((top + number.height * 0.14 - hang) / (b.look.photo ? 127 : b.look.shape ? bh : 141), w * 0.84 / bw) }, peg: true, lamp: { x: w * 0.28, y: h * 0.16, z: h * 0.4 }, glow: h * 0.86 };
+        return { w, h, number, at: { x: (w - number.width) / 2, y: top }, bag: { x: w / 2, y: hang, scale: Math.min((top + number.height * 0.14 - hang) / (b.look && b.look.photo ? 127 : small(b) ? bh : 141), w * 0.84 / bw) }, peg: true, lamp: { x: w * 0.28, y: h * 0.16, z: h * 0.4 }, glow: h * 0.86 };
+    }
+
+    function widePlan(b, w, h) {                                               // as on the stage: the number on the left, the bag as tall as the wall on the right
+        const [bw, bh] = sizeOf(b), hang = h * 0.035, scale = Math.min((h * 0.985 - hang) / bh, w * 0.36 / bw), x = w - Math.max(bw * scale * 0.56, Math.min(w * 0.2, h * 0.75)), left = h * 0.05;
+        const number = setNumber(b.no, x - bw * scale * 0.56 - left * 1.6, h * 0.64, [62, 75, 87, 100, 112, 125]);
+        return { w, h, number, at: { x: left, y: h - Math.max(h * 0.185, 66) - number.height }, bag: { x, y: hang, scale }, peg: true, lamp: { x: w * 0.4, y: h * 0.16, z: h * 0.5 }, glow: Math.max(h * 0.86, w * 0.55) };
+    }
+    function stagePlan(b, w, h, el) {                                          // the page says where the number and the bag go, and the drawing follows it
+        const box = el.getBoundingClientRect(), num = $('.num', el).getBoundingClientRect(), hook = $('.hook', el).getBoundingClientRect(), [bw, bh] = sizeOf(b), rail = $('.rail').offsetHeight;
+        const number = setNumber(b.no, num.width, num.height), left = num.left - box.left, centred = getComputedStyle($('.num', el)).textAlign === 'center';
+        const scale = Math.min((hook.bottom - box.top - rail) * 0.99 / bh, hook.width * 0.96 / bw);
+        return { w, h, number, at: { x: centred ? left + (num.width - number.width) / 2 : left, y: num.top - box.top + (num.height - number.height) / 2 }, bag: { x: hook.left - box.left + hook.width / 2, y: rail - 7, scale } };
+    }
+    function essayPlan(b, w, h, el) {                                          // the bag alone, in the place the page keeps for it
+        const [bw, bh] = sizeOf(b), hook = $('.hook', el), scale = Math.min(hook.offsetHeight * 0.96 / bh, hook.offsetWidth * 0.94 / bw);
+        return { w, h, number: null, at: { x: 0, y: 0 }, bag: { x: hook.offsetLeft + hook.offsetWidth / 2, y: -scale * 3, scale }, lamp: { x: w * 0.4, y: h * 0.16, z: h * 0.4 }, glow: Math.max(h * 0.8, w * 0.6) };
+    }
+
+    // ---------- A bag nobody has photographed yet: the same wall, the number and the bag only chalked out ----------
+    const CHALK = 'M-10 21V10a10 10 0 0 1 20 0v11M0 21a35 33 0 0 1 35 33l2 75a12 12 0 0 1-12 12h-50a12 12 0 0 1-12-12l2-75a35 33 0 0 1 35-33zM0 39.500a27 25 0 0 1 27 25l1 63a7 7 0 0 1-7 7h-42a7 7 0 0 1-7-7l1-63a27 25 0 0 1 27-25zM-36 84h-3a8 8 0 0 0-8 8v33a8 8 0 0 0 8 8h2M36 84h3a8 8 0 0 1 8 8v33a8 8 0 0 1-8 8h-2', ENDS = 'M-26 141v22M26 141v18';                     // its loose ends apart
+    function chalk(b, { w, h, number, at, bag }) {
+        const line = Math.max(1.4, Math.min(w, h) / 430), dash = k => `stroke-width:${line / k};stroke-dasharray:${line * 3.3 / k} ${line * 2.3 / k}`, set = `translate(${bag.x} ${bag.y}) scale(${bag.scale})`;
+        return `<svg class="chalk" viewBox="0 0 ${w} ${h}" aria-hidden="true"><mask id="m${b.code}"><rect width="${w}" height="${h}" fill="#fff"/><path transform="${set}" style="fill:#000;stroke:none" d="${CHALK}"/></mask>
+            <g mask="url(#m${b.code})"><text x="${at.x + number.left}" y="${at.y + number.rise}" style="font-size:${number.size}px;font-stretch:${number.stretch === 87 ? 87.5 : number.stretch}%;letter-spacing:${number.size * 0.015}px;${dash(1)}">${b.no}</text></g>
+            <path transform="${set}" style="${dash(bag.scale)}" d="${CHALK}${w > h ? ENDS : ''}"/></svg>`;                                 // where the bag hangs over the number, the number's lines stop
     }
 
     // ---------- A flat drawing of the same, for browsers that can't light the scene ----------
     let drawn = 0;
+    const PATCH = { duffle: [19, 84.8], waist: [15, 72] };
     function flat(b, { w, h, number, at, bag }) {
-        const c = b.look, id = `f${++drawn}`, rows = Array.from({ length: 7 }, (_, i) => c.straps[i % c.straps.length]), web = c.web || c.straps[0], print = c.print && `cloth/${c.print === true ? b.code : c.print}.svg`, panel = c.plain || c.ground;
-        const cloth = (name, row, y) => { const loop = row * 1.42, high = row * 7; return `<pattern id="${id}${name}" width="${loop * 4}" height="${high}" y="${y}" patternUnits="userSpaceOnUse"><path fill="${c.ground}" d="M0 0h${loop * 4}v${high}H0z"/>${print ? `<image href="${print}" width="${loop * 4}" height="${high}" preserveAspectRatio="xMidYMid slice"/>` : ''}${rows.map((s, i) => `<path fill="${s}" d="M0 ${row * (i + 0.5)}h${loop * 4}v${row / 2}H0z"/><path stroke="${c.thread}" stroke-width="${row * (c.bold ? 0.06 : 0.025)}" stroke-dasharray="${row * 0.06} ${row * 0.04}" d="${[0, 1, 2, 3].map(x => `M${loop * (x + 0.5)} ${row * (i + 0.52)}v${row * 0.46}`).join('')}"/>`).join('')}</pattern>`; };
-        const row = number.height / 7.15, shape = { duffle: ['M-48 62h96a14 14 0 0 1 14 14v32a14 14 0 0 1-14 14h-96a14 14 0 0 1-14-14V76a14 14 0 0 1 14-14z', 'M-29 75h58a5 5 0 0 1 5 5v28a5 5 0 0 1-5 5h-58a5 5 0 0 1-5-5V80a5 5 0 0 1 5-5z', 'M0 3l29 65M0 3l-29 65'], waist: ['M-28 59h56a12 12 0 0 1 12 12v9a17 17 0 0 1-17 17h-46a17 17 0 0 1-17-17v-9a12 12 0 0 1 12-12z', 'M-22 71h44a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-44a6 6 0 0 1-6-6v-8a6 6 0 0 1 6-6z', 'M0 3l37 65M0 3l-37 65'] }[c.shape] || ['M0 21a35 33 0 0 1 35 33l2 75a12 12 0 0 1-12 12h-50a12 12 0 0 1-12-12l2-75a35 33 0 0 1 35-33z', 'M0 39.5a27 25 0 0 1 27 25l1 63a7 7 0 0 1-7 7h-42a7 7 0 0 1-7-7l1-63a27 25 0 0 1 27-25z', 'M-8 26V11a8 8 0 0 1 16 0v15'];
+        const c = b.look, id = `f${++drawn}`, rows = Array.from({ length: 7 }, (_, i) => c.straps[i % c.straps.length]), web = c.web || c.straps[0], print = c.print && `cloth/${c.print === true ? b.code : c.print}.svg`, panel = c.plain || c.ground, row = number ? number.height / 7.15 : 1;
+        const cloth = (name, row, y) => {                                      // seven straps on the cloth: light on the upper edge of each, its shadow under it, its stitches
+            const loop = row * 1.42, high = row * 7, wide = loop * 4, bar = (top, deep, how) => `<path ${how} d="M0 ${top}h${wide}v${deep}H0z"/>`;
+            return `<pattern id="${id}${name}" width="${wide}" height="${high}" y="${y}" patternUnits="userSpaceOnUse">${bar(0, high, `fill="${c.ground}"`)}${print ? `<image href="${print}" width="${wide}" height="${high}" preserveAspectRatio="xMidYMid slice"/>` : ''}${rows.map((s, i) => `${bar(row * i, row * 0.1, 'opacity=".38"')}${bar(row * (i + 0.5), row / 2, `fill="${s}"`)}${bar(row * (i + 0.5), row * 0.045, 'fill="#fff" opacity=".2"')}<path stroke="${c.thread}" stroke-width="${row * (c.bold ? 0.06 : 0.025)}" stroke-dasharray="${row * 0.06} ${row * 0.04}" d="${[0, 1, 2, 3].map(x => `M${loop * (x + 0.5)} ${row * (i + 0.52)}v${row * 0.46}`).join('')}"/>`).join('')}</pattern>`;
+        };
+        const shadow = (name, far) => `<filter id="${id}${name}" x="-20%" y="-10%" width="150%" height="130%"><feDropShadow dx="${far}" dy="${far}" stdDeviation="${far * 0.7}" flood-opacity=".3"/></filter>`, [px, py] = PATCH[c.shape] || (c.row === 1 ? [9, 49.2] : [14, 61.4]);
+        const shape = { duffle: ['M-48 62h96a14 14 0 0 1 14 14v32a14 14 0 0 1-14 14h-96a14 14 0 0 1-14-14V76a14 14 0 0 1 14-14z', 'M-29 75h58a5 5 0 0 1 5 5v28a5 5 0 0 1-5 5h-58a5 5 0 0 1-5-5V80a5 5 0 0 1 5-5z', 'M0 3l29 65M0 3l-29 65'], waist: ['M-28 59h56a12 12 0 0 1 12 12v9a17 17 0 0 1-17 17h-46a17 17 0 0 1-17-17v-9a12 12 0 0 1 12-12z', 'M-22 71h44a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-44a6 6 0 0 1-6-6v-8a6 6 0 0 1 6-6z', 'M0 3l37 65M0 3l-37 65'] }[c.shape] || ['M0 21a35 33 0 0 1 35 33l2 75a12 12 0 0 1-12 12h-50a12 12 0 0 1-12-12l2-75a35 33 0 0 1 35-33z', 'M0 39.5a27 25 0 0 1 27 25l1 63a7 7 0 0 1-7 7h-42a7 7 0 0 1-7-7l1-63a27 25 0 0 1 27-25z', 'M-8 26V11a8 8 0 0 1 16 0v15'];
         const body = c.photo ? `<image href="${c.photo}" x="-43.65" y="-.6" width="87.3" height="150"/>` : `
             <path fill="none" stroke="${c.handle || web}" stroke-width="4.2" d="${shape[2]}"/>
-            ${c.shape ? '' : `<path stroke="${rows[0]}" stroke-width="4.4" d="M-24 136v26M24 136v21"/><g fill="${panel}" stroke="#0003"><rect x="-47" y="84" width="24" height="49" rx="8"/><rect x="23" y="84" width="24" height="49" rx="8"/></g>`}
+            ${c.shape ? '' : `<path stroke="${rows[0]}" stroke-width="4.4" d="M-24 136v26M24 136v21"/><g stroke="#0003"><g fill="${panel}"><rect x="-47" y="84" width="24" height="49" rx="8"/><rect x="23" y="84" width="24" height="49" rx="8"/></g><g fill="url(#${id}b)"><rect x="-47" y="93" width="24" height="31"/><rect x="23" y="93" width="24" height="31"/></g></g>`}
             <path fill="${panel}" d="${shape[0]}"/>${print && !c.plain ? `<path fill="url(#${id}p)" d="${shape[0]}"/>` : ''}
             <path fill="${c.foot || panel}" d="${c.shape ? '' : 'M-36.5 131.5h73l-.5 1a12 12 0 0 1-11 8.500h-50a12 12 0 0 1-11-8.500z'}"/>
-            <path fill="none" stroke="${c.bind || web}" stroke-width="2.6" d="${shape[0]}"/><path fill="url(#${id}b)" stroke="#0008" stroke-width="1.2" d="${shape[1]}"/><path fill="url(#${id}s)" d="${shape[0]}"/>`;
-        return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs>${cloth('n', row, at.y - row * 0.42)}${cloth('b', 12.2, c.shape ? 75.8 : 40.2)}${print ? `<pattern id="${id}p" width="112" height="79" x="-60" y="-10" patternUnits="userSpaceOnUse"><image href="${print}" width="112" height="79"/></pattern>` : ''}<linearGradient id="${id}s"><stop stop-opacity="0"/><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-opacity=".35"/></linearGradient></defs>
-            <text x="${at.x + number.left}" y="${at.y + number.rise}" font-family="Archivo, Arial Black, sans-serif" font-weight="900" font-size="${number.size}" letter-spacing="${number.size * 0.015}" style="font-stretch:${number.stretch === 87 ? 87.5 : number.stretch}%" fill="url(#${id}n)" stroke="${c.edge || c.bind || web}" stroke-width="${3 + number.height / 34}" stroke-linejoin="round" paint-order="stroke">${b.no}</text>
-            <g transform="translate(${bag.x} ${bag.y}) scale(${bag.scale})">${body}</g></svg>`;
+            <path fill="none" stroke="${c.bind || web}" stroke-width="2.6" d="${shape[0]}"/><path fill="url(#${id}b)" stroke="#0008" stroke-width="1.2" d="${shape[1]}"/>
+            ${c.label ? `<path fill="#111013" d="M${px - 6} ${py - 2.9}h12v5.8h-12z"/><path fill="${c.label}" d="M${px - 3.7} ${py - 1}h7.4v2h-7.4z"/>` : ''}<path fill="url(#${id}s)" d="${shape[0]}"/>`;
+        return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs>${cloth('n', row, at.y - row * 0.42)}${cloth('b', 12.2, c.shape ? 75.8 : 40.2)}${print ? `<pattern id="${id}p" width="112" height="79" x="-60" y="-10" patternUnits="userSpaceOnUse"><image href="${print}" width="112" height="79"/></pattern>` : ''}
+            <linearGradient id="${id}s"><stop stop-color="#fff" stop-opacity=".1"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-opacity=".35"/></linearGradient><radialGradient id="${id}l" cx=".32" cy=".18" r=".95"><stop stop-color="#fff" stop-opacity=".14"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-opacity="0"/><stop offset="1" stop-opacity=".17"/></radialGradient>${shadow('f', 4.6)}${number ? shadow('g', number.height / 26) : ''}</defs>
+            <path fill="url(#${id}l)" d="M0 0h${w}v${h}H0z"/>
+            ${number ? `<text filter="url(#${id}g)" x="${at.x + number.left}" y="${at.y + number.rise}" font-family="Archivo, Arial Black, sans-serif" font-weight="900" font-size="${number.size}" letter-spacing="${number.size * 0.015}" style="font-stretch:${number.stretch === 87 ? 87.5 : number.stretch}%" fill="url(#${id}n)" stroke="${c.edge || c.bind || web}" stroke-width="${3 + number.height / 34}" stroke-linejoin="round" paint-order="stroke">${b.no}</text>` : ''}
+            <g transform="translate(${bag.x} ${bag.y}) scale(${bag.scale})" filter="url(#${id}f)">${body}</g></svg>`;
     }
 
     // ---------- How a bag swings: a pendulum, with its loose ends trailing behind ----------
@@ -466,19 +595,12 @@
         const open = () => { if (scene === undefined) { scene = Scene.make(canvas, CLOTH, { numbersKept: 12 }); if (scene) scene.compiled.catch(e => { console.error(e); scene = null; if (el) mount(el, shown); }); } return scene; };
         const rest = () => (W > H2 ? { x: W * 0.36, y: H2 * 0.3 } : { x: W * 0.26, y: H2 * 0.2 });
 
-        // The page says where the number and the bag go; the drawing follows it.
-        function measure(bag) {
-            const box = el.getBoundingClientRect(), num = $('.num', el).getBoundingClientRect(), hook = $('.hook', el).getBoundingClientRect(), [bw, bh] = sizeOf(bag), rail = $('.rail').offsetHeight;
-            W = box.width; H2 = box.height;
-            const number = setNumber(bag.no, num.width, num.height), left = num.left - box.left, centred = getComputedStyle($('.num', el)).textAlign === 'center';
-            const scale = Math.min((hook.bottom - box.top - rail) * 0.99 / bh, hook.width * 0.96 / bw);
-            return { w: W, h: H2, number, rail, at: { x: centred ? left + (num.width - number.width) / 2 : left, y: num.top - box.top + (num.height - number.height) / 2 }, bag: { x: hook.left - box.left + hook.width / 2, y: rail - 7, scale } };
-        }
+        const measure = bag => { const box = el.getBoundingClientRect(); W = box.width; H2 = box.height; return stagePlan(bag, W, H2, el); };
         function draw(q, extra = {}) {
             const { bag, maps } = on, big = Math.max(W, H2), dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(6e6 / (W * H2))) * q;
             scene.draw({
                 code: bag.code, maps, width: W, height: H2, dpr, paint: bag.look.paint, lamp: { x: lamp.x, y: lamp.y, z: Math.min(H2 * 0.36, big * 0.3) }, glow: big * 0.62, number: scene.number(plan.number), at: plan.at,
-                rail: plan.rail, ...extra, bag: { ...plan.bag, y: plan.bag.y - (extra.lift || 0) * H2, angle: TILT + swing.a, tail: swing.tail },
+                ...extra, bag: { ...plan.bag, y: plan.bag.y - (extra.lift || 0) * H2, angle: TILT + swing.a, tail: swing.tail },
             });
         }
         // Too slow? Draw coarser while things move. If that does not help, the screen itself is slow: draw it fine again.
@@ -557,16 +679,29 @@
     })();
 
     // ---------- The wall's own pictures: drawn once when they come near, live under the pointer ----------
+    // A tile is one bag on its wall; a card is a list of bags, seen as strips of their cloth side by side.
     const tiles = (() => {
-        let scene; const pen = document.createElement('canvas'), state = new Map(), due = new Set(), live = new Set(); let ticking = false, before = 0;
+        let scene, swatches = null; const pen = document.createElement('canvas'), state = new Map(), due = new Set(), live = new Set(); let ticking = false, before = 0;       // swatches: the row at the foot of the stage, drawn once and carried from page to page
         const open = () => (scene === undefined ? (scene = Scene.make(pen, CLOTH, { fine: 0.67, numbersKept: 70 })) : scene);
         pen.addEventListener('webglcontextlost', e => e.preventDefault()); pen.addEventListener('webglcontextrestored', () => { scene = undefined; live.clear(); if (open()) for (const s of state.values()) { s.maps = null; s.asked = false; if (!s.done && s.near) due.add(s); } run(); });
         const near = new IntersectionObserver(list => { for (const { target, isIntersecting } of list) { const s = state.get(target); if (!s) continue; s.near = isIntersecting; if (isIntersecting && !s.done) { due.add(s); run(); } } }, { rootMargin: '700px 0px' });
-        const size = new ResizeObserver(list => { for (const { target } of list) { const s = state.get(target), w = target.clientWidth; if (s && s.done && Math.abs(w - s.w) > 1) { s.done = false; if (s.near) { due.add(s); run(); } } } });
-        function fit(s) { s.w = s.el.clientWidth; s.h = s.el.clientHeight; s.plan = tilePlan(s.bag, s.w, s.h); Object.assign(s.lamp, s.plan.lamp); Object.assign(s.aim, s.plan.lamp); }
+        const size = new ResizeObserver(list => { for (const { target } of list) { const s = state.get(target), w = target.clientWidth, h = target.clientHeight; if (s && s.done && (Math.abs(w - s.w) > 1 || Math.abs(h - s.h) > 1)) { s.done = false; if (s.near) { due.add(s); run(); } } } });
+        function clothPlan(list, w, h, el) { const card = el.parentNode.clientHeight; return { deep: h, lamp: { x: w * 0.28, y: card * 0.16 - el.offsetTop, z: card * 0.4 }, glow: card * 0.86 }; }   // the lamp hangs where it hangs on the tiles beside it
+        function swatchPlan(list, w, h) { return { deep: h * 7 / 3, lamp: { x: w * 0.36, y: h - innerHeight * 0.7, z: innerHeight * 0.36 }, glow: w * 0.62, fixed: true }; }                                        // the first three straps, under the stage's lamp
+        function fit(s) { s.w = s.el.clientWidth; s.h = s.el.clientHeight; s.plan = s.lay(s.bag, s.w, s.h, s.el); Object.assign(s.lamp, s.plan.lamp); Object.assign(s.aim, s.plan.lamp); }
+        const idle = () => new Promise(ok => { if (window.requestIdleCallback) requestIdleCallback(ok, { timeout: 400 }); else setTimeout(ok, 30); });
+        const inTurn = async list => { const all = []; for (const b of list) { if (b.look.print) await idle(); all.push(await scene.maps(b.code, true)); } return all; };      // one print at a time, so nothing stutters
+        function drawCloths(s, dpr) {
+            const c = s.canvas, w = Math.round(s.w * dpr), h = Math.round(s.h * dpr), n = s.bag.length, wide = Math.ceil(w / n) + 1; if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+            const pen = c.getContext('2d'), cloth = scene.cloth(wide / dpr, s.plan.deep), lap = Math.min(7 * dpr, w / n / 4);
+            s.bag.forEach((b, i) => {
+                const x = Math.round(w * i / n); scene.draw({ code: b.code, maps: s.maps[i], width: wide / dpr, height: s.h, dpr, paint: '#2a2831', lamp: { ...s.lamp, x: s.lamp.x - x / dpr }, glow: s.plan.glow, number: cloth, at: { x: 0, y: 0 } }); pen.drawImage(scene.canvas, x, 0);
+                if (i) { const shade = pen.createLinearGradient(x, 0, x + lap, 0); shade.addColorStop(0, '#000b'); shade.addColorStop(0.3, '#0005'); shade.addColorStop(1, '#0000'); pen.fillStyle = shade; pen.fillRect(x, 0, lap, h); }
+            });
+        }
         function draw(s) {
-            const dpr = Math.min(devicePixelRatio || 1, 2), p = s.plan;
-            scene.draw({ code: s.bag.code, maps: s.maps, width: s.w, height: s.h, dpr, paint: s.bag.look.paint, lamp: s.lamp, glow: p.glow, number: scene.number(p.number), at: p.at, peg: !s.bag.look.photo, bag: { ...p.bag, angle: s.tilt + s.swing.a, tail: s.swing.tail } });
+            const dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(4e6 / (s.w * s.h))), p = s.plan; if (s.list) { drawCloths(s, dpr); return; }
+            scene.draw({ code: s.bag.code, maps: s.maps, width: s.w, height: s.h, dpr, paint: s.bag.look.paint, lamp: s.lamp, glow: p.glow, number: p.number && scene.number(p.number), at: p.at, peg: p.peg && !s.bag.look.photo, bag: { ...p.bag, angle: s.tilt + s.swing.a, tail: s.swing.tail } });
             const c = s.canvas; if (c.width !== scene.canvas.width || c.height !== scene.canvas.height) { c.width = scene.canvas.width; c.height = scene.canvas.height; } c.getContext('2d').drawImage(scene.canvas, 0, 0);
         }
         function frame(now) {
@@ -575,23 +710,25 @@
                 const ease = 1 - Math.exp(-dt * 10); s.lamp.x += (s.aim.x - s.lamp.x) * ease; s.lamp.y += (s.aim.y - s.lamp.y) * ease; s.swing.step(dt); draw(s); n++;
                 if (!s.over && s.swing.still && Math.hypot(s.aim.x - s.lamp.x, s.aim.y - s.lamp.y) < 0.5) live.delete(s);
             }
-            for (const s of due) { if (n > 2) break; if (!s.maps) { if (!s.asked) { s.asked = true; scene.maps(s.bag.code).then(m => { s.maps = m; run(); }, () => due.delete(s)); } continue; } due.delete(s); if (!s.el.isConnected) continue; fit(s); draw(s); s.done = true; n++; const old = s.el.querySelector(':scope > svg'); if (old) old.remove(); }
+            for (const s of due) { if (n > 2) break; if (!s.maps) { if (!s.asked) { s.asked = true; (s.list ? inTurn(s.bag) : scene.maps(s.bag.code)).then(m => { s.maps = m; run(); }, () => due.delete(s)); } continue; } due.delete(s); if (!s.el.isConnected) continue; fit(s); draw(s); s.done = true; n++; s.el.classList.add('lit'); const old = s.el.querySelector(':scope > svg'); if (old) old.remove(); }
             if (live.size || [...due].some(s => s.maps)) requestAnimationFrame(frame); else ticking = false;
         }
         const run = () => { if (!ticking) { ticking = true; before = performance.now(); requestAnimationFrame(frame); } };
         // The flat drawing, once the tile comes near, for as long as there is no better one.
-        function sketch(el, bag) { const go = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; go.disconnect(); fonts.then(() => { if (!(state.get(el) || {}).done) el.insertAdjacentHTML('afterbegin', flat(bag, tilePlan(bag, el.clientWidth, el.clientHeight))); }); }, { rootMargin: '700px 0px' }); go.observe(el); }
-        function add(el, bag) {
-            if (!open()) { sketch(el, bag); return; }
-            if (!scene.ready) setTimeout(() => { if (scene && !scene.ready) sketch(el, bag); }, 500);
-            const canvas = document.createElement('canvas'), s = { el, bag, canvas, swing: new Swing(), lamp: {}, aim: {}, tilt: ((parseInt(bag.no, 10) * 7) % 5 - 2) * 0.011 };
-            canvas.setAttribute('aria-hidden', 'true'); el.prepend(canvas); state.set(el, s); Promise.all([scene.compiled, fonts]).then(() => { near.observe(el); size.observe(el); }, () => { scene = null; canvas.remove(); state.delete(el); add(el, bag); });
-            const wake = () => { if (s.done && !calm.matches) { live.add(s); run(); } };
-            el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !s.done) return; const box = el.getBoundingClientRect(); s.over = true; s.aim.x = e.clientX - box.left; s.aim.y = e.clientY - box.top; s.swing.push(Math.max(-0.35, Math.min(0.35, -e.movementX * 0.02))); wake(); });
+        function sketch(el, bag, lay) { const go = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; go.disconnect(); fonts.then(() => { if (!(state.get(el) || {}).done) el.insertAdjacentHTML('afterbegin', flat(bag, lay(bag, el.clientWidth, el.clientHeight, el))); }); }, { rootMargin: '700px 0px' }); go.observe(el); }
+        function add(el, bag, lay = Array.isArray(bag) ? clothPlan : tilePlan) {
+            const list = Array.isArray(bag); if (!open()) { if (!list) sketch(el, bag, lay); return; }                 // a card has its strips in plain CSS already
+            if (!scene.ready && !list) setTimeout(() => { if (scene && !scene.ready) sketch(el, bag, lay); }, 500);
+            const row = lay === swatchPlan, s = row && swatches ? swatches : { bag, list, lay, canvas: document.createElement('canvas'), swing: new Swing(), lamp: {}, aim: {}, tilt: ((parseInt(bag.no, 10) * 7) % 5 - 2) * 0.011 }, canvas = s.canvas;
+            s.el = el; if (row) swatches = s; if (s.done) el.classList.add('lit');
+            canvas.setAttribute('aria-hidden', 'true'); el.prepend(canvas); state.set(el, s); Promise.all([scene.compiled, fonts]).then(() => { near.observe(el); size.observe(el); }, () => { scene = null; canvas.remove(); state.delete(el); add(el, bag, lay); });
+            const wake = () => { if (s.done && !calm.matches && !s.plan.fixed) { live.add(s); run(); } };
+            el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !s.done) return; const box = el.getBoundingClientRect(); s.over = true; s.aim.x = e.clientX - box.left; s.aim.y = e.clientY - box.top; if (!list) s.swing.push(Math.max(-0.35, Math.min(0.35, -e.movementX * 0.02))); wake(); });
             el.addEventListener('pointerleave', () => { s.over = false; if (s.plan) Object.assign(s.aim, s.plan.lamp); });
         }
-        function clear() { near.disconnect(); size.disconnect(); state.clear(); due.clear(); live.clear(); }
-        return { add, clear };
+        const redraw = new ResizeObserver(list => { for (const { target: el } of list) { const w = el.clientWidth, h = el.clientHeight, [b, lay] = marked.get(el); if (w) fonts.then(() => { const old = $(':scope > svg', el); if (old) old.remove(); el.insertAdjacentHTML('afterbegin', chalk(b, lay(b, w, h, el))); }); } }), marked = new WeakMap();
+        function clear() { near.disconnect(); size.disconnect(); redraw.disconnect(); state.clear(); due.clear(); live.clear(); }
+        return { add, clear, swatchPlan, get hasSwatches() { return !!swatches && !!swatches.done; }, chalk: (el, b, lay = tilePlan) => { marked.set(el, [b, lay]); redraw.observe(el); } };
     })();
 
     // ---------- Pages ----------
@@ -600,6 +737,7 @@
     const whatHtml = b => [b.look && esc(b.look.note), b.told && `${esc(b.told)}.`].filter(Boolean).join(' ');
     const strip = b => { const rows = Array.from({ length: 7 }, (_, i) => b.look.straps[i % b.look.straps.length]), pc = v => `${(v * 100 / 7).toFixed(1)}%`; return `--g:${b.look.ground};background-image:linear-gradient(${rows.map((s, i) => `#0000 0 ${pc(i + 0.5)},${s} 0 ${pc(i + 1)}`).join()})${b.look.print ? `,url(cloth/${b.look.print === true ? b.code : b.look.print}.svg)` : ''}`; };
     const spectrum = b => `<div class="spectrum">${WALL.map(x => `<i style="${strip(x)}"${x === b ? ' class="at"' : ''}></i>`).join('')}<input type="range" min="1" max="${WALL.length}" value="${WALL.indexOf(b) + 1}" aria-label="Run through the bags"></div>`;
+    const cutAt = i => { const x = n => `${(100 * (i + n) / WALL.length).toFixed(3)}%`; return `0 43%, ${x(-1)} 43%, ${x(-1)} 24%, ${x(0)} 24%, ${x(0)} 0, ${x(1)} 0, ${x(1)} 24%, ${x(2)} 24%, ${x(2)} 43%, 100% 43%, 100% 100%, 0 100%`; };
     const buttons = `<button class="button icon" type="button" data-step="-1" aria-label="Previous bag">${icon('prev')}</button><button class="button icon" type="button" data-step="1" aria-label="Next bag">${icon('next')}</button><button class="button icon" type="button" data-step="0" aria-label="Any bag">${icon('random')}</button>`;
     const coat = b => `--paint:${b.look.paint};--on:${ink(b.look.paint)}`;
     const stageHtml = (b, own) => `<section class="stage" style="${coat(b)}" aria-label="${own ? b.code : 'The bags, one at a time'}"><div class="stage-in"><div class="left">
@@ -608,14 +746,20 @@
             <div class="go">${own ? '' : `<a class="button" data-is="link" href="${H('code/' + b.code)}">See ${b.code}</a>`}${buttons}</div></div></div><div class="hook"></div></div>${spectrum(b)}</section>`;
 
     // The stitched outline of a number nobody has photographed yet.
-    const pattern = no => `<svg class="pattern" viewBox="0 0 172 82" aria-hidden="true"><text x="2" y="76">${no}</text></svg>`;
-    const patternBag = `<svg class="pattern bag" viewBox="-52 -2 104 170" aria-hidden="true"><path d="M-10 21V10a10 10 0 0 1 20 0v11M0 21a35 33 0 0 1 35 33l2 75a12 12 0 0 1-12 12h-50a12 12 0 0 1-12-12l2-75a35 33 0 0 1 35-33zM0 39.500a27 25 0 0 1 27 25l1 63a7 7 0 0 1-7 7h-42a7 7 0 0 1-7-7l1-63a27 25 0 0 1 27-25zM-36 84h-3a8 8 0 0 0-8 8v33a8 8 0 0 0 8 8h2M36 84h3a8 8 0 0 1 8 8v33a8 8 0 0 1-8 8h-2M-26 141v22M26 141v18"/></svg>`;
+    const pattern = no => `<svg class="pattern" viewBox="0 0 158 72" aria-hidden="true"><text x="${1 - [3, 4, 3, 2, 1, 2, 3, 1, 2, 2][no[0]]}" y="71">${no}</text></svg>`;   // a digit's own margin is taken off
+    const patternBag = `<svg class="pattern bag" viewBox="-52 -2 104 170" aria-hidden="true"><path d="${CHALK + ENDS}"/></svg>`;
     const patternLink = b => `<li><a href="${H('code/' + b.code)}">${pattern(b.no)}<b>${esc(b.parts.join(' / '))}</b>${b.code}</a></li>`;
 
     let sort = 'color', query = '', shown = null, page = '';
-    const cells = new Map();
-    const tile = b => { const li = document.createElement('li'); li.innerHTML = `<a class="tile" href="${H('code/' + b.code)}" style="${coat(b)}" data-code="${b.code}"><span class="tag"><b>${nameHtml(b)}</b>${b.code}</span></a>`; tiles.add(li.firstChild, b); return li; };
-    const mark = (title, text, cls = '') => { const li = document.createElement('li'); li.className = 'mark'; li.innerHTML = `<div><h3 class="${cls}">${title}</h3><p>${text}</p></div>`; return li; };
+    const cells = new Map(), marks = new Map();                                // what hangs on the wall, kept while the page stands
+    const takeDown = () => { stage.leave(); tiles.clear(); cells.clear(); marks.clear(); };
+    const tile = b => { const li = document.createElement('li'); li.innerHTML = `<a class="tile${b.look ? '' : ' blank'}" href="${H('code/' + b.code)}"${b.look ? ` style="${coat(b)}"` : ''} data-code="${b.code}"><span class="tag"><b>${nameHtml(b)}</b>${b.code}${b.look ? '' : ', no photo yet'}</span></a>`; if (b.look) tiles.add(li.firstChild, b); else tiles.chalk(li.firstChild, b); return li; };
+    const cloths = bags => `<span class="cloths" aria-hidden="true">${bags.map(b => `<i style="${strip(b)}"></i>`).join('')}</span>`;
+    const mark = (title, text, bags, cls = '') => {
+        const key = `${sort} ${title}`; if (marks.has(key)) return marks.get(key);
+        const li = document.createElement('li'); li.className = 'mark'; li.innerHTML = `<h3 class="${cls}">${title}</h3><p>${text}</p>${bags.length ? cloths(bags) : patternBag}`;
+        if (bags.length) tiles.add(li.lastChild, bags); marks.set(key, li); return li;
+    };
     const cell = b => { if (!cells.has(b.code)) cells.set(b.code, tile(b)); return cells.get(b.code); };
 
     function groups() {
@@ -625,21 +769,21 @@
             const bases = by(b => b.base).sort((a, b) => since(a).localeCompare(since(b)) || a.localeCompare(b)), of = base => WALL.filter(b => b.base === base), single = bases.filter(x => of(x).length < 2 && x !== first);
             const list = bases.filter(x => !single.includes(x)).map(base => {
                 const here = of(base), not = MISSING.filter(b => b.base === base).length;
-                return [[mark(base, `${count(here.length, 'color')}${not ? `, and ${not} with no photo yet` : ''}.${since(base) < '9999' ? ` Around since ${since(base)}.` : ''}`, 'code')], here];
+                return [[mark(base, `${count(here.length, 'color')}${not ? `, and ${not} with no photo yet` : ''}.${since(base) < '9999' ? ` Around since ${since(base)}.` : ''}`, here, 'code')], here];
             });
-            return single.length ? [...list, [[mark('One-offs', `${single.length} versions found in a single color so far.`, 'long')], single.flatMap(of)]] : list;
+            const ones = single.flatMap(of); return ones.length ? [...list, [[mark('One-offs', `${single.length} versions found in a single color so far.`, ones, 'long')], ones]] : list;
         }
         if (sort === 'year') {
             const years = by(at).filter(Boolean).sort(), list = [];
             years.forEach((y, i) => {
                 const gap = i ? Array.from({ length: y - years[i - 1] - 1 }, (_, n) => `${+years[i - 1] + 1 + n}`).filter(g => !DATED.has(g)) : [];
-                if (gap.length) list.push([[mark(gap.length > 1 ? `${gap[0]} to ${gap[gap.length - 1]}` : gap[0], 'Nothing from these years has turned up yet.', 'long')], []]);
-                const here = WALL.filter(b => at(b) === y).sort((a, b) => last(a.when).localeCompare(last(b.when))); list.push([[mark(y, `${count(here.length, 'bag')}, each by the earliest date found.`)], here]);
+                if (gap.length) list.push([[mark(gap.length > 1 ? `${gap[0]} to ${gap[gap.length - 1]}` : gap[0], 'Nothing from these years has turned up yet.', [], 'long')], []]);
+                const here = WALL.filter(b => at(b) === y).sort((a, b) => last(a.when).localeCompare(last(b.when))); list.push([[mark(y, `${count(here.length, 'bag')}, ${here.length > 1 ? 'each ' : ''}by the earliest date found.`, here)], here]);
             });
-            const none = WALL.filter(b => !at(b)); if (none.length) list.push([[mark('No date', `${count(none.length, 'bag')} still to be dated.`, 'long')], none]);
+            const none = WALL.filter(b => !at(b)); if (none.length) list.push([[mark('No date', `${count(none.length, 'bag')} still to be dated.`, none, 'long')], none]);
             return list;
         }
-        return KINDS.map(k => [k, WALL.filter(b => b.look.kind === k)]).filter(([, here]) => here.length).map(([k, here]) => [[mark(esc(k), `${count(here.length, 'bag')}.`, k.length > 6 ? 'long' : '')], here]);
+        return KINDS.map(k => [k, WALL.filter(b => b.look.kind === k)]).filter(([, here]) => here.length).map(([k, here]) => [[mark(esc(k), `${count(here.length, 'bag')}.`, here, k.length > 6 ? 'long' : '')], here]);
     }
     // Every word typed has to be in what the page knows of a bag; a code works with or without its dash.
     const matches = b => { const q = query.toLowerCase().replace(/\bgray/g, 'grey').trim(), tight = q.replace(/[^a-z0-9]/g, ''); return !q || (tight && b.code.toLowerCase().replace('-', '').includes(tight)) || q.split(/[\s,/]+/).filter(Boolean).every(w => b.words.includes(w.replace(/^colou?red$/, ''))); };
@@ -648,33 +792,33 @@
         const was = new Map(); if (moving && !calm.matches) for (const li of wall.children) if (li.firstChild.dataset && li.firstChild.dataset.code) { const r = li.getBoundingClientRect(); if (r.bottom > -300 && r.top < innerHeight + 300) was.set(li, r); }
         let list;
         if (query.trim()) {
-            list = [...WALL.filter(matches).map(cell), ...MISSING.filter(matches).map(b => { const li = document.createElement('li'); li.innerHTML = `<a class="tile blank" href="${H('code/' + b.code)}">${pattern(b.no)}<span class="tag"><b>${nameHtml(b)}</b>${b.code}, no photo yet</span></a>`; return li; })];
+            list = [...WALL.filter(matches).map(cell), ...MISSING.filter(matches).map(cell)];
         } else list = groups().flatMap(([m, bags]) => [...m, ...bags.map(cell)]);
-        wall.replaceChildren(...list); fill(list.length);
+        wall.replaceChildren(...list); fill();
         $('.none').hidden = list.length > 0; if (!list.length) $('.none').textContent = `Nothing here for “${query.trim()}”. Try a color, a year or a code.`;
         $('[data-is="count"]').textContent = query.trim() ? `${list.length || 'Nothing'} found` : `${WALL.length} bags`;
         for (const [li, r] of was) { if (!li.isConnected) continue; const n = li.getBoundingClientRect(), dx = r.left - n.left, dy = r.top - n.top; if ((dx || dy) && n.top < innerHeight + 300 && n.bottom > -300) li.animate([{ transform: `translate(${dx}px, ${dy}px)`, zIndex: 1 }, { transform: 'none', zIndex: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
     }
-    // The last row is filled up to the edge.
-    function fill(n) {
-        const wall = $('.wall'), old = $('.filler'); if (old) old.remove(); if (!wall || !n) return;
-        const columns = getComputedStyle(wall).gridTemplateColumns.split(' ').length, rest = n % columns; if (!rest) return;
-        const li = page === 'bag' ? mark('All of them', `<a href="${H('bags')}">Back to the wall</a>`, 'long') : query.trim() ? mark('', '') : mark(`${MISSING.length} more`, `<a href="${H('missing')}">Colors with no photo yet</a>`, 'long'); li.classList.add('filler'); li.style.cssText = `grid-column:span ${columns - rest};aspect-ratio:auto`; wall.append(li);
+    // The last bag hangs across what is left of its row.
+    function fill() {
+        const wall = $('.wall'); if (!wall) return; $$('.wide', wall).forEach(li => { li.classList.remove('wide'); li.style.gridColumn = ''; });
+        const n = wall.children.length, columns = getComputedStyle(wall).gridTemplateColumns.split(' ').length, rest = n % columns; if (!rest) return;
+        const li = wall.lastElementChild; li.classList.add('wide'); li.style.gridColumn = `span ${columns - rest + 1}`;
     }
 
     function homeHtml() {
-        const versions = new Set(BAGS.map(b => b.base)).size, essay = { paint: '#f54590' };
+        const versions = new Set(BAGS.map(b => b.base)).size;
         return `${stageHtml(shown)}
         <section class="info" id="rpm"><div><h2 class="big">What is an RPM?</h2>
             <p class="say">A backpack for skateboarders, first made by Nike SB in 2007. Rows of webbing run across the front, so cases and gear can clip on. Straps on the outside hold a board, and a padded sleeve inside holds a laptop.</p>
             <p class="say">So far ${BAGS.length} colors have turned up, in ${versions} versions of the bag. ${WALL.length} of them hang below.</p></div>
             <div class="label"><img src="photos/web/RPM-UNIT-001-label.jpg" width="530" height="478" alt="A white label sewn inside a bag, printed BA2037 089 and 062007 ESM" loading="lazy">
             <dl><dt>BA2037</dt><dd>the version of the bag</dd><dt>089</dt><dd>its color, and the number on the wall</dd><dt>062007</dt><dd>made in June 2007</dd><dt>ESM</dt><dd>the factory</dd></dl></div></section>
-        <section id="bags" aria-label="All the bags"><div class="wall-top"><h2 data-is="count">${WALL.length} bags</h2><form role="search"><input type="search" name="q" value="${esc(query)}" placeholder="Try camo, navy or BA4592" aria-label="Search the bags" autocomplete="off" spellcheck="false"></form>
+        <section id="bags" class="hangs" aria-label="All the bags"><div class="wall-top band"><h2 data-is="count">${WALL.length} bags</h2><form role="search"><input type="search" name="q" value="${esc(query)}" placeholder="Try camo, navy or BA4592" aria-label="Search the bags" autocomplete="off" spellcheck="false"></form>
             <div class="sorts" role="group" aria-label="Hang them by">${['color', 'version', 'year'].map(s => `<button type="button" data-sort="${s}" aria-pressed="${s === sort}">${capitals(s)}</button>`).join('')}</div></div>
             <ul class="wall"></ul><p class="none" role="status" hidden></p></section>
         <section class="missing" id="missing"><h2 class="big">No photo yet</h2><p class="say">These ${MISSING.length} colors are known by code and name only. Until a photo turns up there is nothing to cut them from.</p><ul class="patterns">${MISSING.map(patternLink).join('')}</ul></section>
-        <section class="teaser" style="--paint:${essay.paint};--on:${ink(essay.paint)}"><div><h2 class="big">${ESSAY.title}</h2><p class="sub">${ESSAY.subtitle}</p></div><div>${ESSAY.html.match(/<p class="lead">[\s\S]*?<\/p>/)[0]}<p class="go"><a class="button" href="${H('essays/' + ESSAY.id)}">Read the essay</a></p></div></section>`;
+        <section class="teaser" style="${coat(essayBag())}"><div class="words"><h2 class="big">${ESSAY.title}</h2><p class="sub">${ESSAY.subtitle}</p>${ESSAY.html.match(/<p class="lead">[\s\S]*?<\/p>/)[0]}<p class="go"><a class="button" href="${H('essays/' + ESSAY.id)}">Read the essay</a></p></div><div class="hook"></div></section>`;
     }
 
     const link = (url, text) => `<a href="${esc(url)}" rel="noopener">${esc(text)}</a>`;
@@ -691,18 +835,18 @@
             <div><h2>${b.unit ? 'Photos' : 'Photos of the real one'}</h2>${photos.length ? `<ul class="photos">${photos.map(([u, t]) => `<li><a href="${esc(u)}" rel="noopener"><span>${t}</span><span>${b.unit ? 'Open' : esc(where)}</span></a></li>`).join('')}</ul>` : '<p>None has turned up yet.</p>'}</div>
             <div><h2>Where it turned up</h2>${seen.size ? `<ul>${[...seen].map(([name, url]) => `<li>${link(url, name)}</li>`).join('')}</ul><p>Some of these pages are gone by now.</p>` : '<p>Found through the label inside this very bag.</p>'}</div></section>
             ${b.unit ? `<section class="inside label"><img src="photos/web/${b.unit.unit_id}-label.jpg" width="530" height="478" alt="The label sewn inside, printed ${esc(clean(b.unit.style_code))} ${b.no}" loading="lazy"><div><h2>What the label says</h2><dl><dt>${esc(clean(b.unit.style_code))}</dt><dd>the version of the bag</dd><dt>${b.no}</dt><dd>its color</dd><dt>${esc(clean(b.unit.production_date).replace('/', ''))}</dt><dd>made in ${spell(b.made)}</dd><dt>${esc(b.factory)}</dt><dd>the factory</dd></dl></div></section>` : ''}
-            ${like.bags.length ? `<section aria-label="More bags"><div class="more"><h2 class="big">${like.heading}</h2></div><ul class="wall"></ul></section>` : ''}`;
+            ${like.bags.length ? `<section class="hangs" aria-label="More bags"><div class="wall-top band"><h2>${like.heading}</h2><a href="${H('bags')}">All ${WALL.length} bags</a></div><ul class="wall"></ul></section>` : ''}`;
     }
     function fillBelow(b) {
         const like = alike(b); $('#below').innerHTML = belowHtml(b, like);
-        if (like.bags.length) { $('#below .wall').append(...like.bags.map(tile)); fill(like.bags.length); }
+        if (like.bags.length) { $('#below .wall').append(...like.bags.map(tile)); fill(); }
     }
-    const blankStage = b => `<section class="stage blank" aria-label="${b.code}"><div class="stage-in"><div class="left"><p class="line">${b.code}</p><div class="num">${pattern(b.no)}</div><div class="words"><h1 class="name">${nameHtml(b)}</h1><p class="what">No photo of this one has turned up yet, so there is no cloth to cut it from. ${b.told ? `${esc(b.told)}.` : ''}</p><div class="go"><a class="button" href="${H('bags')}">See the bags</a></div></div></div><div class="hook">${patternBag}</div></div></section>`;
+    const blankStage = b => `<section class="stage blank" aria-label="${b.code}"><div class="stage-in"><div class="left"><p class="line">${b.code}</p><div class="num"></div><div class="words"><h1 class="name">${nameHtml(b)}</h1><p class="what">No photo of this one has turned up yet, so there is no cloth to cut it from. ${b.told ? `${esc(b.told)}.` : ''}</p><div class="go"><a class="button" href="${H('bags')}">See the bags</a></div></div></div><div class="hook"></div></div></section>`;
 
     // ---------- Changing what hangs on the stage ----------
     function tell(b) {                                                         // the words, and the place along the strips
         const el = $('.stage'), bar = $('.spectrum input', el), i = WALL.indexOf(b); if (!bar) return;
-        el.style.cssText = coat(b); $('[data-is="name"]', el).innerHTML = nameHtml(b); $('[data-is="what"]', el).innerHTML = whatHtml(b);
+        el.style.cssText = `${coat(b)};--cut:${cutAt(i)}`; $('[data-is="name"]', el).innerHTML = nameHtml(b); $('[data-is="what"]', el).innerHTML = whatHtml(b);
         const a = $('[data-is="link"]', el), c = $('[data-is="code"]', el); if (a) { a.href = H('code/' + b.code); a.textContent = `See ${b.code}`; } if (c) c.textContent = b.code;
         $$('.spectrum i', el).forEach((x, n) => x.classList.toggle('at', n === i)); bar.value = i + 1; bar.setAttribute('aria-valuetext', `${b.no}, ${b.parts.join(', ')}`);
     }
@@ -713,6 +857,8 @@
     // On a bag's own page, moving on means moving to the next bag's page.
     let later; const settle = b => { if (page !== 'bag') return; clearTimeout(later); later = setTimeout(() => { if (shown !== b || page !== 'bag') return; history.replaceState({ y: scrollY }, '', H('code/' + b.code)); title(b); fillBelow(b); }, 220); };
     function step(n) { if (!shown || !$('.stage .spectrum')) return; const i = WALL.indexOf(shown); let to = (i + n + WALL.length) % WALL.length; if (!n) while (to === i) to = Math.floor(Math.random() * WALL.length); show(WALL[to], 'turn', n || 1); settle(WALL[to]); }
+
+    const swatches = ready => { const el = $('.spectrum'), put = () => { if (el.isConnected) tiles.add(el, WALL, tiles.swatchPlan); }; if (tiles.hasSwatches) put(); else ready.then(() => setTimeout(put, 900)); };
 
     const title = b => { document.title = b ? `${b.code}, ${b.parts.join(' / ')} | Nike SB RPM Archive` : page === 'essay' ? `${ESSAY.title} | Nike SB RPM Archive` : 'Nike SB RPM Archive'; };
 
@@ -727,18 +873,18 @@
     }
     const main = $('#main');
     function render(where, y) {
-        const fresh = page !== where.to || where.to === 'bag', was = page; page = where.to;
+        const fresh = page !== where.to || where.to === 'bag', was = page; page = where.to; document.documentElement.className = '';
         $$('.strap nav a').forEach(a => { const on = { essay: 'essays', bag: 'bags' }[page]; a.toggleAttribute('aria-current', !!on && a.hash.includes(on)); });
         let ready = Promise.resolve();
         if (page === 'home') {
             if (where.only) { sort = 'version'; query = where.only; }
-            if (fresh) { stage.leave(); tiles.clear(); cells.clear(); shown = shown || WALL[0]; main.innerHTML = homeHtml(); hang(); ready = stage.mount($('.stage'), shown, y || where.at || was ? 'still' : 'enter'); tell(shown); } else if (where.only) { $('[name="q"]').value = query; hang(); }
+            if (fresh) { takeDown(); shown = shown || WALL[0]; main.innerHTML = homeHtml(); hang(); tiles.add($('.teaser'), essayBag(), essayPlan); ready = stage.mount($('.stage'), shown, y || where.at || was ? 'still' : 'enter'); tell(shown); swatches(ready); } else if (where.only) { $('[name="q"]').value = query; hang(); }
         } else if (page === 'bag') {
-            stage.leave(); tiles.clear(); cells.clear(); const b = where.bag;
+            takeDown(); const b = where.bag;
             main.innerHTML = `${b.look ? stageHtml(b, true) : blankStage(b)}<div id="below"></div>`; fillBelow(b);
-            if (b.look) { shown = b; ready = stage.mount($('.stage'), b, was ? 'still' : 'enter'); tell(b); }
+            if (b.look) { shown = b; ready = stage.mount($('.stage'), b, was ? 'still' : 'enter'); tell(b); swatches(ready); } else tiles.chalk($('.stage'), b, stagePlan);
         } else if (fresh) {
-            stage.leave(); tiles.clear(); cells.clear(); const b = find('BA2037-089') || WALL[0];
+            takeDown(); const b = essayBag();
             main.innerHTML = `<div class="reading"><section class="stage" style="${coat(b)}" aria-hidden="true"><div class="stage-in"><div class="left"><div class="num"></div></div><div class="hook"></div></div></section>
                 <article class="essay"><h1 class="big">${ESSAY.title}</h1><p class="sub">${ESSAY.subtitle}</p><p class="by">${ESSAY.by}</p><div class="essay-body">${ESSAY.html}</div></article></div>`;
             ready = stage.mount($('.stage'), b, was ? 'still' : 'enter');
@@ -750,14 +896,15 @@
         return ready;
     }
     // From the wall to a bag's page, the tile itself grows into the page; coming back it shrinks into its place.
-    const tileOf = code => { const a = $(`.tile[data-code="${code}"]`), r = a && a.getBoundingClientRect(); return a && r.bottom > 0 && r.top < innerHeight ? a : null; };
+    const inView = el => { const r = el && el.getBoundingClientRect(); return r && r.bottom > 0 && r.top < innerHeight ? el : null; };
+    const wallOf = (to, bag) => inView(to === 'essay' ? $('.teaser') : bag && $(`.tile[data-code="${bag.code}"]`));
     function go(where, y) {
-        const from = page, bag = where.bag || (from === 'bag' && shown), known = from && from !== where.to || where.to === 'bag';
+        const from = page, bag = where.to === 'essay' || from === 'essay' && !where.bag ? essayBag() : where.bag || (from === 'bag' && shown), known = from && from !== where.to || where.to === 'bag';
         if (!document.startViewTransition || calm.matches || !known || !from) { render(where, y); return; }
-        const name = (el, v) => { if (el) el.style.viewTransitionName = v; }, leaving = where.to === 'bag' && bag ? tileOf(bag.code) : null;
+        const name = (el, v) => { if (el) el.style.viewTransitionName = v; }, leaving = where.to === 'home' ? null : wallOf(where.to, bag);
         if (leaving) { name($('.stage'), 'none'); name(leaving, 'stage'); }
         document.documentElement.style.setProperty('--wall', bag && bag.look && (leaving || where.to === 'home') ? bag.look.paint : 'transparent');
-        const t = document.startViewTransition(async () => { const ready = render(where, y); const coming = where.to === 'home' && bag ? tileOf(bag.code) : null; if (coming) { name($('.stage'), 'none'); name(coming, 'stage'); } await Promise.race([ready, new Promise(ok => setTimeout(ok, 700))]); t2 = coming; });
+        const t = document.startViewTransition(async () => { const ready = render(where, y); const coming = where.to === 'home' ? wallOf(from, bag) : null; if (coming) { name($('.stage'), 'none'); name(coming, 'stage'); } await Promise.race([ready, new Promise(ok => setTimeout(ok, 700))]); t2 = coming; });
         let t2; t.finished.finally(() => { if (t2) { name(t2, ''); name($('.stage'), ''); } }); t.ready.catch(() => { /* shown without the transition */ });
     }
 
@@ -788,7 +935,9 @@
     addEventListener('pointermove', e => { if (scrubbing) scrub(e); });
     addEventListener('pointerup', () => { scrubbing = false; }); addEventListener('pointercancel', () => { scrubbing = false; });
     addEventListener('pointerover', e => { if (e.target.closest('.spectrum')) stage.warm(WALL.filter(b => b.look.print || b.look.figure || b.look.tape)); }, { passive: true });
-    let width = innerWidth; addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; const w = $('.wall'); if (w) { const f = $('.filler'); fill(w.children.length - (f ? 1 : 0)); } } });
+    addEventListener('beforeprint', () => { const el = $('.stage'), b = page === 'essay' ? essayBag() : page === 'bag' ? read().bag : shown; if (el && b) el.insertAdjacentHTML('afterbegin', `<div class="paper">${(b.look ? flat : chalk)(b, widePlan(b, 1200, 470))}</div>`); });
+    addEventListener('afterprint', () => $$('.paper').forEach(x => x.remove()));
+    let width = innerWidth; addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; fill(); } });
 
     const fonts = document.fonts.load('900 100px Archivo', '0123456789').catch(() => {});
     load().then(() => render(read(), history.state ? history.state.y : undefined), e => { console.error(e); main.innerHTML = '<p class="trouble">The list of bags did not load. Check your connection and reload the page.</p>'; });
