@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-19: four fronts
+
+The home page is built again, around the one thing that dates an RPM at a glance: its two board straps.
+
+- Four bags hang on one light grey wall, each over the year its kind of front first turns up, cut from its own cloth: elephant print (2007), plain buckles (2013), panels (2015), wide straps (2017). Under each, one line on what to look for, and a link to its chapter of the history. Above them a short introduction, below them the way to all the bags, and the rights.
+- All four are photographs of bags in the owner's hands. One is BA2449-089. The green, the spotted and the desert camo are not logged yet, because their labels have not been read, so the page gives no code for them.
+- The years are those of the fronts, not of the bags in the pictures, and the introduction says that they are the first ones found.
+- The wall with the single bag, the rows of color and the sentence under them have left the page. The colors are on the page with all the bags.
+
+**Corrected**, from the owner's photographs
+
+- The straps of the first model do not run on the diagonal. They are sewn on level, and only sag when they are loose. What sets the early bags apart is the elephant print on the strap ends and on the base.
+- The BA5130 and the BA5131 have no stitched plates where the straps should be. They have two straps like the others, and each carries a stitched panel; on the spotted camo bag the lower one hangs open. The history, the model pages and the bags' own pages now say so, and a search for "plates" still finds them.
+
 ## 2026-12-19: the first page
 
 The home page is cut down to four things: one bag on its wall, all the colors, one sentence on what an RPM is, and the rights. It is under three screens long on a phone and two on a computer, where it was about nine and six.

@@ -25,9 +25,6 @@
     const photo = b => b.look && b.look.photo && b.look.reach, sizeOf = b => (photo(b) ? [88, photo(b)[1]] : SIZE[(b.look && b.look.shape) || 'pack']), small = b => b.look && b.look.shape;
     // A number set in whichever width fills its box best.
     const setNumber = (text, w, h, widths = [62, 75, 87, 100]) => widths.map(s => Scene.fit(text, w, h, s)).sort((a, b) => b.width * b.height - a.width * a.height)[0];
-    // On the first wall the number runs from one edge of the column to the other, its binding included, like the words under it.
-    const binding = h => 1.4 + h / 72;
-    function flush(text, w, h) { let n, r = 0; for (let i = 0; i < 3; i++) { n = [62, 75, 87, 100, 112, 125].map(s => Scene.fit(text, w - 2 * r, 1e5, s, true)).find(n => n.height + 2 * r <= h * 1.005) || setNumber(text, w - 2 * r, h - 2 * r); r = binding(n.height); } return { ...n, edge: r }; }
     function tilePlan(b, w, h) {                                               // the words at the foot, the number on them, the bag down to the number's shoulders
         const [bw, bh] = sizeOf(b), number = setNumber(b.text || b.no, w * 0.87, h * 0.225), top = h * 0.8 - number.height, hang = h * 0.03;
         return { w, h, number, at: { x: (w - number.width) / 2, y: top }, bag: { x: w / 2, y: hang, scale: Math.min((top + number.height * 0.2 - hang) / (photo(b) ? Math.max(photo(b)[0] * 1.06, Math.min(129, bh * 0.97)) : small(b) ? bh : 144), w * 0.84 / bw) }, peg: true, lamp: { x: w * 0.28, y: h * 0.16, z: h * 0.4 }, glow: h * 0.86 };
@@ -40,21 +37,12 @@
     function placed(b, w, h, el) {                                             // the page says where the number and the bag go, and the drawing follows it
         const box = el.getBoundingClientRect(), spot = $('.num', el), hook = $('.hook', el).getBoundingClientRect(), [bw, bh] = sizeOf(b);
         let number = null, at = { x: 0, y: 0 };
-        if (spot) {
-            const num = spot.getBoundingClientRect(), left = num.left - box.left, top = num.top - box.top, text = b.text || b.no;
-            if (el.classList.contains('cover')) { number = flush(text, num.width, num.height); at = { x: left + (num.width - number.width) / 2, y: top + num.height - number.height - number.edge }; }
-            else { number = setNumber(text, num.width, num.height); at = { x: getComputedStyle(spot).textAlign === 'center' ? left + (num.width - number.width) / 2 : left, y: top + (num.height - number.height) / 2 }; }
-        }
+        if (spot) { const num = spot.getBoundingClientRect(), left = num.left - box.left; number = setNumber(b.text || b.no, num.width, num.height); at = { x: getComputedStyle(spot).textAlign === 'center' ? left + (num.width - number.width) / 2 : left, y: num.top - box.top + (num.height - number.height) / 2 }; }
         return { box, hook, number, at, bw, bh };
     }
     function stagePlan(b, w, h, el) {
         const { box, hook, number, at, bw, bh } = placed(b, w, h, el), rail = $('.rail').offsetHeight;
-        const x = hook.left - box.left + hook.width / 2, y = rail - 7;
-        if (el.classList.contains('cover')) {                                  // over its number the bag itself ends where the number begins, and its straps hang down between the digits; beside it, it fills the wall
-            const over = hook.bottom <= at.y + box.top + number.height, deep = over ? (at.y - y) * 0.985 / photo(b)[0] : (h - y) * 0.955 / photo(b)[1];
-            const scale = Math.min(deep, hook.width * (over ? 0.8 : 0.9) / bw); return { w, h, number, at, bag: { x: x + (photo(b)[2] || 0) * scale, y, scale } };
-        }
-        return { w, h, number, at, bag: { x, y, scale: Math.min((hook.bottom - box.top - rail) * 0.99 / bh, hook.width * (small(b) ? (phone ? 0.72 : 0.86) : 0.96) / bw) } };
+        return { w, h, number, at, bag: { x: hook.left - box.left + hook.width / 2, y: rail - 7, scale: Math.min((hook.bottom - box.top - rail) * 0.99 / bh, hook.width * (small(b) ? (phone ? 0.72 : 0.86) : 0.96) / bw) } };
     }
     function wallPlan(b, w, h, el) {                                           // a wall further down the page: the bag hangs in from the top, in the place the page keeps for it
         const { box, hook, number, at, bw, bh } = placed(b, w, h, el), scale = Math.min(hook.height * 0.97 / bh, hook.width * (small(b) ? 0.84 : 0.94) / bw, h * 0.94 / bh);

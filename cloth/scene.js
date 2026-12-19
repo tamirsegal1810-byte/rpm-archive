@@ -319,19 +319,10 @@ void main() {
     const STRETCH = { 62: 'extra-condensed', 75: 'condensed', 87: 'semi-condensed', 100: 'normal', 112: 'semi-expanded', 125: 'expanded' };
     const face = (size, stretch = 100) => `900 ${STRETCH[stretch]} ${size}px Archivo, "Arial Black", sans-serif`;
     const pen = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d');
-    // What a browser says a letter measures is rounded, in each browser its own way: off by a hundredth. Where that would show, the letters are drawn and looked at.
-    const inks = new Map();
-    function ink(text, stretch) {
-        const key = `${stretch} ${text}`, S = 240, w = Math.ceil(text.length * S) + 80, h = S + 80; if (inks.has(key)) return inks.get(key);
-        const x = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true }); x.font = face(S, stretch); if ('letterSpacing' in x) x.letterSpacing = `${0.015 * S}px`; x.fillText(text, 40, S + 20);
-        const bits = x.getImageData(0, 0, w, h).data, cols = new Uint8Array(w), rows = new Uint8Array(h); for (let j = 0, k = 3; j < h; j++) for (let i = 0; i < w; i++, k += 4) { const a = bits[k]; if (a > cols[i]) cols[i] = a; if (a > rows[j]) rows[j] = a; }
-        const ends = list => { let a = 0, b = list.length - 1; while (a < b && list[a] < 8) a++; while (b > a && list[b] < 8) b--; return [a + 1 - list[a] / 255, b + list[b] / 255]; }, [left, right] = ends(cols), [top, foot] = ends(rows), of = v => v * 100 / S;
-        const m = { actualBoundingBoxLeft: of(40 - left), actualBoundingBoxRight: of(right - 40), actualBoundingBoxAscent: of(S + 20 - top), actualBoundingBoxDescent: of(foot - S - 20) }; inks.set(key, m); return m;
-    }
     // How big a number has to be set to fill a box, and the box it then takes up. The cloth's margin is the number's shadow.
-    function fit(text, width, height, stretch, exact) {
+    function fit(text, width, height, stretch) {
         pen.font = face(100, stretch); if ('letterSpacing' in pen) pen.letterSpacing = '1.5px';
-        const m = exact ? ink(text, stretch) : pen.measureText(text), w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, size = 100 * Math.min(width / w, height / h);
+        const m = pen.measureText(text), w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, size = 100 * Math.min(width / w, height / h);
         return { text, stretch, size, left: m.actualBoundingBoxLeft * size / 100, rise: m.actualBoundingBoxAscent * size / 100, width: w * size / 100, height: h * size / 100 };
     }
     const FRONTS = ['buckles', 'plates', 'wide'];

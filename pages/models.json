@@ -1,20 +1,20 @@
 {
   "BA2037": {
-    "text": "The earliest RPMs in the archive. Buckled straps cross the front on the diagonal, and elephant print covers the base and the strap ends.",
+    "text": "The earliest RPMs in the archive. Two buckled straps cross the front, and elephant print covers the base and the strap ends.",
     "sold": "SB Backpack, in Nike SB’s catalog for Holiday 2007"
   },
   "BA2449": {
-    "text": "Grey elephant print on black, and leather on the materials label. Buckled straps cross the front, the upper one on the diagonal.",
+    "text": "Grey elephant print on black, and leather on the materials label. Two buckled straps cross the front.",
     "besides": {"RPM-SOURCE-121": "an olive one with the same print in two tones and the same materials label; its code is not shown"}
   },
   "FN4765": {
     "text": "The Japan bag: the country’s name is woven along one row of webbing, and its flag sits on the upper strap.",
     "besides": {"RPM-SOURCE-123": "the team kit with the same JAPAN band; it shows no bag"}
   },
-  "BA4592": "Two straps with buckles run straight across the front.",
-  "BA5130": "Two stitched plates sit where the buckles were.",
+  "BA4592": "Two buckled straps, as on the first ones, but without the elephant print.",
+  "BA5130": "A stitched panel on each board strap, instead of a buckle.",
   "BA5131": "The front of a BA5130, in prints. Nike sold it as the RPM Graphic.",
-  "BA5341": "Grey ripstop with two dark plates, known from a single Korean price-comparison page.",
+  "BA5341": "Grey ripstop with a dark panel on each strap, known from a single Korean price-comparison page.",
   "BA5403": "Two wide straps and a small patch at the right. No other model here comes in as many colors.",
   "BA5404": "The front of a BA5403, in prints. Nike sold this one as the RPM Graphic too.",
   "BA6033": "Navy webbing over heather grey, though Nike named the color black.",

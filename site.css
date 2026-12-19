@@ -54,7 +54,7 @@ button { cursor: pointer; }
 svg { fill: none; stroke: currentColor; stroke-width: 2.6; }
 
 /* ---------- The rail: a length of webbing that everything hangs from. Each link sits in a loop of its own ---------- */
-.rail, .hangs, .racks { container-type: inline-size; }
+.rail, .hangs { container-type: inline-size; }
 .rail { position: sticky; z-index: 10; top: 0; opacity: 0.999; /* at 1, Chrome takes its height off the bottom of the canvas under it */ view-transition-name: rail; }
 .shade { position: sticky; z-index: 4; top: var(--rail); height: 0; /* takes no room */ pointer-events: none; view-transition-name: shade; }
 .shade::after, .band::after { content: ""; position: absolute; z-index: 1; top: 100%; left: 0; right: 0; height: 1.6rem; background: var(--shadow); pointer-events: none; }
@@ -151,9 +151,6 @@ html:not(.js) :is(.spectrum, .stage .icon, .stage .num, .stage .hook, .chips, .o
 html:not(.js) .stage:has(.still) { display: block; min-height: 0; }
 html:not(.js) .still { display: block; width: 100%; }
 html:not(.js) .stage-in { display: block; }
-html:not(.js) .stage.cover { height: auto; }
-html:not(.js) .cover .left { display: block; padding: 0 var(--gutter) 2.4rem; }
-html:not(.js) .cover .left > .words { margin: 0; padding: 0; }
 .said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }     /* a chapter's year, drawn in cloth, said for those who can't see it */
 html:not(.js) .said { position: static; width: auto; height: auto; clip-path: none; }
 html:not(.js) .era .num { height: 0; margin: 0; }
@@ -192,41 +189,32 @@ html:not(.js) .era .num { height: 0; margin: 0; }
 .card dt, .card dd { padding-block: calc((var(--tap) - 1.5em) / 2); border-top: 2px solid #000; }
 .card dt { padding-right: 1.4rem; font-weight: 750; }
 
-/* ---------- The first page ---------- */
+/* ---------- The first page: four fronts on one wall ---------- */
 .home { --ring: #fff; }
 .home .field:focus-within { outline-offset: 2px; }
-/* One wall between two straps. The number, the headline and the button share their left and right edges. */
-.stage.cover { grid-template-rows: minmax(0, 1fr); min-height: 0; height: max(100vh - var(--rail), 34rem); height: max(100svh - var(--rail), 34rem); }
-.cover .stage-in { grid-template: minmax(0, 1fr) / minmax(0, 63fr) minmax(0, 37fr); }
-.cover .left { display: flex; justify-content: center; min-height: 0; padding-block: clamp(1.4rem, 5vh, 3.4rem); container-type: inline-size; }
-.cover .left > * { order: 0; margin-inline: 0; }
-.cover .num { flex: 0 1 calc(100cqi / 1.79); height: auto; min-height: 0; margin: 0; }
-.cover .left > .words { padding: 0; }
-.cover h1 { margin: 1.6rem 0 0 -0.05em; font-weight: 900; font-stretch: 75%; line-height: 1; letter-spacing: -0.005em; font-size: calc(100cqi / 16.75); white-space: nowrap; }
-.cover .button { --tap: 3.5rem; gap: 1rem; margin-top: 1.5rem; padding: 0 1.5rem; font-size: 1.15rem; }
-.cover .hook { order: 0; display: block; min-height: 0; }
-.cover .hook:focus-visible { outline: 3px solid var(--on); outline-offset: -8px; }
-@media (max-aspect-ratio: 1 / 1) {                                         /* taller than wide: the bag over its number */
-    .stage.cover { height: max(100vh, 34rem); height: max(100svh, 34rem); }
-    .cover .stage-in { grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr); }
-    .cover .left { display: contents; }
-    .cover .left > * { margin-inline: var(--gutter); }
-    .cover .hook { order: 1; }
-    .cover .num { order: 2; aspect-ratio: 2.34; }
-    .cover .left > .words { order: 3; container-type: inline-size; padding-bottom: 1.4rem; }
-    .cover h1 { margin-top: 1rem; }
-    .cover .button { display: flex; justify-content: space-between; margin-top: 1.1rem; }
+.fronts { position: relative; container-type: inline-size; background: var(--paint); color: var(--on); }
+.fronts::after { content: ""; position: absolute; inset: 0; background: radial-gradient(farthest-corner at 34% 0, #0000 30%, #0000001e); pointer-events: none; }     /* one lamp for all four */
+.intro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 1rem clamp(1.6rem, 4cqw, 4.5rem); padding: clamp(1.6rem, 3.4cqw, 3.6rem) var(--gutter) clamp(0.6rem, 1.6cqw, 2rem); }
+.intro h1 { margin-left: -0.04em; font-weight: 900; font-stretch: 75%; font-size: clamp(3rem, 6.4cqw, 8rem); line-height: 0.93; letter-spacing: -0.01em; }
+.intro h1 span { display: block; white-space: nowrap; }
+.intro p { max-width: 34em; font-size: clamp(1.0625rem, 1.5cqw, 1.75rem); line-height: 1.4; font-weight: 500; text-wrap: balance; }
+.fronts ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(1rem, 3cqw, 3.6rem); padding: 0 var(--gutter) clamp(1.8rem, 3cqw, 3.4rem); }
+.fronts li a { display: block; text-decoration: none; }
+/* Each picture has the paint of the wall for its ground. The year in it is as wide as the column, and the shadows run a little further. */
+.fronts img { width: calc(100% / 0.87); max-width: none; margin: 0 0 -6.4% calc(-6.5% / 0.87); }
+.fronts b { position: relative; display: block; margin-top: 0.2rem; font-weight: 800; font-size: clamp(1.05rem, 1.4cqw, 1.7rem); line-height: 1.2; letter-spacing: -0.01em; }
+.fronts li span { display: block; margin-top: 0.15rem; font-size: clamp(0.95rem, 1.15cqw, 1.35rem); line-height: 1.36; font-weight: 500; text-wrap: pretty; }
+.fronts li a:hover b, .way-in:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+.fronts li a:focus-visible { outline: 3px solid var(--on); outline-offset: 5px; }
+.way-in { position: relative; z-index: 1; display: flex; align-items: center; gap: 1rem; height: var(--rail); padding: 0 var(--gutter); background: var(--on); color: var(--paint); font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.way-in svg { width: 1.6rem; height: 1.6rem; }
+.way-in:focus-visible { outline-color: var(--paint); outline-offset: -6px; }
+@container (max-width: 40rem) {                                              /* on a phone, two over two */
+    .intro { grid-template-columns: minmax(0, 1fr); padding-top: 1.5rem; }
+    .intro h1 { font-size: calc((100cqw - 2 * var(--gutter)) / 6.1); }
+    .fronts ol { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.3rem; }
+    .way-in { justify-content: space-between; }
 }
-@media (max-width: 33rem) and (max-aspect-ratio: 1 / 1) {                   /* on a phone the headline takes two lines of one length */
-    .cover h1 { margin-left: -0.04em; font-size: calc(100cqi / 8.935); line-height: 0.93; }
-    .cover h1 span { display: block; }
-    .cover h1 span:first-child { margin-left: -0.03em; font-stretch: 90.3%; }
-}
-@media (max-height: 30rem) and (min-aspect-ratio: 1 / 1) { .stage.cover { height: max(100svh, 17rem); } .cover .left { padding-block: 0.9rem; } .cover h1 { margin-top: 0.7rem; } .cover .button { --tap: 2.75rem; margin-top: 0.7rem; font-size: 1rem; } }
-.what-is { padding: var(--air) var(--gutter); }
-.what-is p { max-width: 29em; font-size: clamp(1.45rem, 3vw, 3.4rem); line-height: 1.24; font-weight: 650; letter-spacing: -0.015em; text-wrap: balance; }
-.home .wall-top { position: relative; top: 0; }
-@media (min-width: 68.01rem) { .rack a:first-child .rack-name { padding-left: var(--gutter); } }
 
 /* ---------- The wall ---------- */
 .wall-top { position: sticky; z-index: 5; top: var(--rail); display: flex; align-items: center; justify-content: space-between; gap: 0 2rem; height: var(--rail); padding: 0 var(--gutter); }
@@ -270,18 +258,6 @@ html:not(.js) .era .num { height: 0; margin: 0; }
 .after { --on: #000; --paint: #fff; padding: var(--air) var(--gutter); }
 .after .go, .onward { margin-top: 1.6rem; }
 .onward { --on: #000; --paint: #fff; margin: 0; padding: 2rem var(--gutter) 3rem; }
-
-/* ---------- All the cloth there is, on one rack ---------- */
-.rack { display: flex; height: clamp(16rem, 27vw, 26rem); background: var(--weave), var(--nylon); color: #fff; }
-html.js:not(.in) .rack i { background-image: none !important; }              /* its cloth comes after the wall above it, which a slow phone should have first */
-.rack a { position: relative; isolation: isolate; display: flex; flex: 1 1 5.2rem; min-width: 0; text-decoration: none; }
-.rack a + a { margin-left: 3px; }
-.rack-name { position: absolute; z-index: 1; left: 0; bottom: 0; right: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; padding: 0.55rem 0.8rem; background: var(--nylon); font-weight: 500; }
-.rack-name b { font-weight: 750; }
-.rack a:hover .rack-name { background: var(--label); color: #000; }
-.rack a:focus-visible { outline: 0; z-index: 2; }
-.rack a:focus-visible::after { content: ""; position: absolute; z-index: 2; inset: 0; border: 4px solid var(--ring); }        /* an outline would lie under the cloth */
-
 
 /* ---------- The essay ---------- */
 .reading { display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); }
@@ -406,15 +382,8 @@ footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 /* ---------- Other screens ---------- */
 @media (min-width: 112rem) { .wall { --cols: 6; } }
 @media (max-width: 80rem) { .essay-body { grid-template-columns: minmax(0, 34em); } .essay-body .notes { grid-column: 1; } .essay-body .note { margin: 1rem 0 0.4rem; max-width: 36em; padding: 0.6rem 0 0 0; } }
-@media (max-width: 90rem) { .rack-name { flex-direction: column; gap: 0; line-height: 1.3; } }
 @media (max-width: 68rem) {
     .wall { --cols: 4; }
-    /* the rack lies on its side: a shelf for every color */
-    .rack { flex-direction: column; height: auto; }
-    .rack a { flex: none; height: 4.6rem; }
-    .rack a + a { margin: 3px 0 0; }
-    .rack-name { top: 0; right: auto; width: 8.6rem; justify-content: center; align-items: flex-start; line-height: 1.25; padding-left: var(--gutter); }
-    .rack .cloths { margin-left: 8.6rem; }
 }
 @media (max-width: 52rem) { .wall { --cols: 3; } }
 /* Taller than wide: the bag hangs over its number */
@@ -507,18 +476,15 @@ footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .rail { position: static; }
     .strap { display: block; padding: 0; background: none; color: #000; }
-    .strap nav, .find-open, .shade, .spectrum, .go, .wall-top, .chips, .years, .num, .hook, .tab, .stage canvas, .stage > svg, .era canvas, .era > svg, .also, .rack { display: none !important; }
+    .strap nav, .find-open, .shade, .spectrum, .go, .wall-top, .chips, .years, .num, .hook, .tab, .stage canvas, .stage > svg, .era canvas, .era > svg, .also, .way-in { display: none !important; }
     .stage, .stage-in, .reading, .era { display: block; }
     .stage, .reading .stage { position: static; height: auto; min-height: 0; margin: 0; padding: 0 0 1rem; }
     .still { display: block; width: 100%; }
-    .stage.cover { display: block; height: auto; }
-    .cover .stage-in, .cover .left { display: block; padding: 0; }
-    .cover h1 { font-size: 24pt; white-space: normal; }
-    .cover h1 span:first-child { font-stretch: inherit; }
-    .cover .button { display: none; }
+    .fronts ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 5mm; padding: 0 5mm 5mm; }
+    .intro { padding: 5mm 5mm 2mm; }
     .said { position: static; width: auto; height: auto; clip-path: none; }
     .left, .reading .left { display: block; padding: 0; }
-    .stage .line, .stage .words, .cover .left > .words { margin: 0; padding: 0.4rem 1rem 0; }
+    .stage .line, .stage .words { margin: 0; padding: 0.4rem 1rem 0; }
     .stage.blank, .era.blank, .none, .mark, footer { color: #000; }
     footer.end { height: auto; padding: 0.6rem 0; background: none; color: #000; }
     .tile.blank { color: #fff; }

@@ -23,7 +23,7 @@ Then commit everything, the written pages too, and push to `main`: GitHub Pages 
 | A fact about a bag | `corpus/` (see below), then run `build.py` |
 | What a bag looks like, its wall, its one-line note | `cloth/look.js`, then `build.py` and `draw.js` |
 | The words on the home, history, essay and about pages, the line for each model | `pages/`, then `build.py` |
-| The bag on the home page | `{{cover:…}}` in `pages/home.html`, then `build.py` and `draw.js <code>`, which also writes `photos/share.jpg`. The description of that picture is in `build.py` |
+| The four bags on the home page | `FRONTS` in `scripts/draw.js` (cut-out, whose cloth the year is cut from, size), then `node scripts/draw.js home`, which writes `pictures/front-*.webp` and `photos/share.jpg`. The words are in `pages/home.html`, the description of the shared picture in `build.py` |
 | Type, color, spacing | `site.css`; the sizes are each set once, at the top |
 | What moves, the search, the filters | `site.js` |
 | How a bag is drawn | `cloth/scene.js` |
@@ -52,7 +52,7 @@ The three dates never share a column: `production_date` (from the label, on the 
 
 | Address | Page |
 |---|---|
-| `/` | One bag on its wall, all the colors, a sentence on what an RPM is, the rights. Nothing else |
+| `/` | The four fronts, each on one of the archive’s own bags over the year it first turns up, a short introduction, the way to all the bags, the rights |
 | `/bags/` | All of them, hung by color, model or year, and narrowed by a word or a code. `/bags/?color=blue`, `?model=BA5403`, `?year=2019`, `?q=camo` open it that way |
 | `/bags/BA5403-333/` | One bag: what is known of it, where that comes from, links to photos of the real one, its relatives |
 | `/bags/BA5403/` | One model |
@@ -70,9 +70,9 @@ What `build.py` works out for itself:
 - **A bag** is any full style code in `style_codes_named` without a marker, or a logged unit. With an entry in `cloth/look.js` it is drawn; without one it hangs as a dashed outline, "no photo yet".
 - **Its name** is Nike's own wording first, then a shop's. "Sold as" never comes from a resale listing: a seller's title is not what the bag was sold as.
 - **Its date** is the first of these it has: "Made" (a unit's label, or a hangtag quoted in `attests` as `made 02/2014, factory ESM`), "On sale" (the date in a Nike page's `attests`), "First seen" (the earliest dated page). A date marked `[infer]` is given as "around"; one marked `[confirm]` is not used; nor is the date of a resale listing, unless it is the date of a buyer's review, which shows that the bag was around by then.
-- **The photos** are links to the shop's own. Only photographs of logged units are shown.
+- **The photos** are links to the shop's own. Only photographs of logged units are shown. The one exception is the home page, which hangs three bags in hand whose labels have not been read yet (`photos/construction/green-camo-*`, `spotted-camo-*`, `desert-camo-*`); it gives no code for them. When a label is read, log the unit and give its cut-outs the name of the unit.
 
-The bags are drawn, not photographed, all but logged units. `cloth/scene.js` draws the painted wall, the number cut from the bag's cloth and the bag itself as one lit scene; three kinds of front (`buckles`, `plates`, and wide straps) follow the photographs. `pictures/` holds stills of the same scene, for the walls of bags, for shared links, for paper, and for browsers without scripts. Where the browser cannot light the scene, the page draws a flat version. The exhibition uses no framework, loads nothing from other servers, and can be read in full without scripts.
+The bags are drawn, not photographed, all but logged units. `cloth/scene.js` draws the painted wall, the number cut from the bag's cloth and the bag itself as one lit scene; three kinds of front (`buckles`, `plates`, which are straps with a stitched panel, and wide straps) follow the photographs. `pictures/` holds stills of the same scene, for the walls of bags, for shared links, for paper, and for browsers without scripts. Where the browser cannot light the scene, the page draws a flat version. The exhibition uses no framework, loads nothing from other servers, and can be read in full without scripts.
 
 Label photographs go in `photos/labels/`, hangtags in `photos/hangtags/`, with the file named after the unit (`RPM-UNIT-001.jpg`), and whole-bag photographs in `photos/construction/`, with two cut-outs, `<unit_id>-cutout.webp` and a brighter `-cutout-lit.webp` (873 × 1500, the handle in the middle of the upper edge; the first is named in `cloth/look.js` as `photo`). `photos/web/` holds lighter copies for the pages: `<unit_id>-bag.jpg`, `<unit_id>-back.jpg` if there is a back view (the larger one goes in `photos/construction/`), `<unit_id>-label.jpg` (the label cropped and turned upright), `<unit_id>-label-whole.jpg` (the whole photograph turned upright) and the two cut-outs for phones. A code counts as `attested` only when a witness unit's label photograph is published here. Full-resolution originals stay in Drive.
 
@@ -109,8 +109,8 @@ When a unit with that code is logged, its page stays at the same address and tak
 | Path | What it is |
 |---|---|
 | `cloth/` | How each bag looks (`look.js`), the scene that draws it (`scene.js`), the prints, the webbing and the nylon. Illustrations, not photographs. |
-| `pictures/` | Stills of every bag, written by `scripts/draw.js`; `pictures/share/` is what a shared link shows. |
-| `photos/share.jpg` | The picture shown when a link to the home page is shared: its first wall, written by `scripts/draw.js` too. |
+| `pictures/` | Stills of every bag, written by `scripts/draw.js`; `pictures/share/` is what a shared link shows, `front-*.webp` the four fronts on the home page in three sizes. |
+| `photos/share.jpg` | The picture shown when a link to the home page is shared: its four bags and its headline, written by `node scripts/draw.js home`. |
 | `fonts/` | Archivo and Source Serif 4, with their licenses (SIL Open Font License). |
 | `docs/Methodology.md` | Research notes behind the Year Zero (BA2037) essay. |
 | `docs/roadmap.md` | What was put off on purpose, for later. |

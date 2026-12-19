@@ -3,12 +3,12 @@
    Colors are read by eye off the photographs each bag's page links to. They are close, not measured.
 
      kind    the group it hangs in
-     front   what crosses the front, as the photographs show it: "buckles", "plates", or wide straps if left out
+     front   the two board straps, as the photographs show them: "buckles", "plates" (each carries a stitched panel), or wide straps if left out
      shape   "duffle" or "waist", if it is not a backpack
      photo   the cut-out photograph, for a bag in the archive's own hands; nothing is drawn then
-     reach   how far down its cut-out the bag goes, and its longest strap, the cut-out being 150 tall; then how far its middle lies left of the hook
+     reach   how far down its cut-out the bag goes, and its longest strap, the cut-out being 150 tall
      ground  its cloth; print: a tile in this folder (true, or the code it is shared with); plain: the cloth round a printed panel
-     web     the plain webbing; straps: the seven rows from the top down, the second and sixth being the board straps or plates
+     web     the plain webbing; straps: the seven rows from the top down, the second and sixth being the board straps
      rows    which of the seven are there, if not all; figure: a tile woven into every row; tape: a tile laid along some;
              line: a line of another color along the top row
      thread  the stitching; bold if it is meant to be seen
@@ -20,7 +20,7 @@
 window.LOOK = {
   "BA2037-089": {"kind": "Black", "photo": "/photos/construction/RPM-UNIT-001-cutout.webp", "name": "Black", "note": "Black on black, with elephant print across the bottom.", "held": "The loose strap below the bag is left out there; the photograph of the whole bag shows it.", "reach": [117, 126], "ground": "#232228", "straps": ["#2c2b32"], "thread": "#5b5967", "bind": "#1b1a1f", "paint": "#ffc20e"},
   "BA2037-330": {"kind": "Brown", "photo": "/photos/construction/RPM-UNIT-002-cutout.webp", "name": "Loden", "note": "The earliest one found. Tan, with a touch of olive, and elephant print across the bottom.", "held": "There are two of these here, with the same date on both labels. The other one is missing its front straps.", "reach": [112, 150], "ground": "#938969", "straps": ["#8a7456"], "thread": "#b5a67e", "bind": "#83784f", "paint": "#ff4433"},
-  "BA2449-089": {"kind": "Black", "photo": "/photos/construction/RPM-UNIT-004-cutout.webp", "name": "Black", "note": "Black, with grey elephant print on the base, the strap ends and the zip pulls.", "held": "On the label the last digit of the year has broken up. Read in hand, it is an 8.", "reach": [106, 132, 3], "ground": "#81807c", "print": true, "straps": ["#2c2b32"], "thread": "#5b5967", "bind": "#1b1a1f", "paint": "#e7e7e5"},
+  "BA2449-089": {"kind": "Black", "photo": "/photos/construction/RPM-UNIT-004-cutout.webp", "name": "Black", "note": "Black, with grey elephant print on the base, the strap ends and the zip pulls.", "held": "On the label the last digit of the year has broken up. Read in hand, it is an 8.", "reach": [106, 132], "ground": "#81807c", "print": true, "straps": ["#2c2b32"], "thread": "#5b5967", "bind": "#1b1a1f", "paint": "#e7e7e5"},
   "FN4765-010": {"kind": "Black", "front": "wide", "photo": "/photos/construction/RPM-UNIT-003-cutout.webp", "name": "Japan", "color": "Black", "note": "The latest one found. Black, with JAPAN woven along one row and the flag on the upper strap.", "held": "No page that shows or sells one has turned up, so what Nike called it is not known. The JAPAN band is the one on the jersey Nike SB made for Japan’s skateboarders at the Paris Olympics.", "reach": [118, 150], "ground": "#2d2c30", "straps": ["#353430"], "tape": true, "thread": "#625f58", "bind": "#201f21", "paint": "#ff9dbb"},
   "BA4592-007": {"kind": "Black", "front": "buckles", "note": "Black from top to bottom.", "ground": "#212226", "straps": ["#292a2f"], "thread": "#484a51", "clasp": "#1b1c20", "paint": "#16a45a"},
   "BA4592-011": {"kind": "Other prints", "front": "buckles", "note": "Black with small white dots.", "ground": "#202123", "print": true, "straps": ["#18191b"], "thread": "#3d3e43", "clasp": "#141517", "paint": "#ff4433"},
