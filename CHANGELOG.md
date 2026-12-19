@@ -17,6 +17,11 @@ The second bag is logged, from its owner's photographs of both labels, the front
 - Notes brought up to date on the code BA2037, RPM-SOURCE-001, RPM-SOURCE-121 and RPM-GAP-002.
 - The pre-corpus row BA2037-222 is retired, as the README lays down. Its note is quoted on the unit.
 
+**Found the same day: the sample of 2006**
+
+- A search for the new number turned up the Hypebeast post of July 25, 2006 that this site had called missing. It shows a black backpack sample that, apart from a small mark at the top, looks like the BA2037, nine months before the earliest label. It is entered as RPM-SOURCE-122, and linked, not copied.
+- The first chapter of the history, the third note beside the essay and four rows of the record said that it had not been found. They now say what it shows.
+
 **Kept**
 
 - The Year Zero essay, word for word. The correction stands in the note beside it.
