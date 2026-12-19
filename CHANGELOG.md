@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-19: the Japan bag
+
+The third bag is logged, from its owner's photographs: RPM-UNIT-003, FN4765-010.
+
+- Black, with the word JAPAN woven along one row of webbing and the flag on the upper strap. Its label reads 052023: May 2023, the latest date in the archive. No page that names the code or shows the bag has been found.
+- The band is the one on the jersey of Nike SB's kit for Japan's skateboarders at the Paris Olympics (RPM-SOURCE-123). Whether the bag was part of that kit is open: the articles on it show no bag, and the label is fourteen months older than the kit (RPM-CLAIM-027, RPM-CLAIM-028).
+- The history gains a last chapter, 2023. The home page names the earliest bag and the latest.
+- A bag's page can show its back. Sources that bear on a bag without printing its code can be listed under "Where this comes from".
+- Where a bag in hand has a label and another one's hangtag is known too, the label gives the date, and the hangtag is named beside it.
+
+**Corrected:** the drawing of BA5131-210 had the wrong kind of camo. The print is spotted, in brown, green and sand.
+
 ## 2026-12-19: the tan BA2037
 
 The second bag is logged, from its owner's photographs of both labels, the front and the back: RPM-UNIT-002, BA2037-330.

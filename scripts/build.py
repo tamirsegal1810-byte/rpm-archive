@@ -39,6 +39,13 @@ WAS = {"BA2037-222": "BA2037-330", "BA2037-223": "BA2037-330"}
 esc = html.escape
 
 
+def front(look):
+    """Which of the three fronts a backpack wears. A photographed one wears none of them unless look.js says so."""
+    if not look or look.get("shape"):
+        return None
+    return look.get("front") or (None if look.get("photo") else "wide")
+
+
 # ---------- Reading the record ----------
 def read(path):
     with open(os.path.join(ROOT, path), encoding="utf-8", newline="") as fh:
@@ -117,10 +124,10 @@ def read_bag(code, sources, units, look):
     named = next((x for x in by if "/" in x["name"]), None) or next(iter(sorted((x for x in by if x["name"]), key=lambda x: -len(x["name"]))), {"name": ""})
     unit = next((u for u in units if f"{clean(u['style_code'])}-{clean(u['color_suffix'])}" == code), None)
     tag = re.search(r"made (\d\d)/(\d{4}), factory (\w+)", " ".join(s["attests"] for s in mine))
-    if tag:
-        month, year, factory = tag.groups()
-    elif unit:
+    if unit:                                               # the label of the bag in hand comes before the hangtag of another one
         (month, year), factory = clean(unit["production_date"]).split("/"), clean(unit["factory_code"])
+    elif tag:
+        month, year, factory = tag.groups()
     else:
         month = year = factory = ""
     dated = sorted((s for s in mine + also if clean(s["publication_date"]) and not unsure(s["publication_date"]) and not resold(s)), key=lambda s: last(s["publication_date"]))
@@ -132,7 +139,7 @@ def read_bag(code, sources, units, look):
     model = next((x["model"] for x in nike + [x for x in shops if x["from"]["source_type"] == "shop_page"] if x["model"]), "")
     bag = {
         "code": code, "base": base, "no": no, "look": seen, "unit": unit, "full": " / ".join(parts), "parts": list(dict.fromkeys(parts)), "model": model.replace("batoh", "Backpack"),
-        "made": f"{year}-{month}" if year else "", "factory": factory, "tagged": bool(tag), "sale": next((x["sale"] for x in nike if x["sale"]), ""), "first": first,
+        "made": f"{year}-{month}" if year else "", "factory": factory, "other": f"{tag[2]}-{tag[1]}" if tag and unit else "", "sale": next((x["sale"] for x in nike if x["sale"]), ""), "first": first,
         "shot": next((x for x in shots if x["back"]), shots[0] if shots else None), "hangtag": (re.search(r"Photograph of the tag: (https?:\S+)", " ".join(s["notes"] for s in mine)) or [None, ""])[1],
         "sources": mine + [s for s in also if s not in mine], "kind": seen["kind"] if seen else UNSEEN.get(code, "Other prints"),
     }
@@ -302,14 +309,14 @@ def facts(bag, models):
     unit, first, rows = bag["unit"], bag["first"], []
     kin = models[bag["base"]]
     rows.append(("Model", f'<a href="/bags/{bag["base"]}/">{bag["base"]}</a>, {count(len(kin), "color")}' if len(kin) > 1 else f'{bag["base"]}, known in this color only'))
-    rows.append(("Color", esc(bag["full"])))
+    rows.append(("Color", esc((bag["look"] or {}).get("color") or bag["full"])))
     sold = bag["model"] or EXTRAS.get(bag["base"], {}).get("sold")
     if sold:
         rows.append(("Sold as", esc(sold)))
-    if bag["look"] and not bag["look"].get("photo") and not bag["look"].get("shape"):
-        rows.append(("Front", FRONTS[bag["look"].get("front", "wide")][0]))
+    if front(bag["look"]):
+        rows.append(("Front", FRONTS[front(bag["look"])][0]))
     if bag["made"]:
-        rows.append(("Made", f'{spell(bag["made"])}, by {"the label inside this bag" if unit else "the hangtag of one bag"}. Factory {esc(bag["factory"])}.'))
+        rows.append(("Made", f'{spell(bag["made"])}, by {"the label inside this bag" if unit else "the hangtag of one bag"}. Factory {esc(bag["factory"])}.{f" Another one’s hangtag says {spell(bag['other'])}." if bag["other"] else ""}'))
     if unit:
         made_of = re.search(r"composition label: ([^;]+)", unit["body_material"])
         rows.append(("Made of", esc(made_of[1]) if made_of else ""))
@@ -324,14 +331,29 @@ def facts(bag, models):
     return "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows if v)
 
 
+def jpeg_size(path):
+    """Width and height, read from the file itself: every photograph keeps its own shape on the page."""
+    with open(os.path.join(ROOT, path.lstrip("/")), "rb") as fh:
+        data = fh.read()
+    i = 2
+    while i < len(data) - 9:
+        kind, length = data[i + 1], int.from_bytes(data[i + 2:i + 4], "big")
+        if 0xC0 <= kind <= 0xCF and kind not in (0xC4, 0xC8, 0xCC):
+            return int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big")
+        i += 2 + length
+    sys.exit(f"{path}: no size found in it")
+
+
 def photos(bag):
     """Photographs of the real bag. The archive's own are shown; a shop's or Nike's stay where they are, and are linked."""
     unit = bag["unit"]
     if unit:
         u = unit["unit_id"]
-        shown = [(f"/photos/web/{u}-bag.jpg", f"/photos/construction/{u}-bag.jpg", "The whole bag", 700, 933), (f"/photos/web/{u}-label.jpg", f"/photos/web/{u}-label-whole.jpg", "The label inside", 530, 478)]
+        back = os.path.exists(os.path.join(ROOT, f"photos/web/{u}-back.jpg"))
+        shown = [(f"/photos/web/{u}-bag.jpg", f"/photos/construction/{u}-bag.jpg", "The front" if back else "The whole bag")] + ([(f"/photos/web/{u}-back.jpg", f"/photos/construction/{u}-back.jpg", "The back")] if back else []) + [(f"/photos/web/{u}-label.jpg", f"/photos/web/{u}-label-whole.jpg", "The label inside")]
+        shown = [(small, full, t, *jpeg_size(small)) for small, full, t in shown]
         held = " " + esc(bag["look"]["held"]) if (bag["look"] or {}).get("held") else ""
-        return '<h2>Photographs</h2><ul class="shots">' + "".join(f'<li><a href="{full}" data-zoom><img src="{small}" width="{w}" height="{h}" alt="{t} of the archive’s own {bag["code"]}" loading="lazy"><span>{t}</span></a></li>' for small, full, t, w, h in shown) + f"</ul><p>This bag is in the archive’s own hands. The picture above is a photograph of it, cut out of its background.{held}</p>"
+        return '<h2>Photographs</h2><ul class="shots' + (" three" if back else "") + '">' + "".join(f'<li><a href="{full}" data-zoom><img src="{small}" width="{w}" height="{h}" alt="{t} of the archive’s own {bag["code"]}" loading="lazy"><span>{t}</span></a></li>' for small, full, t, w, h in shown) + f"</ul><p>This bag is in the archive’s own hands. The picture above is a photograph of it, cut out of its background.{held}</p>"
     if not bag["shot"]:
         return '<h2>Have one?</h2><p>No photo of this color has turned up yet. <a href="{{send}}">Send one to the archive</a>.</p>'.replace("{{send}}", send_link(bag["code"]))
     s = bag["shot"]["from"]
@@ -353,6 +375,8 @@ def trail(bag):
         more = [f'<a href="{esc(kept)}" rel="noopener">archived copy</a>'] if kept.startswith("http") else []
         more += ["gone by now"] if gone and not kept.startswith("http") else []
         rows.append(f"<li>{name}, {when}{''.join(', ' + m for m in more)}</li>")
+    for s, what in bag["besides"]:
+        rows.append(f'<li><a href="{esc(clean(s["url"]))}" rel="noopener">{esc(clean(s["publisher"]))}</a>, {spell(clean(s["publication_date"]))}: {esc(what)}</li>')
     if bag["unit"]:
         rows.insert(0, f"<li>The label sewn inside the archive’s own bag, {spell(bag['made'])}</li>")
     where = f'/research/#/unit/{bag["unit"]["unit_id"]}' if bag["unit"] else f'/research/#/code/{bag["code"]}'
@@ -484,6 +508,8 @@ def build():
     texts = json.loads(load("models.json"))               # a line for every model; for one with more to say, a few
     EXTRAS = {base: t for base, t in texts.items() if isinstance(t, dict)}
     texts = {base: t["text"] if isinstance(t, dict) else t for base, t in texts.items()}
+    for b in bags:                                         # sources that bear on a bag without printing its code, and what they show
+        b["besides"] = [(next(s for s in sources if s["source_id"] == id_), what) for id_, what in EXTRAS.get(b["base"], {}).get("besides", {}).items()]
     for base in models:
         if base not in texts:
             sys.exit(f"pages/models.json has no line for {base}")
@@ -505,10 +531,10 @@ def build():
     rack = "".join(f'<a href="/bags/?color={k.split()[0].lower()}" style="flex-grow:{max(3, len(kin(k)))}"><span class="rack-name"><b>{esc({"Flowers and leaves": "Flowers", "Other prints": "Prints"}.get(k, k))}</b>{sum(b["kind"] == k for b in bags)}</span>{cloths(kin(k))}</a>' for k in KINDS if kin(k))
 
     words = {
-        "colors": str(len(bags)), "models": str(len(models)), "drawn": str(len(wall)), "unseen": str(len(bags) - len(wall)), "send": send_link(), "rack": rack, "repo": REPO,
+        "colors": str(len(bags)), "models": str(len(models)), "drawn": str(len(wall)), "held": ("no one two three four five six seven eight nine ten eleven twelve".split() + [str(n) for n in range(13, 200)])[sum(bool(b["unit"]) for b in bags)], "unseen": str(len(bags) - len(wall)), "send": send_link(), "rack": rack, "repo": REPO,
         "wall": everything, "icon-find": icon("find"),
         "n5403": str(len(models["BA5403"])), "y2019": str(sum(b["when"][:4] == "2019" for b in bags)),
-        "wide": str(sum(1 for b in wall if not b["look"].get("shape") and not b["look"].get("photo") and b["look"].get("front", "wide") == "wide")),
+        "wide": str(sum(1 for b in wall if front(b["look"]) == "wide")),
     }
 
     def fill(text_, **more):
@@ -540,7 +566,7 @@ def build():
     <script>(f => { f(); addEventListener('hashchange', f); })(() => { const h = location.hash; if (!/^#\\/./.test(h)) return; const [v, id = ''] = h.slice(2).split('/'), code = decodeURIComponent(id).toUpperCase(); location.replace(/^(code|bag|record|legacy)$/.test(v) && code ? `/bags/${code}/` : v === 'unit' ? '/bags/BA2037-089/' : /^essay/.test(v) ? '/essay/' : /^(claim|source|gap|intro|method)/.test(v) ? '/research/' + h : v === 'rpm' ? '/#rpm' : '/bags/'); })</script>"""
     out["index.html"] = page("", "RPM Archive: every Nike SB RPM backpack found so far", f"The Nike SB RPM backpack, color by color: {len(bags)} colors in {len(models)} models since 2007. Find yours by the code on its label, and see how the bag changed.", home, data=site, extra=old + early(by_code["BA2037-089"]), cls="home")
     out["bags/index.html"] = page("bags/", f"{len(bags)} Nike SB RPM bags by color, model and year | RPM Archive", f"All {len(bags)} colors of the Nike SB RPM found so far. Browse them by color, model or year, or search by the code on the label.", fill(load("bags.html")), here="bags", cls="collection", data={"@context": "https://schema.org", "@type": "CollectionPage", "name": "The bags", "url": SITE + "/bags/"})
-    out["history/index.html"] = page("history/", "How the Nike SB RPM changed, 2006 to 2022 | RPM Archive", "Buckles, plates, wide straps: the story of the Nike SB RPM backpack, told from labels, catalogs and old shop pages. Where the trail goes cold, it says so.", fill(load("history.html")), here="history", cls="history")
+    out["history/index.html"] = page("history/", "How the Nike SB RPM changed, 2006 to 2023 | RPM Archive", "Buckles, plates, wide straps: the story of the Nike SB RPM backpack, told from labels, catalogs and old shop pages. Where the trail goes cold, it says so.", fill(load("history.html")), here="history", cls="history")
     out["essay/index.html"] = page("essay/", "Nike SB RPM Year Zero: The Foundational Chassis (BA2037) | RPM Archive", "An essay by T. Segal on the first Nike SB RPM, with the archive’s notes beside it.", fill(load("essay.html"), essay=annotate(load("essay-01.html"), json.loads(load("essay-01-notes.json")))), cls="essays", extra=early(by_code["BA2037-089"]))
     out["about/index.html"] = page("about/", "About the RPM Archive", "What this archive is, how to read its dates and drawings, where its research files are, and how to send in a bag.", fill(load("about.html")), here="about", cls="about")
     out["404.html"] = page("404.html", "Nothing hangs here | RPM Archive", "This address has no page.", fill(load("404.html")), index=False, cls="lost")
@@ -555,7 +581,7 @@ def build():
     public = []
     for b in bags:
         item = {"code": b["code"], "parts": b["parts"], "kind": b["kind"], "when": b["when"], "told": b["told"]}
-        item["words"] = " ".join(x for x in [b["model"], b["full"], FRONTS[b["look"].get("front", "wide")][1] if b["look"] and not b["look"].get("photo") and not b["look"].get("shape") else "", texts[b["base"]] if len(models[b["base"]]) == 1 or b["unit"] else ""] if x)
+        item["words"] = " ".join(x for x in [b["model"], b["full"], FRONTS[front(b["look"])][1] if front(b["look"]) else "", texts[b["base"]] if len(models[b["base"]]) == 1 or b["unit"] else ""] if x)
         public.append(item)
     out["bags.js"] = "/* Written by scripts/build.py from corpus/. What the search and the walls need to know of each bag. */\nwindow.BAGS = [\n" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in public) + f"\n];\nwindow.MODELS = {json.dumps({m: {'text': texts[m], 'years': years(k), 'n': len(k)} for m, k in models.items()}, ensure_ascii=False, separators=(',', ':'))};\nwindow.WAS = {json.dumps(WAS)};\nwindow.KINDS = {json.dumps(KINDS)};\nwindow.WALL = {json.dumps([b['code'] for b in wall])};\n"
     real = ["", "bags/", "history/", "essay/", "about/", "research/"] + [f"bags/{m}/" for m, k in models.items() if len(k) > 1] + [f'bags/{b["code"]}/' for b in bags]

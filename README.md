@@ -55,7 +55,7 @@ The three dates never share a column: `production_date` (from the label, on the 
 | `/bags/` | All of them, hung by color, model or year, and narrowed by a word or a code. `/bags/?color=blue`, `?model=BA5403`, `?year=2019`, `?q=camo` open it that way |
 | `/bags/BA5403-333/` | One bag: what is known of it, where that comes from, links to photos of the real one, its relatives |
 | `/bags/BA5403/` | One model |
-| `/history/` | How the RPM changed, 2006 to 2022 |
+| `/history/` | How the RPM changed, 2006 to 2023 |
 | `/essay/` | The Year Zero essay as first published, with the archive’s notes beside it |
 | `/about/` | How to read a date and a drawing, what is in and what is not, corrections, how to send in a bag |
 | `/research/` | The research files. `/research/#/claim/RPM-CLAIM-001`, `#/source/...`, `#/unit/...`, `#/code/...`, `#/gaps`, `#/sources` |
@@ -73,7 +73,7 @@ What `build.py` works out for itself:
 
 The bags are drawn, not photographed, all but logged units. `cloth/scene.js` draws the painted wall, the number cut from the bag's cloth and the bag itself as one lit scene; three kinds of front (`buckles`, `plates`, and wide straps) follow the photographs. `pictures/` holds stills of the same scene, for the walls of bags, for shared links, for paper, and for browsers without scripts. Where the browser cannot light the scene, the page draws a flat version. The exhibition uses no framework, loads nothing from other servers, and can be read in full without scripts.
 
-Label photographs go in `photos/labels/`, hangtags in `photos/hangtags/`, with the file named after the unit (`RPM-UNIT-001.jpg`), and whole-bag photographs in `photos/construction/`, with two cut-outs, `<unit_id>-cutout.webp` and a brighter `-cutout-lit.webp` (873 × 1500, the handle in the middle of the upper edge; the first is named in `cloth/look.js` as `photo`). `photos/web/` holds lighter copies for the pages: `<unit_id>-bag.jpg`, `<unit_id>-label.jpg` (the label cropped and turned upright), `<unit_id>-label-whole.jpg` (the whole photograph turned upright) and the two cut-outs for phones. A code counts as `attested` only when a witness unit's label photograph is published here. Full-resolution originals stay in Drive.
+Label photographs go in `photos/labels/`, hangtags in `photos/hangtags/`, with the file named after the unit (`RPM-UNIT-001.jpg`), and whole-bag photographs in `photos/construction/`, with two cut-outs, `<unit_id>-cutout.webp` and a brighter `-cutout-lit.webp` (873 × 1500, the handle in the middle of the upper edge; the first is named in `cloth/look.js` as `photo`). `photos/web/` holds lighter copies for the pages: `<unit_id>-bag.jpg`, `<unit_id>-back.jpg` if there is a back view (the larger one goes in `photos/construction/`), `<unit_id>-label.jpg` (the label cropped and turned upright), `<unit_id>-label-whole.jpg` (the whole photograph turned upright) and the two cut-outs for phones. A code counts as `attested` only when a witness unit's label photograph is published here. Full-resolution originals stay in Drive.
 
 `CITATION.cff` gives GitHub its "Cite this repository" entry.
 
@@ -84,7 +84,7 @@ Label photographs go in `photos/labels/`, hangtags in `photos/hangtags/`, with t
 3. If this is the first photographed unit of its code, add or update the code's row in `corpus/rpm-codes.csv`.
 4. If the code was in `legacy/catalog.csv`, delete that row. If the bag went by another number here before its label was read, add the old number to `WAS` in `scripts/build.py`: its address and a search for it then lead to the right one.
 5. Add a session row.
-6. Give it a wall in `cloth/look.js`, with its cut-out as `photo` and the cloth and webbing of its number read off the photograph.
+6. Give it a wall in `cloth/look.js`, and a line in `pages/models.json` if its base code is new. Sources that bear on it without printing its code go there under `besides`, with what they show. The wall takes its cut-out as `photo` and the cloth and webbing of its number read off the photograph.
 7. Run `python3 scripts/build.py`, and `node scripts/draw.js <code>` for its pictures.
 
 ## Adding a reported colourway

@@ -319,7 +319,7 @@
     const ordered = list => [...WALL.filter(b => list.includes(b)), ...list.filter(b => !b.look)];
     function lookUp(text) {
         let q = text.toUpperCase().replace(/[^A-Z0-9]+/g, ''); if (!q) return null;
-        const line = /^(0[1-9]|1[0-2])(20[0-2]\d)([A-Z]{3})?$/.exec(q);
+        const line = /^(0[1-9]|1[0-2])(20[0-2]\d)([A-Z]{3})?[A-Z]{0,2}$/.exec(q);
         if (line) return { list: [], say: `That line of the label is a date${line[3] ? ' and a factory' : ''}: made in ${MONTHS[line[1] - 1]} ${line[2]}. The code is the line above it.` };
         if (q === 'ESM') return { list: [], say: 'ESM is the factory, printed after the date. The code is the line above it.' };
         const m = /^([A-Z]{2})([0-9OIL]{2,7})$/.exec(q); if (m && /\d/.test(m[2])) q = m[1] + m[2].replace(/O/g, '0').replace(/[IL]/g, '1');      // a worn 0 read as an O

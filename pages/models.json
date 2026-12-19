@@ -3,6 +3,10 @@
     "text": "The earliest RPMs in the archive. Buckled straps cross the front on the diagonal, and elephant print covers the base and the strap ends.",
     "sold": "SB Backpack, in Nike SB’s catalog for Holiday 2007"
   },
+  "FN4765": {
+    "text": "The Japan bag: the country’s name is woven along one row of webbing, and its flag sits on the upper strap.",
+    "besides": {"RPM-SOURCE-123": "the team kit with the same JAPAN band; it shows no bag"}
+  },
   "BA4592": "Two straps with buckles run straight across the front.",
   "BA5130": "Two stitched plates sit where the buckles were.",
   "BA5131": "The front of a BA5130, in prints. Nike sold it as the RPM Graphic.",

@@ -310,6 +310,8 @@ html:not(.js) .era .num { height: 0; margin: 0; }
 .links a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.6rem; padding: 0 1.1rem; color: #fff; background: var(--stitches) left 0.4rem top / 2px 100% no-repeat, var(--stitches) right 0.4rem top / 2px 100% no-repeat, #45434f url(cloth/strap.webp) 0 0 / auto 100%; text-decoration: none; font-weight: 650; }
 .links a:hover span:first-child { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
 .shots { display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); gap: 0.8rem; align-items: start; }
+.shots.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shots.three li:last-child { grid-column: 1 / -1; }
 .shots a { display: block; text-decoration: none; font-weight: 650; }
 .shots img { width: 100%; }
 .shots span { display: block; padding-top: 0.45rem; }

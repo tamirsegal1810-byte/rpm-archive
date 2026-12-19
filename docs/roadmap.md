@@ -17,7 +17,8 @@ Open questions that matter most:
 
 1. The years 2009 to 2012, with no label, page or advert found.
 2. BA2318, BA2449 and BA2049. No dated page that names them has turned up, so nothing dates them yet.
-3. Whether the elephant panels on BA2037 are synthetic leather or coated cloth. The labels in both of the archive's bags list 10% polyurethane and no leather; an olive bag on eBay lists 10% leather.
+3. Who the Japan bag was made for (FN4765-010, May 2023), and what the letters SS after its factory code mean. No page that names the code or shows the bag has been found.
+4. Whether the elephant panels on BA2037 are synthetic leather or coated cloth. The labels in both of the archive's bags list 10% polyurethane and no leather; an olive bag on eBay lists 10% leather.
 
 ## For the visitor
 
