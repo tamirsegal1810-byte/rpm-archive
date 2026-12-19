@@ -169,6 +169,15 @@ def ink(paint):
 READY = "document.documentElement.className = 'js'; addEventListener('error', e => { if (!window.RPM && (e.target === window || e.target.tagName === 'SCRIPT')) document.documentElement.className = '' }, true)"
 
 
+# ---------- The end of a page: whose it is ----------
+RIGHTS = '<p>© 2026 T. Segal. <a href="/about/#rights">All rights reserved</a>.</p>'
+HOME_FOOT = f'<footer class="band end">{RIGHTS}<p>Not affiliated with Nike, Inc.</p></footer>'
+FOOT = f"""<footer>
+        <div><p class="brand">RPM Archive</p><p>An independent collector’s archive of the Nike SB RPM. Not affiliated with Nike, Inc.</p>{RIGHTS}</div>
+        <nav aria-label="More"><a href="/bags/">Bags</a><a href="/history/">History</a><a href="/essay/">The Year Zero essay</a><a href="/about/">About</a><a href="/research/">Research files</a></nav>
+    </footer>"""
+
+
 # ---------- Pieces of a page ----------
 def count(n, one, many=None):
     return f"{n} {one if n == 1 else many or one + 's'}"
@@ -296,10 +305,7 @@ def page(path, title, description, body, *, picture_=None, extra="", here="", cl
 {body}
     </main>
 
-    <footer>
-        <div><p class="brand">RPM Archive</p><p>An independent collector’s archive of the Nike SB RPM. Not affiliated with Nike, Inc.</p></div>
-        <nav aria-label="More"><a href="/bags/">Bags</a><a href="/history/">History</a><a href="/essay/">The Year Zero essay</a><a href="/about/">About</a><a href="/research/">Research files</a></nav>
-    </footer>
+    {HOME_FOOT if cls == "home" else FOOT}
 </body>
 </html>
 """
@@ -562,8 +568,7 @@ def build():
         return re.sub(r"\{\{([\w-]+)(?::([^}]*))?\}\}", put, text_)
 
     out = {}
-    first = by_code[re.search(r"\{\{cover:([\w-]+)", load("home.html"))[1]]        # the bag on the first wall; the four fronts hang on the same paint
-    home = fill(load("home.html"), paint=coat(first))
+    home, first = fill(load("home.html")), by_code[re.search(r"\{\{cover:([\w-]+)", load("home.html"))[1]]        # the bag on the first wall
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": "RPM Archive", "alternateName": "Nike SB RPM Archive", "url": SITE + "/", "potentialAction": {"@type": "SearchAction", "target": SITE + "/bags/?q={q}", "query-input": "required name=q"}}
     # addresses from before every page had its own
     old = """

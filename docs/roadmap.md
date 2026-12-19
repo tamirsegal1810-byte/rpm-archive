@@ -30,7 +30,7 @@ Open questions that matter most:
 ## For the long run
 
 - Versioned releases of the record, deposited somewhere permanent such as Zenodo. This cannot be undone, so it waits for a decision.
-- Licenses for the texts, the data, the drawings and the archive's own photographs. Only the code has one now (MIT).
+- Opening some of the texts, the data, the drawings or the archive's own photographs under a license. For now all rights in them are reserved, and only the code is open (MIT). A license once given cannot be taken back, so it waits for a decision.
 
 ## Not planned
 

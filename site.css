@@ -54,7 +54,7 @@ button { cursor: pointer; }
 svg { fill: none; stroke: currentColor; stroke-width: 2.6; }
 
 /* ---------- The rail: a length of webbing that everything hangs from. Each link sits in a loop of its own ---------- */
-.rail, .hangs, .eras, .racks { container-type: inline-size; }
+.rail, .hangs, .racks { container-type: inline-size; }
 .rail { position: sticky; z-index: 10; top: 0; opacity: 0.999; /* at 1, Chrome takes its height off the bottom of the canvas under it */ view-transition-name: rail; }
 .shade { position: sticky; z-index: 4; top: var(--rail); height: 0; /* takes no room */ pointer-events: none; view-transition-name: shade; }
 .shade::after, .band::after { content: ""; position: absolute; z-index: 1; top: 100%; left: 0; right: 0; height: 1.6rem; background: var(--shadow); pointer-events: none; }
@@ -195,8 +195,6 @@ html:not(.js) .era .num { height: 0; margin: 0; }
 /* ---------- The first page ---------- */
 .home { --ring: #fff; }
 .home .field:focus-within { outline-offset: 2px; }
-.have .field { --ring: #000; }
-.home .have .field:focus-within { outline-offset: 0; }
 /* One wall between two straps. The number, the headline and the button share their left and right edges. */
 .stage.cover { grid-template-rows: minmax(0, 1fr); min-height: 0; height: max(100vh - var(--rail), 34rem); height: max(100svh - var(--rail), 34rem); }
 .cover .stage-in { grid-template: minmax(0, 1fr) / minmax(0, 63fr) minmax(0, 37fr); }
@@ -204,7 +202,7 @@ html:not(.js) .era .num { height: 0; margin: 0; }
 .cover .left > * { order: 0; margin-inline: 0; }
 .cover .num { flex: 0 1 calc(100cqi / 1.79); height: auto; min-height: 0; margin: 0; }
 .cover .left > .words { padding: 0; }
-.cover h1 { margin: 1.6rem 0 0 -0.05em; font-weight: 900; font-stretch: 75%; line-height: 1; letter-spacing: -0.005em; font-size: calc(100cqi / 16.67); white-space: nowrap; }
+.cover h1 { margin: 1.6rem 0 0 -0.05em; font-weight: 900; font-stretch: 75%; line-height: 1; letter-spacing: -0.005em; font-size: calc(100cqi / 16.75); white-space: nowrap; }
 .cover .button { --tap: 3.5rem; gap: 1rem; margin-top: 1.5rem; padding: 0 1.5rem; font-size: 1.15rem; }
 .cover .hook { order: 0; display: block; min-height: 0; }
 .cover .hook:focus-visible { outline: 3px solid var(--on); outline-offset: -8px; }
@@ -220,36 +218,15 @@ html:not(.js) .era .num { height: 0; margin: 0; }
     .cover .button { display: flex; justify-content: space-between; margin-top: 1.1rem; }
 }
 @media (max-width: 33rem) and (max-aspect-ratio: 1 / 1) {                   /* on a phone the headline takes two lines of one length */
-    .cover h1 { margin-left: -0.04em; font-size: calc(100cqi / 8.91); line-height: 0.93; }
+    .cover h1 { margin-left: -0.04em; font-size: calc(100cqi / 8.935); line-height: 0.93; }
     .cover h1 span { display: block; }
     .cover h1 span:first-child { margin-left: -0.03em; font-stretch: 90.3%; }
 }
 @media (max-height: 30rem) and (min-aspect-ratio: 1 / 1) { .stage.cover { height: max(100svh, 17rem); } .cover .left { padding-block: 0.9rem; } .cover h1 { margin-top: 0.7rem; } .cover .button { --tap: 2.75rem; margin-top: 0.7rem; font-size: 1rem; } }
-.what-is { padding: var(--air) var(--gutter) 0; }
-.what-is p { max-width: 27em; font-size: clamp(1.45rem, 2.5vw, 2.5rem); line-height: 1.24; font-weight: 650; letter-spacing: -0.015em; text-wrap: balance; }
+.what-is { padding: var(--air) var(--gutter); }
+.what-is p { max-width: 29em; font-size: clamp(1.45rem, 3vw, 3.4rem); line-height: 1.24; font-weight: 650; letter-spacing: -0.015em; text-wrap: balance; }
 .home .wall-top { position: relative; top: 0; }
-/* Four bags on one wall: the first and the last keep to the margins of the page */
-.wall.one { padding-inline: calc((var(--gutter) - 6.5cqw / var(--cols)) / (1 - 0.13 / var(--cols))); position: relative; background: var(--paint); container-type: normal; }
-.wall.one::after { content: ""; position: absolute; inset: 0; background: radial-gradient(farthest-corner at 34% 0, #0000 30%, #0000001e); pointer-events: none; }     /* one lamp for all four */
-.wall.one > li { height: auto; aspect-ratio: 720 / 1052; }
-.one .tile { background: none; }
 @media (min-width: 68.01rem) { .rack a:first-child .rack-name { padding-left: var(--gutter); } }
-.have { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 0 clamp(2rem, 8vw, 8rem); padding: var(--air) var(--gutter); }
-.have .say { margin-top: 1.2rem; text-wrap: balance; }
-.have form { margin-top: 1.6rem; }
-.have .field { --tap: 4.2rem; background: #fff; box-shadow: inset 0 0 0 3px #000; }
-.have .field input { padding-left: 1.2rem; font-weight: 800; font-stretch: 80%; font-size: 1.8rem; }
-.have .field input::placeholder { color: #8b8895; }
-.have .field button { width: 4.2rem; background: #000; color: #fff; }
-.have .field button:focus-visible { outline-color: #fff; }
-.have .hits { margin-top: 2px; padding: 1.1rem; background: var(--weave), var(--nylon); }
-.sewn { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 clamp(1.6rem, 4vw, 4rem); padding: clamp(1.4rem, 3.4vw, 3.2rem) clamp(1.5rem, 3.8vw, 3.6rem); position: relative; background: var(--label); box-shadow: 0 2px 5px #0004; }
-.sewn::before, .sewn::after { content: ""; position: absolute; top: 0.5rem; bottom: 0.5rem; left: 0.5rem; border-left: 2px dashed #0005; }
-.sewn::after { left: auto; right: 0.5rem; }
-.sewn div:nth-child(n + 3) { margin-top: 1.4rem; }
-.sewn dt { font-weight: 800; font-stretch: 75%; font-size: clamp(2.7rem, 5.4vw, 5.4rem); line-height: 0.95; letter-spacing: 0.005em; }
-.sewn dd { margin-top: 0.3rem; font-size: var(--text); line-height: 1.3; font-weight: 500; }
-@media (max-width: 47.99rem), (max-aspect-ratio: 1 / 1) { .have { grid-template-columns: minmax(0, 1fr); gap: 2.4rem 0; } }
 
 /* ---------- The wall ---------- */
 .wall-top { position: sticky; z-index: 5; top: var(--rail); display: flex; align-items: center; justify-content: space-between; gap: 0 2rem; height: var(--rail); padding: 0 var(--gutter); }
@@ -293,7 +270,6 @@ html:not(.js) .era .num { height: 0; margin: 0; }
 .after { --on: #000; --paint: #fff; padding: var(--air) var(--gutter); }
 .after .go, .onward { margin-top: 1.6rem; }
 .onward { --on: #000; --paint: #fff; margin: 0; padding: 2rem var(--gutter) 3rem; }
-.four { --cols: 4; }
 
 /* ---------- All the cloth there is, on one rack ---------- */
 .rack { display: flex; height: clamp(16rem, 27vw, 26rem); background: var(--weave), var(--nylon); color: #fff; }
@@ -410,15 +386,25 @@ a[data-zoom] { cursor: zoom-in; }
 .plain dt { padding: 0.5rem 1.4rem 0.5rem 0; font-weight: 750; }
 .plain dd { padding: 0.5rem 0; }
 .plain .go { margin-top: 1.2rem; }
+/* The label inside a bag, with what each line of it means */
+.plain .sewn { position: relative; display: grid; gap: 1.2rem clamp(1.6rem, 3.4vw, 3.2rem); max-width: none; margin-top: 1.4rem; padding: clamp(1.3rem, 2.4vw, 2.2rem) clamp(1.5rem, 2.8vw, 2.6rem); background: var(--label); box-shadow: 0 2px 5px #0004; }
+.sewn::before, .sewn::after { content: ""; position: absolute; top: 0.5rem; bottom: 0.5rem; left: 0.5rem; border-left: 2px dashed #0005; }
+.sewn::after { left: auto; right: 0.5rem; }
+.plain .sewn dt { padding: 0; font-weight: 800; font-stretch: 75%; font-size: clamp(2.5rem, 4.4vw, 4.2rem); line-height: 0.95; letter-spacing: 0.005em; }
+.plain .sewn dd { margin-top: 0.3rem; padding: 0; line-height: 1.3; font-weight: 500; }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.6rem 4rem; padding: 2.8rem var(--gutter) 3.2rem; background: var(--weave), var(--nylon); color: #fff; }
 footer .brand { font-weight: 900; font-stretch: 75%; font-size: 1.4rem; line-height: 1.2; }
 footer p + p { max-width: 27em; margin-top: 0.5rem; }
 footer nav { display: flex; flex-wrap: wrap; gap: 0 1.8rem; align-content: start; }
 footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.end { position: relative; align-items: center; align-content: center; gap: 0 2rem; height: var(--rail); padding: 0 var(--gutter); font-size: clamp(0.9rem, 1.2vw, 1rem); line-height: 1.4; }     /* on the home page, a last strap */
+.end p + p { margin: 0; }
+.end a { padding-block: 0.6rem; }
+.end::after { content: none; }
 
 /* ---------- Other screens ---------- */
-@media (min-width: 112rem) { .wall { --cols: 6; } .four { --cols: 4; } }
+@media (min-width: 112rem) { .wall { --cols: 6; } }
 @media (max-width: 80rem) { .essay-body { grid-template-columns: minmax(0, 34em); } .essay-body .notes { grid-column: 1; } .essay-body .note { margin: 1rem 0 0.4rem; max-width: 36em; padding: 0.6rem 0 0 0; } }
 @media (max-width: 90rem) { .rack-name { flex-direction: column; gap: 0; line-height: 1.3; } }
 @media (max-width: 68rem) {
@@ -430,7 +416,7 @@ footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
     .rack-name { top: 0; right: auto; width: 8.6rem; justify-content: center; align-items: flex-start; line-height: 1.25; padding-left: var(--gutter); }
     .rack .cloths { margin-left: 8.6rem; }
 }
-@media (max-width: 52rem) { .wall { --cols: 3; } .four { --cols: 4; } }
+@media (max-width: 52rem) { .wall { --cols: 3; } }
 /* Taller than wide: the bag hangs over its number */
 @media (max-width: 47.99rem), (max-aspect-ratio: 1 / 1) {
     .stage { min-height: max(100svh, 39rem); }
@@ -480,7 +466,7 @@ footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
     .hint { grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); }
 }
 @media (max-width: 36rem) {
-    .wall, .four { --cols: 2; }
+    .wall { --cols: 2; }
     .collection .wall-top { position: relative; top: 0; flex-wrap: wrap; align-content: start; height: calc(2 * var(--rail)); }      /* two straps: the orders on one, the search on the other */
     .collection .wall-top > * { margin-block: calc((var(--rail) - var(--tap)) / 2); }
     .collection .wall-top h1 { line-height: var(--tap); }
@@ -521,8 +507,8 @@ footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .rail { position: static; }
     .strap { display: block; padding: 0; background: none; color: #000; }
-    .strap nav, .find-open, .shade, .spectrum, .go, .wall-top, .chips, .years, .num, .hook, .tab, .have form, .have .hits, .stage canvas, .stage > svg, .era canvas, .era > svg, .also, .rack { display: none !important; }
-    .stage, .stage-in, .reading, .era, .have { display: block; }
+    .strap nav, .find-open, .shade, .spectrum, .go, .wall-top, .chips, .years, .num, .hook, .tab, .stage canvas, .stage > svg, .era canvas, .era > svg, .also, .rack { display: none !important; }
+    .stage, .stage-in, .reading, .era { display: block; }
     .stage, .reading .stage { position: static; height: auto; min-height: 0; margin: 0; padding: 0 0 1rem; }
     .still { display: block; width: 100%; }
     .stage.cover { display: block; height: auto; }
@@ -534,6 +520,7 @@ footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
     .left, .reading .left { display: block; padding: 0; }
     .stage .line, .stage .words, .cover .left > .words { margin: 0; padding: 0.4rem 1rem 0; }
     .stage.blank, .era.blank, .none, .mark, footer { color: #000; }
+    footer.end { height: auto; padding: 0.6rem 0; background: none; color: #000; }
     .tile.blank { color: #fff; }
     .blank { --on: #000; }
     .chalk text, .chalk path { stroke: #000; }

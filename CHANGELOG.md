@@ -2,13 +2,17 @@
 
 ## 2026-12-19: the first page
 
-The home page is cut down to what a visitor needs first, and set to one measure. It is about half as long as it was.
+The home page is cut down to four things: one bag on its wall, all the colors, one sentence on what an RPM is, and the rights. It is under three screens long on a phone and two on a computer, where it was about nine and six.
 
-- One bag stands for the archive: BA2449-089, black with elephant print, from its owner's photograph. Its number is cut from the same print, and its wall is now light grey, here and everywhere else. The yellow is gone from this page, down to the ring round the search field. The arrows, the shuffle button, the second button, the tag and the row of stripes have left the first wall; on the pages of the bags they work as before.
-- The number, the headline and the button share their edges, and all three fit on the first screen, from a small phone to a wide desk.
-- Four things follow: every color, one sentence on what an RPM is, the field for a code beside a label that shows how to read it, and the four fronts, now side by side on one wall without a seam, and all in black.
-- Gone from this page: the table about labels, the row of bags to start with, and the lines on the essay. The essay is linked from the history and at the foot of every page.
+- One bag stands for the archive: BA2449-089, black with elephant print, from its owner's photograph. Its number is cut from the same print, and its wall is now light grey, here and everywhere else. There is no yellow left on this page, down to the ring round a chosen color.
+- The number, the headline and the button share their edges, and all three fit on the first screen, from a small phone to a wide desk. The number is now measured by its ink: browsers round the width of a letter, each in its own way, and it came out up to a hundredth too narrow or too wide.
+- Gone from this page: the arrows, the shuffle button, the tag and the row of stripes on the first wall, the table about labels, the second search field, the four fronts, the row of bags to start with, and the lines on the essay. The bags' own pages keep their arrows, the search is in the strap at the top of every page, the fronts are the chapters of the history, and the essay is linked from there. How to read a label is now the first thing on the About page.
 - The cut-out of BA2037-089 leaves out the loose strap that lies below the bag. The photograph on its page shows it, and the page says so.
+
+**Rights**
+
+- Every page ends with whose it is: © 2026 T. Segal, all rights reserved. The About page says what that covers: the texts, the data, the drawings and the archive's own photographs. It said before that no license had been given yet, which comes to the same.
+- The code stays open under the MIT license, and the README now says which files that is. `CITATION.cff` had named MIT for the archive as a whole; that line is out.
 
 ## 2026-12-19: BA2449, August 2008
 

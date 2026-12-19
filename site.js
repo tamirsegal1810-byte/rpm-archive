@@ -26,8 +26,8 @@
     // A number set in whichever width fills its box best.
     const setNumber = (text, w, h, widths = [62, 75, 87, 100]) => widths.map(s => Scene.fit(text, w, h, s)).sort((a, b) => b.width * b.height - a.width * a.height)[0];
     // On the first wall the number runs from one edge of the column to the other, its binding included, like the words under it.
-    const binding = h => 0.7 + h / 144;
-    function flush(text, w, h) { let n, r = 0; for (let i = 0; i < 3; i++) { n = [62, 75, 87, 100, 112, 125].map(s => Scene.fit(text, w - 2 * r, 1e5, s)).find(n => n.height + 2 * r <= h * 1.005) || setNumber(text, w - 2 * r, h - 2 * r); r = binding(n.height); } return { ...n, edge: r }; }
+    const binding = h => 1.4 + h / 72;
+    function flush(text, w, h) { let n, r = 0; for (let i = 0; i < 3; i++) { n = [62, 75, 87, 100, 112, 125].map(s => Scene.fit(text, w - 2 * r, 1e5, s, true)).find(n => n.height + 2 * r <= h * 1.005) || setNumber(text, w - 2 * r, h - 2 * r); r = binding(n.height); } return { ...n, edge: r }; }
     function tilePlan(b, w, h) {                                               // the words at the foot, the number on them, the bag down to the number's shoulders
         const [bw, bh] = sizeOf(b), number = setNumber(b.text || b.no, w * 0.87, h * 0.225), top = h * 0.8 - number.height, hang = h * 0.03;
         return { w, h, number, at: { x: (w - number.width) / 2, y: top }, bag: { x: w / 2, y: hang, scale: Math.min((top + number.height * 0.2 - hang) / (photo(b) ? Math.max(photo(b)[0] * 1.06, Math.min(129, bh * 0.97)) : small(b) ? bh : 144), w * 0.84 / bw) }, peg: true, lamp: { x: w * 0.28, y: h * 0.16, z: h * 0.4 }, glow: h * 0.86 };
@@ -382,10 +382,6 @@
             $('form', finder).addEventListener('submit', e => enter(e, input, found)); $('.shut', finder).addEventListener('click', () => finder.close()); finder.addEventListener('click', e => { if (e.target === finder) finder.close(); });
         }
         finder.showModal(); const input = $('input', finder); input.value = text; input.dispatchEvent(new Event('input')); input.focus(); input.select();
-    }
-    for (const form of $$('[data-seek]')) {
-        const input = $('input', form), box = form.parentNode.querySelector('.hits'); let found = null;
-        input.addEventListener('input', () => { found = answer(box, input.value, 8); }); form.addEventListener('submit', e => enter(e, input, found));
     }
 
     // ---------- The collection: hung by color, model or year, all of it or one group ----------

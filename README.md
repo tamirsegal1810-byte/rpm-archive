@@ -23,7 +23,7 @@ Then commit everything, the written pages too, and push to `main`: GitHub Pages 
 | A fact about a bag | `corpus/` (see below), then run `build.py` |
 | What a bag looks like, its wall, its one-line note | `cloth/look.js`, then `build.py` and `draw.js` |
 | The words on the home, history, essay and about pages, the line for each model | `pages/`, then `build.py` |
-| The bag on the home page | `{{cover:…}}` in `pages/home.html`, then `build.py` and `draw.js` without a code: the four fronts take the color of its wall. The description of `photos/share.jpg` is in `build.py` |
+| The bag on the home page | `{{cover:…}}` in `pages/home.html`, then `build.py` and `draw.js <code>`, which also writes `photos/share.jpg`. The description of that picture is in `build.py` |
 | Type, color, spacing | `site.css`; the sizes are each set once, at the top |
 | What moves, the search, the filters | `site.js` |
 | How a bag is drawn | `cloth/scene.js` |
@@ -52,13 +52,13 @@ The three dates never share a column: `production_date` (from the label, on the 
 
 | Address | Page |
 |---|---|
-| `/` | One bag on its wall, all the colors, what an RPM is, the field for a code, the four fronts |
+| `/` | One bag on its wall, all the colors, a sentence on what an RPM is, the rights. Nothing else |
 | `/bags/` | All of them, hung by color, model or year, and narrowed by a word or a code. `/bags/?color=blue`, `?model=BA5403`, `?year=2019`, `?q=camo` open it that way |
 | `/bags/BA5403-333/` | One bag: what is known of it, where that comes from, links to photos of the real one, its relatives |
 | `/bags/BA5403/` | One model |
 | `/history/` | How the RPM changed, 2006 to 2023 |
 | `/essay/` | The Year Zero essay as first published, with the archive’s notes beside it |
-| `/about/` | How to read a date and a drawing, what is in and what is not, corrections, how to send in a bag |
+| `/about/` | How to read a label, a date and a drawing, what is in and what is not, corrections, how to send in a bag, the rights |
 | `/research/` | The research files. `/research/#/claim/RPM-CLAIM-001`, `#/source/...`, `#/unit/...`, `#/code/...`, `#/gaps`, `#/sources` |
 
 The addresses of the earlier versions (`/#/code/BA5403-333`, `/#/claim/...`) lead to the same things at their new place.
@@ -109,14 +109,19 @@ When a unit with that code is logged, its page stays at the same address and tak
 | Path | What it is |
 |---|---|
 | `cloth/` | How each bag looks (`look.js`), the scene that draws it (`scene.js`), the prints, the webbing and the nylon. Illustrations, not photographs. |
-| `pictures/` | Stills of every bag, written by `scripts/draw.js`; `pictures/share/` is what a shared link shows, `era-*.webp` are the four fronts on the home page, drawn on the flat paint of its first wall. |
+| `pictures/` | Stills of every bag, written by `scripts/draw.js`; `pictures/share/` is what a shared link shows. |
 | `photos/share.jpg` | The picture shown when a link to the home page is shared: its first wall, written by `scripts/draw.js` too. |
 | `fonts/` | Archivo and Source Serif 4, with their licenses (SIL Open Font License). |
 | `docs/Methodology.md` | Research notes behind the Year Zero (BA2037) essay. |
 | `docs/roadmap.md` | What was put off on purpose, for later. |
 | `CHANGELOG.md` | What changed in each release, and how to go back. |
 | `CITATION.cff` | How to cite the archive, for GitHub and reference managers. |
+| `LICENSE` | The MIT license, for the code only. See Rights. |
 | `CNAME` | Serves the site at rpmarchive.net (GitHub Pages). |
 | `.nojekyll` | Tells GitHub Pages to serve the files exactly as they are. |
+
+## Rights
+
+© 2026 T. Segal. All rights are reserved in the texts, the data, the drawings and the archive's own photographs; please ask before reusing them. The MIT license covers the code alone: `scripts/`, `site.js`, `site.css`, `cloth/scene.js` and the script and styles in `research/index.html`. The fonts keep their own license. Nike's names and codes are used only to identify the bags, and photographs on other sites belong to whoever took them. The same stands on [the site](https://rpmarchive.net/about/#rights); the line at the foot of every page is set once, in `scripts/build.py`.
 
 An independent collector's archive, not affiliated with Nike, Inc.
