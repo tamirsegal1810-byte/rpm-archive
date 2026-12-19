@@ -16,7 +16,7 @@ Release `exhibition-2026-12-19`, first published as commit `86511ff`. The site b
 
 **Kept**
 
-- The painted walls, the numbers cut from the bags' own cloth, the webbing, the swinging bags. On a Windows computer the first wall now takes a fifth of the time to prepare.
+- The painted walls, the numbers cut from the bags' own cloth, the webbing, the swinging bags. On the Windows laptop tried here, the first wall now takes half a second to prepare instead of three.
 - `corpus/`, `legacy/` and `docs/Methodology.md`, to the byte.
 - The scholarly version of 18 December, at `/research/`.
 - The Year Zero essay, word for word. Seven numbered notes now stand beside it.

@@ -497,11 +497,13 @@ def build():
         if here or rest:
             everything.append(group(esc(kind), f"{count(len(here) + len(rest), 'bag')}.", here, "long" if len(kind) > 6 else "") + "".join(tile(b) for b in here + rest))
 
+    everything = "".join(everything).replace(' loading="lazy"', "", 4)     # the first few are on screen at once
+
     rack = "".join(f'<a href="/bags/?color={k.split()[0].lower()}" style="flex-grow:{max(3, len(kin(k)))}"><span class="rack-name"><b>{esc({"Flowers and leaves": "Flowers", "Other prints": "Prints"}.get(k, k))}</b>{sum(b["kind"] == k for b in bags)}</span>{cloths(kin(k))}</a>' for k in KINDS if kin(k))
 
     words = {
         "colors": str(len(bags)), "models": str(len(models)), "drawn": str(len(wall)), "unseen": str(len(bags) - len(wall)), "send": send_link(), "rack": rack, "repo": REPO,
-        "wall": "".join(everything), "icon-find": icon("find"),
+        "wall": everything, "icon-find": icon("find"),
         "n5403": str(len(models["BA5403"])), "y2019": str(sum(b["when"][:4] == "2019" for b in bags)),
         "wide": str(sum(1 for b in wall if not b["look"].get("shape") and not b["look"].get("photo") and b["look"].get("front", "wide") == "wide")),
     }
@@ -532,7 +534,7 @@ def build():
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": "RPM Archive", "alternateName": "Nike SB RPM Archive", "url": SITE + "/", "potentialAction": {"@type": "SearchAction", "target": SITE + "/bags/?q={q}", "query-input": "required name=q"}}
     # addresses from before every page had its own
     old = """
-    <script>(h => { if (!/^#\\/./.test(h)) return; const [v, id = ''] = h.slice(2).split('/'), code = decodeURIComponent(id).toUpperCase(); location.replace(/^(code|bag|record|legacy)$/.test(v) && code ? `/bags/${code}/` : v === 'unit' ? '/bags/BA2037-089/' : /^essay/.test(v) ? '/essay/' : /^(claim|source|gap|intro|method)/.test(v) ? '/research/' + h : v === 'rpm' ? '/#rpm' : '/bags/'); })(location.hash)</script>"""
+    <script>(f => { f(); addEventListener('hashchange', f); })(() => { const h = location.hash; if (!/^#\\/./.test(h)) return; const [v, id = ''] = h.slice(2).split('/'), code = decodeURIComponent(id).toUpperCase(); location.replace(/^(code|bag|record|legacy)$/.test(v) && code ? `/bags/${code}/` : v === 'unit' ? '/bags/BA2037-089/' : /^essay/.test(v) ? '/essay/' : /^(claim|source|gap|intro|method)/.test(v) ? '/research/' + h : v === 'rpm' ? '/#rpm' : '/bags/'); })</script>"""
     out["index.html"] = page("", "RPM Archive: every Nike SB RPM backpack found so far", f"The Nike SB RPM backpack, color by color: {len(bags)} colors in {len(models)} models since 2007. Find yours by the code on its label, and see how the bag changed.", home, data=site, extra=old + early(by_code["BA2037-089"]), cls="home")
     out["bags/index.html"] = page("bags/", f"{len(bags)} Nike SB RPM bags by color, model and year | RPM Archive", f"All {len(bags)} colors of the Nike SB RPM found so far. Browse them by color, model or year, or search by the code on the label.", fill(load("bags.html")), here="bags", cls="collection", data={"@context": "https://schema.org", "@type": "CollectionPage", "name": "The bags", "url": SITE + "/bags/"})
     out["history/index.html"] = page("history/", "How the Nike SB RPM changed, 2006 to 2022 | RPM Archive", "Buckles, plates, wide straps: the story of the Nike SB RPM backpack, told from labels, catalogs and old shop pages. Where the trail goes cold, it says so.", fill(load("history.html")), here="history", cls="history")

@@ -21,7 +21,7 @@
     <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo.woff2" crossorigin>
     <link rel="stylesheet" href="/site.css?e99f330c">
     <script>document.documentElement.className = 'js'; addEventListener('error', e => { if (!window.RPM && (e.target === window || e.target.tagName === 'SCRIPT')) document.documentElement.className = '' }, true)</script>
-    <script>(h => { if (!/^#\/./.test(h)) return; const [v, id = ''] = h.slice(2).split('/'), code = decodeURIComponent(id).toUpperCase(); location.replace(/^(code|bag|record|legacy)$/.test(v) && code ? `/bags/${code}/` : v === 'unit' ? '/bags/BA2037-089/' : /^essay/.test(v) ? '/essay/' : /^(claim|source|gap|intro|method)/.test(v) ? '/research/' + h : v === 'rpm' ? '/#rpm' : '/bags/'); })(location.hash)</script>
+    <script>(f => { f(); addEventListener('hashchange', f); })(() => { const h = location.hash; if (!/^#\/./.test(h)) return; const [v, id = ''] = h.slice(2).split('/'), code = decodeURIComponent(id).toUpperCase(); location.replace(/^(code|bag|record|legacy)$/.test(v) && code ? `/bags/${code}/` : v === 'unit' ? '/bags/BA2037-089/' : /^essay/.test(v) ? '/essay/' : /^(claim|source|gap|intro|method)/.test(v) ? '/research/' + h : v === 'rpm' ? '/#rpm' : '/bags/'); })</script>
     <link rel="preload" as="image" href="/photos/web/RPM-UNIT-001-cutout.webp" media="(max-width: 47.99rem)">
     <link rel="preload" as="image" href="/photos/web/RPM-UNIT-001-cutout-lit.webp" media="(max-width: 47.99rem)">
     <link rel="preload" as="image" href="/photos/construction/RPM-UNIT-001-cutout.webp" media="(min-width: 48rem)">
