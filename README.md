@@ -1,8 +1,33 @@
 # Nike SB RPM Archive
 
-A documentary corpus of the Nike SB bags line (the RPM backpack and the models released alongside it), built from primary evidence: interior labels, construction, and dated sources.
+Every color of the Nike SB RPM backpack found so far, each on a wall of its own, and the record it all rests on: interior labels, construction, and dated sources.
 
 **Site:** [rpmarchive.net](https://rpmarchive.net)
+
+The site has two halves. The **exhibition** is for everyone: the bags, how to find yours by the code on its label, and how the RPM changed. The **research files** hold the record behind it: units, sources, claims and gaps. The exhibition is written out from the same files the research pages read, so the two cannot drift apart as long as `scripts/build.py` is run after a change.
+
+## Changing something
+
+```bash
+python3 scripts/check_corpus.py   # is the record in order? schemas, ids, references, public-witness rule
+python3 scripts/build.py          # writes the pages again from the record and the texts (Python alone, nothing to install)
+node scripts/draw.js BA5403-010   # only if a bag is new or looks different: draws its pictures again (needs Playwright)
+node scripts/test_site.js         # walks through the whole site in a browser and says what does not work (needs Playwright)
+python3 -m http.server            # to look at it: http://localhost:8000
+```
+
+Then commit everything, the written pages too, and push to `main`: GitHub Pages puts it online within a minute or two. Nothing on the way to the visitor needs a build service.
+
+| To change | Edit |
+|---|---|
+| A fact about a bag | `corpus/` (see below), then run `build.py` |
+| What a bag looks like, its wall, its one-line note | `cloth/look.js`, then `build.py` and `draw.js` |
+| The words on the home, history, essay and about pages, the line for each model | `pages/`, then `build.py` |
+| Type, color, spacing | `site.css`; the sizes are each set once, at the top |
+| What moves, the search, the filters | `site.js` |
+| How a bag is drawn | `cloth/scene.js` |
+
+Never edit `index.html`, `404.html`, `bags.js`, `sitemap.xml`, `robots.txt` or anything in `bags/`, `history/`, `essay/` or `about/`: `build.py` writes them and would undo it.
 
 ## How the record is organised
 
@@ -24,30 +49,31 @@ The three dates never share a column: `production_date` (from the label, on the 
 
 ## The site
 
-`index.html` is a catalog of the bags. It reads `corpus/rpm-sources.csv` and `corpus/rpm-units.csv` in the browser and needs no build step. It says things in plain words and leaves out everything else the corpus holds: ids, statuses, claims, gaps, and the `[confirm]` and `[infer]` markers, which stay in the files. The version with the full scholarly layer (General and Scholarly modes, claims, gaps, sources, citations) is commit `67e7b02` of 18 December 2026. To bring it back: `git checkout 67e7b02 -- index.html`.
-
 | Address | Page |
 |---|---|
-| `#/` | One bag at a time on its wall, what an RPM is, all the bags, the colors with no photo, the essay |
-| `#/bags`, `#/rpm`, `#/missing` | The same page, at that part |
-| `#/code/BA5403-333` | One bag. `#/unit/RPM-UNIT-001` opens the bag that unit is |
-| `#/code/BA5403` | The bags of one base code |
-| `#/essays/essay-01` | The essay |
+| `/` | One bag at a time on its wall, the search, what an RPM is, the four fronts, the colors, a few to start with, the essay |
+| `/bags/` | All of them, hung by color, model or year, and narrowed by a word or a code. `/bags/?color=blue`, `?model=BA5403`, `?year=2019`, `?q=camo` open it that way |
+| `/bags/BA5403-333/` | One bag: what is known of it, where that comes from, links to photos of the real one, its relatives |
+| `/bags/BA5403/` | One model |
+| `/history/` | How the RPM changed, 2006 to 2022 |
+| `/essay/` | The Year Zero essay as first published, with the archive’s notes beside it |
+| `/about/` | How to read a date and a drawing, what is in and what is not, corrections, how to send in a bag |
+| `/research/` | The research files. `/research/#/claim/RPM-CLAIM-001`, `#/source/...`, `#/unit/...`, `#/code/...`, `#/gaps`, `#/sources` |
 
-Older addresses (`#/claim/...`, `#/source/...`, `#/catalog`) open the bags.
+The addresses of the earlier versions (`/#/code/BA5403-333`, `/#/claim/...`) lead to the same things at their new place.
 
-What the page works out for itself:
+`/research/` is the scholarly version of the site as published on 18 December 2026 (commit `67e7b02`), frozen, and always in its Scholarly mode. It reads the CSV files itself, so a change there shows at once, before `build.py`.
 
-- **A bag** is any full style code in `style_codes_named` without a marker, or a logged unit. With an entry in `CLOTH` (in `index.html`) it hangs on the wall; without one it is listed under "No photo yet".
-- **Its name** is Nike's own wording first, then a shop's.
-- **Its date** is the first of these it has: "Made" (a unit's label, or a hangtag quoted in `attests` as `made 02/2014, factory ESM`), "On sale" (the date in a Nike page's `attests`), "First spotted" (the earliest dated page). A date marked `[infer]` is given as "around"; one marked `[confirm]` is not used; nor is the date of a resale listing, which says nothing about when the bag was new.
+What `build.py` works out for itself:
+
+- **A bag** is any full style code in `style_codes_named` without a marker, or a logged unit. With an entry in `cloth/look.js` it is drawn; without one it hangs as a dashed outline, "no photo yet".
+- **Its name** is Nike's own wording first, then a shop's. "Sold as" never comes from a resale listing: a seller's title is not what the bag was sold as.
+- **Its date** is the first of these it has: "Made" (a unit's label, or a hangtag quoted in `attests` as `made 02/2014, factory ESM`), "On sale" (the date in a Nike page's `attests`), "First seen" (the earliest dated page). A date marked `[infer]` is given as "around"; one marked `[confirm]` is not used; nor is the date of a resale listing, unless it is the date of a buyer's review, which shows that the bag was around by then.
 - **The photos** are links to the shop's own. Only photographs of logged units are shown.
 
-The bags are drawn, not photographed, all but logged units: `cloth/scene.js` draws the painted wall, the number cut from the bag's cloth and the bag itself as one lit scene, and in the same light the strips of cloth on the group cards and along the foot of the stage. A bag with no photo is drawn in dashed outline. Where the browser cannot light the scene, and on paper, the page draws a flat version. `cloth/` also holds the prints, the webbing (`rail.webp` with the header's loops, `strap.webp` plain) and the nylon behind whatever is not a painted wall (`nylon.webp`). When `cloth/scene.js` changes, raise the number after it in `index.html` (`cloth/scene.js?2`), so that no browser pairs an old copy with a new page.
+The bags are drawn, not photographed, all but logged units. `cloth/scene.js` draws the painted wall, the number cut from the bag's cloth and the bag itself as one lit scene; three kinds of front (`buckles`, `plates`, and wide straps) follow the photographs. `pictures/` holds stills of the same scene, for the walls of bags, for shared links, for paper, and for browsers without scripts. Where the browser cannot light the scene, the page draws a flat version. The exhibition uses no framework, loads nothing from other servers, and can be read in full without scripts.
 
-The sizes of type, the height of anything to press and the space round a section are each set once, at the top of the styles in `index.html`.
-
-Label photographs go in `photos/labels/`, hangtags in `photos/hangtags/`, with the file named after the unit (`RPM-UNIT-001.jpg`), and whole-bag photographs in `photos/construction/`. For a logged unit the page also uses two cut-outs, `photos/construction/<unit_id>-cutout.webp` and a brighter `-cutout-lit.webp` (873 × 1500, named in the bag's `CLOTH` entry as `photo`), and two smaller copies in `photos/web/`: `<unit_id>-label.jpg`, the label cropped and turned upright, and `<unit_id>-bag.jpg`. A code counts as `attested` only when a witness unit's label photograph is published here. Full-resolution originals stay in Drive.
+Label photographs go in `photos/labels/`, hangtags in `photos/hangtags/`, with the file named after the unit (`RPM-UNIT-001.jpg`), and whole-bag photographs in `photos/construction/`, with two cut-outs, `<unit_id>-cutout.webp` and a brighter `-cutout-lit.webp` (873 × 1500, the first named in `cloth/look.js` as `photo`). `photos/web/` holds lighter copies for the pages: `<unit_id>-bag.jpg`, `<unit_id>-label.jpg` (the label cropped and turned upright), `<unit_id>-label-whole.jpg` (the whole photograph turned upright) and the two cut-outs for phones. A code counts as `attested` only when a witness unit's label photograph is published here. Full-resolution originals stay in Drive.
 
 `CITATION.cff` gives GitHub its "Cite this repository" entry.
 
@@ -58,6 +84,7 @@ Label photographs go in `photos/labels/`, hangtags in `photos/hangtags/`, with t
 3. If this is the first photographed unit of its code, add or update the code's row in `corpus/rpm-codes.csv`.
 4. If the code was in `legacy/catalog.csv`, delete that row.
 5. Add a session row.
+6. Run `python3 scripts/build.py`.
 
 ## Adding a reported colourway
 
@@ -68,29 +95,26 @@ A bag known from a page, not from a logged unit, enters through its source. No f
 3. For a Nike page (`manufacturer_page`), list each colourway in `attests` as `333 Noble Green/Noble Green/Midnight Navy (2021-10-14)`: suffix, colourway and, if the page gives it, the start of online sale. Photographs the page names go at the end of `notes`, with the suffix before each pair: `216 front: <image address> back: <image address>; 223 front: ...`. Where a shop page also has both sides, the site links to the shop's. A date that looks like a placeholder takes a flag, `(2019-01-01 [confirm])`, and the site then passes over it. If only the archived address of a Nike page could be read, not the page, write `Address only` in `notes`, give the `archived_url`, and leave the colourway `[confirm]` in `attests`: the address establishes the code and the capture date, nothing more.
 4. For a page that shows the colourway but prints no style code, mark the code `[infer]` (`BA5403-013 [infer]`) and say in `earliest_known_for` how it was matched: `BA5403-013 (by barcode, not by code)` or `(by photograph, not by code)`. Such a page can date the colourway but cannot establish the code, so another source must print it. For a barcode, write `Barcode 194501138154` in the notes of both; the check script compares them.
 5. Add the base code to `corpus/rpm-codes.csv` as `reported`, and a claim that cites the source.
-6. Its bag is drawn on a general outline: one for every backpack, one for a duffle (`shape: 'duffle'`), one for a waist pack (`shape: 'waist'`). Colors read off the linked photographs go in `CLOTH` in `index.html`: `ground` is the cloth, `straps` the webbing from the top down, `thread` its stitching, `foot` the base, `handle` and `bind` the handle and edging where they differ, `label` the color on the maker's patch (drawn as a plain bar, never the logo). A print is a tile in `cloth/` (`print: true`, or the code whose tile it shares), with `plain` for the cloth round a printed front panel; a figure woven into every strap is `figure: true`, and a tape laid along some of them `tape: true`. `kind` is the group it hangs in, `paint` the color of its wall and `note` a line on what you see. Without an entry the bag is listed under "No photo yet".
+6. To draw it, read the colors off the linked photographs and add an entry to `cloth/look.js`, where every setting is explained at the top: `front` is what crosses the front (`buckles`, `plates`, or wide straps if left out), `ground` the cloth, `straps` the webbing from the top down, `thread` its stitching, `kind` the group it hangs in, `paint` the color of its wall and `note` a line on what you see. The maker's patch is drawn as a plain bar, never the logo. Without an entry the bag hangs as an outline; give its color group in `UNSEEN` in `scripts/build.py`. A new base code needs a line in `pages/models.json`.
+7. Run `python3 scripts/build.py`, and `node scripts/draw.js <code>` for its pictures.
 
 A barcode database (`barcode_database`) is entered like a shop page, dated by the earliest shop price it keeps. A hangtag read from a seller's photograph goes in the `attests` and `notes` of its source; it is not counted under `production_dates_observed`, which belongs to logged units.
 
 When a unit with that code is logged, its page stays at the same address and takes the unit's label, date and photographs.
 
-## Checking changes
-
-```bash
-python3 scripts/check_corpus.py   # schemas, ids, references, public-witness rule, construction fields
-python3 -m http.server            # then open http://localhost:8000
-```
-
-The page loads the CSVs, so open it through a server; double-clicking `index.html` won't load them. The check is optional: the site does not depend on it.
-
 ## Other files
 
 | Path | What it is |
 |---|---|
-| `cloth/` | The scene the page draws, the prints on the drawn bags, the webbing and the nylon. Illustrations, not photographs. |
-| `photos/share.jpg` | The picture shown when a link to the site is shared. |
+| `cloth/` | How each bag looks (`look.js`), the scene that draws it (`scene.js`), the prints, the webbing and the nylon. Illustrations, not photographs. |
+| `pictures/` | Stills of every bag, written by `scripts/draw.js`; `pictures/share/` is what a shared link shows. |
+| `photos/share.jpg` | The picture shown when a link to the home page is shared. |
+| `fonts/` | Archivo and Source Serif 4, with their licenses (SIL Open Font License). |
 | `docs/Methodology.md` | Research notes behind the Year Zero (BA2037) essay. |
+| `docs/roadmap.md` | What was put off on purpose, for later. |
+| `CHANGELOG.md` | What changed in each release, and how to go back. |
 | `CITATION.cff` | How to cite the archive, for GitHub and reference managers. |
 | `CNAME` | Serves the site at rpmarchive.net (GitHub Pages). |
+| `.nojekyll` | Tells GitHub Pages to serve the files exactly as they are. |
 
 An independent collector's archive, not affiliated with Nike, Inc.

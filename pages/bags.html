@@ -1,0 +1,11 @@
+<section class="hangs" id="bags">
+    <div class="wall-top band"><h1><span data-is="count" role="status">{{colors}} bags</span></h1>
+        <div class="orders" role="group" aria-label="Hang them by"><button type="button" data-order="color" aria-pressed="true">Color</button><button type="button" data-order="model" aria-pressed="false">Model</button><button type="button" data-order="year" aria-pressed="false">Year</button></div>
+        <form action="/bags/" role="search" data-filter><span class="field"><input type="search" name="q" placeholder="Code or color" aria-label="Search the bags by code or color" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="submit" aria-label="Search">{{icon-find}}</button></span></form>
+    </div>
+    <div class="chips" role="group" aria-label="Show only"></div>
+    <p class="none" role="status" hidden></p>
+    <ul class="wall" data-wall-all>{{wall}}</ul>
+</section>
+<section class="after"><p class="say">These are drawings, made from shop photos, unless a bag says photo. A dashed outline is a color known only by its code and name: {{unseen}} of those are still waiting for a picture.</p>
+    <p class="go"><a class="button" href="{{send}}">Send a photo</a><a class="button quiet" href="/about/#drawings">How the drawings are made</a></p></section>

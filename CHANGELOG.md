@@ -1,0 +1,54 @@
+# Changelog
+
+## 2026-12-19: the exhibition
+
+Release `exhibition-2026-12-19`. The site becomes a public exhibition, with the research files frozen behind it.
+
+**New**
+
+- Every bag has a page of its own with its own address, title, description and picture, 63 in all, and every model with more than one color has one too. Search engines can read them; they work without scripts.
+- A search that takes a code the way a label prints it, part of a code, a color, a year or a word, and has an answer for a code it does not know, a misread digit, or the date line typed by mistake.
+- A collection page, hung by color, model or year, and narrowed by a group or a word. Its state is in the address, so a view can be shared.
+- A history in nine chapters, 2006 to 2022.
+- The drawings follow the photographs more closely: buckled straps, stitched plates or wide straps, the pockets, the rows of webbing. Bags with the same kind of front still share one outline.
+- An about page: how to read a date and a drawing, what is in and what is not, corrections, how to send in a bag, who owns what.
+- `scripts/build.py`, `scripts/draw.js` and `scripts/test_site.js`.
+
+**Kept**
+
+- The painted walls, the numbers cut from the bags' own cloth, the webbing, the swinging bags.
+- `corpus/`, `legacy/` and `docs/Methodology.md`, to the byte.
+- The scholarly version of 18 December, at `/research/`.
+- The Year Zero essay, word for word. Seven numbered notes now stand beside it.
+- Older addresses lead to the same things at their new place.
+
+**Corrected, so that the pages agree with the record**
+
+- BA2037-089 is called the earliest one found, not the first one.
+- It was shown as sold under the name "Nike SB RPM Backpack". The 2007 catalog calls it "SB Backpack"; no dated page found so far says RPM before May 2014.
+- "Sold as" no longer repeats the titles of resale listings.
+- BA5403-234 had no date. A buyer's review of January 7, 2019, already in the record, gives it one.
+- The introduction to the research files said prototypes existed in 2006 and that BA2037 was the first RPM sold. It now says what the record supports: the earliest one documented so far.
+- The note above the essay in the research files called its four claims speculative; two are open, with evidence logged.
+- The top strap of the BA4592-893 drawing was pale all over. The photograph shows a pale line along an orange strap.
+
+**Put off:** see [docs/roadmap.md](docs/roadmap.md).
+
+### Going back
+
+The version before this one is tagged `before-exhibition` (commit `80fe731`).
+
+```bash
+git revert --no-edit before-exhibition..exhibition-2026-12-19
+git push origin main
+```
+
+This puts the old site back and keeps the history. The record in `corpus/` is the same in both.
+
+## 2026-12-18: a plain catalog
+
+Commit `d7bf2a0`. Every bag on its own painted wall, on one page.
+
+## 2026-12-18: the scholarly version
+
+Commit `67e7b02`. Units, sources, claims and gaps, with a General and a Scholarly mode. Now at `/research/`.
