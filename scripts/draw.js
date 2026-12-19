@@ -5,6 +5,7 @@
      node scripts/draw.js                          draws all of them again (about half a minute)
      node scripts/draw.js BA5403-010 BA6118-220    only these
      node scripts/draw.js home                     only the four fronts on the home page, and the picture a link to it shows
+     node scripts/draw.js essay                    only the tan bag beside the essay
 
    Run scripts/build.py first: the pictures are drawn by the site itself, in a browser. Needs Playwright (npm i playwright). */
 const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = require('playwright');
@@ -13,6 +14,8 @@ const TILE = [720, 1052], SHARE = [1200, 630];
 // The home page: four bags in the archive's hands, one for each front, each hanging over the year its front first turns up.
 // [whose cloth the year is cut from, the cut-out, how far down the bag goes in it, the cut-out being 150 tall, how far its middle lies left of the hook, its size beside the others, another color for the edge of the year]
 const WIDTHS = [600, 720, 1080], WALL = '#e7e7e5', FRONTS = { 2007: ['BA2449-089', 'RPM-UNIT-004', 105.3, 2.9, 1], 2013: ['BA4592-311', 'green-camo', 110.9, 0.4, 1], 2015: ['BA5131-210', 'spotted-camo', 115.6, 1, 1], 2017: ['BA6118-220', 'desert-camo', 106, -1.5, 0.97, '#94694a'] };
+// Beside the essay: the oldest bag, hung the same way over its year.
+const ZERO = ['BA2037-330', 'RPM-UNIT-002', 112, 0, 1];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 
 const server = http.createServer((req, res) => {
@@ -77,5 +80,6 @@ const server = http.createServer((req, res) => {
         for (const w of WIDTHS) for (const [year, f] of Object.entries(FRONTS)) { const file = `front-${year}-${w}.webp`, data = Buffer.from((await front([year, f, w, WALL])).split(',')[1], 'base64'); fs.writeFileSync(path.join(OUT, file), data); bytes += data.length; process.stdout.write(`\r${file} ${(data.length / 1024).toFixed(0)} KB        `); }
         fs.writeFileSync(path.join(ROOT, 'photos', 'share.jpg'), Buffer.from((await share()).split(',')[1], 'base64'));
     }
+    if (!only.length || only.includes('ESSAY')) for (const w of WIDTHS) { const file = `zero-${w}.webp`, data = Buffer.from((await front(['2007', ZERO, w, WALL])).split(',')[1], 'base64'); fs.writeFileSync(path.join(OUT, file), data); bytes += data.length; process.stdout.write(`\r${file} ${(data.length / 1024).toFixed(0)} KB        `); }
     console.log(`\n${jobs.length} pictures, ${(bytes / 1048576).toFixed(1)} MB.`); await browser.close(); server.close();
 })().catch(e => { console.error(e); process.exit(1); });

@@ -261,13 +261,12 @@ html:not(.js) .era .num { height: 0; margin: 0; }
 
 /* ---------- The essay ---------- */
 .reading { display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); }
-.reading .stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; grid-template-rows: 1fr; }
-.reading .stage-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
-.reading .left { display: contents; }
-.reading .hook { grid-area: 1 / 1; }
-.reading .num { grid-area: 2 / 1; height: 21vh; min-height: 0; margin: -7vh 1.6rem 1.8rem; text-align: center; }
+.hang { --tall: calc(100svh - var(--rail)); position: sticky; top: var(--rail); display: grid; place-items: center; height: var(--tall); background: #e7e7e5; }       /* one bag on the wall of the first page */
+.hang::after { content: ""; position: absolute; inset: 0; background: radial-gradient(farthest-corner at 34% 0, #0000 30%, #0000001e); pointer-events: none; }
+.hang img { width: min(100%, calc((var(--tall) - 2rem) * 720 / 952)); }
 .essay { --on: #000; --paint: #fff; padding: clamp(2.5rem, 6vw, 5.5rem) var(--gutter) clamp(4rem, 9vw, 8rem) clamp(1.15rem, 5vw, 5rem); }
 .essay .by { margin-top: 0.3rem; }
+.essay .kept { margin-top: 1.6rem; max-width: 34em; }
 .essay .key { max-width: 34em; margin-top: 1.6rem; padding: 0.9rem 0; border-block: 2px solid #000; font-size: 0.95rem; line-height: 1.45; }
 .essay-body { display: grid; grid-template-columns: minmax(0, 34em) minmax(0, 17rem); column-gap: clamp(1.5rem, 3vw, 3rem); margin-top: clamp(2rem, 4vw, 3rem); font: 400 max(1.125rem, var(--line))/1.62 var(--serif); }
 .essay-body > * { grid-column: 1; }
@@ -277,6 +276,11 @@ html:not(.js) .era .num { height: 0; margin: 0; }
 .essay-body h2 { margin: 2.1em 0 0; font: 800 var(--head)/1.12 var(--sans); letter-spacing: -0.015em; text-wrap: balance; }
 .essay-body h2 + p { margin-top: 0.6em; }
 .essay-body blockquote { margin: 1.6em 0 0; font: 900 var(--name)/1.02 var(--sans); font-stretch: 75%; text-wrap: balance; }
+.strip { margin: 1.8em 0 0; }                                               /* two lines of a label, with what they say under them */
+.strip a { display: block; }
+.strip img { width: 100%; }
+.strip figcaption { margin-top: 0.55rem; font: 500 0.95rem/1.45 var(--sans); }
+.strip + p { margin-top: 1.5em; }
 .ref { font: 750 0.68em/0 var(--sans); vertical-align: 0.5em; }
 .ref a { margin: 0 0.1em 0 0.2em; padding: 0.22em 0.5em; background: #ffc20e; color: #000; text-decoration: none; }
 .essay-body .notes { grid-column: 2; align-self: start; }
@@ -401,7 +405,7 @@ footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
     .tab { top: calc(var(--rail) + 1.1rem); bottom: auto; }
     .spectrum { height: 2.6rem; }
     .reading { grid-template-columns: minmax(0, 1fr); }
-    .reading .stage { position: relative; height: 70svh; min-height: 26rem; }
+    .hang { --tall: max(72svh, 24rem); position: relative; top: 0; }
     .essay { padding-inline: var(--gutter); }
     .era { grid-template: "hook" minmax(20rem, 1fr) "num" auto "words" auto "also" auto / minmax(0, 1fr); min-height: max(46rem, 100svh); padding: 0 var(--gutter) 2rem; }
     .era.blank { grid-template: "num" auto "words" auto / minmax(0, 1fr); min-height: 0; padding-block: 2.2rem 2.6rem; }
@@ -478,12 +482,15 @@ footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
     .strap { display: block; padding: 0; background: none; color: #000; }
     .strap nav, .find-open, .shade, .spectrum, .go, .wall-top, .chips, .years, .num, .hook, .tab, .stage canvas, .stage > svg, .era canvas, .era > svg, .also, .way-in { display: none !important; }
     .stage, .stage-in, .reading, .era { display: block; }
-    .stage, .reading .stage { position: static; height: auto; min-height: 0; margin: 0; padding: 0 0 1rem; }
+    .stage, .hang { position: static; height: auto; min-height: 0; margin: 0; padding: 0 0 1rem; }
+    .hang { background: none; place-items: start; }
+    .hang::after { content: none; }
+    .hang img { width: 45%; }
     .still { display: block; width: 100%; }
     .fronts ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 5mm; padding: 0 5mm 5mm; }
     .intro { padding: 5mm 5mm 2mm; }
     .said { position: static; width: auto; height: auto; clip-path: none; }
-    .left, .reading .left { display: block; padding: 0; }
+    .left { display: block; padding: 0; }
     .stage .line, .stage .words { margin: 0; padding: 0.4rem 1rem 0; }
     .stage.blank, .era.blank, .none, .mark, footer { color: #000; }
     footer.end { height: auto; padding: 0.6rem 0; background: none; color: #000; }
@@ -495,7 +502,7 @@ footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
     .essay-body h2, .card, .real h2 { break-after: avoid; }
     .essay-body p { orphans: 3; widows: 3; }
     .wall { --cols: 4; margin-top: 1rem; }
-    .wall > li, .card, .sewn, blockquote, footer { break-inside: avoid; }
+    .wall > li, .card, .sewn, .strip, blockquote, footer { break-inside: avoid; }
     .tile .tag, .wall .mark p { font-size: 5.4cqw; }
     .mark { border: 1px solid #000; }
 }

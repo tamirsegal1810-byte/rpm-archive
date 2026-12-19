@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-19: the essay, second edition
+
+The Year Zero essay said more than the archive can show, and seven notes in its margin said so. Now the text itself says what is known.
+
+- Year Zero is the oldest bag found with a date, a tan BA2037 made in April 2007. The essay no longer says that it was the first one sold.
+- It explains how a bag is read: the label sewn inside is treated like the note a scribe leaves at the end of a manuscript, and everything said about the bag elsewhere is a witness to be weighed. Three labels stand in the text, cut down to their two lines of code.
+- One word of the first edition turned out to fit better than it knew: the chassis. The straps across the front have changed three times since 2007, and the last bag dated here, from May 2023, still has every other part.
+- The page opens on the grey wall of the first page, with the tan bag over its year. The yellow is gone.
+- The first edition stays online, word for word, at `/essay/first-edition/`. Three notes are new. One confirms it: the gold box did start in the fall of 2007.
+
+**Corrected**
+
+- The history said that the oldest date in the archive is sewn into the tan bag. The oldest label is; the oldest dated page is of July 2006.
+
 ## 2026-12-19: four fronts
 
 The home page is built again, around the one thing that dates an RPM at a glance: its two board straps.

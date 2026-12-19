@@ -24,6 +24,7 @@ Then commit everything, the written pages too, and push to `main`: GitHub Pages 
 | What a bag looks like, its wall, its one-line note | `cloth/look.js`, then `build.py` and `draw.js` |
 | The words on the home, history, essay and about pages, the line for each model | `pages/`, then `build.py` |
 | The four bags on the home page | `FRONTS` in `scripts/draw.js` (cut-out, whose cloth the year is cut from, size), then `node scripts/draw.js home`, which writes `pictures/front-*.webp` and `photos/share.jpg`. The words are in `pages/home.html`, the description of the shared picture in `build.py` |
+| The bag beside the essay | `ZERO` in `scripts/draw.js`, then `node scripts/draw.js essay`, which writes `pictures/zero-*.webp` |
 | Type, color, spacing | `site.css`; the sizes are each set once, at the top |
 | What moves, the search, the filters | `site.js` |
 | How a bag is drawn | `cloth/scene.js` |
@@ -57,7 +58,8 @@ The three dates never share a column: `production_date` (from the label, on the 
 | `/bags/BA5403-333/` | One bag: what is known of it, where that comes from, links to photos of the real one, its relatives |
 | `/bags/BA5403/` | One model |
 | `/history/` | How the RPM changed, 2006 to 2023 |
-| `/essay/` | The Year Zero essay as first published, with the archive’s notes beside it |
+| `/essay/` | The Year Zero essay, second edition |
+| `/essay/first-edition/` | The essay as first published, with notes on what has been found since. Not in the sitemap: a search should find the second edition |
 | `/about/` | How to read a label, a date and a drawing, what is in and what is not, corrections, how to send in a bag, the rights |
 | `/research/` | The research files. `/research/#/claim/RPM-CLAIM-001`, `#/source/...`, `#/unit/...`, `#/code/...`, `#/gaps`, `#/sources` |
 
@@ -74,7 +76,7 @@ What `build.py` works out for itself:
 
 The bags are drawn, not photographed, all but logged units. `cloth/scene.js` draws the painted wall, the number cut from the bag's cloth and the bag itself as one lit scene; three kinds of front (`buckles`, `plates`, which are straps with a stitched panel, and wide straps) follow the photographs. `pictures/` holds stills of the same scene, for the walls of bags, for shared links, for paper, and for browsers without scripts. Where the browser cannot light the scene, the page draws a flat version. The exhibition uses no framework, loads nothing from other servers, and can be read in full without scripts.
 
-Label photographs go in `photos/labels/`, hangtags in `photos/hangtags/`, with the file named after the unit (`RPM-UNIT-001.jpg`), and whole-bag photographs in `photos/construction/`, with two cut-outs, `<unit_id>-cutout.webp` and a brighter `-cutout-lit.webp` (873 × 1500, the handle in the middle of the upper edge; the first is named in `cloth/look.js` as `photo`). `photos/web/` holds lighter copies for the pages: `<unit_id>-bag.jpg`, `<unit_id>-back.jpg` if there is a back view (the larger one goes in `photos/construction/`), `<unit_id>-label.jpg` (the label cropped and turned upright), `<unit_id>-label-whole.jpg` (the whole photograph turned upright) and the two cut-outs for phones. A code counts as `attested` only when a witness unit's label photograph is published here. Full-resolution originals stay in Drive.
+Label photographs go in `photos/labels/`, hangtags in `photos/hangtags/`, with the file named after the unit (`RPM-UNIT-001.jpg`), and whole-bag photographs in `photos/construction/`, with two cut-outs, `<unit_id>-cutout.webp` and a brighter `-cutout-lit.webp` (873 × 1500, the handle in the middle of the upper edge; the first is named in `cloth/look.js` as `photo`). `photos/web/` holds lighter copies for the pages: `<unit_id>-bag.jpg`, `<unit_id>-back.jpg` if there is a back view (the larger one goes in `photos/construction/`), `<unit_id>-label.jpg` (the label cropped and turned upright), `<unit_id>-label-whole.jpg` (the whole photograph turned upright), `<unit_id>-code.jpg` (its two code lines alone, for the essay) and the two cut-outs for phones. A code counts as `attested` only when a witness unit's label photograph is published here. Full-resolution originals stay in Drive.
 
 `CITATION.cff` gives GitHub its "Cite this repository" entry.
 
@@ -109,10 +111,10 @@ When a unit with that code is logged, its page stays at the same address and tak
 | Path | What it is |
 |---|---|
 | `cloth/` | How each bag looks (`look.js`), the scene that draws it (`scene.js`), the prints, the webbing and the nylon. Illustrations, not photographs. |
-| `pictures/` | Stills of every bag, written by `scripts/draw.js`; `pictures/share/` is what a shared link shows, `front-*.webp` the four fronts on the home page in three sizes. |
+| `pictures/` | Stills of every bag, written by `scripts/draw.js`; `pictures/share/` is what a shared link shows, `front-*.webp` the four fronts on the home page in three sizes, `zero-*.webp` the bag beside the essay. |
 | `photos/share.jpg` | The picture shown when a link to the home page is shared: its four bags and its headline, written by `node scripts/draw.js home`. |
 | `fonts/` | Archivo and Source Serif 4, with their licenses (SIL Open Font License). |
-| `docs/Methodology.md` | Research notes behind the Year Zero (BA2037) essay. |
+| `docs/Methodology.md` | Research notes behind the first edition of the Year Zero essay (January 2026), kept as they were. |
 | `docs/roadmap.md` | What was put off on purpose, for later. |
 | `CHANGELOG.md` | What changed in each release, and how to go back. |
 | `CITATION.cff` | How to cite the archive, for GitHub and reference managers. |
