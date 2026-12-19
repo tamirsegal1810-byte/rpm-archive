@@ -156,6 +156,10 @@ def ink(paint):
     return "#000" if shade(paint) > 0.179 else "#fff"      # black or white, whichever reads better on the paint
 
 
+# With scripts the page waits for site.js to hang the bag. If one of them fails to arrive, the still picture shows instead.
+READY = "document.documentElement.className = 'js'; addEventListener('error', e => { if (!window.RPM && (e.target === window || e.target.tagName === 'SCRIPT')) document.documentElement.className = '' }, true)"
+
+
 # ---------- Pieces of a page ----------
 def count(n, one, many=None):
     return f"{n} {one if n == 1 else many or one + 's'}"
@@ -198,7 +202,7 @@ ICON = {"prev": "M15 4 7 12l8 8", "next": "M9 4l8 8-8 8", "random": "M3 6h4l10 1
 
 
 def icon(which):
-    return f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{ICON[which]}"/></svg>'
+    return f'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="{ICON[which]}"/></svg>'
 
 
 def spectrum(bag, wall):
@@ -262,7 +266,7 @@ def page(path, title, description, body, *, picture_=None, extra="", here="", cl
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo.woff2" crossorigin>
     <link rel="stylesheet" href="/site.css?{VERSION}">
-    <script>document.documentElement.className = 'js'</script>{extra}{ld}
+    <script>{READY}</script>{extra}{ld}
     <script src="/cloth/look.js?{VERSION}" defer></script>
     <script src="/cloth/scene.js?{VERSION}" defer></script>
     <script src="/bags.js?{VERSION}" defer></script>

@@ -5,18 +5,19 @@
    window.BAGS   what is known of each (bags.js, written by scripts/build.py) */
 (() => {
     'use strict';
+    if (!window.LOOK || !window.BAGS || typeof Scene === 'undefined') { document.documentElement.className = ''; return; }      // something did not arrive: the still pages do
     const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
-    const LOOK = window.LOOK || {}, MODELS = window.MODELS || {}, KINDS = window.KINDS || [];
-    const BAGS = (window.BAGS || []).map(b => ({ ...b, base: b.code.slice(0, 6), no: b.code.slice(7), look: LOOK[b.code] }));
-    const bagOf = new Map(BAGS.map(b => [b.code, b])), WALL = (window.WALL || []).map(c => bagOf.get(c));
+    const LOOK = window.LOOK, MODELS = window.MODELS, KINDS = window.KINDS;
+    const BAGS = window.BAGS.map(b => ({ ...b, base: b.code.slice(0, 6), no: b.code.slice(7), look: LOOK[b.code] }));
+    const bagOf = new Map(BAGS.map(b => [b.code, b])), WALL = window.WALL.map(c => bagOf.get(c));
     const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
     const shade = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
     const ink = paint => (shade(paint) > 0.179 ? '#000' : '#fff');             // black or white, whichever reads better on the paint
     const coat = b => `--paint:${b.look.paint};--on:${ink(b.look.paint)}`;
     const nameHtml = b => b.parts.map((p, i, all) => `<span class="whole">${esc(p)}${i < all.length - 1 ? ' /' : ''}</span>`).join(' ');
-    const hasScene = typeof Scene !== 'undefined', phone = matchMedia('(max-width: 47.99rem)').matches;
+    const phone = matchMedia('(max-width: 47.99rem)').matches;
     const fonts = document.fonts.load('900 100px Archivo', '0123456789').catch(() => {});
 
     // ---------- Where things hang ----------
@@ -117,7 +118,7 @@
     // ---------- The stage ----------
     const stage = (() => {
         const canvas = document.createElement('canvas'), swing = new Swing(), lamp = { x: 0, y: 0 }, aim = { x: 0, y: 0 };
-        let scene = hasScene ? undefined : null, el = null, on = null, plan = null, turn = null, ticket = 0, running = false, before = 0, W = 0, H = 0, settled = Promise.resolve();
+        let scene, el = null, on = null, plan = null, turn = null, ticket = 0, running = false, before = 0, W = 0, H = 0, settled = Promise.resolve();
         let quality = 1, pace = 0, frames = 0, tried = null, fixed = false;
         canvas.setAttribute('aria-hidden', 'true');
         canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); turn = null; }); canvas.addEventListener('webglcontextrestored', () => { scene = undefined; if (el && on && open()) show(on.bag, 'still'); });
@@ -212,7 +213,7 @@
     // ---------- Every other lit wall: cards of cloth, the history, and a tile under the pointer ----------
     // One scene draws them all, each when it comes near; nothing is drawn twice. Phones keep the plain strips of cloth.
     const walls = (() => {
-        let scene = hasScene ? undefined : null; const pen = document.createElement('canvas'), state = new Map(), due = new Set(), live = new Set(); let ticking = false, before = 0;
+        let scene; const pen = document.createElement('canvas'), state = new Map(), due = new Set(), live = new Set(); let ticking = false, before = 0;
         const roomy = matchMedia('(min-width: 48rem) and (hover: hover)');
         const open = () => (scene === undefined ? (scene = Scene.make(pen, LOOK, { fine: 0.67, small: phone, numbersKept: 40 })) : scene);
         pen.addEventListener('webglcontextlost', e => e.preventDefault()); pen.addEventListener('webglcontextrestored', () => { scene = undefined; live.clear(); if (open()) for (const s of state.values()) { s.maps = null; s.asked = false; if (!s.done && s.near) due.add(s); } run(); });
@@ -455,8 +456,8 @@
     for (const el of $$('[data-wall]')) { const b = bagOf.get(el.dataset.wall); walls.add(el, el.dataset.number ? { ...b, text: el.dataset.number } : b, wallPlan); }
     for (const el of $$('[data-cloth]')) walls.add(el, el.dataset.cloth.split(',').map(c => bagOf.get(c)), walls.clothPlan);
     // A number with no bag to cut it from: only its outline
-    const outlines = hasScene && new ResizeObserver(list => { for (const { target: el } of list) fonts.then(() => { const w = el.clientWidth, h = el.clientHeight, text = el.dataset.outline || el.parentNode.dataset.outline; if (!w || !h) return; const number = setNumber(text, w - 4, h - 4), left = getComputedStyle(el).textAlign === 'center' ? (w - number.width) / 2 : 2; el.innerHTML = `<svg class="chalk" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true" style="position:static;display:block;overflow:visible">${numberSvg(text, number, { x: left, y: (h - number.height) / 2 }, dashed(1.8, 1))}</svg>`; }); });
-    for (const el of $$('.num[data-outline], [data-outline] > .num')) if (outlines) outlines.observe(el);
+    const outlines = new ResizeObserver(list => { for (const { target: el } of list) fonts.then(() => { const w = el.clientWidth, h = el.clientHeight, text = el.dataset.outline || el.parentNode.dataset.outline; if (!w || !h) return; const number = setNumber(text, w - 4, h - 4), left = getComputedStyle(el).textAlign === 'center' ? (w - number.width) / 2 : 2; el.innerHTML = `<svg class="chalk" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true" style="position:static;display:block;overflow:visible">${numberSvg(text, number, { x: left, y: (h - number.height) / 2 }, dashed(1.8, 1))}</svg>`; }); });
+    for (const el of $$('.num[data-outline], [data-outline] > .num')) outlines.observe(el);
     const years = $('.years');
     if (years) {
         const links = new Map($$('a', years).map(a => [a.hash.slice(1), a])); let here = null;
