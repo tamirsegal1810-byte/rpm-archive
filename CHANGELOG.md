@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-19: BA2449, August 2008
+
+The fourth bag is logged, from its owner's photographs of both labels, the front and the back: RPM-UNIT-004, BA2449-089.
+
+- It gives this model its first date; until now the archive knew it by name only. The label reads 082008. In the photograph the last digit fits an 8 as well as a 6, so it was read in hand, and the bag's page says so.
+- Black, with grey elephant print on the base, the strap ends and the zip pulls. The materials label lists 10% leather, where both BA2037s list 10% polyurethane.
+- It hangs from a photograph, beside the black BA2037. Both are number 089, so the number of this one is cut from the elephant print, drawn for the archive.
+- The history gains a chapter, 2008, and the chapter after it no longer counts BA2449 among the codes without a date. Two of the notes beside the essay are brought up to date; the essay itself is unchanged.
+
+**In the record**
+
+- RPM-CLAIM-004, the order BA2037, BA2318, BA2449, now has labels at both ends. The middle is still undated, so it stays speculative.
+- RPM-SOURCE-121, the olive bag on eBay, is now inferred to be a BA2449 and not a BA2037: the same materials and the same print in two tones.
+- The pre-corpus row BA2049-089 stays, with a note. One of the two bags held under that number is this BA2449; the label of the other has not been read yet.
+
 ## 2026-12-19: the Japan bag
 
 The third bag is logged, from its owner's photographs: RPM-UNIT-003, FN4765-010.

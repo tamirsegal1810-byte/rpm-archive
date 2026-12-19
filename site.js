@@ -309,7 +309,7 @@
     // People type what a label prints (BA5403 010), a bit of it, a color, a year, or something misread. Each gets an answer.
     const SAME = { gray: 'grey', green: 'green|loden', khaki: 'khaki|tan', tan: 'brown', beige: 'beige|brown|army', olive: 'olive|green', maroon: 'red|beetroot', burgundy: 'burgundy|red|beetroot', yellow: 'yellow|cyber|pollen|sulfur|lime', pink: 'pink|doll', teal: 'teal|sea green|bicoastal', turquoise: 'teal|sky', camouflage: 'camo', floral: 'flowers', flower: 'flowers', duffel: 'duffle', holdall: 'duffle', fanny: 'waist', hip: 'waist', bum: 'waist', charcoal: 'anthracite|dark grey', print: 'print|graphic', buckles: 'buckle', navy: 'navy|obsidian', purple: 'purple|beetroot', gold: 'gold|ochre', golden: 'golden|ochre' };
     const ASIDE = {
-        BA5971: 'sportswear', FD7544: 'sportswear', BA2318: 'early', BA2449: 'early', BA2049: 'early', BA3241: 'withdrawn',
+        BA5971: 'sportswear', FD7544: 'sportswear', BA2318: 'early', BA2049: 'early', BA3241: 'withdrawn',
     };
     for (const b of BAGS) b.known = ` ${[b.code, b.base, b.no, b.parts.join(' '), b.kind, b.look && b.look.note, b.look && b.look.shape, b.told, b.words].filter(Boolean).join(' ')} `.toLowerCase().replace(/[^a-z0-9’'-]+/g, ' ');
     const tight = b => b.code.replace('-', '');
