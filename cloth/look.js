@@ -13,10 +13,11 @@
      thread  the stitching; bold if it is meant to be seen
      foot, handle, bind, tab, clasp, pull, label   base, handle, edging, strap ends, front hardware, buckles underneath, the mark on the patch
      paint   the wall it hangs on
-     note    what you see, in a line */
+     note    what you see, in a line
+     held    what else the archive has of this color, in a line */
 window.LOOK = {
   "BA2037-089": {"kind": "Black", "photo": "/photos/construction/RPM-UNIT-001-cutout.webp", "name": "Black", "note": "Black on black, with elephant print across the bottom.", "ground": "#232228", "straps": ["#2c2b32"], "thread": "#5b5967", "bind": "#1b1a1f", "paint": "#ffc20e"},
-  "BA2037-330": {"kind": "Brown", "photo": "/photos/construction/RPM-UNIT-002-cutout.webp", "name": "Loden", "note": "The earliest one found. Tan, with a touch of olive, and elephant print across the bottom.", "ground": "#938969", "straps": ["#8a7456"], "thread": "#b5a67e", "bind": "#83784f", "paint": "#ff4433"},
+  "BA2037-330": {"kind": "Brown", "photo": "/photos/construction/RPM-UNIT-002-cutout.webp", "name": "Loden", "note": "The earliest one found. Tan, with a touch of olive, and elephant print across the bottom.", "held": "There are two of these here, with the same date on both labels. The other one is missing its front straps.", "ground": "#938969", "straps": ["#8a7456"], "thread": "#b5a67e", "bind": "#83784f", "paint": "#ff4433"},
   "BA4592-007": {"kind": "Black", "front": "buckles", "note": "Black from top to bottom.", "ground": "#212226", "straps": ["#292a2f"], "thread": "#484a51", "clasp": "#1b1c20", "paint": "#16a45a"},
   "BA4592-011": {"kind": "Other prints", "front": "buckles", "note": "Black with small white dots.", "ground": "#202123", "print": true, "straps": ["#18191b"], "thread": "#3d3e43", "clasp": "#141517", "paint": "#ff4433"},
   "BA4592-220": {"kind": "Brown", "front": "buckles", "note": "Khaki cloth, brown webbing, two orange straps and a teal handle.", "ground": "#7d5730", "web": "#4a3a34", "straps": ["#4a3a34", "#e9623f", "#4a3a34", "#4a3a34", "#4a3a34", "#e9623f", "#4a3a34"], "thread": "#7a5c52", "handle": "#1fae98", "bind": "#6b4826", "clasp": "#191716", "pull": "#2c2320", "label": "#e4e1da", "paint": "#ffb27d"},

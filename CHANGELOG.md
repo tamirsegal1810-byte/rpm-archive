@@ -9,6 +9,7 @@ The second bag is logged, from its owner's photographs of both labels, the front
 - It is now the earliest RPM in the archive. Its label reads 042007: April 2007, two months before the black one and from the same factory.
 - The tan's number is settled. The label reads 330. The essay and the old catalog say 222, earlier notes said 223, and the small scan of Nike SB's Holiday 2007 catalog had been read as 3?0.
 - Its materials label lists 65% nylon, 25% polyester and 10% polyurethane, as the black one's does. No leather.
+- There are two of them in the archive, with the same labels. The one on the wall has its front straps; the other is missing them. The day's photographs come from both, and the unit's notes say which is which as far as known.
 - It hangs from a photograph on a wall of its own, the 64th, and BA2037 has a page as a model. The history and the row of four fronts on the home page begin with it.
 
 **In the record**

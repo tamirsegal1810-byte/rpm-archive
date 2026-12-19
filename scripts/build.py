@@ -330,7 +330,8 @@ def photos(bag):
     if unit:
         u = unit["unit_id"]
         shown = [(f"/photos/web/{u}-bag.jpg", f"/photos/construction/{u}-bag.jpg", "The whole bag", 700, 933), (f"/photos/web/{u}-label.jpg", f"/photos/web/{u}-label-whole.jpg", "The label inside", 530, 478)]
-        return '<h2>Photographs</h2><ul class="shots">' + "".join(f'<li><a href="{full}" data-zoom><img src="{small}" width="{w}" height="{h}" alt="{t} of the archive’s own {bag["code"]}" loading="lazy"><span>{t}</span></a></li>' for small, full, t, w, h in shown) + "</ul><p>This bag is in the archive’s own hands. The picture above is a photograph of it, cut out of its background.</p>"
+        held = " " + esc(bag["look"]["held"]) if (bag["look"] or {}).get("held") else ""
+        return '<h2>Photographs</h2><ul class="shots">' + "".join(f'<li><a href="{full}" data-zoom><img src="{small}" width="{w}" height="{h}" alt="{t} of the archive’s own {bag["code"]}" loading="lazy"><span>{t}</span></a></li>' for small, full, t, w, h in shown) + f"</ul><p>This bag is in the archive’s own hands. The picture above is a photograph of it, cut out of its background.{held}</p>"
     if not bag["shot"]:
         return '<h2>Have one?</h2><p>No photo of this color has turned up yet. <a href="{{send}}">Send one to the archive</a>.</p>'.replace("{{send}}", send_link(bag["code"]))
     s = bag["shot"]["from"]
