@@ -366,7 +366,7 @@ def trail(bag):
     rows = []
     for s in bag["sources"]:
         url, kept = clean(s["url"]), clean(s["archived_url"])
-        gone = bool(re.search(r"is gone|no longer loads", s["notes"]))
+        gone = bool(re.search(r"(?:page|listing)(?: itself)? (?:is gone|no longer loads)", s["notes"]))   # the page, not just a picture on it
         d = clean(s["publication_date"])
         when = ("" if not d or unsure(s["publication_date"]) else ("around " if rough(s["publication_date"]) else "") + spell(d)) or "undated"
         name = esc(clean(s["publisher"]))
