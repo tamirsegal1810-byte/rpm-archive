@@ -1187,7 +1187,7 @@
         const about = `<h1 class="page">About this archive</h1>
             <p class="lead">This site documents the Nike SB bags line, the RPM backpack and the models released alongside it, from 2007 to the present. It is built from primary evidence: each bag is recorded as a physical unit, from a photograph of its interior label, and every dating or periodisation argument is kept apart as a claim that cites the units it rests on.</p>`;
         const zero = `<h2>Current position: Year Zero</h2>
-            <p>This archive counts from <strong>BA2037</strong>, the earliest Nike SB RPM documented so far: one is logged with a label dated June 2007. That it was the first one sold is the archive’s working position, not a finding.</p>
+            <p>This archive counts from <strong>BA2037</strong>, the earliest Nike SB RPM documented so far: two are logged, with labels dated April and June 2007. That it was the first one sold is the archive’s working position, not a finding.</p>
             ${year0 ? `<p class="note">Recorded as claim ${a('claim/RPM-CLAIM-001', 'RPM-CLAIM-001', 'mono')}, status: ${statusHtml(year0.status)}.</p>` : ''}`;
         const record = `<h2>How the record works</h2>
             <p><strong>Units</strong> are physical bags, one row each, transcribed from the interior label (style code, production date, factory) and recorded for construction. <strong>Claims</strong> are arguments about dating, sequence and attribution; each cites the units it rests on, and a claim with nothing to cite is marked speculative. <strong>Gaps</strong> record what cannot yet be documented, where it has been looked for, and what would close it.</p>
@@ -1343,10 +1343,10 @@
         const kin = reported(base).filter(x => x !== c);
         const old = scholarly() && byId(D.legacy, 'sku', c.code);
         const dated = (v, s) => day(v) + siglum(s);
-        const facts = [['Model', c.model ? esc(c.model) + siglum(c.modelFrom) : DASH]];
+        const facts = [['Model', c.units.length ? val(c.units[0].model_name) : c.model ? esc(c.model) + siglum(c.modelFrom) : DASH]];
         if (c.sale) facts.push(['Nike sale date', `${dated(c.sale.date, c.sale.source)}<br><span class="note">Start of online sale in Nike’s US store, not a release date.</span>`]);
         facts.push(['First documented', c.first ? dated(c.first.publication_date, c.first) + (c.sources.includes(c.first) ? '' : `<br><span class="note">Matched by ${esc(matchedBy(c.first) || 'photograph')}, not by style code.</span>`) : 'No dated source yet']);
-        if (!c.photos) facts.push(['Photographs', 'None linked yet']);
+        if (c.units.length) facts.push(['Photographs', `Of the archive’s own bag: ${c.units.map(u => unitLink(u.unit_id)).join(', ')}`]); else if (!c.photos) facts.push(['Photographs', 'None linked yet']);
         facts.push(['Units', c.units.length ? c.units.map(u => unitLink(u.unit_id)).join(', ') : 'None logged: reported, not witnessed']);
         if (old) facts.push(['Pre-corpus entry', a('legacy/' + old.sku, esc(clean(old.name) || old.sku))]);
         return `${drawn ? `<div class="ground cloth webbed" style="${clothStyle(c.code)}"></div>` : ''}<article class="sheet colourway">
@@ -1356,13 +1356,13 @@
             <p><a href="/bags/${esc(c.code)}/">See it in the exhibition</a></p>
             ${c.photos ? `<p class="shots"><span class="pair">${shotLink(c, 'front', 'Front photograph')}${c.photos.back ? shotLink(c, 'back', 'Back photograph') : ''}</span> <span>at ${esc(shopName(c.photos.source))}${siglum(c.photos.source)}</span></p>` : ''}
             ${dl(facts)}
-            <p class="note">${drawn ? `The cloth around this page is drawn after the ${c.photos.back ? 'photographs' : 'photograph'} linked above; the bag’s outline is a general one. They are illustrations, not evidence.` : 'This bag is not drawn yet: no photograph of it is linked. The outline stands for any bag.'}</p>
+            <p class="note">${c.units.length ? 'This bag is logged: its label, dates and photographs are on the page of the unit.' : drawn ? `The cloth around this page is drawn after the ${c.photos.back ? 'photographs' : 'photograph'} linked above; the bag’s outline is a general one. They are illustrations, not evidence.` : 'This bag is not drawn yet: no photograph of it is linked. The outline stands for any bag.'}</p>
             <h2>${scholarly() ? 'Claims about this code' : 'What the archive says about it'}</h2>${claimList(claims) || '<p class="note">None yet.</p>'}
             <h2>Sources</h2>${references(sourcesOf(c), true)}
             ${kin.length ? `<h2>Other colourways of ${base}</h2>${scholarly() ? colourwayTable('kin', kin) : wall(kin.map(x => placeShort(x)).join(''))}` : ''}
             ${cite(`reported colourway ${c.code}`, 'code/' + c.code)}
             ${pager(list, 'code', list.indexOf(c), 'code/', ['catalog', 'All records'])}
-        </article><div class="beside">${bag(c)}</div>`;
+        </article>${c.units.length ? '' : `<div class="beside">${bag(c)}</div>`}`;
     }
     // On a colourway's own page its kin hang with their tags and names only.
     const placeShort = c => `<li class="place"><span class="rail"></span><a class="open" href="${H('code/' + c.code)}"><span class="swing">${bag(c)}${tag(c.code)}</span> <span class="name">${holdName(c.name)}</span></a></li>`;

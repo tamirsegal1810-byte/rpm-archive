@@ -307,7 +307,7 @@
 
     // ---------- Finding a bag ----------
     // People type what a label prints (BA5403 010), a bit of it, a color, a year, or something misread. Each gets an answer.
-    const SAME = { gray: 'grey', tan: 'brown', beige: 'beige|brown|army', olive: 'olive|green', maroon: 'red|beetroot', burgundy: 'burgundy|red|beetroot', yellow: 'yellow|cyber|pollen|sulfur|lime', pink: 'pink|doll', teal: 'teal|sea green|bicoastal', turquoise: 'teal|sky', camouflage: 'camo', floral: 'flowers', flower: 'flowers', duffel: 'duffle', holdall: 'duffle', fanny: 'waist', hip: 'waist', bum: 'waist', charcoal: 'anthracite|dark grey', print: 'print|graphic', navy: 'navy|obsidian', purple: 'purple|beetroot', gold: 'gold|ochre', golden: 'golden|ochre' };
+    const SAME = { gray: 'grey', green: 'green|loden', khaki: 'khaki|tan', tan: 'brown', beige: 'beige|brown|army', olive: 'olive|green', maroon: 'red|beetroot', burgundy: 'burgundy|red|beetroot', yellow: 'yellow|cyber|pollen|sulfur|lime', pink: 'pink|doll', teal: 'teal|sea green|bicoastal', turquoise: 'teal|sky', camouflage: 'camo', floral: 'flowers', flower: 'flowers', duffel: 'duffle', holdall: 'duffle', fanny: 'waist', hip: 'waist', bum: 'waist', charcoal: 'anthracite|dark grey', print: 'print|graphic', buckles: 'buckle', navy: 'navy|obsidian', purple: 'purple|beetroot', gold: 'gold|ochre', golden: 'golden|ochre' };
     const ASIDE = {
         BA5971: 'sportswear', FD7544: 'sportswear', BA2318: 'early', BA2449: 'early', BA2049: 'early', BA3241: 'withdrawn',
     };
@@ -327,6 +327,7 @@
             const full = /^([A-Z]{2}\d{4})(\d{3})$/.exec(q) || (/^\d{7}$/.test(q) && [0, (BAGS.find(b => b.base.endsWith(q.slice(0, 4))) || { base: `BA${q.slice(0, 4)}` }).base, q.slice(4)]);
             if (full) {
                 const code = `${full[1]}-${full[2]}`, sure = bagOf.get(code); if (sure) return { list: [sure], sure };
+                if (WAS[code]) return { list: [bagOf.get(WAS[code])], say: `${code} is the number this archive gave the bag before its label was read. The label says ${WAS[code]}.` };
                 const kin = BAGS.filter(b => b.base === full[1]), near = BAGS.filter(b => apart(tight(b), full[1] + full[2]) === 1);
                 if (kin.length) { const by = b => apart(b.no, full[2]) * 1000 + Math.abs(b.no - full[2]); return { list: [...kin].sort((a, b) => by(a) - by(b)), say: `${code} is not in the archive yet. ${full[1]} is an RPM, though, and these are its colors so far. A worn label is easy to misread, so is it one of these? <a href="${esc(sendLink(code))}">If not, send a photo</a>.` }; }
                 if (ASIDE[full[1]]) return aside(full[1], code);

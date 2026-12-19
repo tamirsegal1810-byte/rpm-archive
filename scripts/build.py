@@ -34,6 +34,8 @@ UNSEEN = {
     "BA5130-001": "Black", "BA5130-021": "Grey", "BA5130-235": "Brown", "BA5130-464": "Blue", "BA5130-677": "Red", "BA5130-682": "Red",
     "BA5131-010": "Camo", "BA5131-222": "Camo", "BA5403-365": "Green", "BA5403-611": "Red",
 }
+# Numbers a bag went by here before its label was read. Their addresses, and a search for them, lead to the right one.
+WAS = {"BA2037-222": "BA2037-330", "BA2037-223": "BA2037-330"}
 esc = html.escape
 
 
@@ -299,7 +301,7 @@ def facts(bag, models):
     """The exhibition label: what is known of one bag, in plain words."""
     unit, first, rows = bag["unit"], bag["first"], []
     kin = models[bag["base"]]
-    rows.append(("Model", f'<a href="/bags/{bag["base"]}/">{bag["base"]}</a>, {count(len(kin), "color")}' if len(kin) > 1 else f'{bag["base"]}. {esc(EXTRAS[bag["base"]]["others"])}' if bag["base"] in EXTRAS else f'{bag["base"]}, known in this color only'))
+    rows.append(("Model", f'<a href="/bags/{bag["base"]}/">{bag["base"]}</a>, {count(len(kin), "color")}' if len(kin) > 1 else f'{bag["base"]}, known in this color only'))
     rows.append(("Color", esc(bag["full"])))
     sold = bag["model"] or EXTRAS.get(bag["base"], {}).get("sold")
     if sold:
@@ -351,7 +353,7 @@ def trail(bag):
         more += ["gone by now"] if gone and not kept.startswith("http") else []
         rows.append(f"<li>{name}, {when}{''.join(', ' + m for m in more)}</li>")
     if bag["unit"]:
-        rows.insert(0, "<li>The label sewn inside the archive’s own bag, June 2007</li>")
+        rows.insert(0, f"<li>The label sewn inside the archive’s own bag, {spell(bag['made'])}</li>")
     where = f'/research/#/unit/{bag["unit"]["unit_id"]}' if bag["unit"] else f'/research/#/code/{bag["code"]}'
     return f'<details class="trail"><summary>Where this comes from</summary><ul>{"".join(rows)}</ul><p><a href="{where}">This bag in the research files</a></p></details>'
 
@@ -370,7 +372,7 @@ def alike(bag, wall, bags):
     same = [b for b in wall if b["kind"] == bag["kind"] and b is not bag and b["base"] != bag["base"]]
     out = ""
     if kin:
-        more = f'<a href="/bags/{bag["base"]}/">All {len(kin) + 1} colors</a>'
+        more = f'<a href="/bags/{bag["base"]}/">{"Both" if len(kin) == 1 else f"All {len(kin) + 1}"} colors</a>'
         out += f'<section class="hangs"><div class="wall-top band"><h2>More {bag["base"]}</h2>{more}</div><ul class="wall">{"".join(tile(b) for b in kin[:10])}</ul></section>'
     if same:
         kind = {"Flowers and leaves": "flowers", "Other prints": "prints", "Camo": "camo"}.get(bag["kind"], bag["kind"].lower())
@@ -546,12 +548,15 @@ def build():
     for base, kin_ in models.items():
         out[f"bags/{base}/index.html"] = model_page(base, kin_, wall, texts) if len(kin_) > 1 else moved(f'/bags/{kin_[0]["code"]}/', kin_[0]["code"])
 
+    for old_, now in WAS.items():
+        out[f"bags/{old_}/index.html"] = moved(f"/bags/{now}/", now)
+
     public = []
     for b in bags:
         item = {"code": b["code"], "parts": b["parts"], "kind": b["kind"], "when": b["when"], "told": b["told"]}
-        item["words"] = " ".join(x for x in [b["model"], b["full"], FRONTS[b["look"].get("front", "wide")][1] if b["look"] and not b["look"].get("photo") and not b["look"].get("shape") else "", texts[b["base"]] if len(models[b["base"]]) == 1 else ""] if x)
+        item["words"] = " ".join(x for x in [b["model"], b["full"], FRONTS[b["look"].get("front", "wide")][1] if b["look"] and not b["look"].get("photo") and not b["look"].get("shape") else "", texts[b["base"]] if len(models[b["base"]]) == 1 or b["unit"] else ""] if x)
         public.append(item)
-    out["bags.js"] = "/* Written by scripts/build.py from corpus/. What the search and the walls need to know of each bag. */\nwindow.BAGS = [\n" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in public) + f"\n];\nwindow.MODELS = {json.dumps({m: {'text': texts[m], 'years': years(k), 'n': len(k)} for m, k in models.items()}, ensure_ascii=False, separators=(',', ':'))};\nwindow.KINDS = {json.dumps(KINDS)};\nwindow.WALL = {json.dumps([b['code'] for b in wall])};\n"
+    out["bags.js"] = "/* Written by scripts/build.py from corpus/. What the search and the walls need to know of each bag. */\nwindow.BAGS = [\n" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in public) + f"\n];\nwindow.MODELS = {json.dumps({m: {'text': texts[m], 'years': years(k), 'n': len(k)} for m, k in models.items()}, ensure_ascii=False, separators=(',', ':'))};\nwindow.WAS = {json.dumps(WAS)};\nwindow.KINDS = {json.dumps(KINDS)};\nwindow.WALL = {json.dumps([b['code'] for b in wall])};\n"
     real = ["", "bags/", "history/", "essay/", "about/", "research/"] + [f"bags/{m}/" for m, k in models.items() if len(k) > 1] + [f'bags/{b["code"]}/' for b in bags]
     out["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{p}</loc></url>\n" for p in real) + "</urlset>\n"
     out["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n"

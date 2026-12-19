@@ -8,7 +8,7 @@
    Run scripts/build.py first: the pictures are drawn by the site itself, in a browser. Needs Playwright (npm i playwright). */
 const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'pictures'), only = process.argv.slice(2).map(s => s.toUpperCase());
-const TILE = [720, 1052], SHARE = [1200, 630], ERAS = { 2007: 'BA2037-089', 2013: 'BA4592-893', 2015: 'BA5130-744', 2017: 'BA5403-333' };
+const TILE = [720, 1052], SHARE = [1200, 630], ERAS = { 2007: 'BA2037-330', 2013: 'BA4592-893', 2015: 'BA5130-744', 2017: 'BA5403-333' };
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 
 const server = http.createServer((req, res) => {

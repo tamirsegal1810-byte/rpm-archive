@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-19: the tan BA2037
+
+The second bag is logged, from its owner's photographs of both labels, the front and the back: RPM-UNIT-002, BA2037-330.
+
+**What it changes**
+
+- It is now the earliest RPM in the archive. Its label reads 042007: April 2007, two months before the black one and from the same factory.
+- The tan's number is settled. The label reads 330. The essay and the old catalog say 222, earlier notes said 223, and the small scan of Nike SB's Holiday 2007 catalog had been read as 3?0.
+- Its materials label lists 65% nylon, 25% polyester and 10% polyurethane, as the black one's does. No leather.
+- It hangs from a photograph on a wall of its own, the 64th, and BA2037 has a page as a model. The history and the row of four fronts on the home page begin with it.
+
+**In the record**
+
+- New: the unit, RPM-CLAIM-026 and a session row. RPM-CLAIM-001 now cites both bags. RPM-CLAIM-003 was worded with 222, so RPM-CLAIM-026 supersedes it; it stays listed.
+- Notes brought up to date on the code BA2037, RPM-SOURCE-001, RPM-SOURCE-121 and RPM-GAP-002.
+- The pre-corpus row BA2037-222 is retired, as the README lays down. Its note is quoted on the unit.
+
+**Kept**
+
+- The Year Zero essay, word for word. The correction stands in the note beside it.
+- Addresses and searches for BA2037-222 and BA2037-223 lead to BA2037-330.
+
 ## 2026-12-19: the exhibition
 
 Release `exhibition-2026-12-19`, first published as commit `86511ff`. The site becomes a public exhibition, with the research files frozen behind it.
