@@ -27,7 +27,7 @@ const server = http.createServer((req, res) => {
     // A bag with a look is drawn by the scene; one without gets its outline in chalk on dark nylon.
     const lit = ([code, text, [w, h], wide, type]) => page.evaluate(async ([code, text, w, h, wide, type]) => {
         const D = 2, FINE = 2, bag = { ...RPM.bagOf.get(code), ...(text && { text }) }, plan = (wide ? RPM.widePlan : RPM.tilePlan)(bag, w / D, h / D);
-        const scene = (window.press = window.press || Scene.make(document.createElement('canvas'), LOOK, { numbersKept: 4 })); await scene.compiled; const maps = await scene.maps(code);
+        const scene = (window.press = window.press || Scene.make(document.createElement('canvas'), LOOK, { numbersKept: 4 })), maps = await scene.maps(code);
         scene.draw({ code, maps, width: w / D, height: h / D, dpr: D * FINE, paint: bag.look.paint, lamp: plan.lamp, glow: plan.glow, number: scene.number(plan.number), at: plan.at, peg: !bag.look.photo, bag: { ...plan.bag, angle: ((parseInt(bag.no, 10) * 7) % 5 - 2) * 0.008, tail: 0 } });
         const small = Object.assign(document.createElement('canvas'), { width: w, height: h }), pen = small.getContext('2d'); pen.imageSmoothingQuality = 'high'; pen.drawImage(scene.canvas, 0, 0, w, h);      // drawn twice as fine, then shrunk
         return small.toDataURL(type, type === 'image/jpeg' ? 0.82 : 0.78);

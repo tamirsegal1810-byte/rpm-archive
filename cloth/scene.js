@@ -12,9 +12,9 @@ window.Scene = (() => {
 in vec2 corner;
 void main() { gl_Position = vec4(corner, 0., 1.); }`;
 
-    const FRAGMENT = `#version 300 es
-precision highp float;
-uniform vec2 uSize;                            // the canvas, in css px
+    // PACK, DUFFLE, PHOTO and ANY are filled in by make(): a program is prepared for one sort of thing at a time, because one that
+    // can draw them all takes a Windows computer seven seconds to prepare the first time.
+    const FRAGMENT = `uniform vec2 uSize;                            // the canvas, in css px
 uniform float uDpr;
 uniform vec3 uPaint, uNext, uLamp;             // the wall, the paint going over it, the lamp
 uniform float uWipe, uGlow, uGrow;             // how far the new paint has got, the reach of the lamp, how much of the number is sewn
@@ -27,6 +27,7 @@ uniform vec4 uBag;                             // where the bag hangs, px per un
 uniform float uTail;                           // how far its loose ends trail behind
 uniform vec4 uLabelAt;                         // the maker's patch: where, and half its size
 uniform vec4 uLine;                            // a line woven along the top row: its colour, and whether there is one
+uniform int uThree;                            // always three. A loop the compiler can't unroll is one it compiles once
 uniform float uScale, uRow, uRim;              // the number's cloth: scale, height of a row; width of its binding
 out vec4 colour;
 
@@ -87,8 +88,8 @@ vec3 flatDye(vec2 p) {
 }
 float puff(vec2 p) { return 13. * uScale * (1. - exp(-max(field(p), 0.) / (9. * uScale))); }
 vec3 drawNumber(vec2 p, float d, float rim, float shade, vec3 bounce) {
-    float k = uScale, e = .6; vec2 q = p - uBox.xy; float r = flatRelief(q);
-    vec2 slope = vec2(flatRelief(q + vec2(e, 0.)) - r, flatRelief(q + vec2(0., e)) - r) / e + vec2(puff(p + vec2(1.5, 0.)) - puff(p - vec2(1.5, 0.)), puff(p + vec2(0., 1.5)) - puff(p - vec2(0., 1.5))) / 3.;
+    float k = uScale, e = .6, r[3]; vec2 q = p - uBox.xy; for (int i = 0; i < uThree; i++) r[i] = flatRelief(q + (i == 1 ? vec2(e, 0.) : i == 2 ? vec2(0., e) : vec2(0.)));
+    vec2 slope = vec2(r[1] - r[0], r[2] - r[0]) / e + vec2(puff(p + vec2(1.5, 0.)) - puff(p - vec2(1.5, 0.)), puff(p + vec2(0., 1.5)) - puff(p - vec2(0., 1.5))) / 3.;
     vec3 base = flatDye(q) * (1. - .5 * exp(-max(d - rim, 0.) / (4. * k + .5)));
     float on = uGrow < 1. ? smoothstep(rim + .6, rim - .6, abs(d)) : 1. - edge(p).b;
     if (on > 0.) {                                                                            // threads wrapped round the edge
@@ -109,7 +110,7 @@ float cord(float d, float r) { return sqrt(max(0., r * r - d * d)); }           
 struct Shape { float body, panel, side, loop, tail; };                                        // each positive inside
 Shape shapes(vec2 q) {
     Shape s; s.side = -99.; s.tail = -99.; float ax = abs(q.x);
-    if (uKind == 1) {
+    if (PACK) {
         float foot = uFront == 1 ? 129.6 : 134.;
         s.body = -box(vec2(q.x / mix(.8, 1., smoothstep(30., 92., q.y)), q.y - 81.), vec2(38.5, 60.), vec4(13., 28., 13., 28.));
         s.panel = -box(vec2(q.x / mix(.78, 1., smoothstep(40., 122., q.y)), q.y - .5 * (foot + 29.)), vec2(33., .5 * (foot - 29.)), vec4(5., 22., 5., 22.));
@@ -117,7 +118,7 @@ Shape shapes(vec2 q) {
         vec2 l = vec2(ax, min(q.y - 15., 0.)) / vec2(9.4, 12.8); float rim = length(l); s.loop = q.y < 25. && rim > .5 ? 1.8 - abs(rim - 1.) * rim / length(l / vec2(9.4, 12.8)) : -20.;
         float t = clamp((q.y - 141.) / 20., 0., 1.), x = abs(abs(q.x - uTail * t * t * 9.) - 17.4 - 1.4 * t);
         s.tail = max(min(2.2 - x, min(q.y - 129., 161. - q.y - step(0., q.x) * 6.)), within(vec2(ax - 17.4, q.y - 138.2), vec2(3.2, 6.2), 1.2));
-    } else if (uKind == 2) {
+    } else if (DUFFLE) {
         s.body = -box(q - vec2(0., 93.), vec2(62., 31.), vec4(5., 12., 5., 12.)); s.panel = -box(q - vec2(1., 93.6), vec2(58., 30.4), vec4(4., 9., 4., 6.));
         float t = clamp((q.y - 3.) / 67., 0., 1.); s.loop = max(mix(1.7, 3.5, t) - segment(vec2(ax, q.y), vec2(.6, 3.), vec2(29.8, 72.)), 1.2 - min(segment(vec2(ax, q.y), vec2(0., 54.), vec2(11., 56.)), segment(vec2(ax, q.y), vec2(11., 56.), vec2(18., 64.))));
     } else {
@@ -144,7 +145,7 @@ bool isOn(float r) { return (uOn >> int(r) & 1) == 1; }
 
 float relief(vec2 q, Shape s, out On f) {
     f = On(CLOTH, 0., 0., 9.); float ax = abs(q.x), bulge, d, crumple = folds(q * 3.4) * .34;
-    if (uKind == 1) {
+    if (PACK) {
         // The two cinch straps at the foot
         vec2 c = vec2(q.y - 137.8, ax - 17.4); d = clasp(c, 3.1, bulge); if (d > 0.) { f.what = PLASTIC; f.row = 1.; return 21. + slab(d, 1.5, .5) + bulge; }
         if (s.tail > 0. && (s.body <= 0. || (abs(c.y) < 2.3 && q.y > 129.))) { f = On(TAB, 0., 0., 9.); return (s.body > 0. ? 19. : 6.) + slab(2.3 - abs(c.y), 1., .4); }
@@ -188,7 +189,7 @@ float relief(vec2 q, Shape s, out On f) {
         f.what = TAB; return 2.4 * sqrt(clamp(s.loop / 1.8, 0., 1.));
     }
     // The duffle and the waist pack: a zip across, two rows of webbing, two straps down
-    bool duffle = uKind == 2; float from = duffle ? 90.3 : 79.4, gap = duffle ? 13.4 : 9.4, high = duffle ? 7.6 : 5.5, loop = duffle ? 9.5 : 8.6, down, st, r;
+    bool duffle = DUFFLE; float from = duffle ? 90.3 : 79.4, gap = duffle ? 13.4 : 9.4, high = duffle ? 7.6 : 5.5, loop = duffle ? 9.5 : 8.6, down, st, r;
     if (!duffle) { d = clasp(vec2(q.y - 101.2, ax - 21.8) * 1.15, 3.4, bulge); if (d > 0. && q.y < 106.) { f.what = PLASTIC; return 21. + slab(d, 1.5, .5) + bulge; } d = segment(vec2(ax, q.y), vec2(33.4, 57.), vec2(35., 63.)); if (d < 1.7) { f.what = PLASTIC; return 18. + cord(d, 1.7); } }
     if (s.loop > 0. && (duffle ? q.y < 72. : s.body <= 0.)) { f = On(TAB, 0., 0., 9.); return 19. + slab(s.loop, 1.2, .4); }
     if (s.body <= 0.) { f.what = TAB; return 1.; }
@@ -207,17 +208,21 @@ float relief(vec2 q, Shape s, out On f) {
 
 vec3 drawBag(vec2 p, vec2 q, Shape s, vec3 bounce) {
     float px = uBag.z, k = clamp(px / 3.2, .55, 1.), gloss = .42, tight = 18.; vec2 cloth = q * px, g = vec2(.7, 0.), d = vec2(0.);
-    On f, o; float e = .26, h = relief(q, s, f), hx = relief(q + vec2(e, 0.), shapes(q + vec2(e, 0.)), o), hy = relief(q + vec2(0., e), shapes(q + vec2(0., e)), o);
+    On f, o; float e = .26, h = 0., hx = 0., hy = 0.;
+    for (int i = 0; i < uThree; i++) {                                                        // here, a little to the right, a little lower
+        vec2 at = q; Shape t = s; if (i > 0) { at += i == 1 ? vec2(e, 0.) : vec2(0., e); t = shapes(at); }
+        float y = relief(at, t, o); if (i == 0) { h = y; f = o; } else if (i == 1) hx = y; else hy = y;
+    }
     vec2 slope = clamp(vec2(hx - h, hy - h) / e, -4.5, 4.5) * .9;
     bool onPanel = s.panel > 0., web = f.what == WEB || f.what == STRAP || f.what == TAB;
     vec3 dye = uHasPrint && (!uPanelOnly || onPanel) ? lin(tile(uPrint, (q + vec2(60., 10.)) / vec2(112., 79.), 112. * px).rgb) : lin(uGround), base = dye;
-    float foot = uKind == 1 ? (uFront == 1 ? 129.6 : 133.8) : uKind == 2 ? 116. : 999.; if (f.what == CLOTH && q.y > foot && s.side <= 0.) base = lin(uFoot);
+    float foot = PACK ? (uFront == 1 ? 129.6 : 133.8) : DUFFLE ? 116. : 999.; if (f.what == CLOTH && q.y > foot && s.side <= 0.) base = lin(uFoot);
     if (f.what == WEB || f.what == STRAP) {
         base = lin(uStraps[int(mod(f.row, float(uRows)))]) * (f.what == STRAP ? 1.12 : 1.); if (uLine.a > 0. && onPanel && f.row == 0.) base = mix(base, lin(uLine.rgb), smoothstep(1.68, 1.44, abs(f.down - 3.4)));
         if (uHasFigure) base = over(base, tile(uFigure, vec2(q.x / 8.5, f.down / 13.6 + .5), 8.5 * px), .8);
         float sew = dashes(f.down, .2), width = uBold && f.what == WEB ? .72 : .3; base *= 1. - .5 * exp(-f.stitch * f.stitch / .4) * (1. - sew); base = mix(base, lin(uThread), smoothstep(width, width - .28, abs(f.stitch)) * sew);
         if (uHasTape && onPanel && f.what == WEB) { vec4 t = tile(uFigure, vec2(q.x / 38., (q.y - 33.65) / 93.1), 38. * px); base = over(base, t, 1.); }
-    } else if (f.what == TAB) { base = lin(f.row > 8. ? uTab : s.loop > 0. ? uHandle : f.row < 0. ? uPull : uTab); if (uKind == 1 && s.body <= 0. && s.loop <= 0.) base *= 1. - .5 * exp(-max(q.y - 143., 0.) / 3.); }
+    } else if (f.what == TAB) { base = lin(f.row > 8. ? uTab : s.loop > 0. ? uHandle : f.row < 0. ? uPull : uTab); if (PACK && s.body <= 0. && s.loop <= 0.) base *= 1. - .5 * exp(-max(q.y - 143., 0.) / 3.); }
     else if (f.what == PLASTIC) { base = lin(f.row > 0. ? uPull : uClasp); gloss = 1.5; tight = 34.; }
     else if (f.what == METAL) { base = vec3(.34); gloss = 2.; tight = 24.; }
     else if (f.what == PIPING) base = lin(uBind);
@@ -230,7 +235,7 @@ vec3 drawBag(vec2 p, vec2 q, Shape s, vec3 bounce) {
     if (web || f.what == FRAME) d = vec2(ribs(cloth + g, k), ribs(cloth + g.yx, k)) - ribs(cloth, k); else if (f.what == CLOTH || f.what == PIPING) d = vec2(nylon(cloth + g, k), nylon(cloth + g.yx, k)) - nylon(cloth, k);
 
     // What stands in front throws its shade on what lies behind
-    if (uKind == 1) {
+    if (PACK) {
         if (onPanel) {
             bool up = q.y < 84.; float tall = uFront == 0 ? 3.5 : 5.; vec2 c = q - vec2(.3, (up ? 57.3 : 110.5) + (uFront == 0 ? 3. : 1.6));
             if (f.what == CLOTH || f.what == WEB) {
@@ -243,7 +248,7 @@ vec3 drawBag(vec2 p, vec2 q, Shape s, vec3 bounce) {
         else if (s.body > 0.) { base *= (1. - .5 * exp(s.panel / 2.2)) * (1. - .55 * exp(s.side / 2.4)); base *= 1. - .3 * exp(-s.body / 1.4); }
         if (f.what != PLASTIC && q.y > 126.) base *= 1. - .55 * smoothstep(-1.6, .5, within(vec2(abs(q.x - .3) - 17.4, q.y - 139.8), vec2(3.1, 5.8), 1.2));
     } else if (s.body > 0.) {
-        base *= 1. - .3 * exp(-s.body / 1.6); if (f.what == CLOTH && s.panel > 0.) { float from = uKind == 2 ? 90.3 : 79.4, gap = uKind == 2 ? 13.4 : 9.4, high = uKind == 2 ? 7.6 : 5.5, u = mod(q.y - from, gap); if (q.y > from && q.y < from + gap * 1.9) base *= 1. - .5 * exp(-max(u - high, 0.) / 1.2); }
+        base *= 1. - .3 * exp(-s.body / 1.6); if (f.what == CLOTH && s.panel > 0.) { float from = DUFFLE ? 90.3 : 79.4, gap = DUFFLE ? 13.4 : 9.4, high = DUFFLE ? 7.6 : 5.5, u = mod(q.y - from, gap); if (q.y > from && q.y < from + gap * 1.9) base *= 1. - .5 * exp(-max(u - high, 0.) / 1.2); }
         if (s.panel <= 0.) base *= 1. - .45 * exp(s.panel / 2.2);
     }
     float a = uBag.w; vec2 turned = mat2(cos(a), sin(a), -sin(a), cos(a)) * (slope + d / .7 * .8);
@@ -262,15 +267,15 @@ void main() {
 
     // Is the bag here? Then nothing behind it needs drawing.
     Shape s; vec4 cut = vec4(0.); vec2 uv = vec2(q.x / 87.3 + .5, q.y / 150. + .004); float bagIn = 0.;
-    if (uKind == 4) { if (uv.x > 0. && uv.x < 1. && uv.y > 0. && uv.y < 1.) { cut = tile(uCut, uv, 87.3 * px); bagIn = cut.a; } }
-    else if (uKind > 0) { s = shapes(q); bagIn = smoothstep(-.5, .5, max(max(s.body, s.side), max(s.loop, s.tail)) * px * uDpr); }
+    if (PHOTO) { if (uv.x > 0. && uv.x < 1. && uv.y > 0. && uv.y < 1.) { cut = tile(uCut, uv, 87.3 * px); bagIn = cut.a; } }
+    else if (ANY) { s = shapes(q); bagIn = smoothstep(-.5, .5, max(max(s.body, s.side), max(s.loop, s.tail)) * px * uDpr); }
 
     if (bagIn < 1.) {
         // Shadows fall away from the lamp: the bag's a long way, the number's a little.
         float bagShade = 1., numberShade = 1., numberIn = 0., d = -60.;
-        if (uKind > 0) {
+        if (ANY) {
             vec2 t = turn * (p + from * px * 7. * away - vec2(0., px * 2.5) - uBag.xy) / px; float deep;
-            if (uKind == 4) { vec2 m = vec2(t.x / 87.3 + .5, t.y / 150. + .004), past = max(abs(m - .5) - .5, 0.); deep = textureLod(uCut, clamp(m, .01, .99), 5.).a * exp(-length(past * vec2(1., 1.72)) * 45.); }
+            if (PHOTO) { vec2 m = vec2(t.x / 87.3 + .5, t.y / 150. + .004), past = max(abs(m - .5) - .5, 0.); deep = textureLod(uCut, clamp(m, .01, .99), 5.).a * exp(-length(past * vec2(1., 1.72)) * 45.); }
             else { Shape m = shapes(t); deep = smoothstep(-5.5, 3.5, max(max(m.body, m.side), max(m.loop, m.tail) * 2.)); }
             bagShade = 1. - .5 * deep;
         }
@@ -286,7 +291,7 @@ void main() {
         if (uPeg && q.y < 10.) { vec2 m = (p - uBag.xy - vec2(0., 6.5 * px)) / (2.5 * px); float in_ = smoothstep(1., 1. - 1. / px, length(m)); if (in_ > 0.) c = mix(c, light(p, vec3(.42), m * 1.1, 1., 1.6, 14., bounce), in_); }
     }
     if (bagIn > 0.) {
-        vec3 b; if (uKind == 4) { vec4 lit = tile(uCutLit, uv, 87.3 * px); float near = 1. / (1. + sq(length(uLamp - vec3(p, 0.)) / (uGlow * .62))); b = mix(lin(cut.rgb / max(cut.a, .01)), lin(lit.rgb / max(lit.a, .01)), clamp(near * 0.92, 0., 1.)); }
+        vec3 b; if (PHOTO) { vec4 lit = tile(uCutLit, uv, 87.3 * px); float near = 1. / (1. + sq(length(uLamp - vec3(p, 0.)) / (uGlow * .62))); b = mix(lin(cut.rgb / max(cut.a, .01)), lin(lit.rgb / max(lit.a, .01)), clamp(near * 0.92, 0., 1.)); }
         else b = drawBag(p, q, s, bounce);
         c = mix(c, b, bagIn);
     }
@@ -333,16 +338,21 @@ void main() {
     function make(canvas, cloth, { base = '/cloth/', fine = 1, small = false, numbersKept = 12 } = {}) {
         const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !window.drawAnyway });
         if (!gl || (!window.drawAnyway && bySoftware(gl))) return null;
-        const program = gl.createProgram(), shaders = [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]].map(([kind, text]) => { const s = gl.createShader(kind); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(program, s); return s; });
-        gl.bindAttribLocation(program, 0, 'corner'); gl.linkProgram(program);
-        const scene = { ready: false }, parallel = gl.getExtension('KHR_parallel_shader_compile'), found = {}, at = n => (n in found ? found[n] : (found[n] = gl.getUniformLocation(program, n)));
-        // Compiled off the page's own thread where the browser can.
-        const compiled = new Promise((ok, no) => (function ask() {
-            if (parallel && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR) && !gl.isContextLost()) { setTimeout(ask, 16); return; }
-            if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { no(new Error(shaders.map(s => gl.getShaderInfoLog(s)).join('\n') || 'no program')); return; }
-            gl.useProgram(program); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-            ['uPrint', 'uFigure', 'uField', 'uEdge', 'uCut', 'uCutLit'].forEach((n, i) => gl.uniform1i(at(n), i)); scene.ready = true; ok();
-        })());
+        const parallel = gl.getExtension('KHR_parallel_shader_compile'), programs = {}, sortOf = c => (c.photo ? 'photo' : c.shape ? 'soft' : 'pack');
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+        // Prepared off the page's own thread where the browser can. 'photo' also draws a wall with no bag, and lengths of cloth.
+        function program(sort) {
+            if (programs[sort]) return programs[sort];
+            const [pack, duffle, photo, any] = { photo: [false, false, true, 'uKind > 0'], pack: [true, false, false, true], soft: [false, 'uKind == 2', false, true] }[sort], head = `#version 300 es\nprecision highp float;\n#define PACK ${pack}\n#define DUFFLE (${duffle})\n#define PHOTO ${photo}\n#define ANY (${any})\n`;
+            const link = gl.createProgram(), shaders = [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, head + FRAGMENT]].map(([kind, text]) => { const s = gl.createShader(kind); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(link, s); return s; }), found = {};
+            gl.bindAttribLocation(link, 0, 'corner'); gl.linkProgram(link);
+            const p = programs[sort] = { ready: false, link, at: n => (n in found ? found[n] : (found[n] = gl.getUniformLocation(link, n))) };
+            p.done = new Promise((ok, no) => (function ask() {
+                if (parallel && !gl.getProgramParameter(link, parallel.COMPLETION_STATUS_KHR) && !gl.isContextLost()) { setTimeout(ask, 16); return; }
+                if (!gl.getProgramParameter(link, gl.LINK_STATUS)) { no(new Error(shaders.map(s => gl.getShaderInfoLog(s)).join('\n') || 'no program')); return; }
+                gl.useProgram(link); ['uPrint', 'uFigure', 'uField', 'uEdge', 'uCut', 'uCutLit'].forEach((n, i) => gl.uniform1i(p.at(n), i)); gl.uniform1i(p.at('uThree'), 3); p.ready = true; ok();
+            })()); p.done.catch(() => {}); return p;
+        }
         function texture(source, o = {}) {
             const t = gl.createTexture(), set = (k, v) => gl.texParameteri(gl.TEXTURE_2D, k, v); gl.bindTexture(gl.TEXTURE_2D, t);
             if (o.float) gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, o.w, o.h, 0, gl.RED, gl.FLOAT, source);
@@ -357,10 +367,11 @@ void main() {
         const picture = src => { const i = new Image(); i.src = src; return i.decode().then(() => i); };
         const tile = (code, width, height, clear) => keep(code, () => picture(`${base}${code}.svg`).then(i => { const c = Object.assign(document.createElement('canvas'), { width, height }); c.getContext('2d').drawImage(i, 0, 0, width, height); return texture(c, { premultiply: clear }); }));
         const photo = src => keep(src, () => picture(src).then(i => texture(i, { clamp: true, premultiply: true })));
-        // What a bag needs before it can be drawn: its print, and for a photographed bag its two exposures (its cloth alone does without).
+        // What a bag needs before it can be drawn: its program, its print, and for a photographed bag its two exposures (its cloth alone does without).
+        const needs = (code, clothOnly) => program(clothOnly ? 'photo' : sortOf(cloth[code]));
         async function maps(code, clothOnly) {
-            const c = cloth[code], shot = !clothOnly && c.photo && (small ? c.photo.replace('/construction/', '/web/') : c.photo); await compiled;
-            const [print, figure, cut, lit] = await Promise.all([c.print ? tile(c.print === true ? code : c.print, 1.5 * fine * 680, 1.5 * fine * 480) : blank, c.figure ? tile(code, 272, 192, true) : c.tape ? tile(code, 1088, 1344, true) : blank, shot ? photo(shot) : blank, shot ? photo(shot.replace('.webp', '-lit.webp')) : blank]);
+            const c = cloth[code], shot = !clothOnly && c.photo && (small ? c.photo.replace('/construction/', '/web/') : c.photo), p = needs(code, clothOnly);
+            const [print, figure, cut, lit] = await Promise.all([c.print ? tile(c.print === true ? code : c.print, 1.5 * fine * 680, 1.5 * fine * 480) : blank, c.figure ? tile(code, 272, 192, true) : c.tape ? tile(code, 1088, 1344, true) : blank, shot ? photo(shot) : blank, shot ? photo(shot.replace('.webp', '-lit.webp')) : blank, p.done]);
             return { print, figure, cut, lit };
         }
         // A fitted number as a distance field, and the thread round its edge. Seven straps fit its height, as on the bag.
@@ -381,8 +392,8 @@ void main() {
         const whole = { field: texture(new Float32Array([60]), { float: true, w: 1, h: 1 }), edge: texture(new ImageData(new Uint8ClampedArray([0, 255, 255, 255]), 1, 1)) };
         const length = (width, height) => ({ ...whole, pad: 0, width, height, scale: height / 616, row: height / 7, rim: 0 });
         function draw(o) {
-            const c = cloth[o.code], w = Math.round(o.width * o.dpr), h = Math.round(o.height * o.dpr), f1 = (n, v) => gl.uniform1f(at(n), v), i1 = (n, v) => gl.uniform1i(at(n), v), f4 = (n, v) => gl.uniform4f(at(n), ...v), hue = (n, v) => gl.uniform3fv(at(n), rgb(v));
-            if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } gl.viewport(0, 0, w, h);
+            const c = cloth[o.code], p = needs(o.code, !o.bag), at = p.at, w = Math.round(o.width * o.dpr), h = Math.round(o.height * o.dpr), f1 = (n, v) => gl.uniform1f(at(n), v), i1 = (n, v) => gl.uniform1i(at(n), v), f4 = (n, v) => gl.uniform4f(at(n), ...v), hue = (n, v) => gl.uniform3fv(at(n), rgb(v));
+            if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } gl.viewport(0, 0, w, h); gl.useProgram(p.link);
             gl.uniform2f(at('uSize'), w / o.dpr, h / o.dpr); f1('uDpr', o.dpr); hue('uPaint', o.paint); hue('uNext', o.next || o.paint); f1('uWipe', o.wipe || 0); f1('uGrow', o.grow == null ? 1 : o.grow);
             gl.uniform3f(at('uLamp'), o.lamp.x, o.lamp.y, o.lamp.z); f1('uGlow', o.glow);
             const web = c.web || c.straps[0], straps = Array.from({ length: 7 }, (_, i) => c.straps[i % c.straps.length]);
@@ -393,8 +404,8 @@ void main() {
             if (o.bag) { f4('uBag', [o.bag.x, o.bag.y, o.bag.scale, o.bag.angle || 0]); f1('uTail', o.bag.tail || 0); }
             gl.drawArrays(gl.TRIANGLES, 0, 3);
         }
-        Object.assign(scene, { gl, canvas, compiled, maps, number, cloth: length, draw });
-        return scene;
+        // can: whether this bag could be drawn at once. warm: prepare the program most bags need, if that does not hold up the page.
+        return { gl, canvas, maps, number, cloth: length, draw, can: (code, clothOnly) => needs(code, clothOnly).ready, warm: () => parallel && program('pack') };
     }
     return { make, fit };
 })();

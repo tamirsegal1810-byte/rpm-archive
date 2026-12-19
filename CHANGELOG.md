@@ -2,7 +2,7 @@
 
 ## 2026-12-19: the exhibition
 
-Release `exhibition-2026-12-19`. The site becomes a public exhibition, with the research files frozen behind it.
+Release `exhibition-2026-12-19`, first published as commit `86511ff`. The site becomes a public exhibition, with the research files frozen behind it.
 
 **New**
 
@@ -16,7 +16,7 @@ Release `exhibition-2026-12-19`. The site becomes a public exhibition, with the 
 
 **Kept**
 
-- The painted walls, the numbers cut from the bags' own cloth, the webbing, the swinging bags.
+- The painted walls, the numbers cut from the bags' own cloth, the webbing, the swinging bags. On a Windows computer the first wall now takes a fifth of the time to prepare.
 - `corpus/`, `legacy/` and `docs/Methodology.md`, to the byte.
 - The scholarly version of 18 December, at `/research/`.
 - The Year Zero essay, word for word. Seven numbered notes now stand beside it.
@@ -36,14 +36,14 @@ Release `exhibition-2026-12-19`. The site becomes a public exhibition, with the 
 
 ### Going back
 
-The version before this one is tagged `before-exhibition` (commit `80fe731`).
+The version before this one is commit `80fe731`.
 
 ```bash
-git revert --no-edit before-exhibition..exhibition-2026-12-19
+git revert --no-edit 80fe731..HEAD
 git push origin main
 ```
 
-This puts the old site back and keeps the history. The record in `corpus/` is the same in both.
+This undoes everything since, puts the old site back and keeps the history. The record in `corpus/` is the same in both.
 
 ## 2026-12-18: a plain catalog
 

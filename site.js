@@ -121,7 +121,7 @@
         let quality = 1, pace = 0, frames = 0, tried = null, fixed = false;
         canvas.setAttribute('aria-hidden', 'true');
         canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); turn = null; }); canvas.addEventListener('webglcontextrestored', () => { scene = undefined; if (el && on && open()) show(on.bag, 'still'); });
-        const open = () => { if (scene === undefined) { scene = Scene.make(canvas, LOOK, { small: phone, numbersKept: 12 }); if (scene) scene.compiled.catch(e => { console.error(e); scene = null; canvas.remove(); if (el && on) show(on.bag, 'still'); }); } return scene; };
+        const open = () => { if (scene === undefined) { scene = Scene.make(canvas, LOOK, { small: phone, numbersKept: 12 }); } return scene; };
         const rest = () => (W > H ? { x: W * 0.36, y: H * 0.3 } : { x: W * 0.26, y: H * 0.2 });
         const measure = bag => { const box = el.getBoundingClientRect(); W = box.width; H = box.height; return stagePlan(bag, W, H, el); };
         const atRest = () => finer(W, H);                                      // what stands still can be drawn finer than what moves
@@ -166,9 +166,9 @@
         function show(bag, how, way = 1) {
             if (!bag.look || !open()) { on = { bag }; return (settled = fonts.then(() => { if (el && on.bag === bag) sketch(bag); })); }
             const mine = ++ticket; if (calm.matches) how = 'still';
-            if (!scene.ready) setTimeout(() => fonts.then(() => { if (mine === ticket && el && scene && !scene.ready) sketch(bag); }), 450);   // slow to start: show the flat drawing meanwhile
+            if (!scene.can(bag.code)) setTimeout(() => fonts.then(() => { if (mine === ticket && el && scene && !scene.can(bag.code)) { sketch(bag); canvas.style.visibility = 'hidden'; } }), 600);   // slow to start: show the flat drawing meanwhile
             return (settled = Promise.all([scene.maps(bag.code), fonts]).then(([maps]) => {
-                if (mine !== ticket || !el) return; if (unsketch()) how = 'still';
+                if (mine !== ticket || !el) return; const old = el.querySelector(':scope > svg'); if (old) { how = 'still'; if (calm.matches) old.remove(); else canvas.animate([{ opacity: 0 }, { opacity: 1 }], 350).onfinish = () => old.remove(); }
                 const now = performance.now();
                 if (how === 'turn' && on && !turn) turn = { at: now, next: { bag, maps }, way };
                 else if (how === 'turn' && turn && turn.next) { turn.next = { bag, maps }; }
@@ -178,7 +178,7 @@
                     if (how === 'enter') swing.stop();
                 }
                 canvas.style.visibility = ''; run();
-            }, () => { if (el) sketch(bag); }));
+            }, e => { console.error(e); scene = null; canvas.remove(); if (el && mine === ticket) return show(bag, 'still'); }));           // it can't be drawn after all: flat from now on
         }
         function mount(section, bag, how = 'enter') {
             el = section; watch.observe(el);
@@ -206,7 +206,7 @@
             swing.held = null; el.classList.remove('held'); if (touch) back(); run(); if (swiped && e.type === 'pointerup') step(dx < 0 ? 1 : -1);
         };
         addEventListener('pointerup', letGo); addEventListener('pointercancel', letGo);
-        return { mount, show, get lit() { return !!scene; }, get settled() { return settled; }, get section() { return el; }, warm: list => scene && list.forEach(b => scene.maps(b.code)) };
+        return { mount, show, get lit() { return !!scene; }, get settled() { return settled; }, get section() { return el; }, ready: () => scene && scene.warm(), warm: list => scene && list.forEach(b => scene.maps(b.code).catch(() => {})) };
     })();
 
     // ---------- Every other lit wall: cards of cloth, the history, and a tile under the pointer ----------
@@ -244,7 +244,7 @@
             }
             for (const s of due) {
                 if (n > 2) break;
-                if (!s.maps) { if (!s.asked) { s.asked = true; (s.list ? inTurn(s.bag) : scene.maps(s.bag.code)).then(m => { s.maps = m; run(); }, () => due.delete(s)); } continue; }
+                if (!s.maps) { if (!s.asked) { s.asked = true; (s.list ? inTurn(s.bag) : scene.maps(s.bag.code)).then(m => { s.maps = m; run(); }, e => { console.error(e); due.delete(s); s.canvas.remove(); state.delete(s.el); if (!s.list && !s.tile) sketch(s.el, s.bag, s.lay); }); } continue; }
                 due.delete(s); if (!s.el.isConnected || !s.el.clientWidth) continue; fit(s); draw(s); s.done = true; n++; s.el.classList.add(s.tile ? 'live' : 'lit'); const old = s.el.querySelector(':scope > svg'); if (old) old.remove(); if (s.tile && s.over) live.add(s);
             }
             if (live.size || [...due].some(s => s.maps)) requestAnimationFrame(frame); else ticking = false;
@@ -257,9 +257,9 @@
         }
         function add(el, bag, lay = wallPlan) {
             const list = Array.isArray(bag); if (list && !roomy.matches) return; if (!open()) { if (!list) sketch(el, bag, lay); return; }              // a card has its strips in plain CSS already
-            if (!scene.ready && !list) setTimeout(() => { if (scene && !scene.ready) sketch(el, bag, lay); }, 700);
+            if (!list && !scene.can(bag.code)) setTimeout(() => { if (scene && !scene.can(bag.code)) sketch(el, bag, lay); }, 700);
             const s = { el, bag, list, lay, canvas: document.createElement('canvas'), swing: new Swing(), lamp: {}, aim: {}, tilt: list ? 0 : ((parseInt(bag.no, 10) * 7) % 5 - 2) * 0.008 };
-            s.canvas.setAttribute('aria-hidden', 'true'); el.prepend(s.canvas); state.set(el, s); Promise.all([scene.compiled, fonts]).then(() => { near.observe(el); size.observe(el); }, () => { scene = null; s.canvas.remove(); state.delete(el); add(el, bag, lay); });
+            s.canvas.setAttribute('aria-hidden', 'true'); el.prepend(s.canvas); state.set(el, s); fonts.then(() => { near.observe(el); size.observe(el); });
             el.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && s.done) stir(s, e); });
             el.addEventListener('pointerleave', () => { s.over = false; if (s.plan) Object.assign(s.aim, s.plan.lamp); });
         }
@@ -275,7 +275,7 @@
                 s = { el, bag, tile: true, lay: tilePlan, canvas: document.createElement('canvas'), swing: new Swing(), lamp: {}, aim: {}, tilt: 0 }; s.canvas.setAttribute('aria-hidden', 'true'); $('img', el).after(s.canvas); state.set(el, s); size.observe(el);
                 el.addEventListener('pointerleave', () => { s.over = false; if (s.plan) Object.assign(s.aim, s.plan.lamp); });
             }
-            s.near = true; s.over = true; if (s.done) stir(s, e); else Promise.all([scene.compiled, fonts]).then(() => { due.add(s); run(); }, () => { scene = null; });
+            s.near = true; s.over = true; if (s.done) stir(s, e); else fonts.then(() => { due.add(s); run(); });
         }
         addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const el = e.target.closest && e.target.closest('.tile'); if (el) tile(el, e); }, { passive: true });
         return { add, clothPlan, swatchPlan, get roomy() { return roomy.matches; } };
@@ -450,7 +450,7 @@
     if (section) {
         const b = bagOf.get(section.dataset.stage); shown = b;
         const ready = stage.mount(section, b, 'still' in section.dataset ? 'still' : 'enter'), bar = $('.spectrum', section);
-        if (bar) { tell(b); if (walls.roomy) ready.then(() => setTimeout(() => walls.add(bar, WALL, walls.swatchPlan), 900)); }
+        if (bar) { tell(b); ready.then(() => setTimeout(() => { stage.ready(); if (walls.roomy) walls.add(bar, WALL, walls.swatchPlan); }, 900)); }
     }
     for (const el of $$('[data-wall]')) { const b = bagOf.get(el.dataset.wall); walls.add(el, el.dataset.number ? { ...b, text: el.dataset.number } : b, wallPlan); }
     for (const el of $$('[data-cloth]')) walls.add(el, el.dataset.cloth.split(',').map(c => bagOf.get(c)), walls.clothPlan);
