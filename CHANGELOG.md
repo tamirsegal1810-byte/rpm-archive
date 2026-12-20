@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20: send a bag on Reddit
+
+Every "Send a photo" button now begins a Reddit message to u/tamir86, with the bag's code filled in. Most people who own an RPM are on Reddit already; GitHub needed an account few of them have. GitHub stays on the About page as the second way.
+
 ## 2026-12-20: Dublin Core, checked against museum practice
 
 The file was held against Getty's crosswalk from its cataloging standards to Dublin Core, against CIDOC CRM and against Spectrum. Three things in it were wrong.

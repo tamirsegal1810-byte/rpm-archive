@@ -405,7 +405,15 @@ def trail(bag):
 
 
 def send_link(code=""):
-    """A new issue on GitHub, begun: the one way in for now. Nothing sent this way enters the record before it is checked."""
+    """A message on Reddit to the archive's keeper, begun: most who have an RPM are there already. Nothing sent this way enters the record before it is checked."""
+    from urllib.parse import quote
+    subject = f"A photo of {code}" if code else "A bag for the archive"
+    text = f"Code on the label: {code}\n\nPhotos (front, back, and the label inside if you can):\n\nMay the archive show them?\n"
+    return esc(f"https://www.reddit.com/message/compose/?to=tamir86&subject={quote(subject)}&message={quote(text)}")
+
+
+def github_link(code=""):
+    """The other way in: a new issue on GitHub, for those who have an account."""
     from urllib.parse import quote
     title = f"A photo of {code}" if code else "A bag for the archive"
     body = f"Code on the label: {code}\n\nPhotos (front, back, and the label inside if you can):\n\nMay the archive show them? Whose are they?\n"
@@ -627,7 +635,7 @@ def build():
     everything = "".join(everything).replace(' loading="lazy"', "", 4)     # the first few are on screen at once
 
     words = {
-        "colors": str(len(bags)), "models": str(len(models)), "drawn": str(len(wall)), "held": ("no one two three four five six seven eight nine ten eleven twelve".split() + [str(n) for n in range(13, 200)])[sum(bool(b["unit"]) and not owner(b["unit"]) for b in bags)], "unseen": str(len(bags) - len(wall)), "send": send_link(), "repo": REPO,
+        "colors": str(len(bags)), "models": str(len(models)), "drawn": str(len(wall)), "held": ("no one two three four five six seven eight nine ten eleven twelve".split() + [str(n) for n in range(13, 200)])[sum(bool(b["unit"]) and not owner(b["unit"]) for b in bags)], "unseen": str(len(bags) - len(wall)), "send": send_link(), "github": github_link(), "repo": REPO,
         "wall": everything, "icon-find": icon("find"), "icon-on": icon("on"),
         "n5403": str(len(models["BA5403"])), "y2019": str(sum(b["when"][:4] == "2019" for b in bags)),
         "wide": str(sum(1 for b in wall if front(b["look"]) == "wide")),
