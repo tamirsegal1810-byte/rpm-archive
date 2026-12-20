@@ -4,6 +4,8 @@ Every color of the Nike SB RPM backpack found so far, each on a wall of its own,
 
 **Site:** [rpmarchive.net](https://rpmarchive.net)
 
+Kept by T. Segal. The collecting, the label readings and the rulings are his; the site is built with Claude.
+
 The site has two halves. The **exhibition** is for everyone: the bags, how to find yours by the code on its label, and how the RPM changed. The **research files** hold the record behind it: units, sources, claims and gaps. The exhibition is written out from the same files the research pages read, so the two cannot drift apart as long as `scripts/build.py` is run after a change.
 
 ## Changing something
@@ -16,7 +18,7 @@ node scripts/test_site.js         # walks through the whole site in a browser an
 python3 -m http.server            # to look at it: http://localhost:8000
 ```
 
-Then commit everything, the written pages too, and push to `main`: GitHub Pages puts it online within a minute or two. Nothing on the way to the visitor needs a build service.
+Then commit everything, the written pages too, and push to `main`: GitHub Pages puts it online within a minute or two. Commits are made in the owner's name, `tamirsegal1810-byte`, with Claude as co-author where it did the work. Nothing on the way to the visitor needs a build service.
 
 | To change | Edit |
 |---|---|
