@@ -40,9 +40,8 @@ WAS = {"BA2037-222": "BA2037-330", "BA2037-223": "BA2037-330"}
 # Bags known from a photograph alone, their code unknown: the name of each in cloth/look.js, and what the record says of it.
 NO_CODE = {
     "turquoise-2009": {
-        "id": "RPM-NOCODE-001", "at": "/history/#y2009", "color": "turquoise, yellow and red", "also": ["Nike SB backpack, Elephant Print", "Buzz Lightyear"], "extent": "12 x 20 in (30 x 50 cm)",
-        "seen": "RPM-SOURCE-126", "sources": ["RPM-SOURCE-126", "RPM-SOURCE-127", "RPM-SOURCE-128"],
-        "note": "Code: not known, since no label has been found; BA2449 is likely from the build and the date. RPM and Buzz Lightyear: names that sellers use.",
+        "id": "RPM-NOCODE-001", "color": "turquoise", "also": "Buzz Lightyear", "extent": "30 x 50 cm", "seen": "RPM-SOURCE-126", "sources": ["RPM-SOURCE-126", "RPM-SOURCE-127", "RPM-SOURCE-128"],
+        "note": ["inferred: RPM", "perhaps: BA2449"],
     },
 }
 esc = html.escape
@@ -500,83 +499,52 @@ def annotate(text, notes):
 
 
 # ---------- The same record as Dublin Core ----------
-# Getty's Art & Architecture Thesaurus, each number looked up on 2026-12-20.
-GETTY = {"backpack": "knapsacks (aat:300046216)", "duffle bag": "duffel bags (aat:300198924)", "waist pack": "fanny packs (aat:300375359)", "skate": "skateboarding (aat:300386709)", "flowers": "floral patterns (aat:300010135)"}
-DOUBTS = {"FN4765-010": "Nike SB and RPM: inferred from the build and the JAPAN band, neither is printed on the bag.", "BA4592-030": "Nike SB: in doubt, one seller calls it Sportswear (RPM-SOURCE-081).", "BA4592-220": "Nike SB: in doubt, its label shows no SB (RPM-SOURCE-080)."}
-TERMS = "identifier title alternative type description subject creator publisher contributor created available date medium extent spatial isPartOf hasPart isReferencedBy provenance rights".split()
+# Getty's Art & Architecture Thesaurus, each number looked up on 2026-12-20: knapsacks, duffel bags, fanny packs, floral patterns.
+GETTY = {"backpack": "aat:300046216", "duffle": "aat:300198924", "waist": "aat:300375359", "flowers": "aat:300010135"}
+DOUBTS = {"FN4765-010": ["inferred: Nike SB", "inferred: RPM"], "BA4592-030": ["in doubt: Nike SB"], "BA4592-220": ["in doubt: Nike SB"]}
+TERMS = "identifier title alternative type subject creator publisher contributor created available date medium extent spatial isPartOf hasPart isReferencedBy provenance rights".split()
 
 
-def dublin_core(bags, units, sources, look, models):
-    """A row for every color, for every bag whose label has been read and for every bag without a code. README.md, under "Dublin Core", says why it looks the way it does."""
+def dublin_core(bags, units, sources, look):
+    """A row for every color, for every bag whose label has been read and for every bag without a code, in as few words as will do. README.md explains the choices."""
     by_id, rows = {s["source_id"]: s for s in sources}, []
     inferred = {r["style_code"] for r in read("corpus/rpm-codes.csv") if rough(r["model_name"])}
-
-    def cites(s):
-        return f"{clean(s['url'])} {clean(s['publisher']).replace('catalogue', 'catalog')}, {day(s['publication_date']) or 'undated'} ({s['source_id']})"
 
     def day(value):                                        # as EDTF: a tilde for an estimate, a question mark for a date in doubt
         return clean(value) + ("?" if unsure(value) else "~" if rough(value) else "")
 
-    def what(seen):
-        return {"duffle": "duffle bag", "waist": "waist pack"}.get((seen or {}).get("shape"), "backpack")
-
     def subjects(seen, kind):
-        shown = [FRONTS[front(seen)][0].lower() if front(seen) else "", "elephant print" if "elephant print" in seen["note"] else "", "MOLLE webbing"] if seen else []
-        return [GETTY["skate"], GETTY["flowers"] if kind == "Flowers and leaves" else {"Camo": "camouflage pattern", "Other prints": "printed"}.get(kind, kind.lower()), *shown]
+        shape, seen = (seen or {}).get("shape", "backpack"), seen or {"note": ""}
+        return [GETTY[shape], GETTY["flowers"] if kind == "Flowers and leaves" else {"Camo": "camo", "Other prints": "print"}.get(kind, kind.lower()),
+                "elephant print" if "elephant print" in seen["note"] else "", {"duffle": "duffle", "waist": "waist pack"}.get(shape) or {"buckles": "buckles", "plates": "panels", "wide": "wide straps"}.get(front(seen) if "paint" in seen else "", "")]
 
-    def holder(unit):
-        m = re.search(r"Owner and photographer: ([^.]+)\.", unit["notes"])
-        return m[1] if owner(unit) else "RPM Archive"
-
-    def pictures(unit, seen):
-        if unit:
-            return f"Photographs: {holder(unit)}{', shown with permission' if owner(unit) else ''}"
-        return "Drawing: RPM Archive. Photographs: linked only, they belong to whoever took them" if seen else ""
-
-    def row(note, **cells):
-        cells = {"creator": "Nike SB", "publisher": "Nike, Inc.", **cells}
-        cells["rights"] = ["Record: © 2026 T. Segal, all rights reserved", cells["rights"]]
-        rows.append([" | ".join(x for x in (v if isinstance(v, list) else [v]) if x) for v in (cells.get(t, "") for t in TERMS)] + [" ".join(x for x in note if x)])
+    def row(**cells):
+        cells = {"creator": "Nike SB", "publisher": "Nike", **cells}
+        rows.append([" | ".join(x for x in (v if isinstance(v, list) else [v]) if x) for v in (cells.get(t, "") for t in [*TERMS, "note"])])
 
     for b in bags:
-        unit, seen, first, name = b["unit"], b["look"], b["first"], " / ".join(b["parts"])
-        sold = b["model"] or EXTRAS.get(b["base"], {}).get("sold", "").split(",")[0]
-        tagged = [s["source_id"] for s in b["sources"] if re.search(r"made \d\d/\d{4}, factory", s["attests"])]
-        guessed = [s["source_id"] for s in b["sources"] if b["code"] not in full_codes(s)]
-        row([f"Created: from the label of {unit['unit_id']}." if unit else f"Created: from the hangtag of one bag ({', '.join(tagged)})." if b["made"] else "",
-             "Available: the first day of sale in Nike’s US online store, not a release date." if b["sale"] else "",
-             f"Date: an estimate ({first['source_id']})." if first and rough(first["publication_date"]) else "",
-             f"{', '.join(guessed)}: matched by barcode or photograph, the page does not print the code." if guessed else "",
-             DOUBTS.get(b["code"]) or ("RPM: inferred, no label or dated page names this code so." if b["base"] in inferred else ""),
-             "" if seen else "No photograph found yet."],
-            identifier=[b["code"], f"{SITE}/bags/{b['code']}/"], title=f"Nike SB RPM {what(seen)}, {name} ({b['code']})",
-            alternative=f"{sold}, {b['full']}" if sold and b["full"] != name else sold, type=["PhysicalObject", GETTY[what(seen)], "colorway"],
-            description=seen["note"] if seen else "", subject=subjects(seen, b["kind"]), contributor=f"{b['factory']} (factory code)" if b["factory"] else "",
+        unit, seen, first = b["unit"], b["look"], b["first"]
+        row(identifier=b["code"], title=f"Nike SB RPM {b['code']}", alternative=" / ".join(b["parts"]), type="Collection", subject=subjects(seen, b["kind"]), contributor=b["factory"],
             created=b["made"], available=b["sale"], date=day(first["publication_date"]) if first else "", extent=re.sub(r".*?\b(\d+) ?L\b.*|.*", lambda m: f"{m[1]} L" if m[1] else "", b["model"]),
-            isPartOf=[f"{SITE}/bags/{b['base']}/ {b['base']}" if len(models[b["base"]]) > 1 else "", f"{SITE}/bags/ RPM Archive"], hasPart=f"{SITE}/research/#/unit/{unit['unit_id']} {unit['unit_id']}" if unit else "",
-            isReferencedBy=[cites(s) for s in sorted(b["sources"], key=lambda s: s["source_id"])], rights=pictures(unit, seen))
+            isPartOf=b["base"], hasPart=unit["unit_id"] if unit else "", isReferencedBy=sorted(s["source_id"] for s in b["sources"]), rights=("permission" if owner(unit) else "own") if unit else "linked" if seen else "",
+            note=(DOUBTS.get(b["code"]) or ["inferred: RPM"] * (b["base"] in inferred)) + [f"inferred: {s['source_id']}" for s in b["sources"] if b["code"] not in full_codes(s)])
     for u in units:
-        b = next(b for b in bags if b["unit"] is u)
-        made_of, (month, year), origin = re.search(r"composition label: ([^;]+)", u["body_material"]), clean(u["production_date"]).split("/"), u["region_labels"]
-        row(["Created: read from the label inside the bag.", "Color name: from other sources, the label gives numbers only." if b["parts"] and u["colorway_name"] else "", "Place: only MADE IN CHI can be read." if "MADE IN CHI" in origin and "MADE IN CHINA" not in origin else "",
-             DOUBTS.get(b["code"]) or "RPM: inferred, the label does not name the model."],
-            identifier=[u["unit_id"], f"{SITE}/research/#/unit/{u['unit_id']}"], title=f"Nike SB RPM {what(b['look'])}, {' / '.join(b['parts'])} ({b['code']}), bag {u['unit_id']}", type=["PhysicalObject", GETTY[what(b["look"])], "individual bag"],
-            description=f"{b['look']['note']} {clean(u['condition']).rstrip('.')}.", subject=subjects(b["look"], b["kind"]), contributor=f"{clean(u['factory_code'])} (factory code)", created=f"{year}-{month}",
-            medium=[x.strip() for x in made_of[1].split(",")] if made_of else "", spatial="China" if "MADE IN CHI" in origin else "", isPartOf=f"{SITE}/bags/{b['code']}/ {b['code']}",
-            provenance=f"Held by {holder(u)}{'; read from photographs' if owner(u) else ''}", rights=pictures(u, b["look"]))
+        b, made_of, (month, year) = next(b for b in bags if b["unit"] is u), re.search(r"composition label: ([^;]+)", u["body_material"]), clean(u["production_date"]).split("/")
+        origin = re.search(r"MADE IN CHI(NA)?", u["region_labels"])
+        row(identifier=u["unit_id"], title=f"Nike SB RPM {b['code']}", type="PhysicalObject", subject=subjects(b["look"], b["kind"]), contributor=clean(u["factory_code"]), created=f"{year}-{month}",
+            medium=re.findall(r"\d+% \w+", made_of[1]) if made_of else "", spatial="China" if origin else "", isPartOf=b["code"], provenance=owner(u) or "RPM Archive", rights="permission" if owner(u) else "own",
+            note=(DOUBTS.get(b["code"]) or ["inferred: RPM"] * bool(rough(u["model_name"]))) + ["inferred: China"] * bool(origin and not origin[1]))
     for key, n in NO_CODE.items():
-        seen = look[key]
-        row([n["note"]], identifier=[n["id"], SITE + n["at"]], title=f"Nike SB RPM {what(seen)}, {n['color']} (code not known)", alternative=n["also"], type=["PhysicalObject", GETTY[what(seen)], "colorway"],
-            description=seen["note"], subject=subjects(seen, "Turquoise"), date=day(by_id[n["seen"]]["publication_date"]), extent=n["extent"], isPartOf=f"{SITE}/history/ RPM Archive", isReferencedBy=[cites(by_id[s]) for s in n["sources"]], rights=pictures(None, seen))
+        row(identifier=n["id"], title="Nike SB RPM", alternative=n["also"], type="Collection", subject=subjects(look[key], n["color"]), date=day(by_id[n["seen"]]["publication_date"]), extent=n["extent"],
+            isReferencedBy=n["sources"], rights="linked", note=n["note"])
 
     # What would spoil the file for a catalog that reads it stops the build.
-    at, wrong = {t: i for i, t in enumerate(TERMS)}, []
-    known = {v for r in rows for v in r[0].split(" | ")} | {f"{SITE}/bags/", f"{SITE}/history/"} | {f"{SITE}/bags/{m}/" for m, kin in models.items() if len(kin) > 1}
+    at, wrong, known = {t: i for i, t in enumerate(TERMS)}, [], {r[0] for r in rows} | {b["base"] for b in bags}
     for r in rows:
-        wrong += [f"{r[0]}: {t} is empty" for t in ("identifier", "title", "type", "creator", "rights") if not r[at[t]]] + [f"{r[0]}: a working note is left in {v!r}" for v in r if re.search(r"\[(confirm|infer)", v)]
-        wrong += [f"{r[0]}: {t} is no date: {r[at[t]]}" for t in ("created", "available", "date") if r[at[t]] and not re.fullmatch(r"\d{4}(-(0[1-9]|1[0-2])(-[0-3]\d)?)?~?", r[at[t]])]
-        wrong += [f"{r[0]}: {v} leads nowhere" for t in ("isPartOf", "hasPart") for v in r[at[t]].split(" | ") if v and v.split(" ")[0] not in known] + [f"{r[0]}: no address in {v!r}" for v in r[at["isReferencedBy"]].split(" | ") if v and not re.match(r"https?://\S+ \S", v)]
-        wrong += [f"{r[0]}: a stray separator in {v!r}" for v in r if v.count("|") != v.count(" | ")]
+        wrong += [f"{t} is empty" for t in ("identifier", "title", "type", "creator") if not r[at[t]]] + [f"a working note is left in {v!r}" for v in r if re.search(r"\[(confirm|infer)", v)]
+        wrong += [f"{t} is no date: {r[at[t]]}" for t in ("created", "available", "date") if r[at[t]] and not re.fullmatch(r"\d{4}(-(0[1-9]|1[0-2])(-[0-3]\d)?)?[~?]?", r[at[t]])]
+        wrong += [f"{r[at[t]]} is not in the file" for t in ("isPartOf", "hasPart") if r[at[t]] and r[at[t]] not in known] + [f"{v} is no source" for v in r[at["isReferencedBy"]].split(" | ") if v and v not in by_id]
+        wrong += [f"a stray separator in {v!r}" for v in r if v.count("|") != v.count(" | ")]
     if len({r[0] for r in rows}) < len(rows) or wrong:
         sys.exit("Dublin Core: " + ("; ".join(wrong) or "two rows share an identifier"))
     text = io.StringIO()
@@ -690,7 +658,7 @@ def build():
     out["bags.js"] = "/* Written by scripts/build.py from corpus/. What the search and the walls need to know of each bag. */\nwindow.BAGS = [\n" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in public) + f"\n];\nwindow.MODELS = {json.dumps({m: {'text': texts[m], 'years': years(k), 'n': len(k)} for m, k in models.items()}, ensure_ascii=False, separators=(',', ':'))};\nwindow.WAS = {json.dumps(WAS)};\nwindow.KINDS = {json.dumps(KINDS)};\nwindow.WALL = {json.dumps([b['code'] for b in wall])};\n"
     real = ["", "bags/", "history/", "essay/", "about/", "research/"] + [f"bags/{m}/" for m, k in models.items() if len(k) > 1] + [f'bags/{b["code"]}/' for b in bags]
     out["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{p}</loc></url>\n" for p in real) + "</urlset>\n"
-    out["research/dublin-core.csv"] = dublin_core(bags, units, sources, look, models)
+    out["research/dublin-core.csv"] = dublin_core(bags, units, sources, look)
     out["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n"
     return out, bags
 

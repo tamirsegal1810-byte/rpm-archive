@@ -6,8 +6,9 @@ The archive can now be read by library and museum catalogs: `research/dublin-cor
 
 - It follows the DCMI Metadata Terms, with a row for each of the 67 colors, for each of the five bags whose labels have been read, and for the turquoise one of 2009, which gets a number of the archive's own, RPM-NOCODE-001.
 - Made, on sale and first seen stand in three fields. Estimated dates carry a tilde. What is inferred is written clean, and the note column says so.
-- The kinds of bag and the subjects carry the numbers of Getty's Art & Architecture Thesaurus.
-- The builder writes the file from the record, so the two cannot drift apart, and it stops when a date, a link or a separator in it would be wrong. The README says how each choice was made.
+- Its values are codes, digits and single words. The first version, online for less than an hour, said more and in sentences: descriptions, links and the dates of pages are now left to the pages themselves.
+- The kinds of bag carry their numbers in Getty's Art & Architecture Thesaurus.
+- The builder writes the file from the record, so the two cannot drift apart, and it stops when a date, an identifier or a separator in it would be wrong. The README says what each value stands for.
 - The pages of the bags that hang as photographs now say which front they have, like the others.
 
 ## 2026-12-20: a bag from 2009

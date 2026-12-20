@@ -53,21 +53,24 @@ The three dates never share a column: `production_date` (from the label, on the 
 
 `research/dublin-core.csv` holds the same bags in the form libraries and museums exchange. `scripts/build.py` writes it anew from the record every time, and stops if a cell would spoil it, so it is never edited by hand. Open it as text: spreadsheet programs rewrite the dates.
 
-| What | How, as settled on 20 December 2026 |
+Its values are codes, digits and single words. What they stand for, as settled on 20 December 2026:
+
+| Column | Value |
 |---|---|
-| A row | Every color, every bag whose label has been read, every bag whose code is not known (`RPM-NOCODE-NNN`, listed in `NO_CODE` in `build.py`). Dublin Core wants one row per thing, and a color is not one particular bag: `dcterms:type` says `colorway` or `individual bag`, `isPartOf` and `hasPart` tie the two together |
-| Standard | [DCMI Metadata Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/), with headers like `dcterms:title`. One column stands outside it: `skos:note` |
-| Several values in a cell | Separated by ` \| `. A link is its address, a space and its name |
-| Nothing known | An empty cell |
-| Inferred values | The value stands clean, and `skos:note` says what is inferred and from what |
-| `title` | What it is, its color, its code |
-| `creator`, `publisher`, `contributor` | Nike SB; Nike, Inc.; the factory, by its code |
+| `identifier` | `BA5403-020`, a color. `RPM-UNIT-005`, one bag whose label has been read. `RPM-NOCODE-001`, a bag whose code is not known (`NO_CODE` in `build.py`) |
+| `title`, `alternative` | The code, whose last three digits are the color; the color by its name |
+| `type` | `Collection` for a color, `PhysicalObject` for one bag. Dublin Core wants one row per thing, and a color is not one particular bag |
+| `subject` | The kind of bag, by its number in Getty's Art & Architecture Thesaurus: `aat:300046216` knapsacks, `aat:300198924` duffel bags, `aat:300375359` fanny packs. Then its color or pattern (`aat:300010135` is floral patterns) and its front |
+| `creator`, `publisher`, `contributor` | The label, the company, the factory |
 | `created`, `available`, `date` | The month on a label or hangtag; the first day of sale in Nike's US online store; the first dated page that shows or names it. Many colors have two of the three, so they are kept apart. Written as EDTF: `2016~` is an estimate |
-| `medium`, `spatial`, `provenance` | On individual bags alone: the materials and the country on the label, and who holds the bag, the archive or a reader by their handle |
-| `type`, `subject` | Terms of Getty's Art & Architecture Thesaurus with their numbers, then the archive's own words |
-| `isReferencedBy` | Every page that shows or names it, with its date and its `RPM-SOURCE` number |
-| `rights` | The record is © T. Segal. Whose the photographs are is said in words. The aim is a photograph of the archive's own, or one shown with permission, for every bag |
-| Language | American English, as on the site |
+| `medium`, `spatial`, `provenance` | With single bags alone: materials and country from the label, and who holds the bag, the archive or a reader by their handle |
+| `extent` | Its size, where a source gives it |
+| `isPartOf`, `hasPart` | A bag belongs to its color, a color to its model |
+| `isReferencedBy` | The sources that show or name it |
+| `rights` | Whose the photographs are: the archive's `own`, shown with `permission`, or only `linked`. The aim is one of the first two for every bag |
+| `skos:note` | What is `inferred`, `in doubt` or `perhaps` so. A source is inferred when it does not name the code in full |
+
+The columns are [DCMI Metadata Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/), but for `skos:note`. Several values in a cell are separated by ` | `, and an empty cell means that nothing is known. An identifier leads to its page: `/bags/BA5403-020/`, `/research/#/unit/RPM-UNIT-005`, `/research/#/source/RPM-SOURCE-124`.
 
 ## The site
 
