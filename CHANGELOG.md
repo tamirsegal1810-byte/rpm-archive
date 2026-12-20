@@ -11,7 +11,7 @@ The history had nothing between August 2008 and January 2013. Now one bag stands
 
 **Corrected**
 
-- The history said that nothing from 2009 to 2012 had turned up. That now holds from the spring of 2009 on.
+- The history and the essay said that nothing from 2009 to 2012 had turned up. That now holds from the spring of 2009 on.
 
 ## 2026-12-20: the first bag from a reader
 
