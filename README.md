@@ -29,7 +29,7 @@ Then commit everything, the written pages too, and push to `main`: GitHub Pages 
 | What moves, the search, the filters | `site.js` |
 | How a bag is drawn | `cloth/scene.js` |
 
-Never edit `index.html`, `404.html`, `bags.js`, `sitemap.xml`, `robots.txt` or anything in `bags/`, `history/`, `essay/` or `about/`: `build.py` writes them and would undo it.
+Never edit `index.html`, `404.html`, `bags.js`, `sitemap.xml`, `robots.txt`, the two `research/dublin-core` files or anything in `bags/`, `history/`, `essay/` or `about/`: `build.py` writes them and would undo it.
 
 ## How the record is organised
 
@@ -51,26 +51,39 @@ The three dates never share a column: `production_date` (from the label, on the 
 
 ## Dublin Core
 
-`research/dublin-core.csv` holds the same bags in the form libraries and museums exchange. `scripts/build.py` writes it anew from the record every time, and stops if a cell would spoil it, so it is never edited by hand. Open it as text: spreadsheet programs rewrite the dates.
+Two files hold the archive in the form libraries and museums exchange: `research/dublin-core.csv` for the bags and `research/dublin-core-photos.csv` for their photographs. `scripts/build.py` writes them anew from the record every time, and stops if a cell would spoil them, so they are never edited by hand. Open them as text: spreadsheet programs rewrite the dates.
 
-Its values are codes, digits and single words. What they stand for, as settled on 20 December 2026:
+Their values are codes, digits and single words. What they stand for in the file of the bags:
 
 | Column | Value |
 |---|---|
 | `identifier` | `BA5403-020`, a color. `RPM-UNIT-005`, one bag whose label has been read. `RPM-NOCODE-001`, a bag whose code is not known (`NO_CODE` in `build.py`) |
 | `title`, `alternative` | The code, whose last three digits are the color; the color by its name |
-| `type` | `Collection` for a color, `PhysicalObject` for one bag. Dublin Core wants one row per thing, and a color is not one particular bag |
+| `type` | `crm:E99_Product_Type` for a color: in CIDOC CRM, the model that museums share, the pattern to which a series of like things is made. `PhysicalObject` for one bag. Dublin Core wants one row per thing, and a color is not one particular bag |
 | `subject` | The kind of bag, by its number in Getty's Art & Architecture Thesaurus: `aat:300046216` knapsacks, `aat:300198924` duffel bags, `aat:300375359` fanny packs. Then its color or pattern (`aat:300010135` is floral patterns) and its front |
 | `creator`, `publisher`, `contributor` | The label, the company, the factory |
-| `created`, `available`, `date` | The month on a label or hangtag; the first day of sale in Nike's US online store; the first dated page that shows or names it. Many colors have two of the three, so they are kept apart. Written as EDTF: `2016~` is an estimate |
-| `medium`, `spatial`, `provenance` | With single bags alone: materials and country from the label, and who holds the bag, the archive or a reader by their handle |
+| `created`, `available`, `date` | The month on a label or hangtag, for a color the one found on a bag of it; the first day of sale in Nike's US online store; the first dated page that shows or names it. Many colors have two of the three, so they are kept apart. Written as EDTF: `2016~` is an estimate |
+| `medium`, `spatial` | With single bags alone: materials and country from the label |
 | `extent` | Its size, where a source gives it |
 | `isPartOf`, `hasPart` | A bag belongs to its color, a color to its model |
 | `isReferencedBy` | The sources that show or name it |
-| `rights` | Whose the photographs are: the archive's `own`, shown with `permission`, or only `linked`. The aim is one of the first two for every bag |
+| `crm:P50_has_current_keeper` | With single bags alone: who holds the bag, the archive or a reader by their handle |
 | `skos:note` | What is `inferred`, `in doubt` or `perhaps` so. A source is inferred when it does not name the code in full |
 
-The columns are [DCMI Metadata Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/), but for `skos:note`. Several values in a cell are separated by ` | `, and an empty cell means that nothing is known. An identifier leads to its page: `/bags/BA5403-020/`, `/research/#/unit/RPM-UNIT-005`, `/research/#/source/RPM-SOURCE-124`.
+The file of the photographs has a row for each photograph of a bag whose label has been read. The smaller copies and the cut-outs made from one are not listed. Nor are photographs on other sites: each bag's page links to those.
+
+| Column | Value |
+|---|---|
+| `identifier` | Where the photograph is on the site |
+| `title` | The code of the bag and the view: front, back, label, composition label |
+| `type`, `format` | `StillImage`, and the kind of file |
+| `subject` | The bag it shows |
+| `creator` | Who took it |
+| `rightsHolder`, `rights` | Whose it is, and how the archive comes to show it: `all rights reserved` for its own, `with permission` for a reader's |
+
+The columns are [DCMI Metadata Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/), but for two: `skos:note`, and `crm:P50_has_current_keeper` from [CIDOC CRM](https://cidoc-crm.org/). Several values in a cell are separated by ` | `, and an empty cell means that nothing is known. When a photograph was taken is not known for any of them yet, so there is no column for it. An identifier leads to its page: `/bags/BA5403-020/`, `/research/#/unit/RPM-UNIT-005`, `/research/#/source/RPM-SOURCE-124`.
+
+On 20 December 2026 the first file was checked against what museums do: Getty's crosswalk from its cataloging standards to Dublin Core, CIDOC CRM and Spectrum. Three things in it were wrong, and were changed. A color had the type `Collection`, which is a gathering of things and not a design. `provenance`, which is the history of a thing's owners, held the name of its present holder. And `rights` spoke of photographs in rows that describe bags, so the photographs got a file of their own.
 
 ## The site
 

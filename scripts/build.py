@@ -5,13 +5,14 @@ Run from anywhere:    python3 scripts/build.py            writes every page
                       python3 scripts/build.py --check    only says whether the pages are up to date
 
 What it reads: corpus/*.csv (the record; never written to), cloth/look.js (how each bag looks) and pages/ (the texts).
-What it writes: index.html, bags/, history/, essay/, about/, 404.html, bags.js, research/dublin-core.csv, sitemap.xml and
+What it writes: index.html, bags/, history/, essay/, about/, 404.html, bags.js, research/dublin-core.csv and dublin-core-photos.csv, sitemap.xml and
 robots.txt. Do not edit those by hand: the next run replaces them. Standard library only.
 """
 import csv
 import html
 import io
 import json
+import mimetypes
 import os
 import re
 import shutil
@@ -502,11 +503,15 @@ def annotate(text, notes):
 # Getty's Art & Architecture Thesaurus, each number looked up on 2026-12-20: knapsacks, duffel bags, fanny packs, floral patterns.
 GETTY = {"backpack": "aat:300046216", "duffle": "aat:300198924", "waist": "aat:300375359", "flowers": "aat:300010135"}
 DOUBTS = {"FN4765-010": ["inferred: Nike SB", "inferred: RPM"], "BA4592-030": ["in doubt: Nike SB"], "BA4592-220": ["in doubt: Nike SB"]}
-TERMS = "identifier title alternative type subject creator publisher contributor created available date medium extent spatial isPartOf hasPart isReferencedBy provenance rights".split()
+TERMS = "identifier title alternative type subject creator publisher contributor created available date medium extent spatial isPartOf hasPart isReferencedBy".split()
+BESIDES = {"keeper": "crm:P50_has_current_keeper", "note": "skos:note"}                          # two columns that Dublin Core has no term for
+MADE_IN_SERIES = "crm:E99_Product_Type"                    # a color is no one bag and no heap of bags: it is what CIDOC CRM calls a product type
+VIEWS = (("construction/{}-bag.jpg", "front"), ("construction/{}-back.jpg", "back"), ("labels/{}.jpg", "label"), ("labels/{}-composition.jpg", "composition label"))
+PHOTO_TERMS = "identifier title type subject creator format rightsHolder rights".split()
 
 
 def dublin_core(bags, units, sources, look):
-    """A row for every color, for every bag whose label has been read and for every bag without a code, in as few words as will do. README.md explains the choices."""
+    """A row for every color, for every bag whose label has been read and for every bag without a code, in as few words as will do. README.md explains the choices, and what a review against museum standards changed on 2026-12-20."""
     by_id, rows = {s["source_id"]: s for s in sources}, []
     inferred = {r["style_code"] for r in read("corpus/rpm-codes.csv") if rough(r["model_name"])}
 
@@ -520,23 +525,23 @@ def dublin_core(bags, units, sources, look):
 
     def row(**cells):
         cells = {"creator": "Nike SB", "publisher": "Nike", **cells}
-        rows.append([" | ".join(x for x in (v if isinstance(v, list) else [v]) if x) for v in (cells.get(t, "") for t in [*TERMS, "note"])])
+        rows.append([" | ".join(x for x in (v if isinstance(v, list) else [v]) if x) for v in (cells.get(t, "") for t in [*TERMS, *BESIDES])])
 
     for b in bags:
         unit, seen, first = b["unit"], b["look"], b["first"]
-        row(identifier=b["code"], title=f"Nike SB RPM {b['code']}", alternative=" / ".join(b["parts"]), type="Collection", subject=subjects(seen, b["kind"]), contributor=b["factory"],
+        row(identifier=b["code"], title=f"Nike SB RPM {b['code']}", alternative=" / ".join(b["parts"]), type=MADE_IN_SERIES, subject=subjects(seen, b["kind"]), contributor=b["factory"],
             created=b["made"], available=b["sale"], date=day(first["publication_date"]) if first else "", extent=re.sub(r".*?\b(\d+) ?L\b.*|.*", lambda m: f"{m[1]} L" if m[1] else "", b["model"]),
-            isPartOf=b["base"], hasPart=unit["unit_id"] if unit else "", isReferencedBy=sorted(s["source_id"] for s in b["sources"]), rights=("permission" if owner(unit) else "own") if unit else "linked" if seen else "",
+            isPartOf=b["base"], hasPart=unit["unit_id"] if unit else "", isReferencedBy=sorted(s["source_id"] for s in b["sources"]),
             note=(DOUBTS.get(b["code"]) or ["inferred: RPM"] * (b["base"] in inferred)) + [f"inferred: {s['source_id']}" for s in b["sources"] if b["code"] not in full_codes(s)])
     for u in units:
         b, made_of, (month, year) = next(b for b in bags if b["unit"] is u), re.search(r"composition label: ([^;]+)", u["body_material"]), clean(u["production_date"]).split("/")
         origin = re.search(r"MADE IN CHI(NA)?", u["region_labels"])
         row(identifier=u["unit_id"], title=f"Nike SB RPM {b['code']}", type="PhysicalObject", subject=subjects(b["look"], b["kind"]), contributor=clean(u["factory_code"]), created=f"{year}-{month}",
-            medium=re.findall(r"\d+% \w+", made_of[1]) if made_of else "", spatial="China" if origin else "", isPartOf=b["code"], provenance=owner(u) or "RPM Archive", rights="permission" if owner(u) else "own",
+            medium=re.findall(r"\d+% \w+", made_of[1]) if made_of else "", spatial="China" if origin else "", isPartOf=b["code"], keeper=owner(u) or "RPM Archive",
             note=(DOUBTS.get(b["code"]) or ["inferred: RPM"] * bool(rough(u["model_name"]))) + ["inferred: China"] * bool(origin and not origin[1]))
     for key, n in NO_CODE.items():
-        row(identifier=n["id"], title="Nike SB RPM", alternative=n["also"], type="Collection", subject=subjects(look[key], n["color"]), date=day(by_id[n["seen"]]["publication_date"]), extent=n["extent"],
-            isReferencedBy=n["sources"], rights="linked", note=n["note"])
+        row(identifier=n["id"], title="Nike SB RPM", alternative=n["also"], type=MADE_IN_SERIES, subject=subjects(look[key], n["color"]), date=day(by_id[n["seen"]]["publication_date"]), extent=n["extent"],
+            isReferencedBy=n["sources"], note=n["note"])
 
     # What would spoil the file for a catalog that reads it stops the build.
     at, wrong, known = {t: i for i, t in enumerate(TERMS)}, [], {r[0] for r in rows} | {b["base"] for b in bags}
@@ -548,7 +553,25 @@ def dublin_core(bags, units, sources, look):
     if len({r[0] for r in rows}) < len(rows) or wrong:
         sys.exit("Dublin Core: " + ("; ".join(wrong) or "two rows share an identifier"))
     text = io.StringIO()
-    csv.writer(text, lineterminator="\n").writerows([[f"dcterms:{t}" for t in TERMS] + ["skos:note"]] + rows)
+    csv.writer(text, lineterminator="\n").writerows([[f"dcterms:{t}" for t in TERMS] + [*BESIDES.values()]] + rows)
+    return text.getvalue()
+
+
+def dublin_core_photos(bags, units):
+    """A row for every photograph of a bag whose label has been read: which bag it shows, who took it and whose it is. The smaller copies and the cut-outs made from one are not listed."""
+    rows = []
+    for u in units:
+        b, by = next(b for b in bags if b["unit"] is u), owner(u)
+        for path, view in VIEWS:
+            path = "photos/" + path.format(u["unit_id"])
+            if os.path.exists(os.path.join(ROOT, path)):
+                rows.append([f"/{path}", f"{b['code']} {view}", "StillImage", u["unit_id"], by or "RPM Archive", mimetypes.guess_type(path)[0] or "", by or "RPM Archive", "with permission" if by else "all rights reserved"])
+        if f"labels/{clean(u['label_photo'])}" != VIEWS[2][0].format(u["unit_id"]) or not os.path.exists(os.path.join(ROOT, "photos/labels", clean(u["label_photo"]))):
+            sys.exit(f"Dublin Core: the label photograph of {u['unit_id']} is not where its record says")
+    if any(not cell for r in rows for cell in r):
+        sys.exit("Dublin Core: a photograph has an empty cell")
+    text = io.StringIO()
+    csv.writer(text, lineterminator="\n").writerows([[f"dcterms:{t}" for t in PHOTO_TERMS]] + rows)
     return text.getvalue()
 
 
@@ -659,6 +682,7 @@ def build():
     real = ["", "bags/", "history/", "essay/", "about/", "research/"] + [f"bags/{m}/" for m, k in models.items() if len(k) > 1] + [f'bags/{b["code"]}/' for b in bags]
     out["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{p}</loc></url>\n" for p in real) + "</urlset>\n"
     out["research/dublin-core.csv"] = dublin_core(bags, units, sources, look)
+    out["research/dublin-core-photos.csv"] = dublin_core_photos(bags, units)
     out["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n"
     return out, bags
 

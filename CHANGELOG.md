@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-20: Dublin Core, checked against museum practice
+
+The file was held against Getty's crosswalk from its cataloging standards to Dublin Core, against CIDOC CRM and against Spectrum. Three things in it were wrong.
+
+- A color was typed `Collection`, which is a gathering of things. It is now `crm:E99_Product_Type`, the pattern to which a series of like things is made.
+- `provenance` is the history of a thing's owners, and held the name of its present holder. That name now stands under `crm:P50_has_current_keeper`.
+- `rights` spoke of photographs in rows that describe bags. The photographs now have a file of their own, `research/dublin-core-photos.csv`: which bag each one shows, who took it, whose it is.
+- What is lost: the bag file no longer says that a color has photographs on other sites. Its page still links to them.
+
 ## 2026-12-20: the essay, read again
 
 A reader's review of the Year Zero essay was checked against the record, and T. Segal approved each change.
