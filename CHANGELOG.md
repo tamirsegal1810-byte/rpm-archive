@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20: a new colour, Chutney
+
+BA5403-712, mustard gold all over with a black patch, from a shop page whose photographs date from October 2020. Sixty-eight colours now.
+
 ## 2026-12-20: send a bag on Reddit
 
 Every "Send a photo" button now begins a Reddit message to u/tamir86, with the bag's code filled in. Most people who own an RPM are on Reddit already; GitHub needed an account few of them have. GitHub stays on the About page as the second way.
