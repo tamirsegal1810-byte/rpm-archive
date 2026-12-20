@@ -1197,7 +1197,7 @@
         const state = `<h2>Current state</h2>
             <p>${D.units.length} ${D.units.length === 1 ? 'unit' : 'units'} logged (${held} in hand), ${D.codes.length} style ${D.codes.length === 1 ? 'code' : 'codes'} in the register, ${D.claims.filter(isLive).length} live claims, ${openGaps} open ${openGaps === 1 ? 'gap' : 'gaps'}. ${D.legacy.length} style codes carried over from the earlier catalog are awaiting a witness; the catalog lists them.</p>`;
         const data = `<h2>The data</h2>
-            <p>The corpus is six CSV files in the project's public repository, in <a href="${REPO_URL}/tree/main/corpus"><span class="mono">corpus/</span></a>. This site reads them directly; corrections are made there.</p>`;
+            <p>The corpus is six CSV files in the project's public repository, in <a href="${REPO_URL}/tree/main/corpus"><span class="mono">corpus/</span></a>. This site reads them directly; corrections are made there. The same bags are also kept as <a href="/research/dublin-core.csv">Dublin Core</a>, one row for every colour and every logged bag, written anew from the corpus each time.</p>`;
         if (scholarly()) {
             const plate = first && clean(first.label_photo) ? pictureLink(first.unit_id, 'plate', photoSrc(first.label_photo, 'labels'), 'Interior label', 'inside') : '';
             return `<div class="sheet argument">${about}

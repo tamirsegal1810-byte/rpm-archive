@@ -1,8 +1,8 @@
 /* Written by scripts/build.py from corpus/. What the search and the walls need to know of each bag. */
 window.BAGS = [
-{"code":"BA2037-089","parts":["Black"],"kind":"Black","when":"2007-06","told":"This one was made in June 2007.","words":"Black The earliest RPMs in the archive. Two buckled straps cross the front, and elephant print covers the base and the strap ends."},
-{"code":"BA2037-330","parts":["Loden"],"kind":"Brown","when":"2007-04","told":"This one was made in April 2007.","words":"Loden The earliest RPMs in the archive. Two buckled straps cross the front, and elephant print covers the base and the strap ends."},
-{"code":"BA2449-089","parts":["Black"],"kind":"Black","when":"2008-08","told":"This one was made in August 2008.","words":"Black Grey elephant print on black, and leather on the materials label. Two buckled straps cross the front."},
+{"code":"BA2037-089","parts":["Black"],"kind":"Black","when":"2007-06","told":"This one was made in June 2007.","words":"Black buckle buckles buckled The earliest RPMs in the archive. Two buckled straps cross the front, and elephant print covers the base and the strap ends."},
+{"code":"BA2037-330","parts":["Loden"],"kind":"Brown","when":"2007-04","told":"This one was made in April 2007.","words":"Loden buckle buckles buckled The earliest RPMs in the archive. Two buckled straps cross the front, and elephant print covers the base and the strap ends."},
+{"code":"BA2449-089","parts":["Black"],"kind":"Black","when":"2008-08","told":"This one was made in August 2008.","words":"Black buckle buckles buckled Grey elephant print on black, and leather on the materials label. Two buckled straps cross the front."},
 {"code":"BA4592-007","parts":["Black","White"],"kind":"Black","when":"2015-03-28","told":"First seen in March 2015.","words":"Nike SB RPM Backpack Black / Black / White buckle buckles buckled"},
 {"code":"BA4592-011","parts":["Black","White"],"kind":"Other prints","when":"2015-04-27","told":"First seen in April 2015.","words":"Black / White buckle buckles buckled"},
 {"code":"BA4592-030","parts":["Black","Grey"],"kind":"Black","when":"","told":"","words":"Black / Grey"},
@@ -34,7 +34,7 @@ window.BAGS = [
 {"code":"BA5341-021","parts":["Grey"],"kind":"Grey","when":"2018-09","told":"First seen in September 2018.","words":"Nike SB RPM Backpack 26L Grey panel panels plate plates stitched Grey ripstop with a dark panel on each strap, known from a single Korean price-comparison page."},
 {"code":"BA5403-010","parts":["Black"],"kind":"Black","when":"2017-06-01","told":"On sale from June 2017.","words":"Nike SB RPM Skateboarding Backpack Black / Black / Black wide straps patch"},
 {"code":"BA5403-013","parts":["Black","Cyber"],"kind":"Black","when":"2021","told":"First seen around 2021.","words":"Nike SB RPM Black / Black / Cyber wide straps patch"},
-{"code":"BA5403-020","parts":["Gridiron","Neptune Green","Light Cream"],"kind":"Green","when":"2019-07","told":"This one was made in July 2019.","words":"Nike SB RPM backpack Gridiron / Neptune Green / Light Cream Two wide straps and a small patch at the right. No other model here comes in as many colors."},
+{"code":"BA5403-020","parts":["Gridiron","Neptune Green","Light Cream"],"kind":"Green","when":"2019-07","told":"This one was made in July 2019.","words":"Nike SB RPM backpack Gridiron / Neptune Green / Light Cream wide straps patch Two wide straps and a small patch at the right. No other model here comes in as many colors."},
 {"code":"BA5403-065","parts":["Solid Grey"],"kind":"Grey","when":"","told":"","words":"Nike SB RPM Backpack Solid Grey wide straps patch"},
 {"code":"BA5403-084","parts":["Smoke Grey","Doll"],"kind":"Grey","when":"2022-05-05","told":"On sale from May 2022.","words":"Nike SB RPM Skate Backpack Smoke Grey / Smoke Grey / Doll wide straps patch"},
 {"code":"BA5403-216","parts":["Golden Beige","Black"],"kind":"Brown","when":"2019-08-17","told":"First seen in August 2019.","words":"Nike SB RPM Skateboarding Backpack Golden Beige / Golden Beige / Black wide straps patch"},

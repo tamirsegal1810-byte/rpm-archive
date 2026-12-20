@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-20: Dublin Core
+
+The archive can now be read by library and museum catalogs: `research/dublin-core.csv`.
+
+- It follows the DCMI Metadata Terms, with a row for each of the 67 colors, for each of the five bags whose labels have been read, and for the turquoise one of 2009, which gets a number of the archive's own, RPM-NOCODE-001.
+- Made, on sale and first seen stand in three fields. Estimated dates carry a tilde. What is inferred is written clean, and the note column says so.
+- The kinds of bag and the subjects carry the numbers of Getty's Art & Architecture Thesaurus.
+- The builder writes the file from the record, so the two cannot drift apart, and it stops when a date, a link or a separator in it would be wrong. The README says how each choice was made.
+- The pages of the bags that hang as photographs now say which front they have, like the others.
+
 ## 2026-12-20: a bag from 2009
 
 The history had nothing between August 2008 and January 2013. Now one bag stands there, turquoise with yellow straps and red elephant print.

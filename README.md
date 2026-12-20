@@ -49,6 +49,26 @@ The column sets are the canonical schemas from the project's intake system. Thes
 
 The three dates never share a column: `production_date` (from the label, on the unit), `release_date` (from a dated source, on the code), `first_documented` (earliest dated mention).
 
+## Dublin Core
+
+`research/dublin-core.csv` holds the same bags in the form libraries and museums exchange. `scripts/build.py` writes it anew from the record every time, and stops if a cell would spoil it, so it is never edited by hand. Open it as text: spreadsheet programs rewrite the dates.
+
+| What | How, as settled on 20 December 2026 |
+|---|---|
+| A row | Every color, every bag whose label has been read, every bag whose code is not known (`RPM-NOCODE-NNN`, listed in `NO_CODE` in `build.py`). Dublin Core wants one row per thing, and a color is not one particular bag: `dcterms:type` says `colorway` or `individual bag`, `isPartOf` and `hasPart` tie the two together |
+| Standard | [DCMI Metadata Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/), with headers like `dcterms:title`. One column stands outside it: `skos:note` |
+| Several values in a cell | Separated by ` \| `. A link is its address, a space and its name |
+| Nothing known | An empty cell |
+| Inferred values | The value stands clean, and `skos:note` says what is inferred and from what |
+| `title` | What it is, its color, its code |
+| `creator`, `publisher`, `contributor` | Nike SB; Nike, Inc.; the factory, by its code |
+| `created`, `available`, `date` | The month on a label or hangtag; the first day of sale in Nike's US online store; the first dated page that shows or names it. Many colors have two of the three, so they are kept apart. Written as EDTF: `2016~` is an estimate |
+| `medium`, `spatial`, `provenance` | On individual bags alone: the materials and the country on the label, and who holds the bag, the archive or a reader by their handle |
+| `type`, `subject` | Terms of Getty's Art & Architecture Thesaurus with their numbers, then the archive's own words |
+| `isReferencedBy` | Every page that shows or names it, with its date and its `RPM-SOURCE` number |
+| `rights` | The record is © T. Segal. Whose the photographs are is said in words. The aim is a photograph of the archive's own, or one shown with permission, for every bag |
+| Language | American English, as on the site |
+
 ## The site
 
 | Address | Page |
