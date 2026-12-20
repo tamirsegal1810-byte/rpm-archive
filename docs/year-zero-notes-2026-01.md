@@ -1,3 +1,5 @@
+> **These are old notes, not the archive's method.** They lie behind the first edition of the Year Zero essay, of January 2026, and are kept word for word. Much in them no longer stands. The tan bag is BA2037-330, not -222, as its label shows, and BA2037 is the oldest bag found with a date, not a proven first sale. What the archive says today is in [the essay](https://rpmarchive.net/essay/), and how it works is in the [README](../README.md#how-the-record-is-organised).
+
 Nike SB RPM Year Zero — BA2037-089/222
 **Nike SB RPM Year Zero (working position): BA2037-089/222**
 BA2037 marks the moment the RPM backpack stops being an idea and becomes a real, repeatable product a skater could actually buy. In plain terms: **BA2037 is the first publicly sold Nike SB RPM chassis—until credible evidence shows an earlier, publicly retailed RPM.** This “Year Zero” framing keeps the story honest while giving researchers and collectors a fixed point from which everything else lines up.

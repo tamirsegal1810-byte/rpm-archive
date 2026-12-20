@@ -53,7 +53,7 @@ window.BAGS = [
 {"code":"BA5403-611","parts":["Dark Team Red","Black"],"kind":"Red","when":"","told":"","words":"Dark Team Red / Black"},
 {"code":"BA5403-638","parts":["Dark Beetroot","Light Crimson"],"kind":"Red","when":"2022-07-26","told":"On sale from July 2022.","words":"Nike SB RPM Skate Backpack Dark Beetroot / Dark Beetroot / Light Crimson wide straps patch"},
 {"code":"BA5403-677","parts":["Team Red","Dark Obsidian","White"],"kind":"Red","when":"2019-07-01","told":"On sale from July 2019.","words":"Nike SB RPM Skateboarding Backpack Team Red / Dark Obsidian / White wide straps patch"},
-{"code":"BA5403-712","parts":["Color unknown"],"kind":"Brown","when":"","told":"","words":"Color unknown wide straps patch"},
+{"code":"BA5403-712","parts":["Chutney","Sail"],"kind":"Brown","when":"2020-10-20","told":"First seen around October 2020.","words":"Nike SB RPM Solid Backpack 26L Chutney / Chutney / Sail wide straps patch"},
 {"code":"BA5404-010","parts":["Black"],"kind":"Other prints","when":"","told":"","words":"Nike SB RPM Backpack AOP Black wide straps patch"},
 {"code":"BA5404-011","parts":["Floral","Black"],"kind":"Flowers and leaves","when":"2018-09-13","told":"First seen around September 2018.","words":"Nike SB RPM Graphic Backpack Floral / Black / Black wide straps patch"},
 {"code":"BA5404-223","parts":["Iguana","Black"],"kind":"Camo","when":"2018-02","told":"First seen around February 2018.","words":"Nike SB RPM Graphic Skateboarding Backpack Iguana / Black / Black wide straps patch"},

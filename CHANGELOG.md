@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-20: tidied up
+
+**Corrected**
+
+- The page for BA5403-712 said "Color unknown", gave no date and said that no photo had turned up, though the record had a date and a shop page with photographs. The Russian shop had been entered as a resale listing, and the site passes over the dates of those. It is a shop.
+- Supersklep's page for the bag, opened today, prints the code and the name, Chutney / Sail. The bag's page now gives the name and links to the shop's photographs, front and back. The number 712 had also been missing from the register of codes.
+- `docs/Methodology.md` was never a method. It holds the notes behind the first edition of the Year Zero essay, with the tan bag's old number and the claim of a first sale, both since withdrawn. It is now `docs/year-zero-notes-2026-01.md`, word for word, under a line that says what it is.
+
 ## 2026-12-20: a new colour, Chutney
 
 BA5403-712, mustard gold all over with a black patch, from a shop page whose photographs date from October 2020. Sixty-eight colours now.

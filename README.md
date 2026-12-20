@@ -164,7 +164,7 @@ When a unit with that code is logged, its page stays at the same address and tak
 | `pictures/` | Stills of every bag, written by `scripts/draw.js`; `pictures/share/` is what a shared link shows, `front-*.webp` the four fronts on the home page in three sizes, `zero-*.webp` the bag beside the essay. |
 | `photos/share.jpg` | The picture shown when a link to the home page is shared: its four bags and its headline, written by `node scripts/draw.js home`. |
 | `fonts/` | Archivo and Source Serif 4, with their licenses (SIL Open Font License). |
-| `docs/Methodology.md` | Research notes behind the first edition of the Year Zero essay (January 2026), kept as they were. |
+| `docs/year-zero-notes-2026-01.md` | Old notes behind the first edition of the Year Zero essay (January 2026), kept word for word under a line that says what no longer stands. |
 | `docs/roadmap.md` | What was put off on purpose, for later. |
 | `CHANGELOG.md` | What changed in each release, and how to go back. |
 | `CITATION.cff` | How to cite the archive, for GitHub and reference managers. |
