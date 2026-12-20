@@ -5,7 +5,7 @@
      kind    the group it hangs in
      front   the two board straps, as the photographs show them: "buckles", "plates" (each carries a stitched panel), or wide straps if left out
      shape   "duffle" or "waist", if it is not a backpack
-     photo   the cut-out photograph, for a bag in the archive's own hands; nothing is drawn then
+     photo   the cut-out photograph, for a bag whose label is logged; nothing is drawn then
      reach   how far down its cut-out the bag goes, and its longest strap, the cut-out being 150 tall
      ground  its cloth; print: a tile in this folder (true, or the code it is shared with); plain: the cloth round a printed panel
      web     the plain webbing; straps: the seven rows from the top down, the second and sixth being the board straps
@@ -15,7 +15,7 @@
      foot, handle, bind, tab, clasp, pull, label   base, handle, edging, strap ends, front hardware, buckles underneath, the mark on the patch
      paint   the wall it hangs on
      note    what you see, in a line
-     held    what else there is to say of the bag in hand, in a line or two
+     held    what else there is to say of the bag in the photograph, in a line or two
      color   its color, where the name is not one */
 window.LOOK = {
   "BA2037-089": {"kind": "Black", "photo": "/photos/construction/RPM-UNIT-001-cutout.webp", "name": "Black", "note": "Black on black, with elephant print across the bottom.", "held": "The loose strap below the bag is left out there; the photograph of the whole bag shows it.", "reach": [117, 126], "ground": "#232228", "straps": ["#2c2b32"], "thread": "#5b5967", "bind": "#1b1a1f", "paint": "#ffc20e"},
@@ -40,6 +40,7 @@ window.LOOK = {
   "BA5341-021": {"kind": "Grey", "front": "plates", "note": "Grey ripstop with black webbing.", "ground": "#666873", "print": true, "web": "#1d1f1f", "straps": ["#1d1f1f", "#35373a", "#1d1f1f", "#1d1f1f", "#1d1f1f", "#2a2c2d", "#1d1f1f"], "thread": "#47494b", "foot": "#1b1c1e", "clasp": "#161718", "paint": "#c3dc2b"},
   "BA5403-010": {"kind": "Black", "note": "Black on black, with a pale patch on the front.", "ground": "#1d2226", "straps": ["#2b3136"], "thread": "#515a61", "label": "#cfd2d5", "paint": "#ff4433"},
   "BA5403-013": {"kind": "Black", "note": "Black, with every stitch in cyber yellow.", "ground": "#1f1e20", "straps": ["#2d2b2e"], "thread": "#c9d42f", "bold": true, "foot": "#17181a", "label": "#c9d42f", "paint": "#6c43d6"},
+  "BA5403-020": {"kind": "Green", "photo": "/photos/construction/RPM-UNIT-005-cutout.webp", "note": "Dark grey with a sea-green front and two grey straps.", "held": "It is the first bag here that came from a reader, and the first label read here with a factory code other than ESM.", "reach": [109, 120], "ground": "#4da085", "web": "#5bae94", "straps": ["#5bae94", "#6d6465", "#5bae94", "#5bae94", "#5bae94", "#6d6465", "#5bae94"], "thread": "#347b64", "bind": "#4a4546", "paint": "#ff8a5c"},
   "BA5403-065": {"kind": "Grey", "note": "Solid grey on a black base.", "ground": "#979ba2", "straps": ["#8b919a"], "thread": "#4c5058", "foot": "#222326", "label": "#f0f0ee", "paint": "#f54590"},
   "BA5403-084": {"kind": "Grey", "note": "Smoke grey with a pale pink patch.", "ground": "#5c6061", "straps": ["#6a6e6f"], "thread": "#333637", "label": "#ecd9dd", "paint": "#ff9dbb"},
   "BA5403-216": {"kind": "Brown", "note": "Golden Beige on a black base.", "ground": "#85562f", "straps": ["#96663f"], "thread": "#5f381e", "foot": "#1d1918", "label": "#f0f0ee", "paint": "#0f9aa0"},

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-20: the first bag from a reader
+
+Skorm_55, on r/NikeSB, answered the archive's call for labels with a bag it did not have: BA5403-020, made in July 2019.
+
+- It is the 67th color here, dark grey with a sea-green front. The label gives numbers only; two shops name the color Gridiron / Neptune Green / Light Cream.
+- It hangs as a photograph, as the archive's own bags do, and its page says whose it is and who took the pictures. The room behind it is cut away in the two that showed one.
+- The label ends in a factory code the archive had not met: EGN. Every label and hangtag read before it says ESM. The history tells it under 2019, and the search knows the letters.
+- The README now says how to log a bag that somebody else holds: ask first, name the owner, cut away the room.
+
 ## 2026-12-19: saving the sources
 
 Most of what this archive knows comes from shop pages, and shop pages disappear. Until today 24 of its 123 sources had a copy at the Internet Archive. Now 88 have one.

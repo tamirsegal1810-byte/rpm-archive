@@ -1059,6 +1059,7 @@
             <a class="open" href="${H('code/' + c.code)}"><span class="swing">${bag(c)}${tag(c.code)}</span> <span class="name">${holdName(c.name)}</span></a>
             <p class="note">${d ? `${d.what} ${withSig(spell(d.when, false), d.from)}` : 'No dated source yet'}<br>${shots}</p></li>`;
     }
+    const ownerOf = u => (clean(u.custody) === 'in_hand' ? '' : (/Owner and photographer: ([^.(]+)/.exec(u.notes) || ['', 'its owner'])[1].trim());   // whose bag it is, if not the archive's
     const cutSrc = (id, as = '') => `/photos/construction/${id}-cutout${as}.webp`;
     const cutImage = (id, as, alt) => `<img src="${cutSrc(id, as)}" alt="${alt}" width="873" height="1500" decoding="async" onerror="this.onerror=null;this.src='${bagSrc(id)}'">`;
     function placeUnit(u, peg) {
@@ -1327,7 +1328,7 @@
         const parts = live.length ? PARTS.filter(([k]) => clean(u[k])) : [], at = parts.length ? parts[0][0] : '', [x, y] = spots[at] || [50, 40];
         const facts = [['Model', esc(clean(u.model_name)) || DASH], ['Style code', `<span class="mono">${esc(code)}</span>`], ['Colourway', esc(clean(u.colorway_name)) || DASH]]
             .concat(period.length ? [['Period', period.map(c => esc(clean(c.statement))).join('<br>')]] : []);
-        const photos = live.length ? photo(bagSrc(id), 'construction', 'The photograph the cut-out is made from') + photo(u.label_photo, 'labels', 'Interior label') : '';
+        const photos = live.length ? photo(bagSrc(id), 'construction', ownerOf(u) ? `Photographed by ${ownerOf(u)}, who owns the bag, and shown with permission; the room behind it is cut away` : 'The photograph the cut-out is made from') + photo(u.label_photo, 'labels', 'Interior label') : '';
         return `<article class="unit"><section class="stage bleed" data-unit="${esc(id)}" style="--x:${x}%;--y:${y}%">
                 <div class="wrap stage-in"><div><p class="label">Unit <span class="mono">${esc(id)}</span> · ${codeLink(code)}</p><h1 class="page">${esc(unitTitle(u)).replace(/\S+-\S+/g, '<span class="hold">$&</span>')}</h1>${live.length ? dl(facts) : ''}</div>
                 ${live.length ? `${bench(id, parts.filter(([k]) => spots[k]).map(([k, text]) => `<button type="button" class="eyelet" data-part="${k}" aria-pressed="${k === at}" aria-label="Light: ${text}" style="left:${spots[k][0]}%;top:${spots[k][1]}%"></button>`).join(''))}
@@ -1347,7 +1348,7 @@
         const facts = [['Model', c.units.length ? val(c.units[0].model_name) : c.model ? esc(c.model) + siglum(c.modelFrom) : DASH]];
         if (c.sale) facts.push(['Nike sale date', `${dated(c.sale.date, c.sale.source)}<br><span class="note">Start of online sale in Nike’s US store, not a release date.</span>`]);
         facts.push(['First documented', c.first ? dated(c.first.publication_date, c.first) + (c.sources.includes(c.first) ? '' : `<br><span class="note">Matched by ${esc(matchedBy(c.first) || 'photograph')}, not by style code.</span>`) : 'No dated source yet']);
-        if (c.units.length) facts.push(['Photographs', `Of the archive’s own bag: ${c.units.map(u => unitLink(u.unit_id)).join(', ')}`]); else if (!c.photos) facts.push(['Photographs', 'None linked yet']);
+        if (c.units.length) facts.push(['Photographs', c.units.map(u => `Of ${ownerOf(u) ? `${esc(ownerOf(u))}’s` : 'the archive’s own'} bag: ${unitLink(u.unit_id)}`).join('; ')]); else if (!c.photos) facts.push(['Photographs', 'None linked yet']);
         facts.push(['Units', c.units.length ? c.units.map(u => unitLink(u.unit_id)).join(', ') : 'None logged: reported, not witnessed']);
         if (old) facts.push(['Pre-corpus entry', a('legacy/' + old.sku, esc(clean(old.name) || old.sku))]);
         return `${drawn ? `<div class="ground cloth webbed" style="${clothStyle(c.code)}"></div>` : ''}<article class="sheet colourway">

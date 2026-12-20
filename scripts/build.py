@@ -100,6 +100,14 @@ def resold(source):
     return (source["source_type"] == "listing" and "review" not in source["notes"]) or "KicksCrew" in source["publisher"]
 
 
+def owner(unit):
+    """Whose bag it is, if it is not in the archive's hands. Its photographs are theirs too, and are shown with their consent."""
+    if clean(unit["custody"]) == "in_hand":
+        return ""
+    m = re.search(r"Owner and photographer: ([^.(]+)", unit["notes"])
+    return m[1].strip() if m else sys.exit(f"{unit['unit_id']}: its notes do not say whose bag it is (Owner and photographer: ...)")
+
+
 SHOTS = re.compile(r"(?:(\d{3}) )?front: (https?:[^\s;]+)(?: back: (https?:[^\s;]+))?")
 
 
@@ -344,15 +352,15 @@ def jpeg_size(path):
 
 
 def photos(bag):
-    """Photographs of the real bag. The archive's own are shown; a shop's or Nike's stay where they are, and are linked."""
+    """Photographs of the real bag. The archive's own are shown, and those a reader sends in; a shop's or Nike's stay where they are, and are linked."""
     unit = bag["unit"]
     if unit:
-        u = unit["unit_id"]
+        u, by = unit["unit_id"], owner(unit)
         back = os.path.exists(os.path.join(ROOT, f"photos/web/{u}-back.jpg"))
         shown = [(f"/photos/web/{u}-bag.jpg", f"/photos/construction/{u}-bag.jpg", "The front" if back else "The whole bag")] + ([(f"/photos/web/{u}-back.jpg", f"/photos/construction/{u}-back.jpg", "The back")] if back else []) + [(f"/photos/web/{u}-label.jpg", f"/photos/web/{u}-label-whole.jpg", "The label inside")]
         shown = [(small, full, t, *jpeg_size(small)) for small, full, t in shown]
         held = " " + esc(bag["look"]["held"]) if (bag["look"] or {}).get("held") else ""
-        return '<h2>Photographs</h2><ul class="shots' + (" three" if back else "") + '">' + "".join(f'<li><a href="{full}" data-zoom><img src="{small}" width="{w}" height="{h}" alt="{t} of the archive’s own {bag["code"]}" loading="lazy"><span>{t}</span></a></li>' for small, full, t, w, h in shown) + f"</ul><p>This bag is in the archive’s own hands. The picture above is a photograph of it, cut out of its background.{held}</p>"
+        return '<h2>Photographs</h2><ul class="shots' + (" three" if back else "") + '">' + "".join(f'<li><a href="{full}" data-zoom><img src="{small}" width="{w}" height="{h}" alt="{t} of {by + "’s" if by else "the archive’s own"} {bag["code"]}" loading="lazy"><span>{t}</span></a></li>' for small, full, t, w, h in shown) + f"</ul><p>{f'This bag belongs to {esc(by)}, who photographed it for the archive and lets it show the pictures. The room behind the bag is cut away.' if by else 'This bag is in the archive’s own hands. The picture above is a photograph of it, cut out of its background.'}{held}</p>"
     if not bag["shot"]:
         return '<h2>Have one?</h2><p>No photo of this color has turned up yet. <a href="{{send}}">Send one to the archive</a>.</p>'.replace("{{send}}", send_link(bag["code"]))
     s = bag["shot"]["from"]
@@ -381,7 +389,8 @@ def trail(bag):
     for s, what in bag["besides"]:
         rows.append(f'<li><a href="{esc(clean(s["url"]))}" rel="noopener">{esc(clean(s["publisher"]))}</a>, {spell(clean(s["publication_date"]))}: {esc(what)}</li>')
     if bag["unit"]:
-        rows.insert(0, f"<li>The label sewn inside the archive’s own bag, {spell(bag['made'])}</li>")
+        by = owner(bag["unit"])
+        rows.insert(0, f"<li>The label sewn inside {esc(by) + '’s' if by else 'the archive’s own'} bag, {spell(bag['made'])}{', from a photograph' if by else ''}</li>")
     where = f'/research/#/unit/{bag["unit"]["unit_id"]}' if bag["unit"] else f'/research/#/code/{bag["code"]}'
     return f'<details class="trail"><summary>Where this comes from</summary><ul>{"".join(rows)}</ul><p><a href="{where}">This bag in the research files</a></p></details>'
 
@@ -533,7 +542,7 @@ def build():
     everything = "".join(everything).replace(' loading="lazy"', "", 4)     # the first few are on screen at once
 
     words = {
-        "colors": str(len(bags)), "models": str(len(models)), "drawn": str(len(wall)), "held": ("no one two three four five six seven eight nine ten eleven twelve".split() + [str(n) for n in range(13, 200)])[sum(bool(b["unit"]) for b in bags)], "unseen": str(len(bags) - len(wall)), "send": send_link(), "repo": REPO,
+        "colors": str(len(bags)), "models": str(len(models)), "drawn": str(len(wall)), "held": ("no one two three four five six seven eight nine ten eleven twelve".split() + [str(n) for n in range(13, 200)])[sum(bool(b["unit"]) and not owner(b["unit"]) for b in bags)], "unseen": str(len(bags) - len(wall)), "send": send_link(), "repo": REPO,
         "wall": everything, "icon-find": icon("find"), "icon-on": icon("on"),
         "n5403": str(len(models["BA5403"])), "y2019": str(sum(b["when"][:4] == "2019" for b in bags)),
         "wide": str(sum(1 for b in wall if front(b["look"]) == "wide")),
