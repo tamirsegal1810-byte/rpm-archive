@@ -20,7 +20,7 @@ uniform vec3 uPaint, uNext, uLamp;             // the wall, the paint going over
 uniform float uWipe, uGlow, uGrow;             // how far the new paint has got, the reach of the lamp, how much of the number is sewn
 uniform vec3 uGround, uFoot, uThread, uHandle, uBind, uLabel, uPull, uClasp, uTab, uStraps[7];
 uniform int uRows, uKind, uFront, uOn;         // straps in the pattern; 0 no bag, 1 backpack, 2 duffle, 3 waist pack, 4 photograph; a backpack's front; its rows of webbing, one bit each
-uniform bool uBold, uHasPrint, uPanelOnly, uHasFigure, uHasTape, uHasLabel, uNumber, uPeg;
+uniform bool uBold, uHasPrint, uPanelOnly, uEnds, uHasFigure, uHasTape, uHasLabel, uNumber, uPeg;
 uniform sampler2D uPrint, uFigure, uField, uEdge, uCut, uCutLit;
 uniform vec4 uBox;                             // the number: left, top, width, height
 uniform vec4 uBag;                             // where the bag hangs, px per unit, angle
@@ -77,7 +77,7 @@ vec4 strapAt(vec2 p) {                                                          
 float flatRelief(vec2 p) { vec4 s = strapAt(p); float k = uScale, f = folds(p); return mix(nylon(p, k) + f, webbing(p, s.z, uRow * .5, s.w, uRow * 1.42, k) + f * .35, s.x); }
 vec3 flatDye(vec2 p) {
     vec4 s = strapAt(p); float k = uScale, row = uRow, under = s.z + row * .5;
-    vec3 ground = uHasPrint ? lin(tile(uPrint, p / (vec2(680., 480.) * k), 680. * k).rgb) : lin(uGround);
+    vec3 ground = uHasPrint && !uEnds ? lin(tile(uPrint, p / (vec2(680., 480.) * k), 680. * k).rgb) : lin(uGround);
     ground *= (1. - .55 * exp(-max(under, 0.) / (3.6 * k))) * (1. - .3 * exp(-max(row * .5 - under, 0.) / (1.5 * k)));
     vec3 web = lin(uStraps[int(s.y)]); if (uLine.a * step(s.y, .5) > 0.) web = mix(web, lin(uLine.rgb), smoothstep(row * .115 + .4 / uDpr, row * .115 - .4 / uDpr, abs(s.z - row * .25)));
     if (uHasFigure) web = over(web, tile(uFigure, vec2((p.x - 18.) / (row * 1.42), under / row), row * 1.42), .8);
@@ -215,7 +215,7 @@ vec3 drawBag(vec2 p, vec2 q, Shape s, vec3 bounce) {
     }
     vec2 slope = clamp(vec2(hx - h, hy - h) / e, -4.5, 4.5) * .9;
     bool onPanel = s.panel > 0., web = f.what == WEB || f.what == STRAP || f.what == TAB;
-    vec3 dye = uHasPrint && (!uPanelOnly || onPanel) ? lin(tile(uPrint, (q + vec2(60., 10.)) / vec2(112., 79.), 112. * px).rgb) : lin(uGround), base = dye;
+    vec3 dye = uHasPrint && !uEnds && (!uPanelOnly || onPanel) ? lin(tile(uPrint, (q + vec2(60., 10.)) / vec2(112., 79.), 112. * px).rgb) : lin(uGround), base = dye;
     float foot = PACK ? (uFront == 1 ? 129.6 : 133.8) : DUFFLE ? 116. : 999.; if (f.what == CLOTH && q.y > foot && s.side <= 0.) base = lin(uFoot);
     if (f.what == WEB || f.what == STRAP) {
         base = lin(uStraps[int(mod(f.row, float(uRows)))]) * (f.what == STRAP ? 1.12 : 1.); if (uLine.a > 0. && onPanel && f.row == 0.) base = mix(base, lin(uLine.rgb), smoothstep(1.68, 1.44, abs(f.down - 3.4)));
@@ -231,8 +231,10 @@ vec3 drawBag(vec2 p, vec2 q, Shape s, vec3 bounce) {
         base = f.what == PLATE ? lin(uStraps[int(mod(f.row, float(uRows)))]) : lin(uStraps[0]) * .8; gloss = f.what == PLATE ? .95 : .5; tight = 14.;
         base = mix(base, lin(uThread) * .8 + .02, smoothstep(.26, .1, f.down) * step(.4, fract(q.x * .9 + q.y * .9)) * .7);
         if (f.what == PLATE && f.row == 1.) base *= 1. - .5 * step(abs(q.x - 13.6), 3.8) * step(abs(q.y - 57.3), .95);
-    } else if (f.what == PATCH && f.row > 0.) { vec2 z = q - vec2(10.8, 43.7); base = mix(vec3(.016), lin(uLabel) * .8, max(smoothstep(.24, .08, f.down), step(abs(z.x), 1.5) * step(abs(abs(z.y) - .62), .3))); } else if (f.what == PATCH) { base = vec3(.012); gloss = .7; vec2 z = (q - uLabelAt.xy) / uLabelAt.zw; base = (abs(z.x) < .56 && abs(z.y + .2) < .17) || (abs(z.x) < .34 && abs(z.y - .34) < .1) ? lin(uLabel) : base + .05 * smoothstep(.22, .1, f.down) * step(.4, fract((q.x + q.y) * 1.3)); }
-    if (web || f.what == FRAME) d = vec2(ribs(cloth + g, k), ribs(cloth + g.yx, k)) - ribs(cloth, k); else if (f.what == CLOTH || f.what == PIPING) d = vec2(nylon(cloth + g, k), nylon(cloth + g.yx, k)) - nylon(cloth, k);
+    } else if (f.what == PATCH && f.row > 0.) { vec2 z = q - vec2(10.8, 43.7); base = uEnds ? mix(lin(uStraps[0]), lin(uLabel), step(abs(z.x + .3), 2.9) * step(abs(z.y + .5), .62) + step(abs(z.x + .3), 1.8) * step(abs(z.y - 1.05), .36)) : mix(vec3(.016), lin(uLabel) * .8, max(smoothstep(.24, .08, f.down), step(abs(z.x), 1.5) * step(abs(abs(z.y) - .62), .3))); } else if (f.what == PATCH) { base = vec3(.012); gloss = .7; vec2 z = (q - uLabelAt.xy) / uLabelAt.zw; base = (abs(z.x) < .56 && abs(z.y + .2) < .17) || (abs(z.x) < .34 && abs(z.y - .34) < .1) ? lin(uLabel) : base + .05 * smoothstep(.22, .1, f.down) * step(.4, fract((q.x + q.y) * 1.3)); }
+    // On the first model the print is a hide of its own: the base, and each board strap up to its buckle
+    bool up = q.y < 84., hide = uEnds && ((f.what == CLOTH && q.y > foot && s.side <= 0.) || (f.what == STRAP && onPanel && q.x < (up ? -11.5 : -17.5) && q.x > (up ? -24.3 : -29.4)));
+    if (hide) { base = lin(tile(uPrint, q / vec2(46., 32.5), 46. * px).rgb) * (f.what == STRAP ? 1.1 : 1.); gloss = .8; } else if (web || f.what == FRAME) d = vec2(ribs(cloth + g, k), ribs(cloth + g.yx, k)) - ribs(cloth, k); else if (f.what == CLOTH || f.what == PIPING) d = vec2(nylon(cloth + g, k), nylon(cloth + g.yx, k)) - nylon(cloth, k);
 
     // What stands in front throws its shade on what lies behind
     if (PACK) {
@@ -398,7 +400,7 @@ void main() {
             gl.uniform3f(at('uLamp'), o.lamp.x, o.lamp.y, o.lamp.z); f1('uGlow', o.glow);
             const web = c.web || c.straps[0], straps = Array.from({ length: 7 }, (_, i) => c.straps[i % c.straps.length]);
             hue('uGround', c.plain || c.ground); hue('uFoot', c.foot || c.ground); hue('uThread', c.thread); hue('uHandle', c.handle || web); hue('uBind', c.edge || c.bind || web); hue('uLabel', c.label || '#000000'); f4('uLine', [...rgb(c.line || '#000000'), +!!c.line]); hue('uPull', c.pull || c.handle || web); hue('uClasp', c.clasp || c.pull || web); hue('uTab', c.tab || web); gl.uniform4fv(at('uLabelAt'), { duffle: [30.7, 95, 3.8, 3.1], waist: [21.9, 82.2, 5.2, 2.9] }[c.shape] || [12.4, 57.3, 6.7, 4.75]); i1('uFront', FRONTS.indexOf(c.front || 'wide')); i1('uOn', (c.rows || [0, 1, 2, 3, 4, 5, 6]).reduce((n, r) => n | 1 << r, 0)); gl.uniform3fv(at('uStraps'), straps.flatMap(rgb));
-            i1('uRows', Math.min(7, c.straps.length)); i1('uKind', o.bag ? (c.photo ? 4 : { duffle: 2, waist: 3 }[c.shape] || 1) : 0); i1('uBold', +!!c.bold); i1('uHasPrint', +!!c.print); i1('uPanelOnly', +!!c.plain); i1('uHasFigure', +!!c.figure); i1('uHasTape', +!!c.tape); i1('uHasLabel', +!!c.label); i1('uNumber', +!!o.number); i1('uPeg', +!!o.peg);
+            i1('uRows', Math.min(7, c.straps.length)); i1('uKind', o.bag ? (c.photo ? 4 : { duffle: 2, waist: 3 }[c.shape] || 1) : 0); i1('uBold', +!!c.bold); i1('uHasPrint', +!!c.print); i1('uPanelOnly', +!!c.plain); i1('uEnds', +!!c.ends); i1('uHasFigure', +!!c.figure); i1('uHasTape', +!!c.tape); i1('uHasLabel', +!!c.label); i1('uNumber', +!!o.number); i1('uPeg', +!!o.peg);
             bind(0, o.maps.print); bind(1, o.maps.figure); bind(4, o.maps.cut); bind(5, o.maps.lit); bind(2, o.number ? o.number.field : none); bind(3, o.number ? o.number.edge : blank);
             if (o.number) { f4('uBox', [o.at.x - o.number.pad, o.at.y - o.number.pad, o.number.width, o.number.height]); f1('uScale', o.number.scale); f1('uRow', o.number.row); f1('uRim', o.number.rim); } else f1('uScale', 1);
             if (o.bag) { f4('uBag', [o.bag.x, o.bag.y, o.bag.scale, o.bag.angle || 0]); f1('uTail', o.bag.tail || 0); }

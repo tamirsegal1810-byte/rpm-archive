@@ -506,7 +506,7 @@ def build():
 
     codes = sorted({c for s in sources for c in full_codes(s)} | {f"{clean(u['style_code'])}-{clean(u['color_suffix'])}" for u in units})
     bags = [read_bag(c, sources, units, look) for c in codes if re.fullmatch(r"[A-Z]{2}\d{4}-\d{3}", c)]
-    missing = [c for c in look if c not in codes]
+    missing = [c for c in look if re.fullmatch(r"[A-Z]{2}\d{4}-\d{3}", c) and c not in codes]      # a name without a code is a bag known from a photograph alone, for the history
     if missing:
         sys.exit(f"cloth/look.js draws bags the corpus does not have: {missing}")
     wall = sorted((b for b in bags if b["look"]), key=lambda b: (KINDS.index(b["kind"]), 0 if b["look"].get("photo") else 1 + shade(b["look"]["ground"]), b["code"]))
@@ -555,7 +555,7 @@ def build():
                 code, _, line = arg.partition("|")
                 return tile(by_code[code], line, "div")
             if key == "coat":
-                return coat(by_code[arg])
+                return coat(by_code.get(arg) or {"look": look[arg]})
             if key == "still":
                 return still(by_code[arg])
             if key == "row":

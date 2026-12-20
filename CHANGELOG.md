@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-20: a bag from 2009
+
+The history had nothing between August 2008 and January 2013. Now one bag stands there, turquoise with yellow straps and red elephant print.
+
+- A blog post of March 15, 2009 shows it, front and back, on pre-order at a shop called Kix-Files. It is built like the first model, and it hangs on a wall of its own in the history, over its year.
+- It is drawn from that photo, and the page links to it. The drawing can now put elephant print on the base and the strap ends alone.
+- Sellers call it the Buzz Lightyear, a name that also belongs to a bigger Nike SB bag, the Eugene. A search for the name or for 2009 leads to the history.
+- No label of one has turned up, so its code is not known. It is not counted among the 67 colors and has no page of its own. BA2449 is a guess, and marked as one in the research files.
+
+**Corrected**
+
+- The history said that nothing from 2009 to 2012 had turned up. That now holds from the spring of 2009 on.
+
 ## 2026-12-20: the first bag from a reader
 
 Skorm_55, on r/NikeSB, answered the archive's call for labels with a bag it did not have: BA5403-020, made in July 2019.
