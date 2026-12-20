@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-20: the essay, read again
+
+A reader's review of the Year Zero essay was checked against the record, and T. Segal approved each change.
+
+- Section III let the elephant print end in August 2008. The blog photo of March 2009, hung in the history the same night, still shows it, and the essay now says so.
+- The worn figure on the label of the BA2449 is named in the opening, and section IV says what speaks for the 8 besides the reading in hand: the clean figures on the same label, and the sample of 2006, due early in 2007. It also says that none of this is proof.
+- Section I says why the six figures are read as month and year, and section II that the tan bag is the one the catalog calls Loden.
+- A line in the first person says why the archive was begun.
+- The essay has a place in the top menu where the screen is wide enough for a fourth link. On phones and tablets it stays in the menu at the foot.
+
 ## 2026-12-20: Dublin Core
 
 The archive can now be read by library and museum catalogs: `research/dublin-core.csv`.

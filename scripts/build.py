@@ -269,7 +269,7 @@ def page(path, title, description, body, *, picture_=None, extra="", here="", cl
     """The frame every page shares: head, the webbing, the search, the foot."""
     url = f"{SITE}/{path}"
     img = picture_ or ("/photos/share.jpg", "One backpack, four fronts: four Nike SB backpacks on a light grey wall, each over a year cut from its cloth, 2007, 2013, 2015 and 2017.")
-    nav = "".join(f'<a href="/{p}/"{" aria-current=page" if here == p else ""}>{t}</a>' for p, t in (("bags", "Bags"), ("history", "History"), ("about", "About")))
+    nav = "".join(f'<a href="/{p}/"{" aria-current=page" if here == p else ""}>{t}</a>' for p, t in (("bags", "Bags"), ("history", "History"), ("essay", "Essay"), ("about", "About")))
     ld = f'\n    <script type="application/ld+json">{json.dumps(data, ensure_ascii=False, separators=(",", ":"))}</script>' if data else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -638,7 +638,7 @@ def build():
     out["index.html"] = page("", "RPM Archive: every Nike SB RPM backpack found so far", f"The Nike SB RPM backpack, color by color: {len(bags)} colors in {len(models)} models since 2007. Find yours by the code on its label, and see how the bag changed.", home, data=site, extra=old, cls="home")
     out["bags/index.html"] = page("bags/", f"{len(bags)} Nike SB RPM bags by color, model and year | RPM Archive", f"All {len(bags)} colors of the Nike SB RPM found so far. Browse them by color, model or year, or search by the code on the label.", fill(load("bags.html")), here="bags", cls="collection", data={"@context": "https://schema.org", "@type": "CollectionPage", "name": "The bags", "url": SITE + "/bags/"})
     out["history/index.html"] = page("history/", "How the Nike SB RPM changed, 2006 to 2023 | RPM Archive", "Buckles, panels, wide straps: the story of the Nike SB RPM backpack, told from labels, catalogs and old shop pages. Where the trail goes cold, it says so.", fill(load("history.html")), here="history", cls="history")
-    out["essay/index.html"] = page("essay/", "Nike SB RPM Year Zero: The oldest bag with a date (BA2037) | RPM Archive", "An essay by T. Segal: what the labels sewn into two backpacks of 2007 show about the first Nike SB RPM, and what they cannot.", fill(load("essay.html")), cls="essays")
+    out["essay/index.html"] = page("essay/", "Nike SB RPM Year Zero: The oldest bag with a date (BA2037) | RPM Archive", "An essay by T. Segal: what the labels sewn into two backpacks of 2007 show about the first Nike SB RPM, and what they cannot.", fill(load("essay.html")), here="essay", cls="essays")
     out["essay/first-edition/index.html"] = page("essay/first-edition/", "Nike SB RPM Year Zero, first edition, January 2026 | RPM Archive", "The first edition of the Year Zero essay by T. Segal, word for word, with notes on what has been found since.", fill(load("essay-first.html"), essay=annotate(load("essay-01.html"), json.loads(load("essay-01-notes.json")))), cls="essays", index=False)      # kept for the record; a search should find the second
     out["about/index.html"] = page("about/", "About the RPM Archive", "What this archive is, how to read its dates and drawings, where its research files are, and how to send in a bag.", fill(load("about.html")), here="about", cls="about")
     out["404.html"] = page("404.html", "Nothing hangs here | RPM Archive", "This address has no page.", fill(load("404.html")), index=False, cls="lost")
