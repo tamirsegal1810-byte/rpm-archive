@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-22: a navy one from August 2014
+
+T. Segal photographed another bag of the archive's own: BA4592-462, made in August 2014, factory ESM. It is the first BA4592 here read from its own label.
+
+- It hangs as a photograph now, in place of the drawing, with its front, back and label.
+- It moves back from March 2015, when a shop had it, to August 2014.
+- **Corrected:** its front is very dark navy, not black. That had been read off a small shop photo.
+
 ## 2026-12-22: saving more of the sources
 
 The new pages of the day got their copies at the Internet Archive, and so did older ones that had none. 110 of the 148 sources have one now.

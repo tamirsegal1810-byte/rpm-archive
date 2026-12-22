@@ -517,7 +517,7 @@ DOUBTS = {"FN4765-010": ["inferred: Nike SB", "inferred: RPM"], "BA4592-030": ["
 TERMS = "identifier title alternative type subject creator publisher contributor created available date medium extent spatial isPartOf hasPart isReferencedBy".split()
 BESIDES = {"keeper": "crm:P50_has_current_keeper", "note": "skos:note"}                          # two columns that Dublin Core has no term for
 MADE_IN_SERIES = "crm:E99_Product_Type"                    # a color is no one bag and no heap of bags: it is what CIDOC CRM calls a product type
-VIEWS = (("construction/{}-bag.jpg", "front"), ("construction/{}-back.jpg", "back"), ("labels/{}.jpg", "label"), ("labels/{}-composition.jpg", "composition label"))
+VIEWS = (("construction/{}-bag.jpg", "front"), ("construction/{}-back.jpg", "back"), ("labels/{}.jpg", "label"), ("labels/{}-composition.jpg", "composition label"), ("labels/{}-care.jpg", "care label"))
 PHOTO_TERMS = "identifier title type subject creator format rightsHolder rights".split()
 
 
@@ -687,7 +687,7 @@ def build():
     public = []
     for b in bags:
         item = {"code": b["code"], "parts": b["parts"], "kind": b["kind"], "when": b["when"], "told": b["told"]}
-        item["words"] = " ".join(x for x in [b["model"], b["full"], FRONTS[front(b["look"])][1] if front(b["look"]) else "", texts[b["base"]] if len(models[b["base"]]) == 1 or b["unit"] else ""] if x)
+        item["words"] = " ".join(x for x in [b["model"], b["full"], FRONTS[front(b["look"])][1] if front(b["look"]) else "", re.sub(r",? (?:but )?without [^.,]*", "", texts[b["base"]]) if len(models[b["base"]]) == 1 or b["unit"] else ""] if x)   # what a model lacks is not a word to find it by
         public.append(item)
     out["bags.js"] = "/* Written by scripts/build.py from corpus/. What the search and the walls need to know of each bag. */\nwindow.BAGS = [\n" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in public) + f"\n];\nwindow.MODELS = {json.dumps({m: {'text': texts[m], 'years': years(k), 'n': len(k)} for m, k in models.items()}, ensure_ascii=False, separators=(',', ':'))};\nwindow.WAS = {json.dumps(WAS)};\nwindow.KINDS = {json.dumps(KINDS)};\nwindow.WALL = {json.dumps([b['code'] for b in wall])};\n"
     real = ["", "bags/", "history/", "essay/", "about/", "research/"] + [f"bags/{m}/" for m, k in models.items() if len(k) > 1] + [f'bags/{b["code"]}/' for b in bags]

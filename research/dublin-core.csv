@@ -15,7 +15,7 @@ BA4592-036,Nike SB RPM BA4592-036,Anthracite / Crystal Mint,crm:E99_Product_Type
 BA4592-220,Nike SB RPM BA4592-220,Dark Khaki / Baroque Brown,crm:E99_Product_Type,aat:300046216 | brown | buckles,Nike SB,Nike,,,,2013-01-12,,,,BA4592,,RPM-SOURCE-080 | RPM-SOURCE-112,,in doubt: Nike SB
 BA4592-311,Nike SB RPM BA4592-311,Green Camo / Black,crm:E99_Product_Type,aat:300046216 | camo | buckles,Nike SB,Nike,ESM,2014-02,,2014-05-05~,,,,BA4592,,RPM-SOURCE-005 | RPM-SOURCE-016 | RPM-SOURCE-111,,inferred: RPM-SOURCE-005
 BA4592-444,Nike SB RPM BA4592-444,Photo Blue,crm:E99_Product_Type,aat:300046216 | blue | buckles,Nike SB,Nike,ESM,2014-02,,2014-07~,,,,BA4592,,RPM-SOURCE-109 | RPM-SOURCE-113,,
-BA4592-462,Nike SB RPM BA4592-462,Blue Force / Dark Obsidian / Clearwater,crm:E99_Product_Type,aat:300046216 | blue | buckles,Nike SB,Nike,,,,2015-03-25,,,,BA4592,,RPM-SOURCE-115 | RPM-SOURCE-116,,
+BA4592-462,Nike SB RPM BA4592-462,Blue Force / Dark Obsidian / Clearwater,crm:E99_Product_Type,aat:300046216 | blue | buckles,Nike SB,Nike,ESM,2014-08,,2015-03-25,,,,BA4592,RPM-UNIT-006,RPM-SOURCE-115 | RPM-SOURCE-116,,
 BA4592-661,Nike SB RPM BA4592-661,Daring Red / Light Bone,crm:E99_Product_Type,aat:300046216 | red,Nike SB,Nike,,,,2016-07-24,,,,BA4592,,RPM-SOURCE-119,,
 BA4592-677,Nike SB RPM BA4592-677,Gym Red / Light Bone / Deep Burgundy,crm:E99_Product_Type,aat:300046216 | red | buckles,Nike SB,Nike,,,,2014-10~,,,,BA4592,,RPM-SOURCE-117 | RPM-SOURCE-138,,
 BA4592-893,Nike SB RPM BA4592-893,Team Orange / Dusty Cactus / Rust Factor,crm:E99_Product_Type,aat:300046216 | red | buckles,Nike SB,Nike,ESM,2014-05,,2014-10~,,,,BA4592,,RPM-SOURCE-110 | RPM-SOURCE-114 | RPM-SOURCE-138,,
@@ -77,4 +77,5 @@ RPM-UNIT-002,Nike SB RPM BA2037-330,,PhysicalObject,aat:300046216 | brown | elep
 RPM-UNIT-003,Nike SB RPM FN4765-010,,PhysicalObject,aat:300046216 | black | wide straps,Nike SB,Nike,ESM,2023-05,,,100% polyester,,China,FN4765-010,,,RPM Archive,inferred: Nike SB | inferred: RPM
 RPM-UNIT-004,Nike SB RPM BA2449-089,,PhysicalObject,aat:300046216 | black | elephant print | buckles,Nike SB,Nike,ESM,2008-08,,,65% nylon | 25% polyester | 10% leather,,China,BA2449-089,,,RPM Archive,inferred: RPM
 RPM-UNIT-005,Nike SB RPM BA5403-020,,PhysicalObject,aat:300046216 | green | wide straps,Nike SB,Nike,EGN,2019-07,,,,,,BA5403-020,,,Skorm_55,inferred: RPM
+RPM-UNIT-006,Nike SB RPM BA4592-462,,PhysicalObject,aat:300046216 | blue | buckles,Nike SB,Nike,ESM,2014-08,,,100% polyester | 100% polyester,,China,BA4592-462,,,RPM Archive,inferred: RPM
 RPM-NOCODE-001,Nike SB RPM,Buzz Lightyear,crm:E99_Product_Type,aat:300046216 | turquoise | elephant print | buckles,Nike SB,Nike,,,,2009-03-15,,30 x 50 cm,,,,RPM-SOURCE-126 | RPM-SOURCE-127 | RPM-SOURCE-128,,inferred: RPM | perhaps: BA2449
