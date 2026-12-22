@@ -381,7 +381,7 @@ def photos(bag):
     kept, safe = re.search(r"Photographs kept by the Internet Archive \((\d{4})-(\d\d)-(\d\d)\)", s["notes"]), ""
     if kept:                                               # the copy nearest to that day: the archive finds it by the date
         copies = [f'<a href="https://web.archive.org/web/{"".join(kept.groups())}/{esc(u)}" rel="noopener" target="_blank">{t.lower()}</a>' for u, t in links if u]
-        safe = f" If {'one' if len(copies) > 1 else 'it'} no longer loads, the Internet Archive has a copy: {', '.join(copies)}."
+        safe = f" If {'a photo' if len(copies) > 1 else 'the photo'} no longer loads, the Internet Archive has a copy{' of each' if len(copies) > 1 else ''}: {', '.join(copies)}."
     return "<h2>Photos of the real one</h2>" + '<ul class="links">' + "".join(f'<li><a href="{esc(u)}" rel="noopener" target="_blank"><span>{t}</span><span>{esc(shop(s))} ↗</span></a></li>' for u, t in links if u) + f"</ul><p>The bag above is a drawing. Its colors were read by eye off {whose} photos, and bags with the same front share one outline.{safe}</p>"
 
 

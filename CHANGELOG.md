@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-22: saving more of the sources
+
+The new pages of the day got their copies at the Internet Archive, and so did older ones that had none. 110 of the 148 sources have one now.
+
+- Nike's Summer and Holiday 2014 catalogs, the two oldest Nike documents found with the name RPM, had no copy there. Now they do, and so do the four pages of the Korean shop.
+- Sneaker News had the code BA2948 in its image names from the start: a copy made on October 19, 2009, four days after the article, has all three in it.
+- Copies from 2010 and 2014 of the two blogs that show the turquoise bag of 2009 were there already.
+- The photographs behind 60 of the sources are kept too. The bag pages link to those copies, for the day a shop takes its own down.
+- What has no copy: eBay, Supersklep, Super-Shop, bol.com and Nike Brazil still turn the Internet Archive away. Black Sheep's page answers with an error.
+
 ## 2026-12-22: the bags of 2009
 
 The addresses that were missing from the outside review arrived, and each page was opened.
