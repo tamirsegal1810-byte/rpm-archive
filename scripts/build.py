@@ -21,7 +21,7 @@ import sys
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 SITE = "https://rpmarchive.net"
 REPO = "https://github.com/tamirsegal1810-byte/rpm-archive"
-KINDS = ["Black", "Grey", "Blue", "Green", "Brown", "Red", "Camo", "Flowers and leaves", "Other prints"]
+KINDS = ["Black", "Grey", "Blue", "Purple", "Green", "Brown", "Red", "Camo", "Flowers and leaves", "Other prints"]
 MONTHS = "January February March April May June July August September October November December".split()
 PICTURE = (720, 1052)                                      # the size of a picture in pictures/
 
@@ -32,7 +32,7 @@ FRONTS = {
 }
 # Bags nobody has photographed yet, hung by what their color is called.
 UNSEEN = {
-    "BA4592-030": "Black", "BA4592-033": "Grey", "BA4592-036": "Grey", "BA4592-661": "Red", "BA4592-677": "Red",
+    "BA4592-030": "Black", "BA4592-036": "Grey", "BA4592-661": "Red",
     "BA5130-021": "Grey", "BA5130-235": "Brown", "BA5130-464": "Blue", "BA5130-677": "Red",
     "BA5131-010": "Camo", "BA5403-365": "Green", "BA5403-611": "Red",
 }
@@ -269,7 +269,7 @@ def stage(bag, wall):
 def page(path, title, description, body, *, picture_=None, extra="", here="", cls="", data=None, index=True):
     """The frame every page shares: head, the webbing, the search, the foot."""
     url = f"{SITE}/{path}"
-    img = picture_ or ("/photos/share.jpg", "One backpack, four fronts: four Nike SB backpacks on a light grey wall, each over a year cut from its cloth, 2007, 2013, 2015 and 2017.")
+    img = picture_ or ("/photos/share.jpg", "One backpack, four fronts: four Nike SB backpacks on a light grey wall, each over a year cut from its cloth, 2007, 2009, 2015 and 2017.")
     nav = "".join(f'<a href="/{p}/"{" aria-current=page" if here == p else ""}>{t}</a>' for p, t in (("bags", "Bags"), ("history", "History"), ("essay", "Essay"), ("about", "About")))
     ld = f'\n    <script type="application/ld+json">{json.dumps(data, ensure_ascii=False, separators=(",", ":"))}</script>' if data else ""
     return f"""<!DOCTYPE html>
@@ -376,7 +376,7 @@ def photos(bag):
     if not bag["shot"]:
         return '<h2>Have one?</h2><p>No photo of this color has turned up yet. <a href="{{send}}">Send one to the archive</a>.</p>'.replace("{{send}}", send_link(bag["code"]))
     s = bag["shot"]["from"]
-    whose = "Nike’s own" if s["source_type"].startswith("manufacturer") else "the seller’s" if s["source_type"] == "listing" else "the shop’s"
+    whose = "Nike’s own" if s["source_type"].startswith("manufacturer") else "the seller’s" if s["source_type"] == "listing" else f"{esc(shop(s))}’s" if s["source_type"] == "web_article" else "the shop’s"
     links = [(bag["shot"]["front"], "Front"), (bag["shot"]["back"], "Back"), (bag["hangtag"], "Hangtag")]
     kept, safe = re.search(r"Photographs kept by the Internet Archive \((\d{4})-(\d\d)-(\d\d)\)", s["notes"]), ""
     if kept:                                               # the copy nearest to that day: the archive finds it by the date

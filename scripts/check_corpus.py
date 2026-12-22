@@ -151,9 +151,9 @@ def main():
             elif how and how[1] == "barcode" and not any(barcodes(s) & barcodes(o) for o in printed):
                 err(where, f"matched to {code} by barcode, but no source that prints {code} gives the same 'Barcode <number>' in its notes")
         # Photograph links end the notes. A shop page shows one colourway; a Nike page can show several, so
-        # each of its pairs starts with the suffix.
+        # each of its pairs starts with the suffix. So does an article that shows several.
         pair = r"front: https?://[^\s;]+(?: back: https?://[^\s;]+)?"
-        if s["source_type"].startswith("manufacturer") and re.search(r"\b(front|back): ", s["notes"]):
+        if (s["source_type"].startswith("manufacturer") or (s["source_type"] == "web_article" and len(named) > 1)) and re.search(r"\b(front|back): ", s["notes"]):
             tail = re.search(rf"(?:^|\s)(\d{{3}} {pair}(?:; \d{{3}} {pair})*)$", s["notes"])
             if not tail:
                 err(where, "photograph links on a Nike page must end the notes as '216 front: <address> back: <address>; 223 front: ...'")

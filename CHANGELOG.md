@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-22: the bags of 2009
+
+The addresses that were missing from the outside review arrived, and each page was opened.
+
+**New**
+
+- **BA2948**, the Nike SB Backpack of October 2009, in black, khaki, purple and blue. The review had set the code aside as a Eugene. The photographs of Sneaker News (October 15, 2009) and RMKstore (October 13) show the build of the first RPMs without the elephant print, and the Eugene beside it under another number. Nobody called it an RPM in 2009. T. Segal ruled that it is one, by its build.
+- **BA3280-061**, black with red straps, from a Korean shop. The same build and the same ruling. No page gives it a date.
+- Nike's catalogs for dealers for Summer and Holiday 2014 list BA4592 as the Nike SB RPM. The first of them is now the oldest Nike document found with the name.
+- BA4592-033 and BA4592-677 hung as empty outlines. The catalogs picture them, and they are drawn.
+- Seventy-three colors now, ten of them still outlines.
+
+**Corrected**
+
+- The elephant print was gone by October 2009, not by January 2013. The first page, the history and the essay now say so. On the first page the plain buckles begin in 2009.
+- The gap in the record runs from January 2010 to January 2013. It was thought to begin in March 2009.
+- Backpack II and Black Ops are one bag: a blog of June 2010 prints the first name, and a photograph with the second in its file name shows the same bag in brown. The Korean shop has it in two colors, as BA4138 and BA3277. The review took those two for likely RPMs; both have the pocket on the front, and they stay off the walls.
+- The oldest page found with the name RPM was a magazine of May 2014. The Summer 2014 catalog is older, for delivery from April.
+
+**Not used**
+
+- The dates that the review reads out of the Korean image names. They are noted with the sources as unverified.
+
 ## 2026-12-22: an outside review, checked
 
 Another AI model (OpenAI Codex) reviewed the archive for T. Segal and sent its findings. Each was treated as a claim to be checked. What held is in; T. Segal ruled on the rest.

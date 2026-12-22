@@ -13,7 +13,7 @@ const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'pictures'), only
 const TILE = [720, 1052], SHARE = [1200, 630];
 // The home page: four bags in the archive's hands, one for each front, each hanging over the year its front first turns up.
 // [whose cloth the year is cut from, the cut-out, how far down the bag goes in it, the cut-out being 150 tall, how far its middle lies left of the hook, its size beside the others, another color for the edge of the year]
-const WIDTHS = [600, 720, 1080], WALL = '#e7e7e5', FRONTS = { 2007: ['BA2449-089', 'RPM-UNIT-004', 105.3, 2.9, 1], 2013: ['BA4592-311', 'green-camo', 110.9, 0.4, 1], 2015: ['BA5131-210', 'spotted-camo', 115.6, 1, 1], 2017: ['BA6118-220', 'desert-camo', 106, -1.5, 0.97, '#94694a'] };
+const WIDTHS = [600, 720, 1080], WALL = '#e7e7e5', FRONTS = { 2007: ['BA2449-089', 'RPM-UNIT-004', 105.3, 2.9, 1], 2009: ['BA4592-311', 'green-camo', 110.9, 0.4, 1], 2015: ['BA5131-210', 'spotted-camo', 115.6, 1, 1], 2017: ['BA6118-220', 'desert-camo', 106, -1.5, 0.97, '#94694a'] };
 // Beside the essay: the oldest bag, hung the same way over its year.
 const ZERO = ['BA2037-330', 'RPM-UNIT-002', 112, 0, 1];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
