@@ -33,8 +33,8 @@ FRONTS = {
 # Bags nobody has photographed yet, hung by what their color is called.
 UNSEEN = {
     "BA4592-030": "Black", "BA4592-033": "Grey", "BA4592-036": "Grey", "BA4592-661": "Red", "BA4592-677": "Red",
-    "BA5130-001": "Black", "BA5130-021": "Grey", "BA5130-235": "Brown", "BA5130-464": "Blue", "BA5130-677": "Red", "BA5130-682": "Red",
-    "BA5131-010": "Camo", "BA5131-222": "Camo", "BA5403-365": "Green", "BA5403-611": "Red",
+    "BA5130-021": "Grey", "BA5130-235": "Brown", "BA5130-464": "Blue", "BA5130-677": "Red",
+    "BA5131-010": "Camo", "BA5403-365": "Green", "BA5403-611": "Red",
 }
 # Numbers a bag went by here before its label was read. Their addresses, and a search for them, lead to the right one.
 WAS = {"BA2037-222": "BA2037-330", "BA2037-223": "BA2037-330"}
@@ -340,10 +340,13 @@ def facts(bag, models):
         rows.append(("On sale", f'From {spell(bag["sale"])}, in Nike’s US online store'))
     if not bag["made"] and not bag["sale"] and first:
         where = {"barcode_database": "in a barcode database", "manufacturer_page": "on Nike’s own store page", "listing": "in a buyer’s review on eBay"}.get(first["source_type"]) or f'at {esc(clean(first["publisher"]))}'
+        if first["source_type"] == "manufacturer_catalogue":    # printed ahead of the season: the date is not that of a sale
+            where = f'in Nike’s catalog for dealers, for {re.match(r"(?:Spring|Summer|Fall|Holiday) [0-9]{4}", first["attests"])[0]}'
         when = ("Around " if rough(first["publication_date"]) else "") + spell(first["publication_date"])
         rows.append(("First seen", f"{when}, {where}"))
     if not bag["when"]:
-        rows.append(("Date", "None found yet"))
+        only_resold = all(resold(s) for s in bag["sources"])
+        rows.append(("Date", "None found yet." + (" It is known only from resale pages, and those don’t say when it was new." if only_resold else "")))
     return "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows if v)
 
 
@@ -373,7 +376,7 @@ def photos(bag):
     if not bag["shot"]:
         return '<h2>Have one?</h2><p>No photo of this color has turned up yet. <a href="{{send}}">Send one to the archive</a>.</p>'.replace("{{send}}", send_link(bag["code"]))
     s = bag["shot"]["from"]
-    whose = "Nike’s own" if s["source_type"] == "manufacturer_page" else "the seller’s" if s["source_type"] == "listing" else "the shop’s"
+    whose = "Nike’s own" if s["source_type"].startswith("manufacturer") else "the seller’s" if s["source_type"] == "listing" else "the shop’s"
     links = [(bag["shot"]["front"], "Front"), (bag["shot"]["back"], "Back"), (bag["hangtag"], "Hangtag")]
     kept, safe = re.search(r"Photographs kept by the Internet Archive \((\d{4})-(\d\d)-(\d\d)\)", s["notes"]), ""
     if kept:                                               # the copy nearest to that day: the archive finds it by the date

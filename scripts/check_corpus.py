@@ -153,7 +153,7 @@ def main():
         # Photograph links end the notes. A shop page shows one colourway; a Nike page can show several, so
         # each of its pairs starts with the suffix.
         pair = r"front: https?://[^\s;]+(?: back: https?://[^\s;]+)?"
-        if s["source_type"] == "manufacturer_page" and re.search(r"\b(front|back): ", s["notes"]):
+        if s["source_type"].startswith("manufacturer") and re.search(r"\b(front|back): ", s["notes"]):
             tail = re.search(rf"(?:^|\s)(\d{{3}} {pair}(?:; \d{{3}} {pair})*)$", s["notes"])
             if not tail:
                 err(where, "photograph links on a Nike page must end the notes as '216 front: <address> back: <address>; 223 front: ...'")
@@ -177,7 +177,7 @@ def main():
             for code in named:
                 if code not in s["url"]:
                     err(where, f"read by address only, but the address does not contain {code}")
-        elif s["source_type"] == "manufacturer_page":
+        elif s["source_type"].startswith("manufacturer"):
             for code in named:
                 if not re.search(rf"\b{code[-3:]} [^;().]+( \(\d{{4}}-\d\d-\d\d( \[confirm\])?\))?[;.]", s["attests"]):
                     err(where, f"attests gives no colourway for {code} (expected '{code[-3:]} Colour/Colour/Colour')")

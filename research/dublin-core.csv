@@ -14,7 +14,7 @@ BA4592-462,Nike SB RPM BA4592-462,Blue Force / Dark Obsidian / Clearwater,crm:E9
 BA4592-661,Nike SB RPM BA4592-661,Daring Red / Light Bone,crm:E99_Product_Type,aat:300046216 | red,Nike SB,Nike,,,,2016-07-24,,,,BA4592,,RPM-SOURCE-119,,
 BA4592-677,Nike SB RPM BA4592-677,Gym Red / Light Bone / Deep Burgundy,crm:E99_Product_Type,aat:300046216 | red,Nike SB,Nike,,,,2015-06-08,,,,BA4592,,RPM-SOURCE-117,,
 BA4592-893,Nike SB RPM BA4592-893,Team Orange / Dusty Cactus / Rust Factor,crm:E99_Product_Type,aat:300046216 | red | buckles,Nike SB,Nike,ESM,2014-05,,2014-10~,,,,BA4592,,RPM-SOURCE-110 | RPM-SOURCE-114,,
-BA5130-001,Nike SB RPM BA5130-001,Black,crm:E99_Product_Type,aat:300046216 | black,Nike SB,Nike,,,,2015-09-05,,,,BA5130,,RPM-SOURCE-006,,
+BA5130-001,Nike SB RPM BA5130-001,Black,crm:E99_Product_Type,aat:300046216 | black | panels,Nike SB,Nike,,,,2014-11-12,,,,BA5130,,RPM-SOURCE-006 | RPM-SOURCE-131,,
 BA5130-003,Nike SB RPM BA5130-003,Dust / Black / Anthracite,crm:E99_Product_Type,aat:300046216 | grey | panels,Nike SB,Nike,,,2017-04-01,2018-01-11,,,,BA5130,,RPM-SOURCE-042 | RPM-SOURCE-071 | RPM-SOURCE-072,,
 BA5130-005,Nike SB RPM BA5130-005,Black,crm:E99_Product_Type,aat:300046216 | black | panels,Nike SB,Nike,,,2016-11-01,2016~,,,,BA5130,,RPM-SOURCE-043 | RPM-SOURCE-044 | RPM-SOURCE-071 | RPM-SOURCE-072 | RPM-SOURCE-094 | RPM-SOURCE-095,,inferred: RPM-SOURCE-095
 BA5130-021,Nike SB RPM BA5130-021,Dark Grey / Black,crm:E99_Product_Type,aat:300046216 | grey,Nike SB,Nike,,,,2016-08-28,,,,BA5130,,RPM-SOURCE-085 | RPM-SOURCE-086,,
@@ -23,13 +23,13 @@ BA5130-235,Nike SB RPM BA5130-235,Khaki / Black,crm:E99_Product_Type,aat:3000462
 BA5130-451,Nike SB RPM BA5130-451,Obsidian / Dark Purple,crm:E99_Product_Type,aat:300046216 | blue | panels,Nike SB,Nike,,,,,,,,BA5130,,RPM-SOURCE-045 | RPM-SOURCE-046,,
 BA5130-464,Nike SB RPM BA5130-464,Blue,crm:E99_Product_Type,aat:300046216 | blue,Nike SB,Nike,,,,,,,,BA5130,,RPM-SOURCE-091,,
 BA5130-677,Nike SB RPM BA5130-677,Team Red / Black,crm:E99_Product_Type,aat:300046216 | red,Nike SB,Nike,,,,2016-06-10,,,,BA5130,,RPM-SOURCE-092 | RPM-SOURCE-093,,
-BA5130-682,Nike SB RPM BA5130-682,Cinnabar / Deep Pewter / University Orange,crm:E99_Product_Type,aat:300046216 | red,Nike SB,Nike,,,,2015-09-05,,,,BA5130,,RPM-SOURCE-006,,
+BA5130-682,Nike SB RPM BA5130-682,Cinnabar / Deep Pewter / University Orange,crm:E99_Product_Type,aat:300046216 | red | panels,Nike SB,Nike,,,,2014-11-12,,,,BA5130,,RPM-SOURCE-006 | RPM-SOURCE-131,,
 BA5130-744,Nike SB RPM BA5130-744,Desert Ochre / Black,crm:E99_Product_Type,aat:300046216 | brown | panels,Nike SB,Nike,,,,2017~,,,,BA5130,,RPM-SOURCE-017 | RPM-SOURCE-033,,inferred: RPM-SOURCE-033
 BA5131-010,Nike SB RPM BA5131-010,Grey / Black,crm:E99_Product_Type,aat:300046216 | camo,Nike SB,Nike,,,,,,,,BA5131,,RPM-SOURCE-097,,
 BA5131-011,Nike SB RPM BA5131-011,Black,crm:E99_Product_Type,aat:300046216 | print | panels,Nike SB,Nike,,,,2016-10-02,,,,BA5131,,RPM-SOURCE-098 | RPM-SOURCE-099,,
 BA5131-013,Nike SB RPM BA5131-013,Black,crm:E99_Product_Type,aat:300046216 | aat:300010135 | panels,Nike SB,Nike,,,,,,,,BA5131,,RPM-SOURCE-047,,
 BA5131-210,Nike SB RPM BA5131-210,Camo / Black,crm:E99_Product_Type,aat:300046216 | camo | panels,Nike SB,Nike,,,,2017~,,,,BA5131,,RPM-SOURCE-018 | RPM-SOURCE-096,,inferred: RPM-SOURCE-096
-BA5131-222,Nike SB RPM BA5131-222,Iguana,crm:E99_Product_Type,aat:300046216 | camo,Nike SB,Nike,,,,2015-09-05,,,,BA5131,,RPM-SOURCE-007,,
+BA5131-222,Nike SB RPM BA5131-222,Iguana,crm:E99_Product_Type,aat:300046216 | camo | panels,Nike SB,Nike,,,,2014-11-12,,,,BA5131,,RPM-SOURCE-007 | RPM-SOURCE-131,,
 BA5341-021,Nike SB RPM BA5341-021,Grey,crm:E99_Product_Type,aat:300046216 | grey | panels,Nike SB,Nike,,,,2018-09,,26 L,,BA5341,,RPM-SOURCE-100,,
 BA5403-010,Nike SB RPM BA5403-010,Black,crm:E99_Product_Type,aat:300046216 | black | wide straps,Nike SB,Nike,,,2017-06-01,2017-04~,,,,BA5403,,RPM-SOURCE-008 | RPM-SOURCE-014 | RPM-SOURCE-019 | RPM-SOURCE-074,,
 BA5403-013,Nike SB RPM BA5403-013,Black / Cyber,crm:E99_Product_Type,aat:300046216 | black | wide straps,Nike SB,Nike,,,,2021~,,,,BA5403,,RPM-SOURCE-020 | RPM-SOURCE-034,,inferred: RPM-SOURCE-034

@@ -702,6 +702,12 @@
     const HEADERS = {};
     let loaded = false;
     const loadErrors = [];
+    // A file that did not load is not an empty file. Reading one leaves its name in `asked`, and a page
+    // that asked for it says so instead of being drawn (see render): no "none", and no count of nothing.
+    const asked = new Set();
+    let colourways = [];
+    Object.defineProperty(D, 'colourways', { get() { void [D.sources, D.units, D.claims]; return colourways; } });
+    const unavailable = key => Object.defineProperty(D, key, { get() { asked.add(key); return []; } });
 
     // ---------- CSV (RFC 4180: quoted fields may hold commas, line breaks, doubled quotes) ----------
     function parseCSV(text) {
@@ -771,7 +777,6 @@
     // A Nike page read by its archived address only names no colourway.
     // A code marked [infer] was matched, not printed: the page shows the colourway, and its barcode or
     // photograph ties it to the code. It can date the colourway; it cannot establish the code.
-    let COLOURWAYS = [];
     const SHOTS = /(?:(?:^|;|\s)\s*(?:\d{3} )?front: https?:[^\s;]+(?: back: https?:[^\s;]+)?)+$/;
     const shotsIn = s => [...(SHOTS.exec(s.notes) || [''])[0].matchAll(/(?:(\d{3}) )?front: (https?:[^\s;]+)(?: back: (https?:[^\s;]+))?/g)].map(([, suffix, front, back]) => ({ suffix, front, back }));
     const fullCodes = s => (s.style_codes_named || '').split(';').map(x => x.trim()).filter(x => /^[A-Z]{2}\d{4}-\d{3}$/.test(x));
@@ -812,7 +817,7 @@
     const readColourways = () => [...new Set(D.sources.flatMap(fullCodes))].sort().map(readColourway);
     // General mode shows a colourway, as it shows a unit, only when a live claim stands behind it.
     const shows = c => scholarly() || c.claims.some(isLive);
-    const reported = base => COLOURWAYS.filter(c => !c.units.length && shows(c) && (!base || baseOf(c.code) === base));
+    const reported = base => D.colourways.filter(c => !c.units.length && shows(c) && (!base || baseOf(c.code) === base));
 
     // A drawn bag: cloth, webbing and print in colours read off the linked photographs, on one outline that is
     // the same for every backpack; the duffle and the waistpack have their own. "straps" runs from the top down;
@@ -902,7 +907,7 @@
     const H = path => '#/' + path.split('/').map(encodeURIComponent).join('/');
     const a = (path, html, cls) => `<a href="${H(path)}"${cls ? ` class="${cls}"` : ''}>${html}</a>`;
     const unitLink = id => a('unit/' + id, esc(id), 'mono');
-    const codePath = code => 'code/' + (COLOURWAYS.some(c => c.code === clean(code)) ? clean(code) : baseOf(code));
+    const codePath = code => 'code/' + (D.colourways.some(c => c.code === clean(code)) ? clean(code) : baseOf(code));
     const codeLink = code => a(codePath(code), esc(clean(code)), 'mono');
     const refLink = id => {
         if (byId(D.units, 'unit_id', id)) return unitLink(id);
@@ -980,7 +985,7 @@
 
     // A source as a reference. The corpus records no page titles, so the page is described instead:
     // who published it, what it is, the codes it names. A page dated by its Wayback capture says so.
-    const KIND = { manufacturer_page: 'product page for', shop_page: 'product page for', listing: 'listing for', web_article: 'article naming', catalogue: 'catalogue naming' };
+    const KIND = { manufacturer_page: 'product page for', shop_page: 'product page for', listing: 'listing for', web_article: 'article naming', catalogue: 'catalogue naming', manufacturer_catalogue: 'catalogue naming' };
     const sourceUrl = v => (/^https?:\/\//.test(clean(v)) ? clean(v) : '');
     function describe(s) {
         const codes = fullCodes(s).map((code, i, all) => (i && baseOf(code) === baseOf(all[i - 1]) ? code.slice(-4) : code)).join(', ');
@@ -1152,7 +1157,7 @@
         const rows = D.codes.map(row => {
             const base = baseOf(row.style_code), marks = [], add = (kind, v, href, who, s) => marks.push({ kind, v, href, who, s });
             unitsForBase(base).forEach(u => { const m = /^(\d{2})\/(\d{4})/.exec(clean(u.production_date)); if (m) add('made', `${m[2]}-${m[1]}`, 'unit/' + u.unit_id, `${unitCode(u)}, ${u.unit_id}`); });
-            COLOURWAYS.filter(c => baseOf(c.code) === base).forEach(c => {
+            D.colourways.filter(c => baseOf(c.code) === base).forEach(c => {
                 if (c.sale && !doubtful(c.sale.date)) add('sale', clean(c.sale.date), 'code/' + c.code, c.code, c.sale.source);
                 if (c.first) add('seen', clean(c.first.publication_date), 'code/' + c.code, c.code, c.first);
             });
@@ -1341,7 +1346,7 @@
 
     function pageColourway(c) {
         const base = baseOf(c.code), claims = scholarly() ? c.claims : c.claims.filter(isLive);
-        const list = COLOURWAYS.filter(shows), drawn = isDrawn(c);
+        const list = D.colourways.filter(shows), drawn = isDrawn(c);
         const kin = reported(base).filter(x => x !== c);
         const old = scholarly() && byId(D.legacy, 'sku', c.code);
         const dated = (v, s) => day(v) + siglum(s);
@@ -1370,7 +1375,7 @@
     const placeShort = c => `<li class="place"><span class="rail"></span><a class="open" href="${H('code/' + c.code)}"><span class="swing">${bag(c)}${tag(c.code)}</span> <span class="name">${holdName(c.name)}</span></a></li>`;
 
     function pageCode(base) {
-        const colourway = COLOURWAYS.find(c => c.code === base);
+        const colourway = D.colourways.find(c => c.code === base);
         if (colourway) return pageColourway(colourway);
         const row = D.codes.find(c => baseOf(c.style_code) === base);
         const units = unitsForBase(base);
@@ -1417,7 +1422,7 @@
         const index = D.legacy.findIndex(r => r.sku === sku);
         const r = D.legacy[index];
         if (!r) return notFound('register entry', sku, ['catalog', 'Back to the catalog']);
-        const units = D.units.filter(u => unitCode(u) === sku), now = COLOURWAYS.find(c => c.code === sku);
+        const units = D.units.filter(u => unitCode(u) === sku), now = D.colourways.find(c => c.code === sku);
         const pairs = [['Style code', codeLink(r.sku)], ['Name', val(r.name)], ['Colourway', val(r.colorway)]];
         if (scholarly()) pairs.push(['Legacy era', val(r.era)], ['Legacy status', val(r.status)], ['Legacy note', val(r.notes)], ['Corpus note', linkIds(val(r.corpus_note))]);
         return `<article class="sheet"><p class="label">Pre-corpus register · <span class="mono">${esc(r.sku)}</span></p>
@@ -1620,7 +1625,7 @@
         const units = D.units.filter(u => unitCode(u) === sku);
         if (units.length === 1) return 'unit/' + units[0].unit_id;
         if (units.length > 1) return 'code/' + baseOf(sku);
-        if (COLOURWAYS.some(c => c.code === sku)) return 'code/' + sku;
+        if (D.colourways.some(c => c.code === sku)) return 'code/' + sku;
         return 'legacy/' + sku;
     }
 
@@ -1643,7 +1648,10 @@
             essays: () => pageEssays(route.id),
         };
         const errors = loadErrors.length ? `<p class="banner">Some corpus files could not be loaded: ${loadErrors.map(esc).join('; ')}.</p>` : '';
-        main.innerHTML = `${errors}<div class="page-grid">${(pages[route.view] || pageIntro)()}</div>`;
+        asked.clear();
+        const sheet = (pages[route.view] || pageIntro)();
+        const gone = [...asked].map(key => FILES[key].split('/').pop());
+        main.innerHTML = `${errors}<div class="page-grid">${gone.length ? `<div class="sheet" id="unavailable"><h1 class="page">Unavailable right now</h1><p>This page draws on ${gone.length === 1 ? 'a file' : 'files'} that did not load: <span class="mono">${gone.map(esc).join(', ')}</span>. What it would say without ${gone.length === 1 ? 'it' : 'them'} could be wrong, so it says nothing.</p><p><button type="button" class="linkish" onclick="location.reload()">Try again</button></p></div>` : sheet}</div>`;
         // Where the page is the wall itself, with no sheet on it, the current section's tab is plaster too.
         document.documentElement.dataset.surface = main.querySelector('.entry, .wall-page') ? 'wall' : 'label';
         if (document.getElementById('wall')) drawWall(); else applyFilter();
@@ -1771,13 +1779,16 @@
     });
 
     render();
+    // A server can stumble once: every file gets a second try before it counts as missing.
+    const fetchText = (path, tries = 2) => fetch(path, { cache: 'no-cache' })
+        .then(res => { if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`); return res.text(); })
+        .catch(err => { if (tries < 2) throw err; return new Promise(go => setTimeout(go, 700)).then(() => fetchText(path, tries - 1)); });
     Promise.all(Object.entries(FILES).map(([key, path]) =>
-        fetch(path, { cache: 'no-cache' })
-            .then(res => { if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`); return res.text(); })
+        fetchText(path)
             .then(text => { const { header, body } = parseCSV(text); HEADERS[key] = header; D[key] = body; })
-            .catch(err => loadErrors.push(err.message))
+            .catch(err => { loadErrors.push(err.message); unavailable(key); })
     )).then(() => {
-        loaded = true; COLOURWAYS = readColourways(); draw();
+        loaded = true; colourways = readColourways(); draw();
         // Once, on arriving: the bag on the introduction settles on its strap.
         const root = document.documentElement;
         root.classList.add('arrive'); setTimeout(() => root.classList.remove('arrive'), 2600);

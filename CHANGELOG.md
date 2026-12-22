@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-22: an outside review, checked
+
+Another AI model (OpenAI Codex) reviewed the archive for T. Segal and sent its findings. Each was treated as a claim to be checked. What held is in; T. Segal ruled on the rest.
+
+**New**
+
+- Nike's own catalog for dealers, dated November 12, 2014, lists BA5130 as the Nike SB RPM and BA5131 as the Nike SB RPM Graphic, both new for the fall of 2015. It is the oldest Nike document found with the name RPM, ten months older than the store page that held the place.
+- The same page pictures BA5130-001, BA5130-682 and BA5131-222. They hung as empty outlines and are now drawn.
+- The history of 2010 to 2012 tells of a relative: a black Nike SB backpack of June 2010, most likely the one called Backpack II and later Black Ops. It has four rows of webbing, a round front pocket and slanted side pockets, so it is not counted as an RPM and does not hang on the walls.
+
+**Corrected**
+
+- When one of the research file's tables did not load, its page showed a warning and, below it, "No claims yet". Now it says that it is unavailable, and so does every page that would have counted or listed from that table. Each file is asked for twice before it counts as missing.
+- A bag known only from resale pages now says so where its date would stand. Those pages have dates, but of the sale, not of the bag.
+
+**Not taken over**
+
+- The review calls four pictures in Sneaker News of December 2010 a black and a green Daypack, a green Black Ops and a Shuttle. On that page they show the Shuttle and its pouch. The green backpack is on two others and has no board straps.
+- Dates read out of the names of image files at a Korean shop. The sum is right, but it dates a file, not a bag. The addresses of the shop, and of Nike's catalogs for Summer and Holiday 2014, did not come with the review, so none of these is in the record yet.
+
 ## 2026-12-20: tidied up
 
 **Corrected**
