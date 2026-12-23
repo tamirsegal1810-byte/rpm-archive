@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-23: every picture says what it is
+
+The outside review asked that a drawing stay recognizable as one when it is seen away from its page.
+
+- Each bag on the walls now carries a small label: Photograph, Drawing or Outline. Until now only a bag's own page said so.
+- The label is in the picture files as well, so a shared link or a saved picture carries it too.
+- The bags hung in the history carry it, and the first page says that its four are photographs.
+
 ## 2026-12-23: a label from April 2022, and Coley's Doernbecher
 
 KonzuWerkz answered the archive's post on Reddit with the labels of a bag, and with finds from eBay.

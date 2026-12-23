@@ -123,6 +123,7 @@ Label photographs go in `photos/labels/`, hangtags in `photos/hangtags/`, with t
 1. Photograph the interior label (and hangtag, if present). Put the label crop in `photos/labels/<unit_id>.jpg`.
 2. Add one row to `corpus/rpm-units.csv`: label fields first, in the fixed reading order, then construction. Declare custody.
    A bag somebody else holds and photographs is `observed_thirdparty`. Ask first whether the archive may show the pictures, and under what name. Begin `notes` with `Owner and photographer: <name>.`: the site then says whose bag and whose photographs they are. Cut away the room around it, in every picture that shows one.
+   Every picture in `pictures/` carries a small label of its own, Photograph, Drawing or Outline, so that a drawing cannot pass for a photograph once the file leaves its page. `scripts/draw.js` puts it there.
    If there are photographs of the label and none of the bag, write `Label only: no photograph of the whole bag.` in `notes`: the bag stays a drawing, and the site says so.
 3. If this is the first photographed unit of its code, add or update the code's row in `corpus/rpm-codes.csv`.
 4. If the code was in `legacy/catalog.csv`, delete that row. If the bag went by another number here before its label was read, add the old number to `WAS` in `scripts/build.py`: its address and a search for it then lead to the right one.

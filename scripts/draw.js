@@ -31,12 +31,23 @@ const server = http.createServer((req, res) => {
     page.on('pageerror', e => { console.error(e.message); process.exitCode = 1; });
     await page.goto(`http://127.0.0.1:${server.address().port}/about/`); await page.evaluate(() => RPM.fonts);
 
+    // Every picture says what it is, in the picture itself: a small white label, as on the page (.how in site.css): at the upper right of a tile,
+    // and at the upper left of a wide picture, where the bag hangs on the right.
+    // A file can travel without its page; a drawing should not pass for a photograph when it does.
+    await page.evaluate(() => { window.stick = (canvas, word, wide) => {
+        const pen = canvas.getContext('2d'), w = canvas.width, em = w * (wide ? 0.0225 : 0.041), top = wide ? w * 0.026 : w * 0.0455; pen.save(); pen.font = `650 ${em}px Archivo`; pen.textBaseline = 'middle';
+        const box = [wide ? 0 : w - pen.measureText(word).width - 1.7 * em, top, pen.measureText(word).width + 1.7 * em, 2.1 * em];
+        pen.shadowColor = '#0005'; pen.shadowBlur = 0.4 * em; pen.shadowOffsetY = 0.12 * em; pen.fillStyle = '#f6f4ee'; pen.fillRect(...box); pen.shadowColor = 'transparent';
+        pen.strokeStyle = '#0004'; pen.lineWidth = 0.14 * em; pen.setLineDash([0.28 * em, 0.2 * em]); pen.beginPath(); const seam = wide ? box[2] - 0.41 * em : box[0] + 0.41 * em; pen.moveTo(seam, top + 0.3 * em); pen.lineTo(seam, top + 1.8 * em); pen.stroke();
+        pen.fillStyle = '#000'; pen.fillText(word, box[0] + (wide ? 0.75 : 0.95) * em, top + 1.08 * em); pen.restore();
+    }; });
     // A bag with a look is drawn by the scene; one without gets its outline in chalk on dark nylon.
     const lit = ([code, [w, h], wide, type]) => page.evaluate(async ([code, w, h, wide, type]) => {
         const D = 2, FINE = 2, bag = RPM.bagOf.get(code), plan = (wide ? RPM.widePlan : RPM.tilePlan)(bag, w / D, h / D);
         const scene = (window.press = window.press || Scene.make(document.createElement('canvas'), LOOK, { numbersKept: 4 })), maps = await scene.maps(code);
         scene.draw({ code, maps, width: w / D, height: h / D, dpr: D * FINE, paint: bag.look.paint, lamp: plan.lamp, glow: plan.glow, number: scene.number(plan.number), at: plan.at, peg: !bag.look.photo, bag: { ...plan.bag, angle: ((parseInt(bag.no, 10) * 7) % 5 - 2) * 0.008, tail: 0 } });
         const small = Object.assign(document.createElement('canvas'), { width: w, height: h }), pen = small.getContext('2d'); pen.imageSmoothingQuality = 'high'; pen.drawImage(scene.canvas, 0, 0, w, h);      // drawn twice as fine, then shrunk
+        stick(small, bag.look.photo ? 'Photograph' : 'Drawing', wide);
         return small.toDataURL(type, type === 'image/jpeg' ? 0.82 : 0.78);
     }, [code, w, h, wide, type]);
     const outline = async ([code, [w, h], wide, type]) => {
@@ -45,7 +56,7 @@ const server = http.createServer((req, res) => {
             const bag = RPM.bagOf.get(code); document.body.innerHTML = RPM.chalk(bag, (wide ? RPM.widePlan : RPM.tilePlan)(bag, w, h)); document.querySelector('svg').style.cssText = `position:absolute;inset:0;width:${w}px;height:${h}px`;
         }, [code, w, h, wide]);
         const shot = await page.screenshot({ clip: { x: 0, y: 0, width: w, height: h } });
-        return page.evaluate(async ([png, type]) => { const i = new Image(); i.src = `data:image/png;base64,${png}`; await i.decode(); const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }); c.getContext('2d').drawImage(i, 0, 0); return c.toDataURL(type, 0.8); }, [shot.toString('base64'), type]);
+        return page.evaluate(async ([png, type, wide]) => { const i = new Image(); i.src = `data:image/png;base64,${png}`; await i.decode(); const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }); c.getContext('2d').drawImage(i, 0, 0); stick(c, 'Outline', wide); return c.toDataURL(type, 0.8); }, [shot.toString('base64'), type, wide]);
     };
 
     // Bag, year and shadows on bare flat paint, without the grain of the wall, so that the four stand on one wall of the page without a seam.

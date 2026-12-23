@@ -141,6 +141,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.6; }
 .tab::before { content: ""; position: absolute; left: 0.28rem; top: 0.25rem; bottom: 0.25rem; border-left: 2px dashed #0004; }
 .tab:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .tab:focus-visible { outline: 3px solid #000; outline-offset: -3px; }
+.era .tab { top: 1.3rem; bottom: auto; z-index: 1; }
+/* The same label on every small picture of a bag. The picture file carries one of its own in the same place (scripts/draw.js), a little smaller, so this one covers it. */
+.how { position: absolute; top: 4.4cqw; right: 0; padding: 0.3em 0.75em 0.3em 0.95em; background: var(--label); color: #000; box-shadow: 0 0.12em 0.4em #0005; font-size: max(0.66rem, 4.3cqw); line-height: 1.5; font-weight: 650; pointer-events: none; }
+.how::before { content: ""; position: absolute; left: 0.34em; top: 0.3em; bottom: 0.3em; border-left: 0.14em dashed #0004; }
 
 /* Every bag on the wall as a strip of its own cloth: drag along it to run through the colors */
 .spectrum { position: relative; height: 3.4rem; display: flex; align-items: flex-end; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }

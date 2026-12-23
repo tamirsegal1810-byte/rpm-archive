@@ -221,8 +221,13 @@ def cloths(bags):
     return f'<span class="cloths" data-cloth="{",".join(b["code"] for b in bags)}" aria-hidden="true">' + "".join(f'<i style="{stripes(b)}"></i>' for b in bags) + "</span>"
 
 
+def how(look):
+    """What hangs there: the one word on the small white label that every picture of a bag carries."""
+    return "Outline" if not look else "Photograph" if look.get("photo") else "Drawing"
+
+
 def picture(bag):
-    note = bag["look"]["note"] if bag["look"] else "Not photographed yet, so only its outline is drawn."
+    note = f'{how(bag["look"])}: {bag["look"]["note"]}' if bag["look"] else "Not photographed yet, so only its outline is drawn."
     return f'<img src="/pictures/{bag["code"]}.webp" width="{PICTURE[0]}" height="{PICTURE[1]}" alt="{esc(note)}" loading="lazy" decoding="async">'
 
 
@@ -230,7 +235,7 @@ def tile(bag, line="", tag="li", cls=""):
     blank = "" if bag["look"] else " blank"
     style = f' style="{coat(bag)}"' if bag["look"] else ""
     under = f'<em>{esc(line)}</em>' if line else bag["code"] + (", photo" if (bag["look"] or {}).get("photo") else "" if bag["look"] else ", no photo yet")
-    return f'<{tag}{cls and f" class={chr(34)}{cls}{chr(34)}"}><a class="tile{blank}" href="/bags/{bag["code"]}/"{style} data-code="{bag["code"]}">{picture(bag)}<span class="tag"><b>{name_html(bag)}</b>{under}</span></a></{tag}>'
+    return f'<{tag}{cls and f" class={chr(34)}{cls}{chr(34)}"}><a class="tile{blank}" href="/bags/{bag["code"]}/"{style} data-code="{bag["code"]}">{picture(bag)}<span class="how" aria-hidden="true">{how(bag["look"])}</span><span class="tag"><b>{name_html(bag)}</b>{under}</span></a></{tag}>'
 
 
 ICON = {"prev": "M15 4 7 12l8 8", "next": "M9 4l8 8-8 8", "random": "M3 6h4l10 12h4M3 18h4l3-3.6M14 9.6 17 6h4M18 3l3 3-3 3M18 15l3 3-3 3", "find": "M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.300 15.300 21 21", "close": "M5 5l14 14M19 5 5 19", "on": "M3 12h17M13 5l7 7-7 7"}
@@ -258,8 +263,7 @@ def stage(bag, wall):
     sides = "".join(f'<button class="side {i}" type="button" data-step="{n}" aria-label="{t}">{icon(i)}</button>' for n, t, i in turns[:2]) if look else ""      # on a phone, either side of the bag
     family = (f'/bags/{bag["base"]}/', f'All {bag["base"]}') if bag["kin"] > 1 else ("/bags/", "All bags")
     main = ("" if look else f'<a class="button" href="{send_link(bag["code"])}">Send a photo</a>') + f'<a class="button{"" if look else " quiet"}" data-is="more" href="{family[0]}">{family[1]}</a>'
-    tab = "Outline" if not look else "Photograph" if look.get("photo") else "Drawing"
-    note = f'<a class="tab" data-is="tab" href="{"#photos" if look else "/about/#drawings"}">{tab}</a>'
+    note = f'<a class="tab" data-is="tab" href="{"#photos" if look else "/about/#drawings"}">{how(look)}</a>'
     return f"""<section class="stage{'' if look else ' blank'}"{f' style="{coat(bag)}"' if look else ''} data-stage="{bag['code']}" data-own aria-label="One bag">{still(bag)}<div class="stage-in"><div class="left">
     <p class="line" data-is="code">{bag["code"]}</p><div class="num"></div>
     <div class="words"><div aria-live="polite"><h1 class="name" data-is="name">{name_html(bag)}</h1><p class="what" data-is="what">{esc(what)}</p></div>
@@ -460,7 +464,7 @@ def bag_page(bag, bags, wall, models):
 <div class="real">{photos(bag)}</div></section>
 {alike(bag, wall, bags)}
 </div>"""
-    share = (f'/pictures/share/{bag["code"]}.jpg', f'{bag["code"]}: {note}')
+    share = (f'/pictures/share/{bag["code"]}.jpg', f'{bag["code"]}, {"an outline" if not bag["look"] else "a photograph" if bag["look"].get("photo") else "a drawing"}: {note}')
     return page(f'bags/{bag["code"]}/', title, description, body, picture_=share, here="bags", data=data, cls="one", extra=early(bag))
 
 
@@ -668,7 +672,10 @@ def build():
             if key in words:
                 return words[key]
             sys.exit(f"pages/: nothing to put in {{{{{key}}}}}")
-        return re.sub(r"\{\{([\w-]+)(?::([^}]*))?\}\}", put, text_)
+        def hung(m):                                       # a bag on a wall of the history carries the same label as on its own page
+            key = m[2]
+            return m[1] + f'<a class="tab" href="{f"/bags/{key}/" if key in by_code else "/about/#drawings"}">{how(look.get(key))}</a>'
+        return re.sub(r'(<section class="era"[^>]*data-wall="([^"]+)"[^>]*>)', hung, re.sub(r"\{\{([\w-]+)(?::([^}]*))?\}\}", put, text_))
 
     out = {}
     home = fill(load("home.html"))
