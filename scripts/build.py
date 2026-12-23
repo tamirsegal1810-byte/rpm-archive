@@ -218,7 +218,7 @@ def stripes(bag):
 
 
 def cloths(bags):
-    return f'<span class="cloths" data-cloth="{",".join(b["code"] for b in bags)}" aria-hidden="true">' + "".join(f'<i style="{stripes(b)}"></i>' for b in bags) + "</span>"
+    return f'<span class="cloths" data-cloth="{",".join(b["code"] for b in bags)}" aria-hidden="true">' + "".join(f'<i style="--t:{b["look"]["thread"]};{stripes(b)}"></i>' for b in bags) + "</span>"
 
 
 def how(look):

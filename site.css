@@ -171,8 +171,9 @@ html:not(.js) .era .num { height: 0; margin: 0; }
 .hits > p { max-width: 44em; margin-bottom: 0.9rem; font-size: var(--line); line-height: 1.4; font-weight: 600; }
 .hits > p a { font-weight: 700; }
 .hits ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: 2px; }
-.hit { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); align-items: center; gap: 0.9rem; min-height: 6.1rem; padding-right: 0.8rem; background: var(--label); color: #000; text-decoration: none; line-height: 1.25; }
-.hit img { width: 4.2rem; height: 6.1rem; object-fit: cover; object-position: 50% 12%; background: var(--nylon); }
+.hit { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); align-items: center; gap: 0.9rem; height: 100%; min-height: 6.1rem; padding-right: 0.8rem; background: var(--label); color: #000; text-decoration: none; line-height: 1.25; }
+.hit img { width: 4.2rem; height: 100%; min-height: 6.1rem; object-fit: cover; object-position: 50% 12%; background: var(--nylon); }
+.hit span:has(.whole ~ .whole ~ .whole) .whole { white-space: normal; }      /* three colors break where they can, two between them */
 .hit b { display: block; font-weight: 800; font-size: 1.15rem; font-stretch: 85%; }
 .hit small { display: block; margin-top: 0.15rem; font-size: 0.85rem; color: #55525f; }
 .hit:hover b, .hit[aria-selected="true"] b { text-decoration: underline; text-underline-offset: 0.18em; }
@@ -203,7 +204,9 @@ html:not(.js) .era .num { height: 0; margin: 0; }
 /* ---------- The first page: four fronts on one wall ---------- */
 .home { --ring: #fff; }
 .home .field:focus-within { outline-offset: 2px; }
-.fronts { position: relative; container-type: inline-size; background: var(--paint); color: var(--on); }
+.fronts { position: relative; container-type: inline-size; display: flex; flex-direction: column; min-height: calc(100vh - 2 * var(--rail)); min-height: calc(100svh - 2 * var(--rail)); background: var(--paint); color: var(--on); }
+.fronts > .intro { margin-top: auto; }
+.fronts > ol { margin-block: auto; }      /* on a tall screen the wall goes on, with as much of it over the words as under them and under the bags */
 .fronts::after { content: ""; position: absolute; inset: 0; background: radial-gradient(farthest-corner at 34% 0, #0000 30%, #0000001e); pointer-events: none; }     /* one lamp for all four */
 .intro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 1rem clamp(1.6rem, 4cqw, 4.5rem); padding: clamp(1.6rem, 3.4cqw, 3.6rem) var(--gutter) clamp(0.6rem, 1.6cqw, 2rem); }
 .intro h1 { margin-left: -0.04em; font-weight: 900; font-stretch: 75%; font-size: clamp(3rem, 6.4cqw, 8rem); line-height: 0.93; letter-spacing: -0.01em; }
@@ -254,8 +257,8 @@ html:not(.js) .era .num { height: 0; margin: 0; }
 .tile em, .tile i { font-style: normal; }
 .tile .tag i { display: none; }
 .tile:hover b { text-decoration: underline; text-underline-offset: 0.18em; }
-/* The small tiles of a phone: a long name breaks between any two words, so that it stays under the number; the label keeps to the corner, off the bag */
-@container (max-width: 12rem) { .tile .tag { bottom: 4cqw; } .tile .whole { white-space: normal; } }
+/* The small tiles of a phone: a name of three colors breaks between any two words, so that it stays under the number; the label keeps to the corner, off the bag */
+@container (max-width: 12rem) { .tile .tag { bottom: 4cqw; } .tile b:has(.whole ~ .whole ~ .whole) .whole { white-space: normal; } }
 @container (max-width: 13rem) { .tile .how { top: 2.6cqw; padding: 0.3em 0.5em 0.3em 0.8em; } }
 .mark { position: relative; display: flex; flex-direction: column; color: #fff; background: var(--glow), var(--weave), var(--nylon); }
 .wall .mark h2 { padding: 6.5cqw 6.5cqw 0; font-weight: 900; font-stretch: 75%; line-height: 0.86; font-size: 31cqw; letter-spacing: -0.005em; }
@@ -266,7 +269,10 @@ html:not(.js) .era .num { height: 0; margin: 0; }
 .cloths { position: relative; display: flex; flex: 1 1 0; min-height: 0; overflow: hidden; }
 .wall .cloths { margin-top: 8cqw; }
 .cloths i, .spectrum i { flex: 1 1 0; background-color: var(--g); background-size: 100% 100%, 13rem auto; background-position: 0 0, 50% 50%; }
-.cloths canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.35s; }
+.cloths canvas { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.35s; }
+/* Until it is lit, or where it never is (a phone, a tablet): a weave over all of it, an edge and a shadow to each of the seven straps, and seams in the bag's own thread */
+.cloths i { position: relative; --seam: repeating-linear-gradient(#0000 0 7.5%, var(--t, #0006) 0 8.6%, #0000 0 9.2%, var(--t, #0006) 0 10.3%, #0000 0 10.9%, var(--t, #0006) 0 12%, #0000 0 12.6%, var(--t, #0006) 0 13.7%, #0000 0 14.2857%); }
+.cloths i::after { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3' stroke-width='.75'%3E%3Cpath d='M0 .4h2M2 1.9h2' stroke='%23fff' stroke-opacity='.13'/%3E%3Cpath d='M0 1.15h2M2 2.65h2' stroke='%23000' stroke-opacity='.24'/%3E%3C/svg%3E") 0 0 / 4px 3px, var(--seam) 50% 0 / 1px 100% no-repeat, var(--seam) calc(50% - 4.2rem) 0 / 1px 100% no-repeat, var(--seam) calc(50% + 4.2rem) 0 / 1px 100% no-repeat, repeating-linear-gradient(#0006, #0000 1.7%, #0000 7.1%, #fff3 7.2%, #fff0 8.6%, #0000 12.4%, #0004 14.2857%); }
 .cloths.lit canvas { opacity: 1; }
 .cloths i + i { box-shadow: inset 2px 0 3px #0008; }
 .none { padding: 2.6rem var(--gutter) 3rem; background: var(--weave), var(--nylon); color: #fff; font-size: var(--head); line-height: 1.35; font-weight: 600; }
@@ -330,8 +336,8 @@ html:not(.js) .era .num { height: 0; margin: 0; }
 .shots img { width: 100%; }
 .shots span { display: block; padding-top: 0.45rem; }
 .shots a:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
-/* Three photographs, where there is room: in one row across the page, under the facts */
-@media (min-width: 48rem) {
+/* Three photographs, where there is room: in one row across the page, under the facts. Not on paper, where the row would drag the facts to the next sheet */
+@media screen and (min-width: 48rem) {
     .shots.three { grid-template-columns: var(--all); }
     .shots.three li:last-child { grid-column: auto; }
     .facts:has(.three) { grid-template-rows: auto 1fr auto; row-gap: 0; }
@@ -366,6 +372,7 @@ a[data-zoom] { cursor: zoom-in; }
 .years::-webkit-scrollbar { display: none; }
 .years.band > a { flex: 1 0 auto; min-width: 4.4rem; margin: 0; background: none; font-weight: 650; }
 .years.band::after { display: none; }
+@media (min-width: 48rem) { .years.band > a { min-width: 0; padding: 0; } }      /* from a tablet up all of them are in view */
 .years a[aria-current] { background: var(--label) !important; color: #000; text-decoration: none; align-self: center; height: 2.5rem; box-shadow: 0 1px 3px #0009; }
 .era { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template: "num hook" auto "words hook" 1fr "also hook" auto / minmax(0, 60fr) minmax(0, 40fr); min-height: max(40rem, 100vh - 2 * var(--rail)); min-height: max(40rem, 100svh - 2 * var(--rail)); scroll-margin-top: calc(var(--rail) - 1px); padding: clamp(1.6rem, 4vh, 3rem) 0 clamp(1.6rem, 4vh, 3rem) var(--gutter); background: var(--paint); color: var(--on); }
 .era.blank { background: var(--glow), var(--weave), var(--nylon); min-height: max(30rem, 66svh); }
@@ -433,6 +440,7 @@ footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
     .hang { --tall: max(72svh, 24rem); position: relative; top: 0; }
     .essay { padding-inline: var(--gutter); }
     .era { grid-template: "hook" minmax(20rem, 1fr) "num" auto "words" auto "also" auto / minmax(0, 1fr); min-height: max(46rem, 100svh); padding: 0 var(--gutter) 2rem; }
+    @media (min-width: 48rem) { .era { grid-template-rows: minmax(max(20rem, 42svh), 1fr) auto auto auto; } }
     .era.blank { grid-template: "num" auto "words" auto / minmax(0, 1fr); min-height: 0; padding-block: 2.2rem 2.6rem; }
     .era.blank .hook { display: none; }
     .era .num { height: clamp(6rem, 17svh, 11rem); margin: -2.2rem 0 1.1rem; text-align: center; }
@@ -465,11 +473,12 @@ footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 }
 @media (max-width: 36rem) {
     .wall { --cols: 2; }
-    .collection .wall-top { position: relative; top: 0; flex-wrap: wrap; align-content: start; height: calc(2 * var(--rail)); }      /* two straps: the orders on one, the search on the other */
+    .collection .wall-top { position: relative; top: 0; flex-wrap: wrap; align-content: start; height: auto; }      /* two straps: the orders on one, the search on the other */
     .collection .wall-top > * { margin-block: calc((var(--rail) - var(--tap)) / 2); }
     .collection .wall-top h1 { line-height: var(--tap); }
     .collection .wall-top form { order: 1; flex: 1 1 100%; max-width: none; }
     .orders button { padding: 0 0.75rem; }
+    @media (max-width: 21.5rem) { .collection .wall-top { column-gap: 0.7rem; } .orders button { padding: 0 0.62rem; } }
     .also { gap: 0.5rem; }
     .also li { flex: 1 1 0; width: auto; max-width: 50%; }
     .also:has(li:nth-child(4)) { flex-wrap: wrap; }
@@ -488,7 +497,7 @@ footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
     .stage .go { margin-top: 0.7rem; }
     .hook { min-height: 0; }
     .spectrum { height: 1.9rem; }
-    .tab { bottom: 2.8rem; }
+    .tab { top: calc(var(--rail) + 0.8rem); bottom: auto; }
     .wall-top, .years { position: relative; top: 0; }
     .era { min-height: 30rem; scroll-margin-top: var(--rail); }
 }
@@ -502,6 +511,8 @@ footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 @media (prefers-reduced-motion: reduce) { .spectrum canvas, .cloths canvas, .tile canvas { transition: none; } #finder[open] > div { animation: none; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 
 @media print {
+    .fronts { min-height: 0; }
+    .fronts > :is(.intro, ol) { margin-block: 0; }
     :root { font-size: 10.5pt; --gutter: 0rem; --air: 1.5rem; --nylon: #fff; --weave: none; --glow: none; --rail: 2.4rem; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .rail { position: static; }

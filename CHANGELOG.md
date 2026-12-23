@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-23: a closer look at the pictures
+
+Three rounds over the graphics, from a phone of 320 pixels to a screen of 2560. No color and no construction was changed.
+
+**The drawings**
+
+- A bag at rest is drawn as fine as the screen can show, and its edges are smoothed. On a phone it used to be drawn at two thirds of that.
+- The front bulges, the cloth sags between the straps, handles bend, and black nylon catches the light. All 74 pictures are drawn again.
+- On phones and tablets the strips of cloth have a weave, raised straps and seams in each bag's own thread. They were flat bands.
+
+**The photographs**
+
+- Every row of photographs stands level, and none is cropped for it. Front, back and label hang in one row across the page.
+- The label close-ups of BA2037-330, BA2449-089, FN4765-010 and BA4592-462 are cut again from the largest photograph kept. The materials label of DR5074-410 is as close as the label beside it.
+
+**The pages**
+
+- On small phones the long names on the wall ran over the numbers, and the search box covered the color buttons. Neither does now.
+- The first page fills a tablet held upright, the history shows all its years there, and its bags hang larger.
+
 ## 2026-12-23: every picture says what it is
 
 The outside review asked that a drawing stay recognizable as one when it is seen away from its page.
