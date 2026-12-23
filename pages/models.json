@@ -27,6 +27,10 @@
   "BA5404": "The front of a BA5403, in prints. Nike sold this one as the RPM Graphic too.",
   "BA6033": "Navy webbing over heather grey, though Nike named the color black.",
   "BA6118": "The desert camo.",
+  "BA6362": {
+    "text": "Gold and black, designed by Donovon Dinneen for Doernbecher Freestyle 2018.",
+    "besides": {"RPM-SOURCE-156": "the hospital’s news lists a backpack among Donovon Dinneen’s designs; it prints no code", "RPM-SOURCE-157": "the clothes of that collection are announced for December 15, 2018; it names no backpack"}
+  },
   "BA6411": "Near-black, with a figure woven into the webbing itself.",
   "BA6564": "Blue and pink stripes over black.",
   "CK5888": "Dark camo, though Nike named the color black.",

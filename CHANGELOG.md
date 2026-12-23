@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-23: a gold one from the thread
+
+officerbradswerve posted photos of a bag under the archive's post on Reddit. Its tags could not be found, but the print tells whose design it is.
+
+- BA6362-707, gold and black, designed by Donovon Dinneen for Doernbecher Freestyle 2018. The print says "protect" in Chinese characters, as his hero Donoku does in the hospital's words, and the raised letters on the back begin DONO. A shop page gives the code. Seventy-five colors now.
+- No page calls it an RPM, and its patch says Nike, not Nike SB. It is in by its build: seven rows of webbing, the second and the sixth behind the board straps.
+- Its front mixes two that were known apart: a stitched panel on the upper strap, a patch on the lower one. The scene can draw that now.
+- A reader's photos of a bag without its label have a place in the record (`reader_photograph`).
+- Where the scene cannot be lit, a printed number now has its print down to the foot.
+
 ## 2026-12-23: a closer look at the pictures
 
 Three rounds over the graphics, from a phone of 320 pixels to a screen of 2560. No color and no construction was changed.

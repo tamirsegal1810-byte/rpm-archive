@@ -985,12 +985,12 @@
 
     // A source as a reference. The corpus records no page titles, so the page is described instead:
     // who published it, what it is, the codes it names. A page dated by its Wayback capture says so.
-    const KIND = { manufacturer_page: 'product page for', shop_page: 'product page for', listing: 'listing for', web_article: 'article naming', catalogue: 'catalogue naming', manufacturer_catalogue: 'catalogue naming' };
+    const KIND = { manufacturer_page: 'product page for', shop_page: 'product page for', listing: 'listing for', web_article: 'article naming', catalogue: 'catalogue naming', manufacturer_catalogue: 'catalogue naming', reader_photograph: 'photographs of a bag whose label has not been found' };
     const sourceUrl = v => (/^https?:\/\//.test(clean(v)) ? clean(v) : '');
     function describe(s) {
         const codes = fullCodes(s).map((code, i, all) => (i && baseOf(code) === baseOf(all[i - 1]) ? code.slice(-4) : code)).join(', ');
         const kind = KIND[clean(s.source_type)] || clean(s.source_type).replace(/_/g, ' ') + ' naming';
-        return `${kind} ${clean(s.model_names_named).split(';').map(x => x.trim()).join(', ')}${codes ? `, ${codes}` : ''}`;
+        return `${kind} ${clean(s.model_names_named).split(';').map(x => x.trim()).join(', ')}`.trim() + (codes ? `, ${codes}` : '');
     }
     const isCapture = s => /capture date/.test(s.notes);
     const datedAs = s => (clean(s.publication_date) ? `${isCapture(s) ? 'captured ' : ''}${spell(s.publication_date)}` : 'undated');

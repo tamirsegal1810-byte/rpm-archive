@@ -159,20 +159,20 @@ float relief(vec2 q, Shape s, out On f) {
         if (s.tail > 0. && (s.body <= 0. || (abs(c.y) < 2.3 && q.y > 129.))) { f = On(TAB, 0., 0., 9.); return (s.body > 0. ? 19. : 6.) + slab(2.3 - abs(c.y), 1., .4); }
         if (s.panel > 0.) {
             if (s.panel < 1.6) { f.what = PIPING; return 15. + 1.3 * cord(s.panel - .8, .8); }
-            bool up = q.y < 84.; float tall = uFront == 0 ? 3.5 : up ? 4.9 : 5.2, reach = up ? 24.5 : 29.6, y = q.y - (up ? 57.3 : 110.5) - (uFront == 0 ? 1.4 : 0.);
+            bool up = q.y < 84.; int front = uFront == 3 ? up ? 1 : 2 : uFront; float tall = front == 0 ? 3.5 : up ? 4.9 : 5.2, reach = up ? 24.5 : 29.6, y = q.y - (up ? 57.3 : 110.5) - (front == 0 ? 1.4 : 0.);      // 3: a panel above, a wide strap below
             float lift = 16.5 + 1.6 * (1. - exp(-s.panel / 5.)) + crumple + bulge(q, vec2(0., 88.), vec2(33., 52.), 9.);
             if (isOn(up ? 1. : 5.) && abs(y) < tall + 2.4 && ax < reach + 5.) {                // the board straps
                 if (uFront == 0) {
                     d = clasp(vec2(q.x - (up ? -5.6 : -11.6), y), 4.1, swell); if (d > 0.) { f.what = PLASTIC; return lift + 3. + slab(d, 1.5, .5) + swell; }
                     d = .75 - abs(within(vec2(q.x - (up ? 8.6 : 7.6), y), vec2(1.5, tall + .6), .8)); if (d > 0. && abs(y) > tall - 1.3) { f.what = PLASTIC; return lift + 2.4 + slab(d, 1., .3); }
-                } else if (uFront == 1) {
-                    float wide = up ? 21.8 : 27.2; d = within(vec2(q.x, y), vec2(wide, up ? 5. : 4.8), .9);
-                    if (d > 0.) { float in_ = up ? within(vec2(q.x, y), vec2(wide - 1.9, 3.05), .4) : d - .02; f = On(in_ > 0. ? PLATE : FRAME, up ? 1. : 5., abs(d - .95), q.x); return lift + 2.6 + slab(d, .9, .3) - (up ? .5 * step(0., in_) : 0.) - .25 * exp(-sq((d - .95) / .2)); }
-                } else if (uHasLabel && up) { d = within(q - uLabelAt.xy, uLabelAt.zw, .5); if (d > 0.) { f = On(PATCH, 0., abs(d - .75), 9.); return lift + 3.3 + slab(d, .5, .25) - .2 * exp(-sq((d - .75) / .18)); } }
-                float half_ = uFront == 1 ? 3.5 : tall;
-                if (ax < reach - .2 && abs(y) < half_) { f = On(uFront == 1 ? TAB : STRAP, uFront == 1 ? 9. : up ? 1. : 5., y + half_, ax - reach + 3.6); return lift + 2. + slab(half_ - abs(y), 1.5, .6) - .6 * smoothstep(reach - 4., reach, ax) - .3 * exp(-sq((ax - reach + 3.6) / .2)); }
+                } else if (front == 1) {
+                    float wide = uFront == 3 ? 23.2 : up ? 21.8 : 27.2; d = within(vec2(q.x, y), vec2(wide, up ? 5. : 4.8), .9);
+                    if (d > 0.) { bool set = up && uFront == 1; float in_ = set ? within(vec2(q.x, y), vec2(wide - 1.9, 3.05), .4) : d - .02; f = On(in_ > 0. ? PLATE : FRAME, up ? 1. : 5., abs(d - .95), q.x); return lift + 2.6 + slab(d, .9, .3) - (set ? .5 * step(0., in_) : 0.) - .25 * exp(-sq((d - .95) / .2)); }
+                } else if (uHasLabel && (up || uFront == 3)) { d = within(q - uLabelAt.xy, uLabelAt.zw, .5); if (d > 0.) { f = On(PATCH, 0., abs(d - .75), 9.); return lift + 3.3 + slab(d, .5, .25) - .2 * exp(-sq((d - .75) / .18)); } }
+                float half_ = front == 1 ? 3.5 : tall;
+                if (ax < reach - .2 && abs(y) < half_) { f = On(front == 1 ? TAB : STRAP, front == 1 ? 9. : up ? 1. : 5., y + half_, ax - reach + 3.6); return lift + 2. + slab(half_ - abs(y), 1.5, .6) - .6 * smoothstep(reach - 4., reach, ax) - .3 * exp(-sq((ax - reach + 3.6) / .2)); }
                 d = .8 - abs(within(vec2(ax - reach, y), vec2(1.5, half_ + 1.2), 1.1)); if (d > 0.) { f.what = PLASTIC; return lift + 1.8 + slab(d, 1.1, .35); }
-                if (ax > reach && abs(y) < half_ * .88) { f = On(uFront == 1 ? TAB : STRAP, uFront == 1 ? 9. : up ? 1. : 5., y + half_, 9.); return lift + .9 + slab(half_ * .88 - abs(y), .8, .4); }
+                if (ax > reach && abs(y) < half_ * .88) { f = On(front == 1 ? TAB : STRAP, front == 1 ? 9. : up ? 1. : 5., y + half_, 9.); return lift + .9 + slab(half_ * .88 - abs(y), .8, .4); }
             }
             if (uFront == 0 && uHasLabel) { d = within(q - vec2(10.8, 43.7), vec2(4.3, 2.5), .3); if (d > 0.) { f = On(PATCH, 1., abs(d - .6), 9.); return lift + 2.2 + slab(d, .4, .2); } }
             float r = floor((q.y - ROW) / GAP), down = q.y - ROW - r * GAP, st = (fract(q.x / 8.5 + .5) - .5) * 8.5;
@@ -238,7 +238,7 @@ vec3 drawBag(vec2 p, vec2 q, Shape s, vec3 bounce) {
     else if (f.what == PLATE || f.what == FRAME) {
         base = f.what == PLATE ? lin(uStraps[int(mod(f.row, float(uRows)))]) : lin(uStraps[0]) * .8; gloss = f.what == PLATE ? .95 : .5; tight = 14.;
         base = mix(base, lin(uThread) * .8 + .02, smoothstep(.26, .1, f.down) * step(.4, fract(q.x * .9 + q.y * .9)) * .7);
-        if (f.what == PLATE && f.row == 1.) base *= 1. - .5 * step(abs(q.x - 13.6), 3.8) * step(abs(q.y - 57.3), .95);
+        if (f.what == PLATE && f.row == 1. && uFront == 1) base *= 1. - .5 * step(abs(q.x - 13.6), 3.8) * step(abs(q.y - 57.3), .95);
     } else if (f.what == PATCH && f.row > 0.) { vec2 z = q - vec2(10.8, 43.7); base = uEnds ? mix(lin(uStraps[0]), lin(uLabel), step(abs(z.x + .3), 2.9) * step(abs(z.y + .5), .62) + step(abs(z.x + .3), 1.8) * step(abs(z.y - 1.05), .36)) : mix(vec3(.016), lin(uLabel) * .8, max(smoothstep(.24, .08, f.down), step(abs(z.x), 1.5) * step(abs(abs(z.y) - .62), .3))); } else if (f.what == PATCH) { base = vec3(.012); gloss = .7; vec2 z = (q - uLabelAt.xy) / uLabelAt.zw; base = (abs(z.x) < .56 && abs(z.y + .2) < .17) || (abs(z.x) < .34 && abs(z.y - .34) < .1) ? lin(uLabel) : base + .05 * smoothstep(.22, .1, f.down) * step(.4, fract((q.x + q.y) * 1.3)); }
     // On the first model the print is a hide of its own: the base, and each board strap up to its buckle
     bool up = q.y < 84., hide = uEnds && ((f.what == CLOTH && q.y > foot && s.side <= 0.) || (f.what == STRAP && onPanel && q.x < (up ? -11.5 : -17.5) && q.x > (up ? -24.3 : -29.4)));
@@ -344,7 +344,7 @@ void main() {
         const m = pen.measureText(text), w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, size = 100 * Math.min(width / w, height / h);
         return { text, stretch, size, left: m.actualBoundingBoxLeft * size / 100, rise: m.actualBoundingBoxAscent * size / 100, width: w * size / 100, height: h * size / 100 };
     }
-    const FRONTS = ['buckles', 'plates', 'wide'];
+    const FRONTS = ['buckles', 'plates', 'wide', 'panel'];
     const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
 
     // Without a graphics chip every frame would hold up the page: better the flat drawing than that.
@@ -416,7 +416,7 @@ void main() {
             gl.uniform2f(at('uSize'), w / o.dpr, h / o.dpr); f1('uDpr', o.dpr); hue('uPaint', o.paint); hue('uNext', o.next || o.paint); f1('uWipe', o.wipe || 0); f1('uGrow', o.grow == null ? 1 : o.grow);
             gl.uniform3f(at('uLamp'), o.lamp.x, o.lamp.y, o.lamp.z); f1('uGlow', o.glow);
             const web = c.web || c.straps[0], straps = Array.from({ length: 7 }, (_, i) => c.straps[i % c.straps.length]);
-            hue('uGround', c.plain || c.ground); hue('uFoot', c.foot || c.ground); hue('uThread', c.thread); hue('uHandle', c.handle || web); hue('uBind', c.edge || c.bind || web); hue('uLabel', c.label || '#000000'); f4('uLine', [...rgb(c.line || '#000000'), +!!c.line]); hue('uPull', c.pull || c.handle || web); hue('uClasp', c.clasp || c.pull || web); hue('uTab', c.tab || web); gl.uniform4fv(at('uLabelAt'), { duffle: [30.7, 95, 3.8, 3.1], waist: [21.9, 82.2, 5.2, 2.9] }[c.shape] || [12.4, 57.3, 6.7, 4.75]); i1('uFront', FRONTS.indexOf(c.front || 'wide')); i1('uOn', (c.rows || [0, 1, 2, 3, 4, 5, 6]).reduce((n, r) => n | 1 << r, 0)); gl.uniform3fv(at('uStraps'), straps.flatMap(rgb));
+            hue('uGround', c.plain || c.ground); hue('uFoot', c.foot || c.ground); hue('uThread', c.thread); hue('uHandle', c.handle || web); hue('uBind', c.edge || c.bind || web); hue('uLabel', c.label || '#000000'); f4('uLine', [...rgb(c.line || '#000000'), +!!c.line]); hue('uPull', c.pull || c.handle || web); hue('uClasp', c.clasp || c.pull || web); hue('uTab', c.tab || web); gl.uniform4fv(at('uLabelAt'), { duffle: [30.7, 95, 3.8, 3.1], waist: [21.9, 82.2, 5.2, 2.9] }[c.shape] || (c.front === 'panel' ? [18.4, 110.5, 6.7, 3.9] : [12.4, 57.3, 6.7, 4.75])); i1('uFront', FRONTS.indexOf(c.front || 'wide')); i1('uOn', (c.rows || [0, 1, 2, 3, 4, 5, 6]).reduce((n, r) => n | 1 << r, 0)); gl.uniform3fv(at('uStraps'), straps.flatMap(rgb));
             i1('uRows', Math.min(7, c.straps.length)); i1('uKind', o.bag ? (c.photo ? 4 : { duffle: 2, waist: 3 }[c.shape] || 1) : 0); i1('uBold', +!!c.bold); i1('uHasPrint', +!!c.print); i1('uPanelOnly', +!!c.plain); i1('uEnds', +!!c.ends); i1('uHasFigure', +!!c.figure); i1('uHasTape', +!!c.tape); i1('uHasLabel', +!!c.label); i1('uNumber', +!!o.number); i1('uPeg', +!!o.peg); i1('uFine', o.fine || 1);
             bind(0, o.maps.print); bind(1, o.maps.figure); bind(4, o.maps.cut); bind(5, o.maps.lit); bind(2, o.number ? o.number.field : none); bind(3, o.number ? o.number.edge : blank);
             if (o.number) { f4('uBox', [o.at.x - o.number.pad, o.at.y - o.number.pad, o.number.width, o.number.height]); f1('uScale', o.number.scale); f1('uRow', o.number.row); f1('uRim', o.number.rim); } else f1('uScale', 1);

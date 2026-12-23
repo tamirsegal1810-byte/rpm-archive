@@ -29,6 +29,7 @@ FRONTS = {
     "buckles": ("Two buckled straps", "buckle buckles buckled"),
     "plates": ("Two straps with a stitched panel", "panel panels plate plates stitched"),
     "wide": ("Two wide straps and a small patch", "wide straps patch"),
+    "panel": ("One strap with a stitched panel, one with a small patch", "panel panels stitched patch"),
 }
 # Bags nobody has photographed yet, hung by what their color is called.
 UNSEEN = {
@@ -49,7 +50,7 @@ esc = html.escape
 
 
 def front(look):
-    """Which of the three fronts a backpack wears. A photographed one wears none of them unless look.js says so."""
+    """Which of the fronts a backpack wears. A photographed one wears none of them unless look.js says so."""
     if not look or look.get("shape"):
         return None
     return look.get("front") or (None if look.get("photo") else "wide")
@@ -105,8 +106,8 @@ def shop(source):
 
 
 def resold(source):
-    """Sold on years later: says nothing about when the bag was new. A dated review does: it was around by then."""
-    return (source["source_type"] == "listing" and "review" not in source["notes"]) or "KicksCrew" in source["publisher"]
+    """Sold on or photographed years later: says nothing about when the bag was new. A dated review does: it was around by then."""
+    return source["source_type"] == "reader_photograph" or (source["source_type"] == "listing" and "review" not in source["notes"]) or "KicksCrew" in source["publisher"]
 
 
 def owner(unit):
@@ -405,11 +406,14 @@ def photos(bag):
     s = bag["shot"]["from"]
     whose = "Nike’s own" if s["source_type"].startswith("manufacturer") else "the seller’s" if s["source_type"] == "listing" else f"{esc(shop(s))}’s" if s["source_type"] == "web_article" else "the shop’s"
     links = [(bag["shot"]["front"], "Front"), (bag["shot"]["back"], "Back"), (bag["hangtag"], "Hangtag")]
+    reader, posted = next((shop(x) for x in bag["sources"] if x["source_type"] == "reader_photograph"), ""), ""
+    if reader:                                             # a reader photographed one, but its label has not been read: the drawing goes by those photographs, the code by the shop
+        whose, posted = f"{esc(reader)}’s", f"<p>{esc(reader)} posted photos of this bag on Reddit, under the archive’s post. Its label has not been found yet, so the code comes from the shop, {esc(shop(s))}. If you have one, <a href=\"{send_link(bag['code'])}\">send a photo of the label</a>.</p>"
     kept, safe = re.search(r"Photographs kept by the Internet Archive \((\d{4})-(\d\d)-(\d\d)\)", s["notes"]), ""
     if kept:                                               # the copy nearest to that day: the archive finds it by the date
         copies = [f'<a href="https://web.archive.org/web/{"".join(kept.groups())}/{esc(u)}" rel="noopener" target="_blank">{t.lower()}</a>' for u, t in links if u]
         safe = f" If {'a photo' if len(copies) > 1 else 'the photo'} no longer loads, the Internet Archive has a copy{' of each' if len(copies) > 1 else ''}: {', '.join(copies)}."
-    return alone + ('<h2 style="margin-top:2rem">Photos of another one</h2>' if alone else "<h2>Photos of the real one</h2>") + '<ul class="links">' + "".join(f'<li><a href="{esc(u)}" rel="noopener" target="_blank"><span>{t}</span><span>{esc(shop(s))} ↗</span></a></li>' for u, t in links if u) + f"</ul><p>The bag above is a drawing. Its colors were read by eye off {whose} photos, and bags with the same front share one outline.{safe}</p>"
+    return alone + ('<h2 style="margin-top:2rem">Photos of another one</h2>' if alone else "<h2>Photos of the real one</h2>") + '<ul class="links">' + "".join(f'<li><a href="{esc(u)}" rel="noopener" target="_blank"><span>{t}</span><span>{esc(shop(s))} ↗</span></a></li>' for u, t in links if u) + f"</ul>{posted}<p>The bag above is a drawing. Its colors were read by eye off {whose} photos, and bags with the same front share one outline.{safe}</p>"
 
 
 def trail(bag):
@@ -559,7 +563,7 @@ def dublin_core(bags, units, sources, look):
     def subjects(seen, kind):
         shape, seen = (seen or {}).get("shape", "backpack"), seen or {"note": ""}
         return [GETTY[shape], GETTY["flowers"] if kind == "Flowers and leaves" else {"Camo": "camo", "Other prints": "print"}.get(kind, kind.lower()),
-                "elephant print" if "elephant print" in seen["note"] else "", {"duffle": "duffle", "waist": "waist pack"}.get(shape) or {"buckles": "buckles", "plates": "panels", "wide": "wide straps"}.get(front(seen) if "paint" in seen else "", "")]
+                "elephant print" if "elephant print" in seen["note"] else "", {"duffle": "duffle", "waist": "waist pack"}.get(shape) or {"buckles": "buckles", "plates": "panels", "wide": "wide straps", "panel": "panels"}.get(front(seen) if "paint" in seen else "", "")]
 
     def row(**cells):
         cells = {"creator": "Nike SB", "publisher": "Nike", **cells}

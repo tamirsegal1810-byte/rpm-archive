@@ -3,7 +3,7 @@
    Colors are read by eye off the photographs each bag's page links to. They are close, not measured.
 
      kind    the group it hangs in
-     front   the two board straps, as the photographs show them: "buckles", "plates" (each carries a stitched panel), or wide straps if left out
+     front   the two board straps, as the photographs show them: "buckles", "plates" (each carries a stitched panel), "panel" (the upper one does, the lower one is wide with the patch), or wide straps if left out
      shape   "duffle" or "waist", if it is not a backpack
      photo   the cut-out photograph, for a bag whose label is logged; nothing is drawn then
      reach   how far down its cut-out the bag goes, and its longest strap, the cut-out being 150 tall
@@ -77,6 +77,7 @@ window.LOOK = {
   "BA5404-223": {"kind": "Camo", "note": "Camo so dark it is almost black.", "ground": "#27291c", "print": true, "straps": ["#161714"], "thread": "#40423a", "foot": "#17181a", "label": "#d9dadb", "paint": "#ffc20e"},
   "BA6033-010": {"kind": "Blue", "note": "Sold as black. It is heather grey with navy webbing.", "ground": "#6e737e", "print": true, "straps": ["#1f2230"], "thread": "#3c5285", "foot": "#1f2a3a", "label": "#f0f0ee", "paint": "#ff7a1a"},
   "BA6118-220": {"kind": "Camo", "note": "Desert camo with sand webbing.", "ground": "#e2d4c1", "print": true, "straps": ["#ded2c1"], "thread": "#a58d6c", "foot": "#dccdb6", "label": "#f0f0ee", "paint": "#2a55e5"},
+  "BA6362-707": {"kind": "Other prints", "front": "panel", "note": "Gold and black, designed by Donovon Dinneen for Doernbecher Freestyle 2018. The real print is full of his hero, Donoku, and of dragons, which are not drawn here.", "ground": "#8b6835", "print": true, "straps": ["#1f1d1c"], "thread": "#403b36", "foot": "#1b1a1a", "bind": "#1b1a19", "clasp": "#171616", "pull": "#1b1a19", "label": "#d0a03e", "paint": "#2a55e5"},
   "BA6411-060": {"kind": "Black", "note": "Near-black, with a pattern woven into the webbing itself.", "ground": "#2a2e2f", "straps": ["#313536"], "figure": true, "thread": "#151718", "foot": "#17181a", "label": "#f0b323", "paint": "#ff7a1a"},
   "BA6564-010": {"kind": "Other prints", "note": "Blue and pink stripes, bent like a thumbprint.", "ground": "#2a2b2f", "print": true, "straps": ["#1e1e1d"], "thread": "#42423f", "foot": "#141415", "label": "#f0f0ee", "paint": "#c3dc2b"},
   "CK5888-010": {"kind": "Camo", "note": "Nike called it black. It is camo.", "ground": "#3a2d20", "print": true, "straps": ["#1d1714"], "thread": "#4c423b", "foot": "#1a1615", "label": "#f0f0ee", "paint": "#ff4433"},
