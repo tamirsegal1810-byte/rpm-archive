@@ -249,11 +249,14 @@ html:not(.js) .era .num { height: 0; margin: 0; }
 .tile canvas { opacity: 0; transition: opacity 0.12s; }
 .tile.live canvas { opacity: 1; }
 .tile:focus-visible { outline: 4px solid var(--on); outline-offset: -10px; }
-.tile .tag { position: absolute; left: 6.5cqw; right: 6.5cqw; bottom: 5cqw; font-size: clamp(0.8rem, 5cqw, 1.15rem); line-height: 1.22; font-weight: 500; }
+.tile .tag { position: absolute; left: 6.5cqw; right: 6.5cqw; bottom: 5cqw; font-size: clamp(0.72rem, max(min(6.6cqw, 0.8rem), 5cqw), 1.15rem); line-height: 1.22; font-weight: 500; }
 .tile b { display: block; font-weight: 750; }
 .tile em, .tile i { font-style: normal; }
 .tile .tag i { display: none; }
 .tile:hover b { text-decoration: underline; text-underline-offset: 0.18em; }
+/* The small tiles of a phone: a long name breaks between any two words, so that it stays under the number; the label keeps to the corner, off the bag */
+@container (max-width: 12rem) { .tile .tag { bottom: 4cqw; } .tile .whole { white-space: normal; } }
+@container (max-width: 13rem) { .tile .how { top: 2.6cqw; padding: 0.3em 0.5em 0.3em 0.8em; } }
 .mark { position: relative; display: flex; flex-direction: column; color: #fff; background: var(--glow), var(--weave), var(--nylon); }
 .wall .mark h2 { padding: 6.5cqw 6.5cqw 0; font-weight: 900; font-stretch: 75%; line-height: 0.86; font-size: 31cqw; letter-spacing: -0.005em; }
 .wall .mark h2.long { font-size: 23.5cqw; }
@@ -321,13 +324,22 @@ html:not(.js) .era .num { height: 0; margin: 0; }
 .links li + li { margin-top: 2px; }
 .links a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.6rem; padding: 0 1.1rem; color: #fff; background: var(--stitches) left 0.4rem top / 2px 100% no-repeat, var(--stitches) right 0.4rem top / 2px 100% no-repeat, #45434f url(cloth/strap.webp) 0 0 / auto 100%; text-decoration: none; font-weight: 650; }
 .links a:hover span:first-child { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
-.shots { display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); gap: 0.8rem; align-items: start; }
-.shots.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shots { display: grid; grid-template-columns: var(--two); gap: 0.8rem; align-items: start; }      /* the columns come from build.py: each as wide as its photograph's shape asks, so that a row stands level */
 .shots.three li:last-child { grid-column: 1 / -1; }
 .shots a { display: block; text-decoration: none; font-weight: 650; }
 .shots img { width: 100%; }
 .shots span { display: block; padding-top: 0.45rem; }
 .shots a:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
+/* Three photographs, where there is room: in one row across the page, under the facts */
+@media (min-width: 48rem) {
+    .shots.three { grid-template-columns: var(--all); }
+    .shots.three li:last-child { grid-column: auto; }
+    .facts:has(.three) { grid-template-rows: auto 1fr auto; row-gap: 0; }
+    .facts:has(.three) .real { display: contents; }
+    .facts:has(.three) .card { grid-row: 1 / 3; }
+    .facts:has(.three) .real > :is(h2, p) { grid-column: 2; margin-top: 0; }
+    .facts .three { grid-row: 3; grid-column: 1 / -1; margin-top: 3rem; }
+}
 a[data-zoom] { cursor: zoom-in; }
 #zoom { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #17161c; color: #fff; }
 #zoom .view { width: 100%; height: 100%; overflow: auto; display: grid; place-items: center; overscroll-behavior: contain; cursor: zoom-in; }
@@ -462,7 +474,6 @@ footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
     .also li { flex: 1 1 0; width: auto; max-width: 50%; }
     .also:has(li:nth-child(4)) { flex-wrap: wrap; }
     .also:has(li:nth-child(4)) li { flex: 0 0 calc(50% - 0.25rem); }
-    .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .plain dl, .plain dl > * { display: block; }
     .plain dd { padding-top: 0; }
 }

@@ -16,7 +16,7 @@
     const shade = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
     const ink = paint => (shade(paint) > 0.179 ? '#000' : '#fff');             // black or white, whichever reads better on the paint
     const coat = b => `--paint:${b.look.paint};--on:${ink(b.look.paint)}`;
-    const nameHtml = b => b.parts.map((p, i, all) => `<span class="whole">${esc(p)}${i < all.length - 1 ? ' /' : ''}</span>`).join(' ');
+    const nameHtml = b => b.parts.map((p, i, all) => `<span class="whole">${esc(p)}${i < all.length - 1 ? '&nbsp;/' : ''}</span>`).join(' ');
     const phone = matchMedia('(max-width: 47.99rem)').matches;
     const fonts = document.fonts.load('900 100px Archivo', '0123456789').catch(() => {});
 

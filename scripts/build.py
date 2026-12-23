@@ -201,7 +201,7 @@ def count(n, one, many=None):
 
 
 def name_html(bag):
-    return " ".join(f'<span class="whole">{esc(p)}{" /" if i < len(bag["parts"]) - 1 else ""}</span>' for i, p in enumerate(bag["parts"]))
+    return " ".join(f'<span class="whole">{esc(p)}{"&nbsp;/" if i < len(bag["parts"]) - 1 else ""}</span>' for i, p in enumerate(bag["parts"]))
 
 
 def coat(bag):
@@ -368,23 +368,38 @@ def jpeg_size(path):
     sys.exit(f"{path}: no size found in it")
 
 
+def row(shown, whose):
+    """Photographs side by side, none of them cropped to fit: each column is as wide as its photograph's own shape asks, so that all stand equally high."""
+    shown = [(small, full, t, *jpeg_size(small)) for small, full, t in shown]
+    cols, three = [round(1000 * w / h) for *_, w, h in shown], len(shown) > 2
+
+    def sharp(i, small):                                   # a second, larger copy, where there is one, for screens that can show it
+        big = small.replace(".jpg", "-1000.jpg")
+        if not os.path.exists(os.path.join(ROOT, big[1:])):
+            return ""
+        phone, wide = 92 * cols[i] / sum(cols[:2]), 91 * cols[i] / sum(cols) if three else 38 * cols[i] / sum(cols)
+        return f' srcset="{small} {jpeg_size(small)[0]}w, {big} 1000w" sizes="(min-width: 48rem) {wide:.0f}vw, {phone:.0f}vw"'
+    figures = "".join(f'<li><a href="{full}" data-zoom><img src="{small}"{sharp(i, small)} width="{w}" height="{h}" alt="{t} of {whose}" loading="lazy"><span>{t}</span></a></li>' for i, (small, full, t, w, h) in enumerate(shown))
+    level = lambda some: " ".join(f"minmax(0,{c}fr)" for c in some)
+    return f'<ul class="shots{" three" if three else ""}" style="--two:{level(cols[:2])};--all:{level(cols)}">{figures}</ul>'
+
+
 def photos(bag):
     """Photographs of the real bag. The archive's own are shown, and those a reader sends in; a shop's or Nike's stay where they are, and are linked."""
     unit = bag["unit"]
     alone = ""
     if unit and "Label only:" in unit["notes"]:            # its label is photographed, the bag is not: the drawing stays, and so do the links to photos of others
         u, by = unit["unit_id"], owner(unit)
-        shown = [(f"/photos/web/{u}-label.jpg", f"/photos/web/{u}-label-whole.jpg", "The label inside")] + [(p, p, "The materials label") for p in [f"/photos/labels/{u}-composition.jpg"] if os.path.exists(os.path.join(ROOT, p[1:]))]
-        alone = '<h2>Photographs</h2><ul class="shots">' + "".join(f'<li><a href="{full}" data-zoom><img src="{small}" width="{w}" height="{h}" alt="{t} of {esc(by)}’s {bag["code"]}" loading="lazy"><span>{t}</span></a></li>' for small, full, t in shown for w, h in [jpeg_size(small)]) + f"</ul><p>These labels are in a bag that belongs to {esc(by)}, who posted them on Reddit for the archive. The bag itself has not been photographed for it yet.</p>"
+        shown = [(f"/photos/web/{u}-label.jpg", f"/photos/web/{u}-label-whole.jpg", "The label inside")] + [(f"/photos/web/{u}-composition.jpg", p, "The materials label") for p in [f"/photos/labels/{u}-composition.jpg"] if os.path.exists(os.path.join(ROOT, p[1:]))]
+        alone = "<h2>Photographs</h2>" + row(shown, f"{esc(by)}’s {bag['code']}") + f"<p>These labels are in a bag that belongs to {esc(by)}, who posted them on Reddit for the archive. The bag itself has not been photographed for it yet.</p>"
         if not bag["shot"]:
             return alone
     elif unit:
         u, by = unit["unit_id"], owner(unit)
         back = os.path.exists(os.path.join(ROOT, f"photos/web/{u}-back.jpg"))
         shown = [(f"/photos/web/{u}-bag.jpg", f"/photos/construction/{u}-bag.jpg", "The front" if back else "The whole bag")] + ([(f"/photos/web/{u}-back.jpg", f"/photos/construction/{u}-back.jpg", "The back")] if back else []) + [(f"/photos/web/{u}-label.jpg", f"/photos/web/{u}-label-whole.jpg", "The label inside")]
-        shown = [(small, full, t, *jpeg_size(small)) for small, full, t in shown]
         held = " " + esc(bag["look"]["held"]) if (bag["look"] or {}).get("held") else ""
-        return '<h2>Photographs</h2><ul class="shots' + (" three" if back else "") + '">' + "".join(f'<li><a href="{full}" data-zoom><img src="{small}" width="{w}" height="{h}" alt="{t} of {by + "’s" if by else "the archive’s own"} {bag["code"]}" loading="lazy"><span>{t}</span></a></li>' for small, full, t, w, h in shown) + f"</ul><p>{f'This bag belongs to {esc(by)}, who photographed it for the archive and lets it show the pictures. The room behind the bag is cut away.' if by else 'This bag is in the archive’s own hands. The picture above is a photograph of it, cut out of its background.'}{held}</p>"
+        return "<h2>Photographs</h2>" + row(shown, f"{esc(by) + '’s' if by else 'the archive’s own'} {bag['code']}") + f"<p>{f'This bag belongs to {esc(by)}, who photographed it for the archive and lets it show the pictures. The room behind the bag is cut away.' if by else 'This bag is in the archive’s own hands. The picture above is a photograph of it, cut out of its background.'}{held}</p>"
     if not bag["shot"]:
         return '<h2>Have one?</h2><p>No photo of this color has turned up yet. <a href="{{send}}">Send one to the archive</a>.</p>'.replace("{{send}}", send_link(bag["code"]))
     s = bag["shot"]["from"]
