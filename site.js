@@ -100,6 +100,9 @@
     // On a plain screen a still picture is drawn twice as fine and then shrunk: no steps along a slanting strap.
     const finer = (w, h, small) => (((devicePixelRatio || 1) < 1.5 && w * h < 2.2e6) || (small && (devicePixelRatio || 1) < 2.5) ? (small && devicePixelRatio >= 1.5 ? 1.5 : 2) : 1);
 
+    // And at rest the scene looks at each point of a drawn bag more than once: twice where the points are fine already, else four times.
+    const looks = () => { const sharp = devicePixelRatio || 1; return sharp < 1.5 || sharp >= 2.5 ? 2 : 4; };
+
     // ---------- How a bag swings: a pendulum, with its loose ends trailing behind ----------
     class Swing {
         a = 0; v = 0; tail = 0; pull = 0; held = null;
@@ -126,11 +129,12 @@
         const rest = () => (W > H ? { x: W * 0.36, y: H * 0.3 } : { x: W * 0.26, y: H * 0.2 });
         const measure = bag => { const box = el.getBoundingClientRect(); W = box.width; H = box.height; return stagePlan(bag, W, H, el); };
         const atRest = () => finer(W, H);                                      // what stands still can be drawn finer than what moves
+        const settle = () => draw(atRest(), { still: true });
         function draw(q, extra = {}) {
-            const { bag, maps } = on, big = Math.max(W, H), dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(6e6 / (W * H))) * q;
+            const { bag, maps } = on, big = Math.max(W, H), dpr = Math.min(devicePixelRatio || 1, extra.still ? 3 : 2, Math.sqrt(6e6 / (W * H))) * q;
             scene.draw({
                 code: bag.code, maps, width: W, height: H, dpr, paint: bag.look.paint, lamp: { x: lamp.x, y: lamp.y, z: Math.min(H * 0.36, big * 0.3) }, glow: big * 0.62, number: scene.number(plan.number), at: plan.at,
-                ...extra, bag: { ...plan.bag, y: plan.bag.y - (extra.lift || 0) * H, angle: TILT + swing.a, tail: swing.tail },
+                fine: extra.still ? looks() : 1, ...extra, bag: { ...plan.bag, y: plan.bag.y - (extra.lift || 0) * H, angle: TILT + swing.a, tail: swing.tail },
             });
         }
         // Too slow? Draw coarser while things move. If that does not help, the screen itself is slow: draw it fine again.
@@ -157,7 +161,7 @@
             }
             swing.step(dt); draw(quality, extra);
             if (turn || !swing.still || Math.hypot(aim.x - lamp.x, aim.y - lamp.y) > 0.5) requestAnimationFrame(frame);
-            else { running = false; swing.stop(); if (quality !== atRest()) draw(atRest()); }
+            else { running = false; swing.stop(); settle(); }
         }
         const run = () => { if (!running && scene) { running = true; before = performance.now(); requestAnimationFrame(frame); } };
 
@@ -175,7 +179,7 @@
                 else if (how === 'turn' && turn && turn.next) { turn.next = { bag, maps }; }
                 else {
                     on = { bag, maps }; plan = measure(bag); turn = how === 'enter' || how === 'turn' ? { at: now, way } : null;
-                    if (how === 'still') { swing.stop(); draw(atRest()); } else if (how === 'cut') swing.push(0.5 * way);
+                    if (how === 'still') { swing.stop(); settle(); } else if (how === 'cut') swing.push(0.5 * way);
                     if (how === 'enter') swing.stop();
                 }
                 canvas.style.visibility = ''; run();
@@ -186,7 +190,7 @@
             if (bag.look && open()) { el.prepend(canvas); const box = el.getBoundingClientRect(); W = box.width; H = box.height; Object.assign(aim, rest()); Object.assign(lamp, aim); canvas.style.visibility = 'hidden'; }
             return show(bag, how);
         }
-        const watch = new ResizeObserver(() => { if (!el || !on) return; if (!scene || !on.bag.look) { show(on.bag); return; } if (canvas.style.visibility || !plan) return; const was = rest(), idle = Math.hypot(aim.x - was.x, aim.y - was.y) < 2; plan = measure(on.bag); if (idle) { Object.assign(aim, rest()); Object.assign(lamp, aim); } if (!running) draw(atRest()); });
+        const watch = new ResizeObserver(() => { if (!el || !on) return; if (!scene || !on.bag.look) { show(on.bag); return; } if (canvas.style.visibility || !plan) return; const was = rest(), idle = Math.hypot(aim.x - was.x, aim.y - was.y) < 2; plan = measure(on.bag); if (idle) { Object.assign(aim, rest()); Object.assign(lamp, aim); } if (!running) settle(); });
 
         // The lamp follows the pointer. Brushing past a bag sets it swinging; so does taking hold of it.
         const over = (x, y) => plan && on && Math.abs(x - plan.bag.x) < sizeOf(on.bag)[0] / 2 * plan.bag.scale && y > plan.bag.y && y < plan.bag.y + sizeOf(on.bag)[1] * plan.bag.scale;
@@ -234,7 +238,7 @@
         }
         function draw(s) {
             const dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(4e6 / (s.w * s.h))) * (s.tile || !live.has(s) ? finer(s.w, s.h, s.tile) : 1), p = s.plan; if (s.list) { drawCloths(s, dpr); return; }
-            scene.draw({ code: s.bag.code, maps: s.maps, width: s.w, height: s.h, dpr, paint: s.paint || s.bag.look.paint, lamp: s.lamp, glow: p.glow, number: p.number && scene.number(p.number), at: p.at, peg: p.peg && !s.bag.look.photo, bag: { ...p.bag, angle: s.tilt + s.swing.a, tail: s.swing.tail } });
+            scene.draw({ code: s.bag.code, maps: s.maps, width: s.w, height: s.h, dpr, paint: s.paint || s.bag.look.paint, lamp: s.lamp, glow: p.glow, fine: live.has(s) ? 1 : 4, number: p.number && scene.number(p.number), at: p.at, peg: p.peg && !s.bag.look.photo, bag: { ...p.bag, angle: s.tilt + s.swing.a, tail: s.swing.tail } });
             const c = s.canvas; if (c.width !== scene.canvas.width || c.height !== scene.canvas.height) { c.width = scene.canvas.width; c.height = scene.canvas.height; } c.getContext('2d').drawImage(scene.canvas, 0, 0);
         }
         function frame(now) {

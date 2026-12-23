@@ -251,7 +251,8 @@ html:not(.js) .era .num { height: 0; margin: 0; }
 .tile:focus-visible { outline: 4px solid var(--on); outline-offset: -10px; }
 .tile .tag { position: absolute; left: 6.5cqw; right: 6.5cqw; bottom: 5cqw; font-size: clamp(0.8rem, 5cqw, 1.15rem); line-height: 1.22; font-weight: 500; }
 .tile b { display: block; font-weight: 750; }
-.tile em { font-style: normal; }
+.tile em, .tile i { font-style: normal; }
+.tile .tag i { display: none; }
 .tile:hover b { text-decoration: underline; text-underline-offset: 0.18em; }
 .mark { position: relative; display: flex; flex-direction: column; color: #fff; background: var(--glow), var(--weave), var(--nylon); }
 .wall .mark h2 { padding: 6.5cqw 6.5cqw 0; font-weight: 900; font-stretch: 75%; line-height: 0.86; font-size: 31cqw; letter-spacing: -0.005em; }
@@ -365,7 +366,8 @@ a[data-zoom] { cursor: zoom-in; }
 .also li { flex: none; width: 8.2rem; aspect-ratio: 1 / 1.4611; container-type: inline-size; }
 .also .tile { box-shadow: 0 3px 10px #0004; }
 .also .tag { font-size: 0.72rem; left: 0.55rem; right: 0.4rem; bottom: 0.45rem; }
-.also .tag b { display: none; }
+.also .tag b, .also .how { display: none; }
+.also .tag i { display: inline; }
 
 /* ---------- Plain pages ---------- */
 .plain { --on: #000; --paint: #fff; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 6vw, 6rem); padding: calc(var(--air) * 0.9) var(--gutter) var(--air); }
@@ -457,7 +459,9 @@ footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
     .collection .wall-top form { order: 1; flex: 1 1 100%; max-width: none; }
     .orders button { padding: 0 0.75rem; }
     .also { gap: 0.5rem; }
-    .also li { flex: 1 1 0; width: auto; }
+    .also li { flex: 1 1 0; width: auto; max-width: 50%; }
+    .also:has(li:nth-child(4)) { flex-wrap: wrap; }
+    .also:has(li:nth-child(4)) li { flex: 0 0 calc(50% - 0.25rem); }
     .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .plain dl, .plain dl > * { display: block; }
     .plain dd { padding-top: 0; }

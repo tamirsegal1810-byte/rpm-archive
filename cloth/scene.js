@@ -28,6 +28,7 @@ uniform float uTail;                           // how far its loose ends trail b
 uniform vec4 uLabelAt;                         // the maker's patch: where, and half its size
 uniform vec4 uLine;                            // a line woven along the top row: its colour, and whether there is one
 uniform int uThree;                            // always three. A loop the compiler can't unroll is one it compiles once
+uniform int uFine;                             // how many looks at each point of a drawn bag: 1 while it moves; 2 or 4 at rest, so that no edge inside it shows steps
 uniform float uScale, uRow, uRim;              // the number's cloth: scale, height of a row; width of its binding
 out vec4 colour;
 
@@ -57,13 +58,15 @@ float webbing(vec2 p, float y, float band, float x, float loop, float k) {
 }
 
 // ---------- The lamp: warm and near, with a cool room round it and the wall's own colour on every turned edge ----------
-vec3 light(vec2 p, vec3 base, vec2 slope, float steep, float gloss, float tight, vec3 bounce) {
+// coat: how much of the lamp itself a surface throws back, on top of its dye. It is what lets black nylon show its folds.
+const vec3 LAMP = vec3(.05, .048, .044);
+vec3 light(vec2 p, vec3 base, vec2 slope, float steep, float gloss, float tight, vec3 coat, vec3 bounce) {
     vec3 n = normalize(vec3(-slope, steep)), d = uLamp - vec3(p, 0.);
     float far = length(d), near = 1. / (1. + sq(far / uGlow));
     vec3 l = d / far, h = normalize(l + vec3(0., 0., 1.));
     float relief = clamp(max(dot(n, l), 0.) / max(l.z, .22), 0., 2.2), sheen = pow(max(dot(n, h), 0.), tight) * gloss * near;
     vec3 c = base * (vec3(.52, .54, .58) * (.62 + .38 * n.z) + vec3(1.0, .965, .91) * relief * near * .98);
-    c += (base * 1.4 + vec3(.05, .048, .044)) * sheen + bounce * base * sq(1. - n.z) * .9;
+    c += (base * 1.4 + coat) * sheen + bounce * base * sq(1. - n.z) * .9;
     return c / (1. + .16 * max(max(c.r, c.g), c.b));
 }
 
@@ -97,7 +100,7 @@ vec3 drawNumber(vec2 p, float d, float rim, float shade, vec3 bounce) {
         vec2 turn = -n * u / sqrt(max(1.1 - u * u, .12)) * .9 + vec2(edge(p + vec2(g, 0.)).r - edge(p - vec2(g, 0.)).r, edge(p + vec2(0., g)).r - edge(p - vec2(0., g)).r) * 1.2;
         base = mix(base, lin(uBind) * (.5 + .7 * t), on); slope = mix(slope, turn, on);
     }
-    return light(p, base * shade, slope, 1.35, .42, 22., bounce);
+    return light(p, base * shade, slope, 1.35, .42, 22., LAMP, bounce);
 }
 
 // ---------- The bag, in units of its own: it hangs from (0, 0), and its body is 120 tall ----------
@@ -105,6 +108,7 @@ float box(vec2 p, vec2 b, vec4 r) { r.xy = p.x > 0. ? r.xy : r.zw; r.x = p.y > 0
 float within(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return r - min(max(q.x, q.y), 0.) - length(max(q, 0.)); }              // how far inside a rounded box
 float segment(vec2 p, vec2 a, vec2 b) { vec2 d = p - a, c = b - a; return length(d - c * clamp(dot(d, c) / dot(c, c), 0., 1.)); }
 float slab(float d, float high, float soft) { return high * (1. - exp(-max(d, 0.) / soft)); }
+float arch(vec2 p, vec2 r) { vec2 q = abs(p) / r; float n = pow(q.x, 2.6) + pow(q.y, 2.6); vec2 g = 2.6 * pow(q, vec2(1.6)) / r; return abs(n - 1.) / max(length(g), .02); }      // how far from a flat-topped arch
 float cord(float d, float r) { return sqrt(max(0., r * r - d * d)); }                         // half a round cord, d from its middle
 
 struct Shape { float body, panel, side, loop, tail; };                                        // each positive inside
@@ -120,10 +124,10 @@ Shape shapes(vec2 q) {
         s.tail = max(min(2.2 - x, min(q.y - 129., 161. - q.y - step(0., q.x) * 6.)), within(vec2(ax - 17.4, q.y - 138.2), vec2(3.2, 6.2), 1.2));
     } else if (DUFFLE) {
         s.body = -box(q - vec2(0., 93.), vec2(62., 31.), vec4(5., 12., 5., 12.)); s.panel = -box(q - vec2(1., 93.6), vec2(58., 30.4), vec4(4., 9., 4., 6.));
-        float t = clamp((q.y - 3.) / 67., 0., 1.); s.loop = max(mix(1.7, 3.5, t) - segment(vec2(ax, q.y), vec2(.6, 3.), vec2(29.8, 72.)), 1.2 - min(segment(vec2(ax, q.y), vec2(0., 54.), vec2(11., 56.)), segment(vec2(ax, q.y), vec2(11., 56.), vec2(18., 64.))));
+        float t = clamp((q.y - 3.) / 67., 0., 1.); s.loop = max(mix(1.7, 3.5, t) - segment(vec2(ax, q.y), vec2(.6, 3.), vec2(29.8, 72.)), q.y < 64. ? 1.2 - arch(vec2(ax, q.y - 64.), vec2(17.6, 9.8)) : -20.);
     } else {
         s.body = -box(vec2(q.x / mix(.86, 1., smoothstep(58., 88., q.y)), q.y - 80.7), vec2(41., 21.7), vec4(9., 8., 9., 8.)); s.panel = -box(q - vec2(0., 81.), vec2(34.8, 21.2), vec4(9., 8., 9., 8.));
-        s.loop = max(1.4 - segment(vec2(ax, q.y), vec2(.6, 3.), vec2(32.8, 59.)), 2. - min(segment(vec2(ax, q.y), vec2(0., 52.6), vec2(7., 53.6)), segment(vec2(ax, q.y), vec2(7., 53.6), vec2(11., 61.))));
+        s.loop = max(1.4 - segment(vec2(ax, q.y), vec2(.6, 3.), vec2(32.8, 59.)), q.y < 61. ? 2. - arch(vec2(ax, q.y - 61.), vec2(10.6, 8.2)) : -20.);
     }
     return s;
 }
@@ -143,19 +147,23 @@ float clasp(vec2 p, float high, out float bulge) {
 }
 bool isOn(float r) { return (uOn >> int(r) & 1) == 1; }
 
+float bulge(vec2 q, vec2 middle, vec2 half_, float high) { vec2 r = (q - middle) / half_; return -high * dot(r, r); }                          // a bag with something in it: fullest in the middle
+
+float creases(vec2 q) { vec2 w = q + vec2(0., 5. * noise(q * vec2(.045, .02) + 2.) + q.x * .08); return 1.5 * noise(w * vec2(.05, .23)) + .22 * noise(w * vec2(.10, .50) + 11.); }      // cloth held between two straps sags: long, low folds, a little aslant
+
 float relief(vec2 q, Shape s, out On f) {
-    f = On(CLOTH, 0., 0., 9.); float ax = abs(q.x), bulge, d, crumple = folds(q * 3.4) * .34;
+    f = On(CLOTH, 0., 0., 9.); float ax = abs(q.x), swell, d, crumple = folds(q * 3.4) * .34;
     if (PACK) {
         // The two cinch straps at the foot
-        vec2 c = vec2(q.y - 137.8, ax - 17.4); d = clasp(c, 3.1, bulge); if (d > 0.) { f.what = PLASTIC; f.row = 1.; return 21. + slab(d, 1.5, .5) + bulge; }
+        vec2 c = vec2(q.y - 137.8, ax - 17.4); d = clasp(c, 3.1, swell); if (d > 0.) { f.what = PLASTIC; f.row = 1.; return 21. + slab(d, 1.5, .5) + swell; }
         if (s.tail > 0. && (s.body <= 0. || (abs(c.y) < 2.3 && q.y > 129.))) { f = On(TAB, 0., 0., 9.); return (s.body > 0. ? 19. : 6.) + slab(2.3 - abs(c.y), 1., .4); }
         if (s.panel > 0.) {
             if (s.panel < 1.6) { f.what = PIPING; return 15. + 1.3 * cord(s.panel - .8, .8); }
             bool up = q.y < 84.; float tall = uFront == 0 ? 3.5 : up ? 4.9 : 5.2, reach = up ? 24.5 : 29.6, y = q.y - (up ? 57.3 : 110.5) - (uFront == 0 ? 1.4 : 0.);
-            float lift = 16.5 + 1.6 * (1. - exp(-s.panel / 5.)) + crumple;
+            float lift = 16.5 + 1.6 * (1. - exp(-s.panel / 5.)) + crumple + bulge(q, vec2(0., 88.), vec2(33., 52.), 9.);
             if (isOn(up ? 1. : 5.) && abs(y) < tall + 2.4 && ax < reach + 5.) {                // the board straps
                 if (uFront == 0) {
-                    d = clasp(vec2(q.x - (up ? -5.6 : -11.6), y), 4.1, bulge); if (d > 0.) { f.what = PLASTIC; return lift + 3. + slab(d, 1.5, .5) + bulge; }
+                    d = clasp(vec2(q.x - (up ? -5.6 : -11.6), y), 4.1, swell); if (d > 0.) { f.what = PLASTIC; return lift + 3. + slab(d, 1.5, .5) + swell; }
                     d = .75 - abs(within(vec2(q.x - (up ? 8.6 : 7.6), y), vec2(1.5, tall + .6), .8)); if (d > 0. && abs(y) > tall - 1.3) { f.what = PLASTIC; return lift + 2.4 + slab(d, 1., .3); }
                 } else if (uFront == 1) {
                     float wide = up ? 21.8 : 27.2; d = within(vec2(q.x, y), vec2(wide, up ? 5. : 4.8), .9);
@@ -169,18 +177,18 @@ float relief(vec2 q, Shape s, out On f) {
             if (uFront == 0 && uHasLabel) { d = within(q - vec2(10.8, 43.7), vec2(4.3, 2.5), .3); if (d > 0.) { f = On(PATCH, 1., abs(d - .6), 9.); return lift + 2.2 + slab(d, .4, .2); } }
             float r = floor((q.y - ROW) / GAP), down = q.y - ROW - r * GAP, st = (fract(q.x / 8.5 + .5) - .5) * 8.5;
             if (r >= 0. && r < 7. && down < HIGH && isOn(r) && (uFront == 0 || (r != 1. && r != 5.))) { f = On(WEB, r, down, st); return lift + pillow(down, HIGH, st, 8.5); }
-            return lift + (uFront == 0 ? -.5 * exp(-q.x * q.x / .1) : 0.) + .7 * noise(vec2(q.x * .35, q.y * .16 + 7.));
+            return lift + (uFront == 0 ? -.5 * exp(-q.x * q.x / .1) : 0.) + creases(q);
         }
         if (s.side > 0.) {
             float t = clamp((q.y - 92.) / 13., 0., 1.), x = ax - 35.6 - uTail * .4 * t * sign(q.x);
-            if (abs(x) < 1.15 && q.y > 91. && q.y < 105.) { bool top = q.y < 94.2; f.what = top ? METAL : TAB; f.row = -1.; return 17. + slab(1.15 - abs(x), top ? 1.2 : .8, .3); }
+            if (abs(x) < 1.15 && q.y > 91. && q.y < 105.) { bool top = q.y < 94.2; f.what = top ? METAL : TAB; f.row = -1.; return 17. + (top ? 1.1 * cord(x, 1.15) : slab(1.15 - abs(x), .8, .3)); }
             float h = 4. + 11. * (1. - exp(-max(8.9 - abs(ax - 38.), 0.) / 3.6)) * (1. - exp(-max(22.2 - abs(q.y - 110.2), 0.) / 4.6)) + crumple, r = floor((q.y - ROW) / GAP), down = q.y - ROW - r * GAP, st = (fract((ax - 34.5) / 8.5 + .5) - .5) * 8.5;
             if (r >= 5. && r < 7. && down < HIGH && s.side > .8) { f = On(WEB, r, down, st); if (r == 5. && uFront != 0) f.row = 4.; return h + pillow(down, HIGH, st, 8.5); }
             if (q.y < 93.2 && abs(s.side - 2.7) < .5) { f.what = ZIP; f.row = ax; return h - .5; }
             return h;
         }
         if (s.body > 0.) {
-            if (q.y > 24.5 && q.y < 31. && abs(ax - 1.9) < .95) { f.what = q.y < 27. ? METAL : TAB; f.row = -1.; return 14. + slab(.95 - abs(ax - 1.9), 1., .3); }
+            if (q.y > 24.5 && q.y < 31. && abs(ax - 1.9) < .95) { f.what = q.y < 27. ? METAL : TAB; f.row = -1.; return 14. + (f.what == METAL ? 1.1 * cord(ax - 1.9, .95) : slab(.95 - abs(ax - 1.9), 1., .3)); }
             float h = 12. * (1. - exp(-s.body / 6.5)) + 1.1 * cord(s.body - .9, .9) + crumple, far = length(q - vec2(0., 19.)); h += noise(vec2(atan(q.x, q.y - 19.) * 5., far * .03)) * 1.6 * exp(-far / 22.);
             if (s.body < 1.5) { f.what = PIPING; return h; }
             if (q.y < 90. && min(abs(s.body - 2.9), abs(s.body - 5.6)) < .5) { f.what = ZIP; f.row = abs(q.x) > 22. ? q.y : q.x; return h - .6; }
@@ -190,10 +198,10 @@ float relief(vec2 q, Shape s, out On f) {
     }
     // The duffle and the waist pack: a zip across, two rows of webbing, two straps down
     bool duffle = DUFFLE; float from = duffle ? 90.3 : 79.4, gap = duffle ? 13.4 : 9.4, high = duffle ? 7.6 : 5.5, loop = duffle ? 9.5 : 8.6, down, st, r;
-    if (!duffle) { d = clasp(vec2(q.y - 101.2, ax - 21.8) * 1.15, 3.4, bulge); if (d > 0. && q.y < 106.) { f.what = PLASTIC; return 21. + slab(d, 1.5, .5) + bulge; } d = segment(vec2(ax, q.y), vec2(33.4, 57.), vec2(35., 63.)); if (d < 1.7) { f.what = PLASTIC; return 18. + cord(d, 1.7); } }
+    if (!duffle) { d = clasp(vec2(q.y - 101.2, ax - 21.8) * 1.15, 3.4, swell); if (d > 0. && q.y < 106.) { f.what = PLASTIC; return 21. + slab(d, 1.5, .5) + swell; } d = segment(vec2(ax, q.y), vec2(33.4, 57.), vec2(35., 63.)); if (d < 1.7) { f.what = PLASTIC; return 18. + cord(d, 1.7); } }
     if (s.loop > 0. && (duffle ? q.y < 72. : s.body <= 0.)) { f = On(TAB, 0., 0., 9.); return 19. + slab(s.loop, 1.2, .4); }
     if (s.body <= 0.) { f.what = TAB; return 1.; }
-    float h = 14. * (1. - exp(-s.body / 7.)) + crumple; if (s.panel > 0.) h += 3.2 * (1. - exp(-s.panel / 1.8));
+    float h = 14. * (1. - exp(-s.body / 7.)) + crumple + (duffle ? bulge(q, vec2(0., 94.), vec2(62., 31.), 4.) : bulge(q, vec2(0., 81.), vec2(41., 22.), 3.)); if (s.panel > 0.) h += 3.2 * (1. - exp(-s.panel / 1.8));
     if (abs(s.panel - .9) < .9) { f.what = PIPING; return 15. + 1.3 * cord(s.panel - .9, .9); }
     if (uHasLabel) { d = within(q - uLabelAt.xy, uLabelAt.zw, .4); if (d > 0.) { f = On(PATCH, 0., abs(d - .6), 9.); return h + 3.4 + slab(d, .5, .25); } }
     if (s.panel > 1.8) {
@@ -254,7 +262,9 @@ vec3 drawBag(vec2 p, vec2 q, Shape s, vec3 bounce) {
         if (s.panel <= 0.) base *= 1. - .45 * exp(s.panel / 2.2);
     }
     float a = uBag.w; vec2 turned = mat2(cos(a), sin(a), -sin(a), cos(a)) * (slope + d / .7 * .8);
-    return light(p, base, turned, 1.25, gloss, tight, bounce);
+    // Nylon shines, black nylon most of all, and the shine takes a little of the dye.
+    vec3 coat = web || f.what == CLOTH || f.what == PIPING ? mix(vec3(1., .98, .95), base / max(max(max(base.r, base.g), base.b), .001), .5) * .42 / (1. + 7. * dot(base, vec3(.21, .72, .07))) : LAMP;
+    return light(p, base, turned, 1.25, gloss, tight, coat, bounce);
 }
 
 void main() {
@@ -287,14 +297,21 @@ void main() {
         }
         if (numberIn < 1.) {
             vec2 r = p * .55 + 7.; float n = noise(r), plaster = noise(p * .9) * .5 + noise(p * .21) * .8 + noise(p * vec2(.012, .03)) * 1.4;
-            c = light(p, wall * (.92 + .055 * plaster) * bagShade * numberShade, vec2(n - noise(r + vec2(.5, 0.)), n - noise(r + vec2(0., .5))) * .16 - vec2(ridge, 0.), 1.4, .10, 10., vec3(0.));
+            c = light(p, wall * (.92 + .055 * plaster) * bagShade * numberShade, vec2(n - noise(r + vec2(.5, 0.)), n - noise(r + vec2(0., .5))) * .16 - vec2(ridge, 0.), 1.4, .10, 10., LAMP, vec3(0.));
         }
         if (numberIn > 0.) c = mix(c, drawNumber(p, d, uRim, bagShade, bounce), numberIn);
-        if (uPeg && q.y < 10.) { vec2 m = (p - uBag.xy - vec2(0., 6.5 * px)) / (2.5 * px); float in_ = smoothstep(1., 1. - 1. / px, length(m)); if (in_ > 0.) c = mix(c, light(p, vec3(.42), m * 1.1, 1., 1.6, 14., bounce), in_); }
+        if (uPeg && q.y < 10.) { vec2 m = (p - uBag.xy - vec2(0., 6.5 * px)) / (2.5 * px); float in_ = smoothstep(1., 1. - 1. / px, length(m)); if (in_ > 0.) c = mix(c, light(p, vec3(.42), m * 1.1, 1., 1.6, 14., LAMP, bounce), in_); }
     }
     if (bagIn > 0.) {
         vec3 b; if (PHOTO) { vec4 lit = tile(uCutLit, uv, 87.3 * px); float near = 1. / (1. + sq(length(uLamp - vec3(p, 0.)) / (uGlow * .62))); b = mix(lin(cut.rgb / max(cut.a, .01)), lin(lit.rgb / max(lit.a, .01)), clamp(near * 0.92, 0., 1.)); }
-        else b = drawBag(p, q, s, bounce);
+        else {                                                                                // looks spread over the point so that no two share a row or a column; one that misses the bag hardly counts
+            float all = 0.; b = vec3(0.);
+            for (int i = 0; i < uFine; i++) {
+                vec2 o = uFine == 1 ? vec2(0.) : (vec2(i, uFine == 4 ? (3 * (i + 1)) % 5 - 1 : i) + .5) / float(uFine) - .5, at = p + o / uDpr, z = turn * (at - uBag.xy) / px; Shape m = shapes(z);
+                float w = max(max(m.body, m.side), max(m.loop, m.tail)) > 0. ? 1. : .001; b += drawBag(at, z, m, bounce) * w; all += w;
+            }
+            b /= all;
+        }
         c = mix(c, b, bagIn);
     }
     colour = vec4(pow(max(c, 0.), vec3(1. / 2.2)) + (hash(p + .5) - .5) / 160., 1.);
@@ -400,7 +417,7 @@ void main() {
             gl.uniform3f(at('uLamp'), o.lamp.x, o.lamp.y, o.lamp.z); f1('uGlow', o.glow);
             const web = c.web || c.straps[0], straps = Array.from({ length: 7 }, (_, i) => c.straps[i % c.straps.length]);
             hue('uGround', c.plain || c.ground); hue('uFoot', c.foot || c.ground); hue('uThread', c.thread); hue('uHandle', c.handle || web); hue('uBind', c.edge || c.bind || web); hue('uLabel', c.label || '#000000'); f4('uLine', [...rgb(c.line || '#000000'), +!!c.line]); hue('uPull', c.pull || c.handle || web); hue('uClasp', c.clasp || c.pull || web); hue('uTab', c.tab || web); gl.uniform4fv(at('uLabelAt'), { duffle: [30.7, 95, 3.8, 3.1], waist: [21.9, 82.2, 5.2, 2.9] }[c.shape] || [12.4, 57.3, 6.7, 4.75]); i1('uFront', FRONTS.indexOf(c.front || 'wide')); i1('uOn', (c.rows || [0, 1, 2, 3, 4, 5, 6]).reduce((n, r) => n | 1 << r, 0)); gl.uniform3fv(at('uStraps'), straps.flatMap(rgb));
-            i1('uRows', Math.min(7, c.straps.length)); i1('uKind', o.bag ? (c.photo ? 4 : { duffle: 2, waist: 3 }[c.shape] || 1) : 0); i1('uBold', +!!c.bold); i1('uHasPrint', +!!c.print); i1('uPanelOnly', +!!c.plain); i1('uEnds', +!!c.ends); i1('uHasFigure', +!!c.figure); i1('uHasTape', +!!c.tape); i1('uHasLabel', +!!c.label); i1('uNumber', +!!o.number); i1('uPeg', +!!o.peg);
+            i1('uRows', Math.min(7, c.straps.length)); i1('uKind', o.bag ? (c.photo ? 4 : { duffle: 2, waist: 3 }[c.shape] || 1) : 0); i1('uBold', +!!c.bold); i1('uHasPrint', +!!c.print); i1('uPanelOnly', +!!c.plain); i1('uEnds', +!!c.ends); i1('uHasFigure', +!!c.figure); i1('uHasTape', +!!c.tape); i1('uHasLabel', +!!c.label); i1('uNumber', +!!o.number); i1('uPeg', +!!o.peg); i1('uFine', o.fine || 1);
             bind(0, o.maps.print); bind(1, o.maps.figure); bind(4, o.maps.cut); bind(5, o.maps.lit); bind(2, o.number ? o.number.field : none); bind(3, o.number ? o.number.edge : blank);
             if (o.number) { f4('uBox', [o.at.x - o.number.pad, o.at.y - o.number.pad, o.number.width, o.number.height]); f1('uScale', o.number.scale); f1('uRow', o.number.row); f1('uRim', o.number.rim); } else f1('uScale', 1);
             if (o.bag) { f4('uBag', [o.bag.x, o.bag.y, o.bag.scale, o.bag.angle || 0]); f1('uTail', o.bag.tail || 0); }

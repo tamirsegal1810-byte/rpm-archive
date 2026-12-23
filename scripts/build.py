@@ -234,7 +234,8 @@ def picture(bag):
 def tile(bag, line="", tag="li", cls=""):
     blank = "" if bag["look"] else " blank"
     style = f' style="{coat(bag)}"' if bag["look"] else ""
-    under = f'<em>{esc(line)}</em>' if line else bag["code"] + (", photo" if (bag["look"] or {}).get("photo") else "" if bag["look"] else ", no photo yet")
+    # the word after the code stands in for the label where the picture is too small to carry one
+    under = f'<em>{esc(line)}</em>' if line else bag["code"] + (f'<i>, {how(bag["look"]).lower()}</i>' if bag["look"] else ", no photo yet")
     return f'<{tag}{cls and f" class={chr(34)}{cls}{chr(34)}"}><a class="tile{blank}" href="/bags/{bag["code"]}/"{style} data-code="{bag["code"]}">{picture(bag)}<span class="how" aria-hidden="true">{how(bag["look"])}</span><span class="tag"><b>{name_html(bag)}</b>{under}</span></a></{tag}>'
 
 
