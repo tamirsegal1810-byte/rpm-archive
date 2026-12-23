@@ -1065,7 +1065,9 @@
             <p class="note">${d ? `${d.what} ${withSig(spell(d.when, false), d.from)}` : 'No dated source yet'}<br>${shots}</p></li>`;
     }
     const ownerOf = u => (clean(u.custody) === 'in_hand' ? '' : (/Owner and photographer: ([^.(]+)/.exec(u.notes) || ['', 'its owner'])[1].trim());   // whose bag it is, if not the archive's
-    const cutSrc = (id, as = '') => `/photos/construction/${id}-cutout${as}.webp`;
+    // a unit known by its label alone has no cut-out: the drawing of its colour stands in for it
+    const labelOnly = id => { const u = byId(D.units, 'unit_id', id); return u && /Label only:/.test(u.notes) ? u : null; };
+    const cutSrc = (id, as = '') => { const u = labelOnly(id); return u ? `/pictures/${unitCode(u)}.webp` : `/photos/construction/${id}-cutout${as}.webp`; };
     const cutImage = (id, as, alt) => `<img src="${cutSrc(id, as)}" alt="${alt}" width="873" height="1500" decoding="async" onerror="this.onerror=null;this.src='${bagSrc(id)}'">`;
     function placeUnit(u, peg) {
         const made = clean(u.production_date);
@@ -1297,7 +1299,7 @@
         if (!scholarly()) return pageUnitUnderLamp(u, code, live, index);
         let body, photos = '';
         {
-            photos = photo(u.label_photo, 'labels', 'Interior label') + photo(bagPhoto, 'construction', 'The bag') + photo(u.hangtag_photo, 'hangtags', 'Hangtag');
+            photos = photo(u.label_photo, 'labels', 'Interior label') + (labelOnly(id) ? '' : photo(bagPhoto, 'construction', 'The bag')) + photo(u.hangtag_photo, 'hangtags', 'Hangtag');
             body = `${UNIT_GROUPS.map(([title, fields]) => `<h2 class="minor">${esc(title)}</h2>${dl(fields.map(([k, label]) => [label, k === 'source_ref' ? (clean(u[k]) ? linkIds(fmt(u[k])) : DASH) : val(u[k])]))}`).join('')}
                 <h2>Claims citing this unit</h2>${claimList(claims) || '<p class="note">None yet.</p>'}`;
         }
@@ -1315,7 +1317,7 @@
         if (spot) { stage.style.setProperty('--x', spot[0] + '%'); stage.style.setProperty('--y', spot[1] + '%'); }
         stage.querySelectorAll('[data-part]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.part === key)));
     }
-    const bench = (id, marks = '') => `<div class="bench"><span class="glow"></span><img class="unlit" src="${cutSrc(id)}" alt="The bag, cut out of its photograph" width="873" height="1500" onerror="this.closest('.stage').classList.add('unlit-only')"><img class="lit" src="${cutSrc(id, '-lit')}" alt="" width="873" height="1500">${marks}</div>`;
+    const bench = (id, marks = '') => `<div class="bench"><span class="glow"></span><img class="unlit" src="${cutSrc(id)}" alt="${labelOnly(id) ? 'A drawing: only the label of this bag is photographed' : 'The bag, cut out of its photograph'}" width="873" height="1500" onerror="this.closest('.stage').classList.add('unlit-only')"><img class="lit" src="${cutSrc(id, '-lit')}" alt="" width="873" height="1500">${marks}</div>`;
     // What the label says, line by line. The printed forms are the ones quoted in the unit's label_form_notes; a
     // reading that is not quoted there stands without one. photos/web/ holds the label cropped and turned upright.
     function labelHtml(u) {
@@ -1333,7 +1335,7 @@
         const parts = live.length ? PARTS.filter(([k]) => clean(u[k])) : [], at = parts.length ? parts[0][0] : '', [x, y] = spots[at] || [50, 40];
         const facts = [['Model', esc(clean(u.model_name)) || DASH], ['Style code', `<span class="mono">${esc(code)}</span>`], ['Colourway', esc(clean(u.colorway_name)) || DASH]]
             .concat(period.length ? [['Period', period.map(c => esc(clean(c.statement))).join('<br>')]] : []);
-        const photos = live.length ? photo(bagSrc(id), 'construction', ownerOf(u) ? `Photographed by ${ownerOf(u)}, who owns the bag, and shown with permission; the room behind it is cut away` : 'The photograph the cut-out is made from') + photo(u.label_photo, 'labels', 'Interior label') : '';
+        const photos = live.length ? (labelOnly(id) ? '' : photo(bagSrc(id), 'construction', ownerOf(u) ? `Photographed by ${ownerOf(u)}, who owns the bag, and shown with permission; the room behind it is cut away` : 'The photograph the cut-out is made from')) + photo(u.label_photo, 'labels', 'Interior label') : '';
         return `<article class="unit"><section class="stage bleed" data-unit="${esc(id)}" style="--x:${x}%;--y:${y}%">
                 <div class="wrap stage-in"><div><p class="label">Unit <span class="mono">${esc(id)}</span> · ${codeLink(code)}</p><h1 class="page">${esc(unitTitle(u)).replace(/\S+-\S+/g, '<span class="hold">$&</span>')}</h1>${live.length ? dl(facts) : ''}</div>
                 ${live.length ? `${bench(id, parts.filter(([k]) => spots[k]).map(([k, text]) => `<button type="button" class="eyelet" data-part="${k}" aria-pressed="${k === at}" aria-label="Light: ${text}" style="left:${spots[k][0]}%;top:${spots[k][1]}%"></button>`).join(''))}

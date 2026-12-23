@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-23: a label from April 2022, and Coley's Doernbecher
+
+KonzuWerkz answered the archive's post on Reddit with the labels of a bag, and with finds from eBay.
+
+**New**
+
+- DR5074-410 has its label: made in April 2022, factory EGN, in Vietnam. It is the second bag from a reader and the second label with EGN. Only the labels are photographed, so the bag stays a drawing.
+- FD9686-405, blue and yellow, designed by Coley Miller for Doernbecher Freestyle after the basketweave of the Klamath Tribe. A hangtag puts one in July 2022. No page of Nike's calls it an RPM; it is in by its build. It stood in the old register, without a source, until now. Seventy-four colors now.
+
+**Corrected**
+
+- The history said that every label but one says ESM. Two say EGN now.
+
 ## 2026-12-22: a navy one from August 2014
 
 T. Segal photographed another bag of the archive's own: BA4592-462, made in August 2014, factory ESM. It is the first BA4592 here read from its own label.

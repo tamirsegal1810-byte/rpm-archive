@@ -162,7 +162,7 @@ def read_bag(code, sources, units, look):
     }
     bag["when"] = bag["made"] or bag["sale"] or (clean(first["publication_date"]) if first else "")
     if bag["made"]:
-        bag["told"] = f"{'This one' if unit else 'One'} was made in {spell(bag['made'])}."
+        bag["told"] = f"{'This one' if unit and "Label only:" not in unit['notes'] else 'One'} was made in {spell(bag['made'])}."
     elif bag["sale"]:
         bag["told"] = f"On sale from {spell(bag['sale'], False)}."
     elif first:
@@ -229,7 +229,7 @@ def picture(bag):
 def tile(bag, line="", tag="li", cls=""):
     blank = "" if bag["look"] else " blank"
     style = f' style="{coat(bag)}"' if bag["look"] else ""
-    under = f'<em>{esc(line)}</em>' if line else bag["code"] + (", photo" if bag["unit"] else "" if bag["look"] else ", no photo yet")
+    under = f'<em>{esc(line)}</em>' if line else bag["code"] + (", photo" if (bag["look"] or {}).get("photo") else "" if bag["look"] else ", no photo yet")
     return f'<{tag}{cls and f" class={chr(34)}{cls}{chr(34)}"}><a class="tile{blank}" href="/bags/{bag["code"]}/"{style} data-code="{bag["code"]}">{picture(bag)}<span class="tag"><b>{name_html(bag)}</b>{under}</span></a></{tag}>'
 
 
@@ -332,7 +332,7 @@ def facts(bag, models):
     if front(bag["look"]):
         rows.append(("Front", FRONTS[front(bag["look"])][0]))
     if bag["made"]:
-        rows.append(("Made", f'{spell(bag["made"])}, by {"the label inside this bag" if unit else "the hangtag of one bag"}. Factory {esc(bag["factory"])}.{f" Another one’s hangtag says {spell(bag['other'])}." if bag["other"] else ""}'))
+        rows.append(("Made", f'{spell(bag["made"])}, by {"the label inside one bag" if unit and "Label only:" in unit["notes"] else "the label inside this bag" if unit else "the hangtag of one bag"}. Factory {esc(bag["factory"])}.{f" Another one’s hangtag says {spell(bag['other'])}." if bag["other"] else ""}'))
     if unit:
         made_of = re.search(r"composition label: ([^;]+)", unit["body_material"])
         rows.append(("Made of", esc(made_of[1]) if made_of else ""))
@@ -366,7 +366,14 @@ def jpeg_size(path):
 def photos(bag):
     """Photographs of the real bag. The archive's own are shown, and those a reader sends in; a shop's or Nike's stay where they are, and are linked."""
     unit = bag["unit"]
-    if unit:
+    alone = ""
+    if unit and "Label only:" in unit["notes"]:            # its label is photographed, the bag is not: the drawing stays, and so do the links to photos of others
+        u, by = unit["unit_id"], owner(unit)
+        shown = [(f"/photos/web/{u}-label.jpg", f"/photos/web/{u}-label-whole.jpg", "The label inside")] + [(p, p, "The materials label") for p in [f"/photos/labels/{u}-composition.jpg"] if os.path.exists(os.path.join(ROOT, p[1:]))]
+        alone = '<h2>Photographs</h2><ul class="shots">' + "".join(f'<li><a href="{full}" data-zoom><img src="{small}" width="{w}" height="{h}" alt="{t} of {esc(by)}’s {bag["code"]}" loading="lazy"><span>{t}</span></a></li>' for small, full, t in shown for w, h in [jpeg_size(small)]) + f"</ul><p>These labels are in a bag that belongs to {esc(by)}, who posted them on Reddit for the archive. The bag itself has not been photographed for it yet.</p>"
+        if not bag["shot"]:
+            return alone
+    elif unit:
         u, by = unit["unit_id"], owner(unit)
         back = os.path.exists(os.path.join(ROOT, f"photos/web/{u}-back.jpg"))
         shown = [(f"/photos/web/{u}-bag.jpg", f"/photos/construction/{u}-bag.jpg", "The front" if back else "The whole bag")] + ([(f"/photos/web/{u}-back.jpg", f"/photos/construction/{u}-back.jpg", "The back")] if back else []) + [(f"/photos/web/{u}-label.jpg", f"/photos/web/{u}-label-whole.jpg", "The label inside")]
@@ -382,7 +389,7 @@ def photos(bag):
     if kept:                                               # the copy nearest to that day: the archive finds it by the date
         copies = [f'<a href="https://web.archive.org/web/{"".join(kept.groups())}/{esc(u)}" rel="noopener" target="_blank">{t.lower()}</a>' for u, t in links if u]
         safe = f" If {'a photo' if len(copies) > 1 else 'the photo'} no longer loads, the Internet Archive has a copy{' of each' if len(copies) > 1 else ''}: {', '.join(copies)}."
-    return "<h2>Photos of the real one</h2>" + '<ul class="links">' + "".join(f'<li><a href="{esc(u)}" rel="noopener" target="_blank"><span>{t}</span><span>{esc(shop(s))} ↗</span></a></li>' for u, t in links if u) + f"</ul><p>The bag above is a drawing. Its colors were read by eye off {whose} photos, and bags with the same front share one outline.{safe}</p>"
+    return alone + ('<h2 style="margin-top:2rem">Photos of another one</h2>' if alone else "<h2>Photos of the real one</h2>") + '<ul class="links">' + "".join(f'<li><a href="{esc(u)}" rel="noopener" target="_blank"><span>{t}</span><span>{esc(shop(s))} ↗</span></a></li>' for u, t in links if u) + f"</ul><p>The bag above is a drawing. Its colors were read by eye off {whose} photos, and bags with the same front share one outline.{safe}</p>"
 
 
 def trail(bag):
@@ -444,7 +451,7 @@ def bag_page(bag, bags, wall, models):
     url = f'{SITE}/bags/{bag["code"]}/'
     data = {"@context": "https://schema.org", "@graph": [
         {k: v for k, v in {"@type": "ProductModel", "@id": url, "url": url, "name": f'Nike SB RPM {bag["code"]}', "alternateName": bag["model"], "mpn": bag["code"], "color": bag["full"], "brand": {"@type": "Brand", "name": "Nike SB"}, "description": note,
-                           "image": {"@type": "ImageObject", "contentUrl": f'{SITE}/pictures/{bag["code"]}.webp', "caption": "Photograph" if bag["unit"] else "Drawing, not a photograph"} if bag["look"] else None,
+                           "image": {"@type": "ImageObject", "contentUrl": f'{SITE}/pictures/{bag["code"]}.webp', "caption": "Photograph" if bag["look"].get("photo") else "Drawing, not a photograph"} if bag["look"] else None,
                            "isVariantOf": {"@type": "ProductGroup", "productGroupID": bag["base"], "name": f'Nike SB RPM {bag["base"]}', "url": f'{SITE}/bags/{bag["base"]}/'}}.items() if v},
         crumbs([("Bags", "/bags/"), (bag["base"], f'/bags/{bag["base"]}/'), (bag["code"], f'/bags/{bag["code"]}/')])]}
     body = f"""{stage(bag, wall)}
@@ -548,7 +555,7 @@ def dublin_core(bags, units, sources, look):
         b, made_of, (month, year) = next(b for b in bags if b["unit"] is u), re.search(r"composition label: ([^;]+)", u["body_material"]), clean(u["production_date"]).split("/")
         origin = re.search(r"MADE IN CHI(NA)?", u["region_labels"])
         row(identifier=u["unit_id"], title=f"Nike SB RPM {b['code']}", type="PhysicalObject", subject=subjects(b["look"], b["kind"]), contributor=clean(u["factory_code"]), created=f"{year}-{month}",
-            medium=re.findall(r"\d+% \w+", made_of[1]) if made_of else "", spatial="China" if origin else "", isPartOf=b["code"], keeper=owner(u) or "RPM Archive",
+            medium=re.findall(r"\d+% \w+", made_of[1]) if made_of else "", spatial="China" if origin else "Vietnam" if "MADE IN VIETNAM" in u["region_labels"] else "", isPartOf=b["code"], keeper=owner(u) or "RPM Archive",
             note=(DOUBTS.get(b["code"]) or ["inferred: RPM"] * bool(rough(u["model_name"]))) + ["inferred: China"] * bool(origin and not origin[1]))
     for key, n in NO_CODE.items():
         row(identifier=n["id"], title="Nike SB RPM", alternative=n["also"], type=MADE_IN_SERIES, subject=subjects(look[key], n["color"]), date=day(by_id[n["seen"]]["publication_date"]), extent=n["extent"],

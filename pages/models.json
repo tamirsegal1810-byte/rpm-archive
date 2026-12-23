@@ -34,5 +34,9 @@
   "CZ1863": "Not a backpack: the RPM name on a duffle bag.",
   "CZ1865": "Not a backpack: the RPM name on a waist pack.",
   "DR5074": "Navy all round, with a pale blue camo front.",
-  "DR6426": "Sky blue and white, designed by Catalina for Doernbecher Freestyle."
+  "DR6426": "Sky blue and white, designed by Catalina for Doernbecher Freestyle.",
+  "FD9686": {
+    "text": "Blue and yellow, designed by Coley Miller for Doernbecher Freestyle.",
+    "besides": {"RPM-SOURCE-151": "the hospital’s page on Coley Miller’s backpack and its basketweave; it prints no code", "RPM-SOURCE-152": "Nike announces her collection for early 2023; it prints no code"}
+  }
 }

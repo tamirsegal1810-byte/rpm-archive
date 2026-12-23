@@ -69,8 +69,9 @@ CK5888-010,Nike SB RPM CK5888-010,Black,crm:E99_Product_Type,aat:300046216 | cam
 CN6809-010,Nike SB RPM CN6809-010,Black / White,crm:E99_Product_Type,aat:300046216 | aat:300010135 | wide straps,Nike SB,Nike,,,2020-04-13,2020-09-30,,,,CN6809,,RPM-SOURCE-069 | RPM-SOURCE-070 | RPM-SOURCE-077,,
 CZ1863-010,Nike SB RPM CZ1863-010,Black / White,crm:E99_Product_Type,aat:300198924 | camo | duffle,Nike SB,Nike,,,2020-09-01,2020-10-31,,,,CZ1863,,RPM-SOURCE-078 | RPM-SOURCE-105 | RPM-SOURCE-106,,
 CZ1865-010,Nike SB RPM CZ1865-010,Black / White,crm:E99_Product_Type,aat:300375359 | camo | waist pack,Nike SB,Nike,,,2020-08-04,2020-09-23,,,,CZ1865,,RPM-SOURCE-079 | RPM-SOURCE-107 | RPM-SOURCE-108,,
-DR5074-410,Nike SB RPM DR5074-410,Midnight Navy / Worn Blue,crm:E99_Product_Type,aat:300046216 | camo | wide straps,Nike SB,Nike,,,2022-07-05,2022-08-30~,,26 L,,DR5074,,RPM-SOURCE-013 | RPM-SOURCE-029 | RPM-SOURCE-032,,
+DR5074-410,Nike SB RPM DR5074-410,Midnight Navy / Worn Blue,crm:E99_Product_Type,aat:300046216 | camo | wide straps,Nike SB,Nike,EGN,2022-04,2022-07-05,2022-08-30~,,26 L,,DR5074,RPM-UNIT-007,RPM-SOURCE-013 | RPM-SOURCE-029 | RPM-SOURCE-032,,
 DR6426-482,Nike SB RPM DR6426-482,Catalina,crm:E99_Product_Type,aat:300046216 | blue | panels,Nike SB,Nike,,,,,,,,DR6426,,RPM-SOURCE-030,,
+FD9686-405,Nike SB RPM FD9686-405,Hyper Royal / Yellow Strike,crm:E99_Product_Type,aat:300046216 | blue | wide straps,Nike SB,Nike,ESM,2022-07,,,,,,FD9686,,RPM-SOURCE-149 | RPM-SOURCE-153,,inferred: RPM
 FN4765-010,Nike SB RPM FN4765-010,Japan,crm:E99_Product_Type,aat:300046216 | black | wide straps,Nike SB,Nike,ESM,2023-05,,,,,,FN4765,RPM-UNIT-003,,,inferred: Nike SB | inferred: RPM
 RPM-UNIT-001,Nike SB RPM BA2037-089,,PhysicalObject,aat:300046216 | black | elephant print | buckles,Nike SB,Nike,ESM,2007-06,,,65% nylon | 25% polyester | 10% polyurethane,,China,BA2037-089,,,RPM Archive,inferred: RPM
 RPM-UNIT-002,Nike SB RPM BA2037-330,,PhysicalObject,aat:300046216 | brown | elephant print | buckles,Nike SB,Nike,ESM,2007-04,,,65% nylon | 25% polyester | 10% polyurethane,,China,BA2037-330,,,RPM Archive,inferred: RPM | inferred: China
@@ -78,4 +79,5 @@ RPM-UNIT-003,Nike SB RPM FN4765-010,,PhysicalObject,aat:300046216 | black | wide
 RPM-UNIT-004,Nike SB RPM BA2449-089,,PhysicalObject,aat:300046216 | black | elephant print | buckles,Nike SB,Nike,ESM,2008-08,,,65% nylon | 25% polyester | 10% leather,,China,BA2449-089,,,RPM Archive,inferred: RPM
 RPM-UNIT-005,Nike SB RPM BA5403-020,,PhysicalObject,aat:300046216 | green | wide straps,Nike SB,Nike,EGN,2019-07,,,,,,BA5403-020,,,Skorm_55,inferred: RPM
 RPM-UNIT-006,Nike SB RPM BA4592-462,,PhysicalObject,aat:300046216 | blue | buckles,Nike SB,Nike,ESM,2014-08,,,100% polyester | 100% polyester,,China,BA4592-462,,,RPM Archive,inferred: RPM
+RPM-UNIT-007,Nike SB RPM DR5074-410,,PhysicalObject,aat:300046216 | camo | wide straps,Nike SB,Nike,EGN,2022-04,,,100% polyester,,Vietnam,DR5074-410,,,KonzuWerkz,inferred: RPM
 RPM-NOCODE-001,Nike SB RPM,Buzz Lightyear,crm:E99_Product_Type,aat:300046216 | turquoise | elephant print | buckles,Nike SB,Nike,,,,2009-03-15,,30 x 50 cm,,,,RPM-SOURCE-126 | RPM-SOURCE-127 | RPM-SOURCE-128,,inferred: RPM | perhaps: BA2449
