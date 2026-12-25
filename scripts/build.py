@@ -191,6 +191,7 @@ READY = "document.documentElement.className = 'js'; addEventListener('error', e 
 
 # ---------- The end of a page: whose it is ----------
 KEEPER, MAIL = "Tamir Segal", ""      # who keeps the archive, and where a message reaches him. With "" for the address no page shows one: better none than one that does not work
+GOOGLE = "jDyH1Gw35f7iOYTKuwrKJgQ6rpdldwt-LvSFMeaRbTs"      # in the head of the front page, for Google Search Console: whoever can put it there keeps the site. It is public, and it has to stay
 WRITE = f'<a href="mailto:{MAIL}">{MAIL}</a>' if MAIL else ""
 WRITE_P = f"<p>{WRITE}</p>" if MAIL else ""
 RIGHTS = f'<p>© 2026 {KEEPER}. <a href="/about/#rights">All rights reserved</a>.</p>'
@@ -749,7 +750,7 @@ def build():
     # addresses from before every page had its own
     old = """
     <script>(f => { f(); addEventListener('hashchange', f); })(() => { const h = location.hash; if (!/^#\\/./.test(h)) return; const [v, id = ''] = h.slice(2).split('/'), code = decodeURIComponent(id).toUpperCase(); location.replace(/^(code|bag|record|legacy)$/.test(v) && code ? `/bags/${code}/` : v === 'unit' ? '/bags/BA2037-089/' : /^essay/.test(v) ? '/essay/' : /^(claim|source|gap|intro|method)/.test(v) ? '/research/' + h : v === 'rpm' ? '/#rpm' : '/bags/'); })</script>"""
-    out["index.html"] = page("", "RPM Archive: Nike SB RPM backpack history", "An independent visual archive of the Nike SB RPM backpack: its construction, its colors and how it changed, from 2007 on.", home_, data=site, extra=home.head() + old, cls="home", picture_=home.SHARE)
+    out["index.html"] = page("", "RPM Archive: Nike SB RPM backpack history", "An independent visual archive of the Nike SB RPM backpack: its construction, its colors and how it changed, from 2007 on.", home_, data=site, extra=f'\n    <meta name="google-site-verification" content="{GOOGLE}">' + home.head() + old, cls="home", picture_=home.SHARE)
     out["bags/index.html"] = page("bags/", f"Nike SB RPM backpack: all {len(bags)} colors found so far | RPM Archive", f"All {len(bags)} colors of the Nike SB RPM found so far. Browse them by color, model or year, or search by the code on the label.", fill(load("bags.html")), here="bags", cls="collection", data={"@context": "https://schema.org", "@type": "CollectionPage", "name": "The bags", "url": SITE + "/bags/"})
     out["history/index.html"] = page("history/", "How the Nike SB RPM backpack changed, 2006 to 2023 | RPM Archive", "Buckles, panels, wide straps: the story of the Nike SB RPM backpack, told from labels, catalogs and old shop pages. Where the trail goes cold, it says so.", fill(load("history.html")), here="history", cls="history")
     out["essay/index.html"] = page("essay/", "Nike SB RPM Year Zero: The oldest bag with a date (BA2037) | RPM Archive", f"An essay by {KEEPER}: what the labels sewn into two backpacks of 2007 show about the first Nike SB RPM, and what they cannot.", fill(load("essay.html")), here="essay", cls="essays")

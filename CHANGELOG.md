@@ -7,6 +7,7 @@
 - The sitemap lists the pictures as well, and the large picture of a bag has a name for whoever cannot see it.
 - The research files say in the page's code that they are a data set, what is in it, and where the five tables are.
 - On paper the names of the pages, and the chapters of the history without a bag, are black on white again. They came out white on white, or dark on dark.
+- The front page carries a code by which Google Search Console knows that the site is its keeper's. It has to stay there (`GOOGLE` in `scripts/build.py`).
 - Links to the new page: at the foot of every page, on the front page under the four fronts, on the wall of bags, in About, and where the search meets a Sportswear number.
 
 - A light line no longer shows through where the two pieces of a page's name meet, as it did in "How the RPM changed" at some window sizes.

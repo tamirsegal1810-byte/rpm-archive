@@ -39,7 +39,7 @@ const SEARCHES = {
 
     console.log('Links, pictures and titles');
     const fetched = new Map(), p = await open(SIZES[4], { javaScriptEnabled: false }), get = url => { if (!fetched.has(url)) fetched.set(url, p.request.get(url).then(async r => ({ ok: r.ok(), text: /html|xml/.test(r.headers()['content-type'] || '') ? await r.text() : '' }))); return fetched.get(url); };
-    const map = (await get(`${base}/sitemap.xml`)).text.match(/<loc>[^<]+/g).map(x => x.slice(5).replace('https://rpmarchive.net', base)), titles = new Map(), seen = new Set(); check(map.length > 70, 'the sitemap lists the pages', String(map.length));
+    const map = (await get(`${base}/sitemap.xml`)).text.match(/<loc>[^<]+/g).map(x => x.slice(5).replace('https://rpmarchive.net', base)), titles = new Map(), seen = new Set(); check(map.length > 70, 'the sitemap lists the pages', String(map.length)); check(/<meta name="google-site-verification" content="[\w-]{43}">/.test((await get(`${base}/`)).text.split('</head>')[0]), 'the front page has the code Google asks for');
     { const shown = (await get(`${base}/sitemap.xml`)).text.match(/<image:loc>[^<]+/g).map(x => x.slice(11).replace('https://rpmarchive.net/', '')); check(shown.length > 70 && shown.every(x => fs.existsSync(path.join(ROOT, x))), 'and pictures that are there', shown.find(x => !fs.existsSync(path.join(ROOT, x)))); }
     for (const url of map) {
         const { ok, text } = await get(url); check(ok, `${url} loads`); if (url.endsWith('/research/')) continue;
