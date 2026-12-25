@@ -1,59 +1,64 @@
 # Creative direction
 
-Written on 25 December 2026 for the new front page. It says what the page is made of and why, so that whoever changes it next can keep it in one hand. How to change it is in the README.
+Written on 25 December 2026, for the second front page and for the other pages, which took its look the same day. It says what the site is made of and why, so that whoever changes it next can keep it in one hand. How to change it is in the README.
 
 ## The idea
 
-**The page is built like the front of the bag.** Rows run across it, one under the other, and a seam runs down the middle at the top. That is the whole device. Everything else is photographs, laid edge to edge so that they compare themselves.
+**The page is the front of the bag.** Lengths of webbing run across it, one under the other, and whatever there is to see hangs between them. What a section says loudest is woven into its strap. That is not a graphic idea laid over the subject; it is how one of the bags does it: FN4765-010 has the word JAPAN woven into a row of its webbing.
 
-The seam is the one loud thing. A black BA2037-089 and a tan BA2037-330 were photographed in two different places, but it is one model: joined along the seam down the middle of the bag, the rows of webbing run on from one into the other. Nothing on the page explains the archive better than that, so it opens the page, and a visitor can pull the seam to either side.
+**The front page opens like the bag.** A black BA2037-089 and a tan BA2037-330 are joined along the seam down their middle, with one strap across both. Scroll, and the two halves part along the seam. Behind them hangs everything found so far. That is the one thing a visitor should remember tomorrow, so nothing else on the page competes with it.
 
-The rest is kept quiet on purpose. No torn edges, no spray paint, no texture laid over anything. The bags have enough of their own.
+Everything after it is quieter: photographs, as large as they allow, and few words.
 
-## What it is made of
+## The letters
+
+- **RPM Webbing** says what is loudest, on straps and nowhere else. It is made here (`scripts/weave_letters.py`, 4 KB) from Archivo at its narrowest: every capital is laid out again in 22 rows of thread, every second row half a step to the side, because a loom has no curves. The threads run on through the strap, and the stitches that sew the strap down go through the letters, as they do on the bag. It is a font, so a heading is still text.
+- **Archivo**, at its narrowest and heaviest, is for names and headings that are not on a strap; at its normal width it is for everything to be read.
+- **Chivo Mono** is for what is printed on a label or in a catalog entry, and for nothing else. A style code is given as the label prints it, on two lines: `BA2037 330` over `042007 ESM`.
+- **Source Serif** is the essay's.
+
+## The colors
 
 | | | Taken from |
 |---|---|---|
-| Carbon | `#1b1b1a` | the nylon of BA2037-089 |
+| Nylon | `#1b1b1a` | BA2037-089 |
 | Wall | `#e9e6e0` | the wall it was photographed against |
-| Cement | `#d3d2cc` | the grey of the elephant print on BA2449-089 |
+| Cement | `#d3d2cc` | the elephant print of BA2449-089 |
 | Loden | `#57533d` | BA2037-330 in the shade |
 | Paper | `#f4f1e8` | the label sewn inside |
 
-There is no accent color. Red, green, camo and light blue come in with the bags.
+Each strap on the front page has the color of a bag: the light blue of BA4592-462's two board straps, the tan and the olive of BA2037-330, black. The red behind FN4765-010 is that of the closet it hangs on. There is no accent color beside these.
 
-**League Gothic** says what is loud: headings and years. It is close to the narrow gothic in Nike SB’s own dealer catalog of 2007. **Archivo** says the rest, as on every other page. **Chivo Mono** is for what is printed on a label or in a catalog entry, and for nothing else; its zeros are plain, like the label’s. All three are under the SIL Open Font License, and the two new ones are cut down to the letters the page may need.
+## The front page, from the top
 
-A style code is always given as the label prints it, on two lines: `BA2037 330` over `042007 ESM`.
+1. **Before it was RPM.** Two photographs, one bag, three sentences. In 2007 a dealer catalog of Nike SB calls it the SB Backpack; the oldest document found that says RPM is from 2014.
+2. **Seventy-five colors so far.** All of them side by side on a few rails, sorted by color. Point at one, run along a rail with a finger or the arrow keys, and it comes out of the row with its name, code and date. The empty ones hang at the end.
+3. **Built to carry a board.** BA4592-462, and a board drawn to its scale under both straps. It slides in as the page is scrolled.
+4. **Four fronts since 2007.** Four bags, each over its year cut from its own cloth, and the upper strap of each close up, to one scale.
+5. **Black on black.** BA2037-089 with six close-ups and a line to where each sits. Then the back of BA5403-020, and eight marks in the order of their dates.
+6. **Look inside.** Three linings and the labels sewn to them.
+7. **SB Backpack, 2007 / RPM, 2014.** Two pages of Nike's catalogs, set again from their own words.
+8. **Who was this one made for?** FN4765-010, and what is not known about it.
+9. **"I wanted an RPM and found no catalog of them."** The collector: his hand, the label of April 2007, his own sentence from the essay, and then who he is, in the first person. About begins with the same photograph and says a little more. Only what he has said himself stands there.
+10. The way to everything else, and how to get in touch.
 
-## The page, from the top
+A phone has its own version: the straps lie one under the other, five rails instead of three, the photographs from edge to edge, one thing at a time.
 
-1. **Built to carry a board.** One bag made of two photographs, what this is in two sentences, and two ways in.
-2. **What changed.** Four close-ups of the upper strap, all to one scale, joined into one strap across the page; under each its year and the whole bag. The change can be seen before a word is read.
-3. **The collection.** Four bags, each at a size and in a place of its own. Name, label, two sentences.
-4. **Find your colorway.** Every color is a strip on one rail. Point at one, or slide the rail under a thumb, and that bag hangs from it.
-5. **Look closer.** Carbon, and bands of details: the hardware, the base four times, the webbing, and how eight of them are marked. The larger ones open the photograph they were cut from.
-6. **From the archives.** The seven labels read so far, with a large one that says how to read them, and two catalogs: in 2007 the bag is an “SB Backpack”, in 2014 it is an “RPM”. Each opens its record.
-7. **Keep looking.** The bags, the history, the essay, the research files, and how to send a label.
+## What moves
 
-A phone has its own version. The bag comes first and the headline under it, the straps lie one under the other from edge to edge, the rail and the labels slide, and the collection alternates between photographs that fill the screen and bags that hang free.
+Three things on the front page, each because it shows something: the bag opens, a bag comes out of the rack, the board goes under its straps. For whoever asks their system for less movement, and without scripts, everything stands where it belongs and the rack comes after the bag.
 
 ## What is a photograph, and what is not
 
-- **Photographs** are cropped and made smaller, never bent, painted or generated. At the top the black bag is scaled and turned until its rows meet the tan one’s; its proportions are its own. The caption says that there are two photographs.
-- **Cut-outs** are the ones the archive already had. In some the tint of the room was evened out, or a loose strap left out. The page says so, and says it again beside the bag where it matters most: the front of BA4592-462 looks brown in its photograph and is a very dark navy.
-- **Drawings** hang only from the rail, and each is called one.
-- **Nothing** hangs where nobody has photographed the bag: an empty outline, and “No photo yet”.
-- **Nike’s catalogs** are given in words. The pictures in them are Nike’s, so their frames stay empty. Codes that cannot be read for certain are left open.
-- **Other people’s photographs** carry their names.
+- **Photographs** are cropped and made smaller, never painted, bent or generated. On the cover the black bag is scaled and turned until its rows meet the tan one's; its proportions are its own, and the text says that there are two.
+- **Cut-outs** are the ones the archive already had. In some the tint of the room was evened out, or a loose strap left out. Each bag's own page shows what the camera saw.
+- **Drawings** hang only in the rack and on the 2014 catalog page, and are called drawings there.
+- **An outline** hangs where no photograph has turned up.
+- **Nike's catalogs** are given in words. The pictures in them are Nike's. On the page of 2007 the two bags are photographs of the archive's own. No frame stands empty: an empty one looks like a picture that failed to load.
+- **Other people's photographs** carry their names.
 
 ## How it speaks
 
-Short sentences that a skater would say, and nothing the record does not bear out. Two wordings were weighed and left out: “the original”, because the record only knows the oldest one *found*, and the name RPM for the bags of 2007, because no document of that time uses it. A year under a front is the year it first turns up, and the page says that too.
+Short sentences that a skater would say, and nothing the record does not bear out. Weighed and left out: "the original", because the record only knows the oldest one *found*; "same bag" over the four fronts, because seven rows of webbing became five; "every RPM", because nobody can know that. A year under a front is the year it first turns up, and the page says so. No full stops after headings, but for the first: the others would sound like advertising.
 
-## Left for later
-
-- The three camo bags of 2009, 2015 and 2017 stand on this page in cut-outs 873 pixels wide. The original photographs would show their straps twice as sharp.
-- The scan of the Holiday 2007 catalog waits for a decision on rights. If it may be shown, it takes the place of the page set in type.
-- The other pages keep the look they had. Their webbing is violet grey where this page’s is carbon.
-- `site.css` still holds the rules of the former front page (`.fronts`, `.way-in`), which nothing uses. They were left alone so that no other page had to change; they can go when that file is next edited.
+The site is one collector's. It does not look like Nike's, does not suggest that Nike has anything to do with it, and does not ask Nike for anything. Where the record has a question, the page asks it, and says how to answer.

@@ -190,10 +190,13 @@ READY = "document.documentElement.className = 'js'; addEventListener('error', e 
 
 
 # ---------- The end of a page: whose it is ----------
-RIGHTS = '<p>© 2026 T. Segal. <a href="/about/#rights">All rights reserved</a>.</p>'
-HOME_FOOT = f'<footer class="band end">{RIGHTS}<p>Not affiliated with Nike, Inc.</p></footer>'
+KEEPER, MAIL = "Tamir Segal", ""      # who keeps the archive, and where a message reaches him. With "" for the address no page shows one: better none than one that does not work
+WRITE = f'<a href="mailto:{MAIL}">{MAIL}</a>' if MAIL else ""
+WRITE_P = f"<p>{WRITE}</p>" if MAIL else ""
+RIGHTS = f'<p>© 2026 {KEEPER}. <a href="/about/#rights">All rights reserved</a>.</p>'
+HOME_FOOT = f'<footer class="band end">{RIGHTS}{WRITE_P}<p>Not affiliated with Nike, Inc.</p></footer>'
 FOOT = f"""<footer>
-        <div><p class="brand">RPM Archive</p><p>An independent collector’s archive of the Nike SB RPM. Not affiliated with Nike, Inc.</p>{RIGHTS}</div>
+        <div><p class="brand">RPM Archive</p><p>An independent collector’s archive of the Nike SB RPM. Not affiliated with Nike, Inc.</p>{WRITE_P}{RIGHTS}</div>
         <nav aria-label="More"><a href="/bags/">Bags</a><a href="/history/">History</a><a href="/essay/">The Year Zero essay</a><a href="/about/">About</a><a href="/research/">Research files</a></nav>
     </footer>"""
 
@@ -274,10 +277,10 @@ def stage(bag, wall):
     <div class="go">{main}{steps}</div></div></div><div class="hook">{sides}</div></div>{note}{spectrum(bag, wall) if look else ''}</section>"""
 
 
-def page(path, title, description, body, *, picture_=None, extra="", here="", cls="", data=None, index=True, theme="#4b4955"):
+def page(path, title, description, body, *, picture_=None, extra="", here="", cls="", data=None, index=True):
     """The frame every page shares: head, the webbing, the search, the foot."""
     url = f"{SITE}/{path}"
-    img = picture_ or ("/photos/share.jpg", "One backpack, four fronts: four Nike SB backpacks on a light grey wall, each over a year cut from its cloth, 2007, 2009, 2015 and 2017.")
+    img = picture_ or home.SHARE
     nav = "".join(f'<a href="/{p}/"{" aria-current=page" if here == p else ""}>{t}</a>' for p, t in (("bags", "Bags"), ("history", "History"), ("essay", "Essay"), ("about", "About")))
     ld = f'\n    <script type="application/ld+json">{json.dumps(data, ensure_ascii=False, separators=(",", ":"))}</script>' if data else ""
     return f"""<!DOCTYPE html>
@@ -298,9 +301,12 @@ def page(path, title, description, body, *, picture_=None, extra="", here="", cl
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="{esc(img[1])}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="{theme}">
+    <meta name="theme-color" content="#1b1b1a">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/rpm-webbing.woff2" crossorigin>
     <link rel="stylesheet" href="/site.css?{VERSION}">
     <script>{READY}</script>{extra}{ld}
     <script src="/cloth/look.js?{VERSION}" defer></script>
@@ -470,6 +476,12 @@ def alike(bag, wall, bags):
     return out
 
 
+def printed(bag):
+    """The second line on the label, for a bag whose label has been read: the month and the factory, as the record transcribes them."""
+    line = re.search(r"'(\d{6}) ([A-Z]{3}(?: [A-Z]{2})?)'", bag["unit"]["label_form_notes"]) if bag["unit"] else None
+    return f"<br>{line[1]} <span>{line[2]}</span>" if line else ""
+
+
 def bag_page(bag, bags, wall, models):
     note = bag["look"]["note"] if bag["look"] else "Known by code and name only; no photo has turned up yet."
     title = f'{bag["code"]}, {" / ".join(bag["parts"])} | RPM Archive'
@@ -482,7 +494,7 @@ def bag_page(bag, bags, wall, models):
         crumbs([("Bags", "/bags/"), (bag["base"], f'/bags/{bag["base"]}/'), (bag["code"], f'/bags/{bag["code"]}/')])]}
     body = f"""{stage(bag, wall)}
 <div id="below">
-<section class="facts" id="photos"><div class="card"><p class="code">{bag["base"]} <span>{bag["no"]}</span></p><dl>{facts(bag, models)}</dl>{trail(bag)}</div>
+<section class="facts" id="photos"><div class="card"><p class="code">{bag["base"]} <span>{bag["no"]}</span>{printed(bag)}</p><dl>{facts(bag, models)}</dl>{trail(bag)}</div>
 <div class="real">{photos(bag)}</div></section>
 {alike(bag, wall, bags)}
 </div>"""
@@ -491,16 +503,26 @@ def bag_page(bag, bags, wall, models):
 
 
 def early(bag):
-    """Where the photographed bag is on the stage, its two exposures are asked for at once: the light copies on a phone."""
+    """Where the photographed bag is on the stage, its cut-out is asked for at once: the light copy on a phone."""
     if not (bag["look"] or {}).get("photo"):
         return ""
     full = bag["look"]["photo"]
     cloth = f'\n    <link rel="preload" as="image" href="/cloth/{bag["code"]}.svg">' if bag["look"].get("print") is True else ""
-    return cloth + "".join(f'\n    <link rel="preload" as="image" href="{p.replace(".webp", lit + ".webp")}" media="({width})">' for p, width in ((full.replace("/construction/", "/web/"), "max-width: 47.99rem"), (full, "min-width: 48rem")) for lit in ("", "-lit"))
+    return cloth + "".join(f'\n    <link rel="preload" as="image" href="{p}" media="({width})">' for p, width in ((full.replace("/construction/", "/web/"), "max-width: 47.99rem"), (full, "min-width: 48rem")))
 
 
 def crumbs(steps):
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(steps)]}
+
+
+def said(n):
+    """Seventy-five: a number up to 999 in words, for a heading."""
+    ones = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+    if n < 20:
+        return ones[n]
+    if n < 100:
+        return "twenty thirty forty fifty sixty seventy eighty ninety".split()[n // 10 - 2] + (f"-{ones[n % 10]}" if n % 10 else "")
+    return f"{ones[n // 100]} hundred" + (f" {said(n % 100)}" if n % 100 else "")
 
 
 def years(bags):
@@ -671,10 +693,11 @@ def build():
     everything = "".join(everything).replace(' loading="lazy"', "", 4)     # the first few are on screen at once
 
     words = {
-        "colors": str(len(bags)), "models": str(len(models)), "drawn": str(len(wall)), "held": ("no one two three four five six seven eight nine ten eleven twelve".split() + [str(n) for n in range(13, 200)])[sum(bool(b["unit"]) and not owner(b["unit"]) for b in bags)], "unseen": str(len(bags) - len(wall)), "send": send_link(), "github": github_link(), "repo": REPO,
+        "colors": str(len(bags)), "colors-said": said(len(bags)).capitalize(), "models": str(len(models)), "drawn": str(len(wall)), "held": said(sum(bool(b["unit"]) and not owner(b["unit"]) for b in bags)), "unseen": str(len(bags) - len(wall)), "send": send_link(), "github": github_link(), "repo": REPO, "keeper": KEEPER,
+        "write": f": {WRITE}" if MAIL else ".", "write-button": f'<a class="button" href="mailto:{MAIL}">{MAIL}</a>' if MAIL else "",
         "wall": everything, "icon-find": icon("find"), "icon-on": icon("on"),
         "n5403": str(len(models["BA5403"])), "y2019": str(sum(b["when"][:4] == "2019" for b in bags)),
-        "wide": str(sum(1 for b in wall if front(b["look"]) == "wide")), "strips": home.strips(bags), "years": years(bags).replace(" ", "&nbsp;"),
+        "wide": str(sum(1 for b in wall if front(b["look"]) == "wide")), "rack": home.rack(bags), "years": years(bags).replace(" ", "&nbsp;"),
     }
 
     def fill(text_, **more):
@@ -683,10 +706,8 @@ def build():
             if key == "tile":
                 code, _, line = arg.partition("|")
                 return tile(by_code[code], line, "div")
-            if key in ("photo", "piece"):
+            if key in ("photo", "year"):
                 return getattr(home, key)(arg)
-            if key == "hung":
-                return home.hung(by_code[arg], how(by_code[arg]["look"]))
             if key == "name":
                 return home.names(by_code[arg])
             if key == "coat":
@@ -707,16 +728,16 @@ def build():
 
     out = {}
     home_ = fill(load("home.html"))
-    site = {"@context": "https://schema.org", "@type": "WebSite", "name": "RPM Archive", "alternateName": "Nike SB RPM Archive", "url": SITE + "/", "potentialAction": {"@type": "SearchAction", "target": SITE + "/bags/?q={q}", "query-input": "required name=q"}}
+    site = {"@context": "https://schema.org", "@type": "WebSite", "name": "RPM Archive", "alternateName": "Nike SB RPM Archive", "url": SITE + "/", "creator": {"@type": "Person", "name": KEEPER, "url": SITE + "/about/"}, "potentialAction": {"@type": "SearchAction", "target": SITE + "/bags/?q={q}", "query-input": "required name=q"}}
     # addresses from before every page had its own
     old = """
     <script>(f => { f(); addEventListener('hashchange', f); })(() => { const h = location.hash; if (!/^#\\/./.test(h)) return; const [v, id = ''] = h.slice(2).split('/'), code = decodeURIComponent(id).toUpperCase(); location.replace(/^(code|bag|record|legacy)$/.test(v) && code ? `/bags/${code}/` : v === 'unit' ? '/bags/BA2037-089/' : /^essay/.test(v) ? '/essay/' : /^(claim|source|gap|intro|method)/.test(v) ? '/research/' + h : v === 'rpm' ? '/#rpm' : '/bags/'); })</script>"""
-    out["index.html"] = page("", "RPM Archive: every Nike SB RPM backpack found so far", f"The Nike SB RPM backpack, color by color: {len(bags)} colors in {len(models)} models since 2007. Find yours by the code on its label, and see how the bag changed.", home_, data=site, extra=home.head() + old, cls="home", picture_=home.SHARE, theme=home.CARBON)
+    out["index.html"] = page("", "RPM Archive: Nike SB backpack history", "An independent visual archive of the Nike SB RPM backpack: its construction, its colors and how it changed, from 2007 on.", home_, data=site, extra=home.head() + old, cls="home", picture_=home.SHARE)
     out["bags/index.html"] = page("bags/", f"{len(bags)} Nike SB RPM bags by color, model and year | RPM Archive", f"All {len(bags)} colors of the Nike SB RPM found so far. Browse them by color, model or year, or search by the code on the label.", fill(load("bags.html")), here="bags", cls="collection", data={"@context": "https://schema.org", "@type": "CollectionPage", "name": "The bags", "url": SITE + "/bags/"})
     out["history/index.html"] = page("history/", "How the Nike SB RPM changed, 2006 to 2023 | RPM Archive", "Buckles, panels, wide straps: the story of the Nike SB RPM backpack, told from labels, catalogs and old shop pages. Where the trail goes cold, it says so.", fill(load("history.html")), here="history", cls="history")
-    out["essay/index.html"] = page("essay/", "Nike SB RPM Year Zero: The oldest bag with a date (BA2037) | RPM Archive", "An essay by T. Segal: what the labels sewn into two backpacks of 2007 show about the first Nike SB RPM, and what they cannot.", fill(load("essay.html")), here="essay", cls="essays")
+    out["essay/index.html"] = page("essay/", "Nike SB RPM Year Zero: The oldest bag with a date (BA2037) | RPM Archive", f"An essay by {KEEPER}: what the labels sewn into two backpacks of 2007 show about the first Nike SB RPM, and what they cannot.", fill(load("essay.html")), here="essay", cls="essays")
     out["essay/first-edition/index.html"] = page("essay/first-edition/", "Nike SB RPM Year Zero, first edition, January 2026 | RPM Archive", "The first edition of the Year Zero essay by T. Segal, word for word, with notes on what has been found since.", fill(load("essay-first.html"), essay=annotate(load("essay-01.html"), json.loads(load("essay-01-notes.json")))), cls="essays", index=False)      # kept for the record; a search should find the second
-    out["about/index.html"] = page("about/", "About the RPM Archive", "What this archive is, how to read its dates and drawings, where its research files are, and how to send in a bag.", fill(load("about.html")), here="about", cls="about")
+    out["about/index.html"] = page("about/", "About the RPM Archive", f"Who is behind the RPM Archive, how to get in touch, and how to read its labels, dates and drawings. By {KEEPER}, who skates and collects these bags.", fill(load("about.html")), here="about", cls="about")
     out["404.html"] = page("404.html", "Nothing hangs here | RPM Archive", "This address has no page.", fill(load("404.html")), index=False, cls="lost")
     for b in bags:
         out[f'bags/{b["code"]}/index.html'] = bag_page(b, bags, wall, models)

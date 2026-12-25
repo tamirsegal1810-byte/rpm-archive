@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-25: the bag opens
+
+The front page again, from the beginning, and the other pages in the same look. Nothing in the record changed.
+
+- It opens with the black and the tan BA2037 joined along their seam, and the words "Before it was RPM." on a strap across both. Scrolled, the two halves part, and behind them hang all seventy-five colors. Point at one, run along a rail with a finger or the arrow keys, and it comes out with its name, code and date.
+- The headings are woven into straps, the way JAPAN is woven into the webbing of FN4765-010: a typeface of the site's own, RPM Webbing, made by `scripts/weave_letters.py` from Archivo. League Gothic is gone.
+- New on it: a board drawn to scale under the straps of the navy bag, the black bag with six close-ups, NIKE SB in the padding of a back, three linings, two catalog pages side by side with the archive's own photographs in the older one, and the question who the Japan bag was made for. The eight marks stay.
+- Behind the archive: Tamir Segal says who he is and how it began, in a few lines on the front page and a few more at the top of About. The site names him in full.
+- Get in touch: a place for questions, corrections and stories, on the front page and at the top of About. An address of the archive's own is prepared and will show there and at the foot of every page once it works (`MAIL` in `scripts/build.py`). Reddit and GitHub stay.
+- What a shared link shows is new: the picture, the title and the line below it. There are icons for browsers and phones that cannot read an SVG, and the icon is the bag of the front page.
+- The search knows the word flecktarn.
+- The first screen comes twice as fast on a slow phone line, 2.1 seconds instead of 4.1. Its two photographs weigh less than half: browsers that can read AVIF get them that way (`scripts/avif.py`), the others as before.
+- "The pack underneath stays much the same" is gone. Seven rows of webbing show on the bags of 2007 to 2014, five on those of 2019 and 2023, and the page says that instead.
+- The other pages have the walls and the letters of the front page. Every still was drawn again on its new wall; no bag was changed. Photographed bags are no longer lit by the lamp of the scene, which turned black nylon grey.
+- Gone from the front page: the seam to pull, the rail of strips, the bands of details, the row of labels, and the empty frames on the catalog pages.
+- New: `fonts/rpm-webbing.woff2`, `scripts/weave_letters.py`, `pictures/rack/`. Rewritten: `home.css`, `home.js`, `scripts/home.py`, `scripts/home_pictures.js`, `docs/creative-direction.md`.
+
+To go back: revert this commit and run `build.py`. The page before it is in `0396ca7`.
+
 ## 2026-12-25: a new front page
 
 The home page was a summary. Now it is a page to look at. Nothing in the record changed, and no other page did.

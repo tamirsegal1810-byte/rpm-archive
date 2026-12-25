@@ -21,7 +21,7 @@ uniform float uWipe, uGlow, uGrow;             // how far the new paint has got,
 uniform vec3 uGround, uFoot, uThread, uHandle, uBind, uLabel, uPull, uClasp, uTab, uStraps[7];
 uniform int uRows, uKind, uFront, uOn;         // straps in the pattern; 0 no bag, 1 backpack, 2 duffle, 3 waist pack, 4 photograph; a backpack's front; its rows of webbing, one bit each
 uniform bool uBold, uHasPrint, uPanelOnly, uEnds, uHasFigure, uHasTape, uHasLabel, uNumber, uPeg;
-uniform sampler2D uPrint, uFigure, uField, uEdge, uCut, uCutLit;
+uniform sampler2D uPrint, uFigure, uField, uEdge, uCut;
 uniform vec4 uBox;                             // the number: left, top, width, height
 uniform vec4 uBag;                             // where the bag hangs, px per unit, angle
 uniform float uTail;                           // how far its loose ends trail behind
@@ -303,7 +303,7 @@ void main() {
         if (uPeg && q.y < 10.) { vec2 m = (p - uBag.xy - vec2(0., 6.5 * px)) / (2.5 * px); float in_ = smoothstep(1., 1. - 1. / px, length(m)); if (in_ > 0.) c = mix(c, light(p, vec3(.42), m * 1.1, 1., 1.6, 14., LAMP, bounce), in_); }
     }
     if (bagIn > 0.) {
-        vec3 b; if (PHOTO) { vec4 lit = tile(uCutLit, uv, 87.3 * px); float near = 1. / (1. + sq(length(uLamp - vec3(p, 0.)) / (uGlow * .62))); b = mix(lin(cut.rgb / max(cut.a, .01)), lin(lit.rgb / max(lit.a, .01)), clamp(near * 0.92, 0., 1.)); }
+        vec3 b; if (PHOTO) b = lin(cut.rgb / max(cut.a, .01));                                  // a photograph has its light in it already: the lamp leaves it alone, or black nylon would turn grey
         else {                                                                                // looks spread over the point so that no two share a row or a column; one that misses the bag hardly counts
             float all = 0.; b = vec3(0.);
             for (int i = 0; i < uFine; i++) {
@@ -369,7 +369,7 @@ void main() {
             p.done = new Promise((ok, no) => (function ask() {
                 if (parallel && !gl.getProgramParameter(link, parallel.COMPLETION_STATUS_KHR) && !gl.isContextLost()) { setTimeout(ask, 16); return; }
                 if (!gl.getProgramParameter(link, gl.LINK_STATUS)) { no(new Error(shaders.map(s => gl.getShaderInfoLog(s)).join('\n') || 'no program')); return; }
-                gl.useProgram(link); ['uPrint', 'uFigure', 'uField', 'uEdge', 'uCut', 'uCutLit'].forEach((n, i) => gl.uniform1i(p.at(n), i)); gl.uniform1i(p.at('uThree'), 3); p.ready = true; ok();
+                gl.useProgram(link); ['uPrint', 'uFigure', 'uField', 'uEdge', 'uCut'].forEach((n, i) => gl.uniform1i(p.at(n), i)); gl.uniform1i(p.at('uThree'), 3); p.ready = true; ok();
             })()); p.done.catch(() => {}); return p;
         }
         function texture(source, o = {}) {
@@ -386,12 +386,12 @@ void main() {
         const picture = src => { const i = new Image(); i.src = src; return i.decode().then(() => i); };
         const tile = (code, width, height, clear) => keep(code, () => picture(`${base}${code}.svg`).then(i => { const c = Object.assign(document.createElement('canvas'), { width, height }); c.getContext('2d').drawImage(i, 0, 0, width, height); return texture(c, { premultiply: clear }); }));
         const photo = src => keep(src, () => picture(src).then(i => texture(i, { clamp: true, premultiply: true })));
-        // What a bag needs before it can be drawn: its program, its print, and for a photographed bag its two exposures (its cloth alone does without).
+        // What a bag needs before it can be drawn: its program, its print, and for a photographed bag its cut-out (its cloth alone does without).
         const needs = (code, clothOnly) => program(clothOnly ? 'photo' : sortOf(cloth[code]));
         async function maps(code, clothOnly) {
             const c = cloth[code], shot = !clothOnly && c.photo && (small ? c.photo.replace('/construction/', '/web/') : c.photo), p = needs(code, clothOnly);
-            const [print, figure, cut, lit] = await Promise.all([c.print ? tile(c.print === true ? code : c.print, 1.5 * fine * 680, 1.5 * fine * 480) : blank, c.figure ? tile(code, 272, 192, true) : c.tape ? tile(code, 1088, 1344, true) : blank, shot ? photo(shot) : blank, shot ? photo(shot.replace('.webp', '-lit.webp')) : blank, p.done]);
-            return { print, figure, cut, lit };
+            const [print, figure, cut] = await Promise.all([c.print ? tile(c.print === true ? code : c.print, 1.5 * fine * 680, 1.5 * fine * 480) : blank, c.figure ? tile(code, 272, 192, true) : c.tape ? tile(code, 1088, 1344, true) : blank, shot ? photo(shot) : blank, p.done]);
+            return { print, figure, cut };
         }
         // A fitted number as a distance field, and the thread round its edge. Seven straps fit its height, as on the bag.
         function number(f) {
@@ -418,7 +418,7 @@ void main() {
             const web = c.web || c.straps[0], straps = Array.from({ length: 7 }, (_, i) => c.straps[i % c.straps.length]);
             hue('uGround', c.plain || c.ground); hue('uFoot', c.foot || c.ground); hue('uThread', c.thread); hue('uHandle', c.handle || web); hue('uBind', c.edge || c.bind || web); hue('uLabel', c.label || '#000000'); f4('uLine', [...rgb(c.line || '#000000'), +!!c.line]); hue('uPull', c.pull || c.handle || web); hue('uClasp', c.clasp || c.pull || web); hue('uTab', c.tab || web); gl.uniform4fv(at('uLabelAt'), { duffle: [30.7, 95, 3.8, 3.1], waist: [21.9, 82.2, 5.2, 2.9] }[c.shape] || (c.front === 'panel' ? [18.4, 110.5, 6.7, 3.9] : [12.4, 57.3, 6.7, 4.75])); i1('uFront', FRONTS.indexOf(c.front || 'wide')); i1('uOn', (c.rows || [0, 1, 2, 3, 4, 5, 6]).reduce((n, r) => n | 1 << r, 0)); gl.uniform3fv(at('uStraps'), straps.flatMap(rgb));
             i1('uRows', Math.min(7, c.straps.length)); i1('uKind', o.bag ? (c.photo ? 4 : { duffle: 2, waist: 3 }[c.shape] || 1) : 0); i1('uBold', +!!c.bold); i1('uHasPrint', +!!c.print); i1('uPanelOnly', +!!c.plain); i1('uEnds', +!!c.ends); i1('uHasFigure', +!!c.figure); i1('uHasTape', +!!c.tape); i1('uHasLabel', +!!c.label); i1('uNumber', +!!o.number); i1('uPeg', +!!o.peg); i1('uFine', o.fine || 1);
-            bind(0, o.maps.print); bind(1, o.maps.figure); bind(4, o.maps.cut); bind(5, o.maps.lit); bind(2, o.number ? o.number.field : none); bind(3, o.number ? o.number.edge : blank);
+            bind(0, o.maps.print); bind(1, o.maps.figure); bind(4, o.maps.cut); bind(2, o.number ? o.number.field : none); bind(3, o.number ? o.number.edge : blank);
             if (o.number) { f4('uBox', [o.at.x - o.number.pad, o.at.y - o.number.pad, o.number.width, o.number.height]); f1('uScale', o.number.scale); f1('uRow', o.number.row); f1('uRim', o.number.rim); } else f1('uScale', 1);
             if (o.bag) { f4('uBag', [o.bag.x, o.bag.y, o.bag.scale, o.bag.angle || 0]); f1('uTail', o.bag.tail || 0); }
             gl.drawArrays(gl.TRIANGLES, 0, 3);

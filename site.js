@@ -233,7 +233,7 @@
             const c = s.canvas, w = Math.round(s.w * dpr), h = Math.round(s.h * dpr), n = s.bag.length, wide = Math.ceil(w / n) + 1; if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
             const x2d = c.getContext('2d'), cloth = scene.cloth(wide / dpr, s.plan.deep), lap = Math.min(7 * dpr, w / n / 4);
             s.bag.forEach((b, i) => {
-                const x = Math.round(w * i / n); scene.draw({ code: b.code, maps: s.maps[i], width: wide / dpr, height: s.h, dpr, paint: '#2a2831', lamp: { ...s.lamp, x: s.lamp.x - x / dpr }, glow: s.plan.glow, number: cloth, at: { x: 0, y: 0 } }); x2d.drawImage(scene.canvas, x, 0);
+                const x = Math.round(w * i / n); scene.draw({ code: b.code, maps: s.maps[i], width: wide / dpr, height: s.h, dpr, paint: '#262624', lamp: { ...s.lamp, x: s.lamp.x - x / dpr }, glow: s.plan.glow, number: cloth, at: { x: 0, y: 0 } }); x2d.drawImage(scene.canvas, x, 0);
                 if (i) { const dim = x2d.createLinearGradient(x, 0, x + lap, 0); dim.addColorStop(0, '#000b'); dim.addColorStop(0.3, '#0005'); dim.addColorStop(1, '#0000'); x2d.fillStyle = dim; x2d.fillRect(x, 0, lap, h); }
             });
         }
@@ -312,7 +312,7 @@
 
     // ---------- Finding a bag ----------
     // People type what a label prints (BA5403 010), a bit of it, a color, a year, or something misread. Each gets an answer.
-    const SAME = { gray: 'grey', green: 'green|loden', khaki: 'khaki|tan', tan: 'brown', beige: 'beige|brown|army', olive: 'olive|green', maroon: 'red|beetroot', burgundy: 'burgundy|red|beetroot', yellow: 'yellow|cyber|pollen|sulfur|lime', pink: 'pink|doll', teal: 'teal|sea green|bicoastal', turquoise: 'teal|sky', camouflage: 'camo', floral: 'flowers', flower: 'flowers', duffel: 'duffle', holdall: 'duffle', fanny: 'waist', hip: 'waist', bum: 'waist', charcoal: 'anthracite|dark grey', print: 'print|graphic', buckles: 'buckle', navy: 'navy|obsidian', purple: 'purple|beetroot', gold: 'gold|ochre', golden: 'golden|ochre' };
+    const SAME = { gray: 'grey', green: 'green|loden', khaki: 'khaki|tan', tan: 'brown', beige: 'beige|brown|army', olive: 'olive|green', maroon: 'red|beetroot', burgundy: 'burgundy|red|beetroot', yellow: 'yellow|cyber|pollen|sulfur|lime', pink: 'pink|doll', teal: 'teal|sea green|bicoastal', turquoise: 'teal|sky', camouflage: 'camo', flecktarn: 'spotted', floral: 'flowers', flower: 'flowers', duffel: 'duffle', holdall: 'duffle', fanny: 'waist', hip: 'waist', bum: 'waist', charcoal: 'anthracite|dark grey', print: 'print|graphic', buckles: 'buckle', navy: 'navy|obsidian', purple: 'purple|beetroot', gold: 'gold|ochre', golden: 'golden|ochre' };
     const ASIDE = {
         BA5971: 'sportswear', FD7544: 'sportswear', BA2318: 'early', BA2049: 'early', BA3241: 'withdrawn',
     };

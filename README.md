@@ -4,7 +4,7 @@ Every color of the Nike SB RPM backpack found so far, each on a wall of its own,
 
 **Site:** [rpmarchive.net](https://rpmarchive.net)
 
-Kept by T. Segal. The collecting, the label readings and the rulings are his; the site is built with Claude.
+Kept by Tamir Segal. The collecting, the label readings and the rulings are his; the site is built with Claude.
 
 The site has two halves. The **exhibition** is for everyone: the bags, how to find yours by the code on its label, and how the RPM changed. The **research files** hold the record behind it: units, sources, claims and gaps. The exhibition is written out from the same files the research pages read, so the two cannot drift apart as long as `scripts/build.py` is run after a change.
 
@@ -14,7 +14,7 @@ The site has two halves. The **exhibition** is for everyone: the bags, how to fi
 python3 scripts/check_corpus.py   # is the record in order? schemas, ids, references, public-witness rule
 python3 scripts/build.py          # writes the pages again from the record and the texts (Python alone, nothing to install)
 node scripts/draw.js BA5403-010   # only if a bag is new or looks different: draws its pictures again (needs Playwright)
-node scripts/home_pictures.js rail BA5403-010   # then too: the rail on the home page, and this bag on it (build.py says when it is due)
+node scripts/home_pictures.js rail rack BA5403-010   # then too: this bag by itself, and the rack on the home page (build.py says when it is due)
 node scripts/test_site.js         # walks through the whole site in a browser and says what does not work (needs Playwright)
 python3 -m http.server            # to look at it: http://localhost:8000
 ```
@@ -27,9 +27,14 @@ Then commit everything, the written pages too, and push to `main`: GitHub Pages 
 | What a bag looks like, its wall, its one-line note | `cloth/look.js`, then `build.py` and `draw.js` |
 | The words on the home, history, essay and about pages, the line for each model | `pages/`, then `build.py` |
 | The home page: its photographs | the table `PHOTOS` in `scripts/home_pictures.js` (which photograph, which part of it), then `node scripts/home_pictures.js photos` and `build.py`. The words and the order are in `pages/home.html` |
+| The cover's photographs as AVIF | nothing by hand: the same command calls `scripts/avif.py` (needs Pillow 11.3 or later; without it the pages do with the WebP files) |
 | The home page: type, color, layout | `home.css`. Why it looks as it does: `docs/creative-direction.md` |
-| The home page: the seam and the rail | `home.js`; what `build.py` puts into the page is in `scripts/home.py` |
-| The picture a link to the home page shows | nothing by hand: `node scripts/home_pictures.js share` takes it off the top of the page. The four bags that a link to the other pages shows are `FRONTS` in `scripts/draw.js`, then `node scripts/draw.js home` |
+| The home page: how the bag opens, the rack, the board | `home.js`; what `build.py` puts into the page is in `scripts/home.py` |
+| The home page: the rack | nothing by hand: `node scripts/home_pictures.js rail rack` packs every bag there is onto the rails (`build.py` says when it is due) |
+| The letters woven into the straps | `scripts/weave_letters.py`, which writes `fonts/rpm-webbing.woff2` (needs fontTools and brotli) |
+| The picture that a link shows | nothing by hand: `node scripts/home_pictures.js share` takes it off the top of the home page. A bag's own page has its own, in `pictures/share/` |
+| The icon in a browser’s tab and on a phone’s home screen | `icon.svg`, then `node scripts/home_pictures.js icons` |
+| Who keeps the archive, and the address for messages | `KEEPER` and `MAIL` in `scripts/build.py` (`""` for the address takes it off every page); the words about him are in `pages/home.html` and `pages/about.html` |
 | The bag beside the essay | `ZERO` in `scripts/draw.js`, then `node scripts/draw.js essay`, which writes `pictures/zero-*.webp` |
 | Type, color, spacing | `site.css`; the sizes are each set once, at the top |
 | What moves, the search, the filters | `site.js` |
@@ -95,14 +100,14 @@ On 20 December 2026 the first file was checked against what museums do: Getty's 
 
 | Address | Page |
 |---|---|
-| `/` | One bag made of two photographs, what changed on the front, four bags of the collection, a rail with every color, details, labels and catalogs, and the ways on. Has its own style and script (`home.css`, `home.js`) |
+| `/` | The black and the tan bag of 2007, which open on a rack with every color; a board to scale under the straps, the four fronts, close-ups, linings, two catalog pages, an open question, the collector, and the ways on. Has its own style and script (`home.css`, `home.js`) |
 | `/bags/` | All of them, hung by color, model or year, and narrowed by a word or a code. `/bags/?color=blue`, `?model=BA5403`, `?year=2019`, `?q=camo` open it that way |
 | `/bags/BA5403-333/` | One bag: what is known of it, where that comes from, links to photos of the real one, its relatives |
 | `/bags/BA5403/` | One model |
 | `/history/` | How the RPM changed, 2006 to 2023 |
 | `/essay/` | The Year Zero essay, second edition |
 | `/essay/first-edition/` | The essay as first published, with notes on what has been found since. Not in the sitemap: a search should find the second edition |
-| `/about/` | How to read a label, a date and a drawing, what is in and what is not, corrections, how to send in a bag, the rights |
+| `/about/` | Who is behind the archive, how to get in touch, how to read a label, a date and a drawing, what is in and what is not, corrections, the rights |
 | `/research/` | The research files. `/research/#/claim/RPM-CLAIM-001`, `#/source/...`, `#/unit/...`, `#/code/...`, `#/gaps`, `#/sources` |
 
 The addresses of the earlier versions (`/#/code/BA5403-333`, `/#/claim/...`) lead to the same things at their new place.
@@ -118,7 +123,7 @@ What `build.py` works out for itself:
 
 The bags are drawn, not photographed, all but logged units. `cloth/scene.js` draws the painted wall, the number cut from the bag's cloth and the bag itself as one lit scene; the kinds of front (`buckles`, `plates`, which are straps with a stitched panel, `panel`, which has one such strap over a wide one with a patch, and wide straps) follow the photographs. `pictures/` holds stills of the same scene, for the walls of bags, for shared links, for paper, and for browsers without scripts. What stands still is drawn as fine as the screen can show, and each point of a drawn bag is looked at two to four times, so that no edge inside it shows steps; what moves is drawn coarser. Where the browser cannot light the scene, the page draws a flat version. The exhibition uses no framework, loads nothing from other servers, and can be read in full without scripts.
 
-Label photographs go in `photos/labels/`, hangtags in `photos/hangtags/`, with the file named after the unit (`RPM-UNIT-001.jpg`), and whole-bag photographs in `photos/construction/`, with two cut-outs, `<unit_id>-cutout.webp` and a brighter `-cutout-lit.webp` (873 × 1500, the handle in the middle of the upper edge; the first is named in `cloth/look.js` as `photo`). `photos/web/` holds lighter copies for the pages: `<unit_id>-bag.jpg`, `<unit_id>-back.jpg` if there is a back view (the larger one goes in `photos/construction/`), each 640 wide with a second one of 1000 beside it (`<unit_id>-bag-1000.jpg`) for sharp screens, `<unit_id>-label.jpg` (the label cropped to the shape of 530 × 478 and turned upright, as large as the photograph holds, up to 1060 wide), `<unit_id>-composition.jpg` (the materials label in the same frame, where the bag itself is not photographed), `<unit_id>-label-whole.jpg` (the whole photograph turned upright), `<unit_id>-code.jpg` (its two code lines alone, for the essay) and the two cut-outs for phones. A code counts as `attested` only when a witness unit's label photograph is published here. Full-resolution originals stay in Drive.
+Label photographs go in `photos/labels/`, hangtags in `photos/hangtags/`, with the file named after the unit (`RPM-UNIT-001.jpg`), and whole-bag photographs in `photos/construction/`, with two cut-outs, `<unit_id>-cutout.webp` and, for the research files alone, a brighter `-cutout-lit.webp` (873 × 1500, the handle in the middle of the upper edge; the first is named in `cloth/look.js` as `photo`). `photos/web/` holds lighter copies for the pages: `<unit_id>-bag.jpg`, `<unit_id>-back.jpg` if there is a back view (the larger one goes in `photos/construction/`), each 640 wide with a second one of 1000 beside it (`<unit_id>-bag-1000.jpg`) for sharp screens, `<unit_id>-label.jpg` (the label cropped to the shape of 530 × 478 and turned upright, as large as the photograph holds, up to 1060 wide), `<unit_id>-composition.jpg` (the materials label in the same frame, where the bag itself is not photographed), `<unit_id>-label-whole.jpg` (the whole photograph turned upright), `<unit_id>-code.jpg` (its two code lines alone, for the essay) and the two cut-outs for phones. A code counts as `attested` only when a witness unit's label photograph is published here. Full-resolution originals stay in Drive.
 
 `CITATION.cff` gives GitHub its "Cite this repository" entry.
 
@@ -133,7 +138,7 @@ Label photographs go in `photos/labels/`, hangtags in `photos/hangtags/`, with t
 4. If the code was in `legacy/catalog.csv`, delete that row. If the bag went by another number here before its label was read, add the old number to `WAS` in `scripts/build.py`: its address and a search for it then lead to the right one.
 5. Add a session row.
 6. Give it a wall in `cloth/look.js`, and a line in `pages/models.json` if its base code is new. Sources that bear on it without printing its code go there under `besides`, with what they show. The wall takes its cut-out as `photo`, how far the bag and its longest strap hang down in it as `reach`, and the cloth and webbing of its number read off the photograph.
-7. Run `python3 scripts/build.py`, and `node scripts/draw.js <code>` for its pictures, and `node scripts/home_pictures.js rail <code>` to hang it on the home page.
+7. Run `python3 scripts/build.py`, and `node scripts/draw.js <code>` for its pictures, `node scripts/home_pictures.js rail rack <code>` to hang it on the home page, and `build.py` once more.
 
 ## Adding a reported colourway
 
@@ -146,7 +151,7 @@ A bag known from a page, not from a logged unit, enters through its source. No f
    So does a reader's photograph of a bag whose label has not been found (`reader_photograph`, with the reader first in `publisher`: `officerbradswerve, on Reddit`). The bag's page then says whose photographs the drawing goes by. Its date is that of the post, and the site does not take it for the bag's. Once the label is read, log the unit.
 5. Add the base code to `corpus/rpm-codes.csv` as `reported`, and a claim that cites the source.
 6. To draw it, read the colors off the linked photographs and add an entry to `cloth/look.js`, where every setting is explained at the top: `front` is what crosses the front (`buckles`, `plates`, `panel`, or wide straps if left out), `ground` the cloth, `straps` the webbing from the top down, `thread` its stitching, `kind` the group it hangs in, `paint` the color of its wall and `note` a line on what you see. The maker's patch is drawn as a plain bar, never the logo. Without an entry the bag hangs as an outline; give its color group in `UNSEEN` in `scripts/build.py`. A new base code needs a line in `pages/models.json`.
-7. Run `python3 scripts/build.py`, and `node scripts/draw.js <code>` for its pictures, and `node scripts/home_pictures.js rail <code>` to hang it on the home page.
+7. Run `python3 scripts/build.py`, and `node scripts/draw.js <code>` for its pictures, `node scripts/home_pictures.js rail rack <code>` to hang it on the home page, and `build.py` once more.
 
 ## Keeping a source
 
@@ -170,12 +175,12 @@ When a unit with that code is logged, its page stays at the same address and tak
 | Path | What it is |
 |---|---|
 | `cloth/` | How each bag looks (`look.js`), the scene that draws it (`scene.js`), the prints, the webbing and the nylon. Illustrations, not photographs. |
-| `pictures/` | Stills of every bag, written by `scripts/draw.js`; `pictures/share/` is what a shared link shows, `front-*.webp` the four fronts in the picture for the other pages, `zero-*.webp` the bag beside the essay. `pictures/rail/` is the rail on the home page and every bag that hangs from it, written by `scripts/home_pictures.js`. |
-| `photos/home/` | The photographs on the home page: crops of the ones in `photos/construction/` and `photos/web/`, in the sizes the page asks for, and `pictures.json`, which says where each was cut. Written by `scripts/home_pictures.js`; never edit them. |
-| `photos/share-home.jpg`, `photos/share.jpg` | The picture shown when a link is shared: the first for the home page, the second for the pages that have none of their own. |
-| `fonts/` | Archivo and Source Serif 4, and League Gothic and Chivo Mono for the home page, cut down to the letters it may need, with their licenses (SIL Open Font License). |
+| `pictures/` | Stills of every bag, written by `scripts/draw.js`; `pictures/share/` is what a shared link shows, `zero-*.webp` the bag beside the essay. `pictures/rail/` has every bag by itself with nothing behind it, and `pictures/rack/` the rails of the home page packed with all of them and the four years cut from cloth, both written by `scripts/home_pictures.js`. |
+| `photos/home/` | The photographs on the home page: crops of the ones in `photos/construction/` and `photos/labels/`, in the sizes the page asks for, and `pictures.json`, which says where each was cut. Written by `scripts/home_pictures.js`; never edit them. |
+| `photos/share-home.jpg`, `photos/share.jpg` | The picture shown when a link is shared: the first for the home page and every page that has none of its own, the second for the research files. |
+| `fonts/` | Archivo, Source Serif 4 and Chivo Mono, cut down to the letters the pages may need, and RPM Webbing, woven from Archivo by `scripts/weave_letters.py`, with their licenses (SIL Open Font License; RPM Webbing stays under Archivo's). |
 | `docs/year-zero-notes-2026-01.md` | Old notes behind the first edition of the Year Zero essay (January 2026), kept word for word under a line that says what no longer stands. |
-| `docs/creative-direction.md` | What the home page is made of and why: the idea, the colors, the letters, and what counts as a photograph. |
+| `docs/creative-direction.md` | What the site looks like and why: the idea, the letters, the colors, what moves, and what counts as a photograph. |
 | `docs/roadmap.md` | What was put off on purpose, for later. |
 | `CHANGELOG.md` | What changed in each release, and how to go back. |
 | `CITATION.cff` | How to cite the archive, for GitHub and reference managers. |
@@ -185,6 +190,6 @@ When a unit with that code is logged, its page stays at the same address and tak
 
 ## Rights
 
-© 2026 T. Segal. All rights are reserved in the texts, the data, the drawings and the archive's own photographs; please ask before reusing them. The MIT license covers the code alone: `scripts/`, `site.js`, `site.css`, `home.js`, `home.css`, `cloth/scene.js` and the script and styles in `research/index.html`. The fonts keep their own license. Nike's names and codes are used only to identify the bags, and photographs on other sites belong to whoever took them. The photographs of RPM-UNIT-005 (BA5403-020) belong to Skorm_55 and those of RPM-UNIT-007 (DR5074-410) to KonzuWerkz, and are shown with permission. The same stands on [the site](https://rpmarchive.net/about/#rights); the line at the foot of every page is set once, in `scripts/build.py`.
+© 2026 Tamir Segal. All rights are reserved in the texts, the data, the drawings and the archive's own photographs; please ask before reusing them. The MIT license covers the code alone: `scripts/`, `site.js`, `site.css`, `home.js`, `home.css`, `cloth/scene.js` and the script and styles in `research/index.html`. The fonts keep their own license. Nike's names and codes are used only to identify the bags, and photographs on other sites belong to whoever took them. The photographs of RPM-UNIT-005 (BA5403-020) belong to Skorm_55 and those of RPM-UNIT-007 (DR5074-410) to KonzuWerkz, and are shown with permission. The same stands on [the site](https://rpmarchive.net/about/#rights); the line at the foot of every page is set once, in `scripts/build.py`.
 
 An independent collector's archive, not affiliated with Nike, Inc.
