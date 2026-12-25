@@ -406,7 +406,8 @@ def photos(bag):
     elif unit:
         u, by = unit["unit_id"], owner(unit)
         back = os.path.exists(os.path.join(ROOT, f"photos/web/{u}-back.jpg"))
-        shown = [(f"/photos/web/{u}-bag.jpg", f"/photos/construction/{u}-bag.jpg", "The front" if back else "The whole bag")] + ([(f"/photos/web/{u}-back.jpg", f"/photos/construction/{u}-back.jpg", "The back")] if back else []) + [(f"/photos/web/{u}-label.jpg", f"/photos/web/{u}-label-whole.jpg", "The label inside")]
+        badge = os.path.exists(os.path.join(ROOT, f"photos/web/{u}-badge.jpg"))        # a mark of its own, close up
+        shown = [(f"/photos/web/{u}-bag.jpg", f"/photos/construction/{u}-bag.jpg", "The front" if back else "The whole bag")] + ([(f"/photos/web/{u}-back.jpg", f"/photos/construction/{u}-back.jpg", "The back")] if back else []) + ([(f"/photos/web/{u}-badge.jpg", f"/photos/construction/{u}-badge.jpg", "The badge on the side pocket")] if badge else []) + [(f"/photos/web/{u}-label.jpg", f"/photos/web/{u}-label-whole.jpg", "The label inside")]
         held = " " + esc(bag["look"]["held"]) if (bag["look"] or {}).get("held") else ""
         return "<h2>Photographs</h2>" + row(shown, f"{esc(by) + '’s' if by else 'the archive’s own'} {bag['code']}") + f"<p>{f'This bag belongs to {esc(by)}, who photographed it for the archive and lets it show the pictures. The room behind the bag is cut away.' if by else 'This bag is in the archive’s own hands. The picture above is a photograph of it, cut out of its background.'}{held}</p>"
     if not bag["shot"]:
@@ -438,7 +439,8 @@ def trail(bag):
         more += ["gone by now"] if gone and not kept.startswith("http") else []
         rows.append(f"<li>{name}, {when}{''.join(', ' + m for m in more)}</li>")
     for s, what in bag["besides"]:
-        rows.append(f'<li><a href="{esc(clean(s["url"]))}" rel="noopener">{esc(clean(s["publisher"]))}</a>, {spell(clean(s["publication_date"]))}: {esc(what)}</li>')
+        day = clean(s["publication_date"])
+        rows.append(f'<li><a href="{esc(clean(s["url"]))}" rel="noopener">{esc(clean(s["publisher"]))}</a>, {spell(day) if day else "undated"}: {esc(what)}</li>')
     if bag["unit"]:
         by = owner(bag["unit"])
         rows.insert(0, f"<li>The label sewn inside {esc(by) + '’s' if by else 'the archive’s own'} bag, {spell(bag['made'])}{', from a photograph' if by else ''}</li>")
@@ -572,7 +574,7 @@ DOUBTS = {"FN4765-010": ["inferred: Nike SB", "inferred: RPM"], "BA4592-030": ["
 TERMS = "identifier title alternative type subject creator publisher contributor created available date medium extent spatial isPartOf hasPart isReferencedBy".split()
 BESIDES = {"keeper": "crm:P50_has_current_keeper", "note": "skos:note"}                          # two columns that Dublin Core has no term for
 MADE_IN_SERIES = "crm:E99_Product_Type"                    # a color is no one bag and no heap of bags: it is what CIDOC CRM calls a product type
-VIEWS = (("construction/{}-bag.jpg", "front"), ("construction/{}-back.jpg", "back"), ("labels/{}.jpg", "label"), ("labels/{}-composition.jpg", "composition label"), ("labels/{}-care.jpg", "care label"))
+VIEWS = (("construction/{}-bag.jpg", "front"), ("construction/{}-back.jpg", "back"), ("construction/{}-badge.jpg", "badge"), ("labels/{}.jpg", "label"), ("labels/{}-composition.jpg", "composition label"), ("labels/{}-care.jpg", "care label"))
 PHOTO_TERMS = "identifier title type subject creator format rightsHolder rights".split()
 
 
@@ -632,7 +634,7 @@ def dublin_core_photos(bags, units):
             path = "photos/" + path.format(u["unit_id"])
             if os.path.exists(os.path.join(ROOT, path)):
                 rows.append([f"/{path}", f"{b['code']} {view}", "StillImage", u["unit_id"], by or "RPM Archive", mimetypes.guess_type(path)[0] or "", by or "RPM Archive", "with permission" if by else "all rights reserved"])
-        if f"labels/{clean(u['label_photo'])}" != VIEWS[2][0].format(u["unit_id"]) or not os.path.exists(os.path.join(ROOT, "photos/labels", clean(u["label_photo"]))):
+        if f"labels/{clean(u['label_photo'])}" != dict((view, path) for path, view in VIEWS)["label"].format(u["unit_id"]) or not os.path.exists(os.path.join(ROOT, "photos/labels", clean(u["label_photo"]))):
             sys.exit(f"Dublin Core: the label photograph of {u['unit_id']} is not where its record says")
     if any(not cell for r in rows for cell in r):
         sys.exit("Dublin Core: a photograph has an empty cell")

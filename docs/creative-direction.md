@@ -6,7 +6,7 @@ Written on 25 December 2026, for the second front page and for the other pages, 
 
 **The page is the front of the bag.** Lengths of webbing run across it, one under the other, and whatever there is to see hangs between them. What a section says loudest is woven into its strap. That is not a graphic idea laid over the subject; it is how one of the bags does it: FN4765-010 has the word JAPAN woven into a row of its webbing.
 
-**The front page opens like the bag.** A black BA2037-089 and a tan BA2037-330 are joined along the seam down their middle, with one strap across both. Scroll, and the two halves part along the seam. Behind them hangs everything found so far. That is the one thing a visitor should remember tomorrow, so nothing else on the page competes with it.
+**The front page opens like the bag.** A black BA2037-089 and a tan BA2037-330 are joined along the seam down their middle, with one strap across both. Handle, rim and every row of webbing run on from one to the other. Scroll, and the two halves part along the seam. Behind them hangs everything found so far. That is the one thing a visitor should remember tomorrow, so nothing else on the page competes with it.
 
 Everything after it is quieter: photographs, as large as they allow, and few words.
 
@@ -27,7 +27,7 @@ Everything after it is quieter: photographs, as large as they allow, and few wor
 | Loden | `#57533d` | BA2037-330 in the shade |
 | Paper | `#f4f1e8` | the label sewn inside |
 
-Each strap on the front page has the color of a bag: the light blue of BA4592-462's two board straps, the tan and the olive of BA2037-330, black. The red behind FN4765-010 is that of the closet it hangs on. There is no accent color beside these.
+Each strap on the front page has the color of a bag: the light blue of BA4592-462's two board straps, the tan and the olive of BA2037-330, black. On the cover the black half hangs on the wall and the tan half on loden, its own shade, and nothing of the two rooms is left. The red behind FN4765-010 is that of the flag sewn to it, darkened until white words stand on it. There is no accent color beside these.
 
 ## The front page, from the top
 
@@ -38,7 +38,7 @@ Each strap on the front page has the color of a bag: the light blue of BA4592-46
 5. **Black on black.** BA2037-089 with six close-ups and a line to where each sits. Then the back of BA5403-020, and eight marks in the order of their dates.
 6. **Look inside.** Three linings and the labels sewn to them.
 7. **SB Backpack, 2007 / RPM, 2014.** Two pages of Nike's catalogs, set again from their own words.
-8. **Who was this one made for?** FN4765-010, and what is not known about it.
+8. **Who was this one made for?** FN4765-010, hanging from the strap by its own handle; its band, its flag and the badge with the Eiffel Tower, and what is not known about it.
 9. **"I wanted an RPM and found no catalog of them."** The collector: his hand, the label of April 2007, his own sentence from the essay, and then who he is, in the first person. About begins with the same photograph and says a little more. Only what he has said himself stands there.
 10. The way to everything else, and how to get in touch.
 
@@ -50,7 +50,8 @@ Three things on the front page, each because it shows something: the bag opens, 
 
 ## What is a photograph, and what is not
 
-- **Photographs** are cropped and made smaller, never painted, bent or generated. On the cover the black bag is scaled and turned until its rows meet the tan one's; its proportions are its own, and the text says that there are two.
+- **Photographs** are cropped and made smaller, never painted or generated.
+- **The cover** is the one place where they are bent. Its two bags were photographed in two rooms, one from above and one hanging, so their rows lay at different heights. `scripts/cover.py` sets both upright and stretches each a little up or down until handle, rim and rows meet halfway, and leaves the rooms out. No part of one bag is put on the other. The text on the cover says that there are two, About says that they were stretched, and each bag's own page shows what the camera saw.
 - **Cut-outs** are the ones the archive already had. In some the tint of the room was evened out, or a loose strap left out. Each bag's own page shows what the camera saw.
 - **Drawings** hang only in the rack and on the 2014 catalog page, and are called drawings there.
 - **An outline** hangs where no photograph has turned up.

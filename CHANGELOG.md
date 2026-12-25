@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-25: the cover straightened, and the badge on the Japan bag
+
+- The two halves of the bag on the cover meet. Handle, rim and all seven rows of webbing lie at one height, and the bag hangs plumb. Before, only a few rows met, and the handle and the rim were 50 to 70 pixels apart.
+- The red closet door is gone from the front page. On the cover the black half hangs on the wall and the tan half on loden, a shade of its own. The Japan bag hangs from the strap by its handle, on the red of its flag, and the two bags on the catalog page of 2007 stand on plain grey. The bags' own pages show the photographs as they were taken.
+- `scripts/cover.py` makes both halves of the cover from the two photographs: it stretches each a little up or down until they meet halfway. About says so.
+- On a desktop screen the cover's two pictures weigh half of what they did, 188 KB instead of 388.
+- **In the record:** the badge on the side pocket of RPM-UNIT-003 (FN4765-010), photographed close up. It shows the Eiffel Tower and a second tower. The same badge is on the sleeves of the kit Nike SB made for Japan's skateboarders in Paris in 2024, right above the same JAPAN band (RPM-SOURCE-161), and on the back of the American team's jacket (RPM-SOURCE-159). Nike SB asked for the crests of these kits in 2023, the year on the bag's label (RPM-SOURCE-160). RPM-CLAIM-027 and -028 have more to rest on and stay open, because Nike's page of the collection lists no bag. The front page, the bag's page, the history and About say what the badge shows.
+
+To go back: revert this commit and run `build.py`.
+
 ## 2026-12-25: the bag opens
 
 The front page again, from the beginning, and the other pages in the same look. Nothing in the record changed.

@@ -12,27 +12,27 @@
 .small { font-size: var(--small); }
 
 /* ---------- One bag, two photographs, and what is behind them ----------
-   One pixel of the tan photograph is --u wide on the page, and everything in the picture is placed by that. In its pixels the seam runs
-   from 783.3 at the top, 0.06768 to the right with every one down. The two halves meet along it, and part along it. */
-.open { --h: calc(100vh - var(--rail)); --h: calc(100lvh - var(--rail)); --low: 0px; --low: calc(100lvh - 100svh); --lean: 0.06768; }      /* --low: what the bars of a phone's browser hide until the page is scrolled */
+   Two halves of one height, made by scripts/cover.py: --u is one pixel of theirs on the page, --x is where they meet. Each reaches two
+   pixels over that line, so that nothing shows between them. They part along it as the page is scrolled. */
+.open { --h: calc(100vh - var(--rail)); --h: calc(100lvh - var(--rail)); --low: 0px; --low: calc(100lvh - 100svh); }      /* --low: what the bars of a phone's browser hide until the page is scrolled */
 .view { container-type: inline-size; background: var(--wall); }
-.doors { --u: calc(100cqw / 1640); --left: calc(50cqw - 826 * var(--u)); --top: calc(-40 * var(--u)); --f: 12.35cqw; --b: calc(var(--h) * 0.165); --s: calc(1.06 * var(--f)); --x: calc(var(--left) + 783.3 * var(--u) - var(--lean) * var(--top)); position: relative; height: var(--h); overflow: hidden; }
+.doors { --u: calc(100cqw / 1640); --x: 50cqw; --f: 12.35cqw; --b: calc(var(--h) * 0.165); --s: calc(1.06 * var(--f)); position: relative; height: var(--h); overflow: hidden; }
 .half { position: absolute; inset: 0; }
-.half img { position: absolute; max-width: none; height: auto; }
-.half.black { background: var(--wall); clip-path: polygon(0 0, var(--x) 0, calc(var(--x) + var(--lean) * var(--h)) var(--h), 0 var(--h)); }
-.half.tan { background: #a8321f; clip-path: polygon(var(--x) 0, 100% 0, 100% var(--h), calc(var(--x) + var(--lean) * var(--h)) var(--h)); }
-.half.black img { left: calc(var(--left) + 115 * var(--u)); top: calc(var(--top) - 10 * var(--u)); width: calc(1230 * var(--u)); }
-.half.tan img { left: calc(var(--left) + 360 * var(--u)); top: var(--top); width: calc(1311 * var(--u)); }
-.half::after { content: ""; position: absolute; inset: auto 0 0; height: var(--b); background: linear-gradient(#0000006b, #0000001f 1.1rem, #0000 2.4rem); }      /* what the strap throws on the bag */
-.doors .tape { --y: calc(var(--h) - var(--b) - var(--s)); position: absolute; inset: auto 0 var(--b); height: var(--s); display: block; overflow: visible; }
+.half img { position: absolute; top: calc(-44 * var(--u)); max-width: none; height: auto; }
+.half.black { background: var(--wall); clip-path: inset(0 calc(100% - var(--x) - 1px) 0 0); }
+.half.tan { background: var(--loden); clip-path: inset(0 0 0 var(--x)); }
+.half.black img { right: calc(100% - var(--x) - 2 * var(--u)); width: calc(662 * var(--u)); }
+.half.tan img { left: calc(var(--x) - 2 * var(--u)); width: calc(602 * var(--u)); }
+.half::after { content: ""; position: absolute; inset: auto 0 0; height: calc(var(--b) + 2px); background: linear-gradient(#0000006b, #0000001f 1.1rem, #0000 2.4rem); }      /* what the strap throws on the bag, from just under it */
+.doors .tape { position: absolute; inset: auto 0 var(--b); height: var(--s); display: block; overflow: visible; }
 .doors .tape::before { content: none; }
-.doors .tape span { --a: calc(var(--x) + var(--lean) * var(--y)); --z: calc(var(--x) + var(--lean) * (var(--y) + var(--s))); position: absolute; inset: 0; padding-inline: 0; }
-.doors .tape span:first-child { padding-right: calc(100cqw - (var(--a) + var(--z)) / 2 + 0.03em); text-align: right; clip-path: polygon(0 0, var(--a) 0, var(--z) 100%, 0 100%); }
-.doors .tape span:last-child { padding-left: calc((var(--a) + var(--z)) / 2 + 0.05em); clip-path: polygon(var(--a) 0, 100% 0, 100% 100%, var(--z) 100%); }
+.doors .tape span { position: absolute; inset: 0; padding-inline: 0; }
+.doors .tape span:first-child { padding-right: calc(100cqw - var(--x) + 0.03em); text-align: right; clip-path: inset(0 calc(100% - var(--x) - 1px) 0 0); }
+.doors .tape span:last-child { padding-left: calc(var(--x) + 0.05em); clip-path: inset(0 0 0 var(--x)); }
 .intro { position: absolute; left: var(--gutter); top: calc(var(--h) * 0.065); width: 19.5cqw; background: var(--wall); }
 .intro .first { font-size: clamp(1.2rem, 1.55cqw, 2rem); line-height: 1.22; font-weight: 700; }
 .intro p + p { margin-top: 0.8rem; font-size: clamp(0.95rem, 1.12cqw, 1.3rem); line-height: 1.42; font-weight: 480; }
-.pull { position: absolute; bottom: calc(var(--h) * 0.04); left: calc(var(--x) + var(--lean) * var(--h) * 0.93); translate: -50% 0; padding: 0.55rem 1.3rem 0.6rem 1.6rem; background: var(--paper); color: #000; box-shadow: 0 2px 6px #0006; font-weight: 700; line-height: 1.3; text-decoration: none; }
+.pull { position: absolute; bottom: calc(var(--h) * 0.04); left: var(--x); translate: -50% 0; padding: 0.55rem 1.3rem 0.6rem 1.6rem; background: var(--paper); color: #000; box-shadow: 0 2px 6px #0006; font-weight: 700; line-height: 1.3; text-decoration: none; }
 .pull::before { content: ""; position: absolute; inset: 0.35rem auto 0.35rem 0.5rem; border-left: 2px dashed #0005; }
 .pull:hover { background: #fff; }
 
@@ -160,18 +160,20 @@
 .leaf .wide img { width: 100%; height: 100%; object-fit: cover; }
 .ruled { display: flex; justify-content: space-between; padding: 0.36em 5% 0.3em; border-bottom: 1px solid #0006; font: 900 extra-condensed clamp(1.5rem, 3.1vw, 3.8rem)/1.02 var(--sans); text-transform: uppercase; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4%; padding: 3.4% 5% 1.6%; }
-.pair > * { aspect-ratio: 1.08; width: 100%; height: auto; object-fit: cover; object-position: 50% 16%; }
+.pair > * { aspect-ratio: 1.08; width: 100%; height: auto; object-fit: cover; background: var(--cement); }
 .pair.words { padding-block: 0 4.5%; font: 800 clamp(0.8rem, 1.05vw, 1.3rem)/1.22 var(--sans); font-stretch: 72%; text-transform: uppercase; }
-.pair.words > * { aspect-ratio: auto; }
+.pair.words > * { aspect-ratio: auto; background: none; }
 .drawn { flex: 1; min-height: 0; display: flex; justify-content: center; gap: 4%; padding: 5% 5% 0; }
 .drawn img { width: auto; height: 100%; min-width: 0; object-fit: contain; }
 .lines { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.15rem 1.4em; padding: 3.4% 5% 4.5%; font: 450 clamp(0.86rem, 1.1vw, 1.35rem)/1.45 var(--mono); }
 .lines .both { grid-column: 1 / -1; margin-top: 0.5em; }
 
-/* ---------- Who was this one made for ---------- */
-.whose { background: #9c2a1a; color: #fff; }
+/* ---------- Who was this one made for ----------
+   The bag hangs from the strap by its own handle, on the red of the flag that is sewn to it. */
+.whose { background: #a3172b; color: #fff; }
 .whose .tape { --f: 8.15vw; }
 .red { display: grid; grid-template-columns: 1fr 1fr; }
+.hangs-there { width: 80%; margin: 0 auto 3vw; }
 .hangs-there img { width: 100%; height: auto; }
 .whose .tells { align-self: center; padding: var(--air) var(--gutter); }
 .whose .tells p { max-width: 26em; font-size: var(--head); line-height: 1.42; font-weight: 500; }
@@ -206,7 +208,7 @@
 
 /* ---------- Taller than wide: the straps lie one under the other, and the words come after the picture ---------- */
 @media (max-aspect-ratio: 11/10) {
-    .doors { --u: calc(100cqw / 1236); --left: calc(51cqw - 822 * var(--u)); --top: calc(-36 * var(--u)); --f: min(calc((100cqw - 2 * var(--gutter)) / 3.62), 21svh); display: grid; grid-template-rows: minmax(0, 1fr) auto auto; padding-bottom: var(--low); }
+    .doors { --u: calc(100cqw / 1180); --f: min(calc((100cqw - 2 * var(--gutter)) / 3.62), 21svh); display: grid; grid-template-rows: minmax(0, 1fr) auto auto; padding-bottom: var(--low); }
     .doors .tape { position: relative; inset: auto; grid-row: 2; height: auto; display: grid; gap: 0.035em; overflow: visible; }
     .doors .tape span, .doors .tape span:is(:first-child, :last-child) { position: relative; inset: auto; padding: 0.045em var(--gutter) 0.015em; text-align: left; clip-path: none; }
     .doors > * { grid-column: 1; }
@@ -214,7 +216,7 @@
     .half::after { content: none; }
     .intro { position: relative; z-index: 1; grid-row: 3; left: 0; top: 0; width: auto; margin-bottom: calc(-1 * var(--low)); padding: 1rem var(--gutter) calc(1.1rem + var(--low)); background: var(--wall); }
     .intro p + p { max-width: 34em; margin-top: 0.35rem; }
-    .pull { grid-row: 1; align-self: end; justify-self: start; position: relative; bottom: 0.9rem; left: calc(var(--x) + var(--lean) * 40cqh + 0.02 * 100cqw); }
+    .pull { grid-row: 1; align-self: end; justify-self: start; position: relative; bottom: 0.9rem; left: var(--x); }
     .rack { --f: 7.6cqw; }
     .rows { --rails: 4; --n: var(--mid); --step: var(--mid-step); --bag: 17.2cqw; }
     .rows picture:nth-of-type(4) { display: block; }
@@ -290,6 +292,7 @@
 
     .whose .tape { --f: calc((100vw - 2 * var(--gutter)) / 5.62); }
     .red { display: block; }
+    .hangs-there { display: block; }
     .whose .tells { padding: 1.8rem var(--gutter) var(--air); }
 
     .hand blockquote { top: 9vw; width: auto; right: var(--gutter); }
@@ -319,6 +322,7 @@
     .doors { position: relative !important; display: block; height: auto !important; padding: 11cm 0 0; overflow: hidden; }
     .doors > * { transform: none !important; }
     .half { position: absolute; height: 10.5cm; }
+    .half.black, .half.tan { background: none; }
     .half::after { content: none; }
     .doors .tape, .doors .tape span { position: static; height: auto; clip-path: none; transform: none !important; }
     .intro { position: static; width: auto; margin: 0 0 1rem; padding: 0; background: none; }

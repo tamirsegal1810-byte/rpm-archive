@@ -1,6 +1,7 @@
 {
-  "seam-tan": {"from":"photos/construction/RPM-UNIT-002-bag.jpg","box":[360,0,1311,1800],"widths":[655,980,1311],"avif":true},
-  "seam-black": {"from":"photos/construction/RPM-UNIT-001-bag.jpg","box":[115,-10,1230,1750],"widths":[620,930,1396],"avif":true},
+  "cover-black": {"from":"photos/cover/black.webp","box":[0,0,752,2056],"widths":[440,752],"avif":true},
+  "cover-tan": {"from":"photos/cover/tan.webp","box":[0,0,602,1810],"widths":[400,602],"avif":true},
+  "whole-black": {"from":"photos/construction/RPM-UNIT-001-bag.jpg","box":[115,-10,1230,1750],"widths":[620,930,1396],"avif":true},
   "board": {"from":"photos/construction/RPM-UNIT-006-cutout.webp","box":[0,0,873,1400],"widths":[480,873]},
   "strap-2007": {"from":"photos/construction/RPM-UNIT-004-cutout.webp","box":[146,218,474,395],"widths":[360,474]},
   "strap-2009": {"from":"photos/construction/green-camo-cutout.webp","box":[165,300,450,375],"widths":[360,450]},
@@ -29,11 +30,11 @@
   "lining-navy": {"from":"photos/labels/RPM-UNIT-006.jpg","box":[0,0,1512,2016],"widths":[640,880,1130]},
   "lining-japan": {"from":"photos/labels/RPM-UNIT-003-composition.jpg","box":[330,0,1697,2263],"widths":[640,880,1130]},
   "page-wide": {"from":"photos/construction/RPM-UNIT-001-bag.jpg","box":[380,470,1190,700],"widths":[480,820,1190]},
-  "page-black": {"from":"photos/construction/RPM-UNIT-001-bag.jpg","box":[250,110,1300,1585],"widths":[320,640]},
-  "page-tan": {"from":"photos/construction/RPM-UNIT-002-bag.jpg","box":[290,40,1120,1366],"widths":[320,640]},
-  "japan": {"from":"photos/construction/RPM-UNIT-003-bag.jpg","box":[12,10,1276,1914],"widths":[640,880,1276]},
+  "page-black": {"from":"photos/construction/RPM-UNIT-001-cutout.webp","box":[60,-30,860,796],"widths":[320,640]},
+  "page-tan": {"from":"photos/construction/RPM-UNIT-002-cutout.webp","box":[25,-30,860,796],"widths":[320,640]},
+  "japan": {"from":"photos/construction/RPM-UNIT-003-cutout.webp","box":[0,0,873,1500],"widths":[436,640,873]},
+  "near-badge": {"from":"photos/construction/RPM-UNIT-003-badge.jpg","box":[161,332,1290,968],"widths":[340,680,1290]},
   "near-flag": {"from":"photos/construction/RPM-UNIT-003-bag.jpg","box":[585,545,340,255],"widths":[340]},
-  "near-scuff": {"from":"photos/construction/RPM-UNIT-003-bag.jpg","box":[260,1580,480,360],"widths":[480]},
   "hand": {"from":"photos/labels/RPM-UNIT-002.jpg","box":[0,700,2576,1563],"widths":[1288,2000,2576]},
   "hand-tall": {"from":"photos/labels/RPM-UNIT-002.jpg","box":[976,163,1600,2100],"widths":[640,880,1170]}
 }

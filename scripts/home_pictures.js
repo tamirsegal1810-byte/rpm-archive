@@ -21,11 +21,13 @@ const UNIT = n => `photos/construction/RPM-UNIT-00${n}-bag.jpg`, CUT = n => `pho
 /* name: [the photograph, [left, top, width, height] of the part in its own pixels, the widths to keep, what else]
    A width larger than the part itself is never made: nothing is blown up. */
 const PHOTOS = {
-    // The two bags of 2007, joined along the seam that runs down the middle of both. The tan one lies as it was photographed. The black
-    // one is scaled and turned, not bent, until its rows of webbing meet the tan one's (`onto`, a matrix, into the pixels of the tan
-    // photograph); the room behind it is cut away along the edge of its cut-out (`mask`, and where that lies in the photograph).
-    'seam-tan': [UNIT(2), [360, 0, 1311, 1800], [655, 980, 1311], { avif: true }],
-    'seam-black': [UNIT(1), [115, -10, 1230, 1750], [620, 930, 1396], { onto: [0.878416, 0.061521, -0.061521, 0.878416, 81.089, -196.1253], mask: [CUT(1), [1.5654, -0.115, 0.115, 1.5654, 61.5259, 212.5401]], native: 1396, avif: true }],
+    // The cover: the left half of a black bag of 2007 and the right half of a tan one, upright and level. scripts/cover.py makes both from the photographs.
+    'cover-black': ['photos/cover/black.webp', [0, 0, 752, 2056], [440, 752], { avif: true }],
+    'cover-tan': ['photos/cover/tan.webp', [0, 0, 602, 1810], [400, 602], { avif: true }],
+
+    // The black one whole, as it was photographed: scaled and turned until it stands upright, not bent, and the room behind it cut away along
+    // the edge of its cut-out (`onto` and `mask`: a matrix for the photograph, and where its cut-out lies in it).
+    'whole-black': [UNIT(1), [115, -10, 1230, 1750], [620, 930, 1396], { onto: [0.878416, 0.061521, -0.061521, 0.878416, 81.089, -196.1253], mask: [CUT(1), [1.5654, -0.115, 0.115, 1.5654, 61.5259, 212.5401]], native: 1396, avif: true }],
 
     // Built to carry a board: the navy bag of 2014, whose two board straps are light blue.
     'board': [CUT(6), [0, 0, 873, 1400], [480, 873]],
@@ -66,14 +68,13 @@ const PHOTOS = {
 
     // On paper: the two bags of the catalog, as they look now.
     'page-wide': [UNIT(1), [380, 470, 1190, 700], [480, 820, 1190]],
-    'page-black': [UNIT(1), [250, 110, 1300, 1585], [320, 640]],
-    'page-tan': [UNIT(2), [290, 40, 1120, 1366], [320, 640]],
+    'page-black': [CUT(1), [60, -30, 860, 796], [320, 640]],
+    'page-tan': [CUT(2), [25, -30, 860, 796], [320, 640]],
 
-    // Who was this one made for? The whole photograph, and the band close up.
-    'japan': [UNIT(3), [12, 10, 1276, 1914], [640, 880, 1276]],
-
+    // Who was this one made for? The whole bag, and two things on it close up. The badge is turned until it lies level.
+    'japan': [CUT(3), [0, 0, 873, 1500], [436, 640, 873]],
+    'near-badge': [`photos/construction/RPM-UNIT-003-badge.jpg`, [161, 332, 1290, 968], [340, 680, 1290], { onto: [0.991894, 0.127065, -0.127065, 0.991894, 110.2183, -95.7995] }],
     'near-flag': [UNIT(3), [585, 545, 340, 255], [340]],
-    'near-scuff': [UNIT(3), [260, 1580, 480, 360], [480]],
 
     // The collector: his hand and the oldest date found, turned so that it can be read, across the page and upright.
     'hand': ['photos/labels/RPM-UNIT-002.jpg', [0, 700, 2576, 1563], [1288, 2000, 2576], { onto: [-1, 0, 0, -1, 2576, 2263] }],

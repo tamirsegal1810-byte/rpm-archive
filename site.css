@@ -329,7 +329,7 @@ html:not(.js) .era .num { height: 0; margin: 0; }
 .links a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.6rem; padding: 0 1.1rem; color: #fff; background: var(--nylon); text-decoration: none; font-weight: 650; }
 .links a:hover span:first-child { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
 .shots { display: grid; grid-template-columns: var(--two); gap: 0.8rem; align-items: start; }      /* the columns come from build.py: each as wide as its photograph's shape asks, so that a row stands level */
-.shots.three li:last-child { grid-column: 1 / -1; }
+.shots.three li:nth-child(odd):last-child { grid-column: 1 / -1; }      /* one left over takes the whole row */
 .shots a { display: block; text-decoration: none; font-weight: 650; }
 .shots img { width: 100%; }
 .shots span { display: block; padding-top: 0.45rem; }
@@ -337,7 +337,7 @@ html:not(.js) .era .num { height: 0; margin: 0; }
 /* Three photographs, where there is room: in one row across the page, under the facts. Not on paper, where the row would drag the facts to the next sheet */
 @media screen and (min-width: 48rem) {
     .shots.three { grid-template-columns: var(--all); }
-    .shots.three li:last-child { grid-column: auto; }
+    .shots.three li:nth-child(odd):last-child { grid-column: auto; }
     .facts:has(.three) { grid-template-rows: auto 1fr auto; row-gap: 0; }
     .facts:has(.three) .real { display: contents; }
     .facts:has(.three) .card { grid-row: 1 / 3; }
