@@ -52,7 +52,7 @@ def photo(arg):
     w, h, widths, several = sizes_of(name)
     big, now = widths[-1], more == "now"
     img = (f'<img src="/photos/home/{name}-{widths[len(widths) // 2]}.webp"' + (f' srcset="{several}" sizes="{esc(sizes or "100vw")}"' if len(widths) > 1 else "")
-           + f' width="{big}" height="{round(big * h / w)}" alt="{esc(alt)}" decoding="async"' + (' fetchpriority="high"' if now else ' loading="lazy"') + ">")
+           + f' width="{big}" height="{round(big * h / w)}" alt="{esc(alt)}"' + (' decoding="sync" fetchpriority="high"' if now else ' decoding="async" loading="lazy"') + ">")      # what is on the first screen comes first, and all of it at once
     if shot(name).get("avif"):                              # the same photograph at less than half the weight, for browsers that can read it
         img = f'<picture><source type="image/avif" srcset="{several.replace(".webp", ".avif")}" sizes="{esc(sizes or "100vw")}">{img}</picture>'
     if not more or now:

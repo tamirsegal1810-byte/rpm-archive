@@ -72,7 +72,7 @@ const SEARCHES = {
         await p.context().close();
     }
 
-    console.log('The home page'); for (const size of [[320, 568, true], [360, 640, true], [390, 844, true], [393, 660, true], [412, 915, true], [430, 932, true], [600, 960, true], [667, 375, true], [744, 1133, true], [844, 390, true], [768, 1024, true], [1024, 768, true], [1024, 640, false], [1280, 720, false], [1440, 900, false], [1920, 1080, false], [2560, 1440, false], [3440, 1440, false]]) {
+    console.log('The home page'); for (const size of [[320, 568, true], [360, 640, true], [390, 844, true], [393, 660, true], [412, 915, true], [430, 932, true], [600, 960, true], [667, 375, true], [744, 1133, true], [844, 390, true], [768, 1024, true], [1024, 768, true], [1024, 640, false], [1265, 585, false], [1280, 720, false], [1440, 900, false], [1536, 730, false], [1920, 1080, false], [2560, 1440, false], [3440, 1440, false]]) {
         const f = await open(size), it = `${size[0]} × ${size[1]}:`; await f.goto(`${base}/`, { waitUntil: 'load' }); await f.evaluate(async () => { await document.fonts.ready; for (const i of document.images) i.loading = 'eager'; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); });
         const at = await f.evaluate(() => {
             const box = e => { const r = e.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top + scrollY, bottom: r.bottom + scrollY, width: r.width, height: r.height }; }, all = s => [...document.querySelectorAll(s)].map(box), ink = e => { const line = document.createRange(); line.selectNodeContents(e); return box(line); };
@@ -84,6 +84,7 @@ const SEARCHES = {
         // Both halves are pictures of one height, and each reaches two of its pixels over the seam: the black one is 662 wide, the tan one 602
         const u = at.tan.width / 602, x = at.tan.left + 2 * u, seam = () => x, half = () => x;
         check(near(at.black.top, at.tan.top, 0.6) && near(at.black.height, at.tan.height, 1.6) && near(at.black.width / 662, u, 0.01) && near(at.black.right - 2 * u, x, 0.6), `${it} the two halves are of one size, and their rows meet`, JSON.stringify([at.black, at.tan].map(b => [b.left, b.top, b.width, b.height].map(n => +n.toFixed(1)))));
+        const cuts = y => y > at.tan.top + 390 * u && y < at.tan.top + 448 * u; check(!cuts(at.strap.top) && !cuts(at.strap.bottom), `${it} the strap does not run across the raised mark`, `${Math.round((at.strap.top - at.tan.top) / u)}`);      // it lies 390 to 448 of their pixels down
         check(upright ? at.line[0].bottom <= at.line[1].top + 2 : near(at.line[0].top, at.line[1].top), `${it} ${upright ? 'the two straps lie one under the other' : 'the words lie on one strap'}`);
         if (!upright) check(at.line[0].right <= half(at.line[0]) && at.line[1].left >= half(at.line[1]), `${it} the seam runs between the words`, [at.line[0].right, half(at.line[0]), at.line[1].left].map(Math.round).join(' '));
         check(at.line.every(l => l.left >= 0 && l.right <= at.wide) && at.strap.bottom <= at.high, `${it} the headline is on the first screen`); check(at.says.length && at.says.every(p => p.bottom <= at.strap.top || p.top >= at.strap.bottom - 1) && at.says.every(p => p.bottom <= at.high + 1), `${it} the words beside it run into nothing`, JSON.stringify(at.says.map(p => [p.top, p.bottom].map(Math.round))));

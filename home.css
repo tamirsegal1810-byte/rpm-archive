@@ -13,10 +13,12 @@
 
 /* ---------- One bag, two photographs, and what is behind them ----------
    Two halves of one height, made by scripts/cover.py: --u is one pixel of theirs on the page, --x is where they meet. Each reaches two
-   pixels over that line, so that nothing shows between them. They part along it as the page is scrolled. */
+   pixels over that line, so that nothing shows between them. They part along it as the page is scrolled.
+   The first row of webbing, with the raised mark on it, ends 428 of those pixels below the rail. In a low window the bag is made smaller
+   and the strap (--s high, --b above the lower edge) is moved down, so that it lies under that row and not across the mark. */
 .open { --h: calc(100vh - var(--rail)); --h: calc(100lvh - var(--rail)); --low: 0px; --low: calc(100lvh - 100svh); }      /* --low: what the bars of a phone's browser hide until the page is scrolled */
 .view { container-type: inline-size; background: var(--wall); }
-.doors { --u: calc(100cqw / 1640); --x: 50cqw; --f: 12.35cqw; --b: calc(var(--h) * 0.165); --s: calc(1.06 * var(--f)); position: relative; height: var(--h); overflow: hidden; }
+.doors { --f: 12.35cqw; --s: calc(1.06 * var(--f)); --u: clamp(100cqw / 2800, (var(--h) - var(--s) - 3.9rem) / 428, 100cqw / 1640); --b: clamp(3.9rem, var(--h) - var(--s) - 428 * var(--u), var(--h) * 0.165); --x: 50cqw; position: relative; height: var(--h); overflow: hidden; }
 .half { position: absolute; inset: 0; }
 .half img { position: absolute; top: calc(-44 * var(--u)); max-width: none; height: auto; }
 .half.black { background: var(--wall); clip-path: inset(0 calc(100% - var(--x) - 1px) 0 0); }
@@ -32,7 +34,7 @@
 .intro { position: absolute; left: var(--gutter); top: calc(var(--h) * 0.065); width: 19.5cqw; background: var(--wall); }
 .intro .first { font-size: clamp(1.2rem, 1.55cqw, 2rem); line-height: 1.22; font-weight: 700; }
 .intro p + p { margin-top: 0.8rem; font-size: clamp(0.95rem, 1.12cqw, 1.3rem); line-height: 1.42; font-weight: 480; }
-.pull { position: absolute; bottom: calc(var(--h) * 0.04); left: var(--x); translate: -50% 0; padding: 0.55rem 1.3rem 0.6rem 1.6rem; background: var(--paper); color: #000; box-shadow: 0 2px 6px #0006; font-weight: 700; line-height: 1.3; text-decoration: none; }
+.pull { position: absolute; bottom: min(var(--h) * 0.04, (var(--b) - 2.5rem) / 2); left: var(--x); translate: -50% 0; padding: 0.55rem 1.3rem 0.6rem 1.6rem; background: var(--paper); color: #000; box-shadow: 0 2px 6px #0006; font-weight: 700; line-height: 1.3; text-decoration: none; }
 .pull::before { content: ""; position: absolute; inset: 0.35rem auto 0.35rem 0.5rem; border-left: 2px dashed #0005; }
 .pull:hover { background: #fff; }
 
@@ -230,7 +232,6 @@
 /* A phone with little height, or on its side: the bag before the words */
 @media (max-aspect-ratio: 11/10) and (max-height: 45rem) { .intro p:nth-child(3) { display: none; } }
 @media (min-aspect-ratio: 11/10) and (max-height: 34rem) {
-    .doors { --b: calc(var(--h) * 0.2); }
     .intro { width: 23cqw; }
     .intro p + p { display: none; }
 }

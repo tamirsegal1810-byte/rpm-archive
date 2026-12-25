@@ -3,6 +3,7 @@
 ## 2026-12-25: the cover straightened, and the badge on the Japan bag
 
 - The two halves of the bag on the cover meet. Handle, rim and all seven rows of webbing lie at one height, and the bag hangs plumb. Before, only a few rows met, and the handle and the rim were 50 to 70 pixels apart.
+- In a low window the bag on the cover gets smaller, so that the strap lies under the first row of webbing and not across the raised mark.
 - The red closet door is gone from the front page. On the cover the black half hangs on the wall and the tan half on loden, a shade of its own. The Japan bag hangs from the strap by its handle, on the red of its flag, and the two bags on the catalog page of 2007 stand on plain grey. The bags' own pages show the photographs as they were taken.
 - `scripts/cover.py` makes both halves of the cover from the two photographs: it stretches each a little up or down until they meet halfway. About says so.
 - On a desktop screen the cover's two pictures weigh half of what they did, 188 KB instead of 388.
