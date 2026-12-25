@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-25: the opening, in one movement
+
+Only the way from the cover to the wall behind it. Both look as they did.
+
+- It opens within half a screen instead of one and a third, and rests on a clean picture wherever one stops. The words fade in place, the strap lets go in one piece, the halves part along the seam, and the name of the wall comes when nothing covers it any more. Before, half of all stops showed cut words.
+- No bag comes out under a pointer that rests, and none can be clicked or reached by keyboard while the cover is over it.
+- Open leads to the open wall by the same movement, in 0.8 seconds, and a wheel, a finger or a key stops it. By keyboard it hands the focus to the name of the wall and gets it back on the way to the top.
+- The cover cannot slip any more. What was only hidden inside it could still be scrolled by the browser, to bring a link into view, and stayed so.
+- A link to `/#all` finds the wall open. Before, it found the cover closed.
+- In a window that changes its size the bag stays as far open as it was.
+- For whoever wants less movement the wall follows the cover, as before, and Open leads straight to it.
+- The two pictures of the cover go down to the ends of the loose straps now, because on a phone the whole bag shows for a moment. Nothing of that is seen while the cover rests.
+
+To go back: revert this commit and run `build.py`.
+
 ## 2026-12-25: the cover straightened, and the badge on the Japan bag
 
 - The two halves of the bag on the cover meet. Handle, rim and all seven rows of webbing lie at one height, and the bag hangs plumb. Before, only a few rows met, and the handle and the rim were 50 to 70 pixels apart.

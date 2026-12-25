@@ -22,8 +22,8 @@ const UNIT = n => `photos/construction/RPM-UNIT-00${n}-bag.jpg`, CUT = n => `pho
    A width larger than the part itself is never made: nothing is blown up. */
 const PHOTOS = {
     // The cover: the left half of a black bag of 2007 and the right half of a tan one, upright and level. scripts/cover.py makes both from the photographs.
-    'cover-black': ['photos/cover/black.webp', [0, 0, 752, 2056], [440, 752], { avif: true }],
-    'cover-tan': ['photos/cover/tan.webp', [0, 0, 602, 1810], [400, 602], { avif: true }],
+    'cover-black': ['photos/cover/black.webp', [0, 0, 752, 2545], [440, 752], { avif: true }],
+    'cover-tan': ['photos/cover/tan.webp', [0, 0, 602, 2240], [400, 602], { avif: true }],
 
     // The black one whole, as it was photographed: scaled and turned until it stands upright, not bent, and the room behind it cut away along
     // the edge of its cut-out (`onto` and `mask`: a matrix for the photograph, and where its cut-out lies in it).

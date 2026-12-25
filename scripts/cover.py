@@ -41,8 +41,9 @@ ROWS = np.array([387, 565, 733, 892, 1043, 1213, 1338], float)
 STRAY_BLACK = np.array([(0, -12, -20, -25, -28), (0, -13, -21, -24, -26), (0, -6, -13, -20, -28), (0, 2, 4, 3, 0), (0, 0, 0, 1, 0), (0, -1, -6, -14, -18), (0, 2, -8, -30, -37)], float)
 STRAY_TAN = np.array([(0, 2, -5, -10, -14), (0, -6, -13, -18, -22), (0, 0, -6, -11, -16), (0, 0, -6, -12, -17), (0, -3, -5, -6, -8), (0, 0, 0, -2, -3), (0, 12, 24, 36, 44)], float)
 
-# The piece that is kept, measured from the seam: how far out, and from where to where down. Each half reaches 2 over the seam.
-WIDE_BLACK, WIDE_TAN, ABOVE, BELOW = 660, 600, 30, 1780
+# The piece that is kept, measured from the seam: how far out, and from where to where down, to the ends of the loose straps: on a phone the
+# whole bag shows for a moment while it opens. Each half reaches 2 over the seam.
+WIDE_BLACK, WIDE_TAN, ABOVE, BELOW = 660, 600, 30, 2210
 # The black photograph has a little more to show than the tan one, 752 pixels where that has 662. Both come out equally high on the page.
 FINER = 752 / 662
 

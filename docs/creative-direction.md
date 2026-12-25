@@ -46,7 +46,11 @@ A phone has its own version: the straps lie one under the other, five rails inst
 
 ## What moves
 
-Three things on the front page, each because it shows something: the bag opens, a bag comes out of the rack, the board goes under its straps. For whoever asks their system for less movement, and without scripts, everything stands where it belongs and the rack comes after the bag.
+Three things on the front page, each because it shows something: the bag opens, a bag comes out of the rack, the board goes under its straps.
+
+**The bag opens by its place on the page, never by a clock.** Half a screen of scrolling opens it, and every stop on the way is a picture one could keep: the words fade where they stand, the strap goes slack and then lets go in one piece, the bag is alone, its halves part along the seam, and when nothing covers the wall any more it gets its name. Nothing but the halves moves sideways, no word is ever cut, and the wall cannot be touched before it is free. A bag comes out for a pointer that moves, not for one that rests. Open scrolls the page as a hand would, and any hand can stop it. The four spans are named at the top of that part of `home.js`, the length of the way is `--way` in `home.css`.
+
+For whoever asks their system for less movement, and without scripts, everything stands where it belongs and the rack comes after the bag.
 
 ## What is a photograph, and what is not
 

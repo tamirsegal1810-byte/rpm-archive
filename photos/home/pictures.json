@@ -1,6 +1,6 @@
 {
-  "cover-black": {"from":"photos/cover/black.webp","box":[0,0,752,2056],"widths":[440,752],"avif":true},
-  "cover-tan": {"from":"photos/cover/tan.webp","box":[0,0,602,1810],"widths":[400,602],"avif":true},
+  "cover-black": {"from":"photos/cover/black.webp","box":[0,0,752,2545],"widths":[440,752],"avif":true},
+  "cover-tan": {"from":"photos/cover/tan.webp","box":[0,0,602,2240],"widths":[400,602],"avif":true},
   "whole-black": {"from":"photos/construction/RPM-UNIT-001-bag.jpg","box":[115,-10,1230,1750],"widths":[620,930,1396],"avif":true},
   "board": {"from":"photos/construction/RPM-UNIT-006-cutout.webp","box":[0,0,873,1400],"widths":[480,873]},
   "strap-2007": {"from":"photos/construction/RPM-UNIT-004-cutout.webp","box":[146,218,474,395],"widths":[360,474]},
