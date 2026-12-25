@@ -18,6 +18,8 @@ import re
 import shutil
 import sys
 
+import home
+
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 SITE = "https://rpmarchive.net"
 REPO = "https://github.com/tamirsegal1810-byte/rpm-archive"
@@ -272,7 +274,7 @@ def stage(bag, wall):
     <div class="go">{main}{steps}</div></div></div><div class="hook">{sides}</div></div>{note}{spectrum(bag, wall) if look else ''}</section>"""
 
 
-def page(path, title, description, body, *, picture_=None, extra="", here="", cls="", data=None, index=True):
+def page(path, title, description, body, *, picture_=None, extra="", here="", cls="", data=None, index=True, theme="#4b4955"):
     """The frame every page shares: head, the webbing, the search, the foot."""
     url = f"{SITE}/{path}"
     img = picture_ or ("/photos/share.jpg", "One backpack, four fronts: four Nike SB backpacks on a light grey wall, each over a year cut from its cloth, 2007, 2009, 2015 and 2017.")
@@ -296,7 +298,7 @@ def page(path, title, description, body, *, picture_=None, extra="", here="", cl
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="{esc(img[1])}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#4b4955">
+    <meta name="theme-color" content="{theme}">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo.woff2" crossorigin>
     <link rel="stylesheet" href="/site.css?{VERSION}">
@@ -672,7 +674,7 @@ def build():
         "colors": str(len(bags)), "models": str(len(models)), "drawn": str(len(wall)), "held": ("no one two three four five six seven eight nine ten eleven twelve".split() + [str(n) for n in range(13, 200)])[sum(bool(b["unit"]) and not owner(b["unit"]) for b in bags)], "unseen": str(len(bags) - len(wall)), "send": send_link(), "github": github_link(), "repo": REPO,
         "wall": everything, "icon-find": icon("find"), "icon-on": icon("on"),
         "n5403": str(len(models["BA5403"])), "y2019": str(sum(b["when"][:4] == "2019" for b in bags)),
-        "wide": str(sum(1 for b in wall if front(b["look"]) == "wide")),
+        "wide": str(sum(1 for b in wall if front(b["look"]) == "wide")), "strips": home.strips(bags), "years": years(bags).replace(" ", "&nbsp;"),
     }
 
     def fill(text_, **more):
@@ -681,6 +683,12 @@ def build():
             if key == "tile":
                 code, _, line = arg.partition("|")
                 return tile(by_code[code], line, "div")
+            if key in ("photo", "piece"):
+                return getattr(home, key)(arg)
+            if key == "hung":
+                return home.hung(by_code[arg], how(by_code[arg]["look"]))
+            if key == "name":
+                return home.names(by_code[arg])
             if key == "coat":
                 return coat(by_code.get(arg) or {"look": look[arg]})
             if key == "still":
@@ -698,12 +706,12 @@ def build():
         return re.sub(r'(<section class="era"[^>]*data-wall="([^"]+)"[^>]*>)', hung, re.sub(r"\{\{([\w-]+)(?::([^}]*))?\}\}", put, text_))
 
     out = {}
-    home = fill(load("home.html"))
+    home_ = fill(load("home.html"))
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": "RPM Archive", "alternateName": "Nike SB RPM Archive", "url": SITE + "/", "potentialAction": {"@type": "SearchAction", "target": SITE + "/bags/?q={q}", "query-input": "required name=q"}}
     # addresses from before every page had its own
     old = """
     <script>(f => { f(); addEventListener('hashchange', f); })(() => { const h = location.hash; if (!/^#\\/./.test(h)) return; const [v, id = ''] = h.slice(2).split('/'), code = decodeURIComponent(id).toUpperCase(); location.replace(/^(code|bag|record|legacy)$/.test(v) && code ? `/bags/${code}/` : v === 'unit' ? '/bags/BA2037-089/' : /^essay/.test(v) ? '/essay/' : /^(claim|source|gap|intro|method)/.test(v) ? '/research/' + h : v === 'rpm' ? '/#rpm' : '/bags/'); })</script>"""
-    out["index.html"] = page("", "RPM Archive: every Nike SB RPM backpack found so far", f"The Nike SB RPM backpack, color by color: {len(bags)} colors in {len(models)} models since 2007. Find yours by the code on its label, and see how the bag changed.", home, data=site, extra=old, cls="home")
+    out["index.html"] = page("", "RPM Archive: every Nike SB RPM backpack found so far", f"The Nike SB RPM backpack, color by color: {len(bags)} colors in {len(models)} models since 2007. Find yours by the code on its label, and see how the bag changed.", home_, data=site, extra=home.head() + old, cls="home", picture_=home.SHARE, theme=home.CARBON)
     out["bags/index.html"] = page("bags/", f"{len(bags)} Nike SB RPM bags by color, model and year | RPM Archive", f"All {len(bags)} colors of the Nike SB RPM found so far. Browse them by color, model or year, or search by the code on the label.", fill(load("bags.html")), here="bags", cls="collection", data={"@context": "https://schema.org", "@type": "CollectionPage", "name": "The bags", "url": SITE + "/bags/"})
     out["history/index.html"] = page("history/", "How the Nike SB RPM changed, 2006 to 2023 | RPM Archive", "Buckles, panels, wide straps: the story of the Nike SB RPM backpack, told from labels, catalogs and old shop pages. Where the trail goes cold, it says so.", fill(load("history.html")), here="history", cls="history")
     out["essay/index.html"] = page("essay/", "Nike SB RPM Year Zero: The oldest bag with a date (BA2037) | RPM Archive", "An essay by T. Segal: what the labels sewn into two backpacks of 2007 show about the first Nike SB RPM, and what they cannot.", fill(load("essay.html")), here="essay", cls="essays")

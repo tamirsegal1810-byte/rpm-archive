@@ -1,0 +1,320 @@
+/* The home page of RPM Archive. It comes after site.css and speaks of this one page only.
+
+   The page is built like the front of the bag: rows across it, one under the other, and a seam down the middle at the top.
+   Its colors are taken from the photographs: the wall behind the black bag, its nylon, the grey of the elephant print, the tan
+   bag in the shade. Anything stronger comes from the bags themselves. The reasons are in docs/creative-direction.md. */
+@font-face { font-family: "League Gothic"; src: url(fonts/league-gothic.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Chivo Mono"; src: url(fonts/chivo-mono.woff2) format("woff2"); font-display: swap; }
+.home {
+    --wall: #e9e6e0; --nylon: #1b1b1a; --cement: #d3d2cc; --loden: #57533d; --paper: #f4f1e8;
+    --show: "League Gothic", "Archivo Narrow", "Arial Narrow", sans-serif;      /* what is said loudly: headings and years */
+    --mono: "Chivo Mono", ui-monospace, Menlo, Consolas, monospace;            /* what is printed on a label, and nothing else */
+    --h2: clamp(3.6rem, 7.4vw, 8.4rem); --h3: clamp(2rem, 2.7vw, 3rem); --small: 0.95rem;
+    --col: clamp(1rem, 1.7vw, 2rem); --air: clamp(4.2rem, 8.6vw, 9rem); --ring: #fff;
+    background: var(--wall); color: var(--nylon);
+}
+.home ::selection { background: var(--nylon); color: var(--wall); }
+.home :is(h1, h2, h3), .turns b, .more b { font-family: var(--show); font-weight: 400; font-synthesis: none; }
+.home h2 { margin-left: -0.025em; font-size: var(--h2); line-height: 0.86; text-wrap: balance; }
+.home h3 { font-size: var(--h3); line-height: 0.95; }
+.home h3 a { text-decoration: none; }
+.home h3 a:hover { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
+.home .code { font: 450 0.88rem/1.36 var(--mono); }
+.top, .opens, .lede { text-wrap: pretty; }
+.top > p, .opens > p, .lede > p:not(.acts) { max-width: 27em; font-size: var(--line); line-height: 1.42; font-weight: 480; }
+.top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col); align-items: end; padding: var(--air) var(--gutter) clamp(1.8rem, 3.2vw, 3.2rem); }
+.top h2 { grid-column: 1 / 8; }
+.top p { grid-column: 8 / -1; padding-bottom: 0.3rem; }
+.top .acts { padding: 0.9rem 0 0.3rem; }
+.top:has(.acts) h2 { grid-row: 1 / 3; }
+.acts { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.act { display: inline-flex; align-items: center; min-height: 3.1rem; padding: 0 1.35rem; background: var(--nylon); color: #fff; font-weight: 650; text-decoration: none; }
+.act.quiet { background: none; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.act:hover { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
+.home main a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* The strap that every page hangs from. Here it is plain carbon, with the stitches that make its loops. */
+.home .strap, .home .end { background: var(--nylon); }
+.home .strap { position: relative; }
+.home .strap::before { content: ""; position: absolute; inset: 0 calc(var(--gutter) - var(--in) - 2px); background: repeating-linear-gradient(#8f8d86 0 5.5px, #0000 5.5px 9.35px); -webkit-mask: repeating-linear-gradient(90deg, #000 0 2px, #0000 2px var(--loop)); mask: repeating-linear-gradient(90deg, #000 0 2px, #0000 2px var(--loop)); opacity: 0.55; pointer-events: none; }
+.home .strap::after { position: relative; background: var(--nylon); }
+.home .strap a { position: relative; }
+.home .end { background-image: none; }
+
+/* ---------- One bag, two photographs ----------
+   One pixel of the tan photograph is --u wide on the page, and everything in the picture is placed by that. In its pixels the seam
+   runs from 783.3 at the top, 0.06768 to the right with every one down. --d moves the seam, --down moves the picture up. */
+.open { position: relative; display: flex; flex-direction: column; min-height: min(max(34rem, 100vh - var(--rail)), 80vw); min-height: min(max(34rem, 100svh - var(--rail)), 80vw); }
+.pair { --d: 0; --down: 0; --at: 78; position: absolute; inset: 0; overflow: hidden; container-type: size; }
+.sheet { --u: calc(40cqw / 845); position: absolute; top: 0; left: calc(100cqw - 1671 * var(--u)); width: calc(1671 * var(--u)); height: 100%; }
+.sheet img { position: absolute; max-width: none; height: auto; }
+.sheet img:nth-of-type(1) { left: calc(115 * var(--u)); top: calc((-10 - var(--down)) * var(--u)); width: calc(1230 * var(--u)); }
+.sheet img:nth-of-type(2) { left: calc(360 * var(--u)); top: calc(-1 * var(--down) * var(--u)); width: calc(1311 * var(--u)); clip-path: polygon(calc((423.3 + var(--d)) * var(--u)) 0, 100% 0, 100% 100%, calc((545.1 + var(--d)) * var(--u)) 100%); }
+.lede { position: relative; width: 38%; padding: clamp(1.8rem, 9svh, 7rem) 0 0 var(--gutter); }
+.open h1 { margin-left: -0.03em; font-size: 9.9vw; line-height: 0.84; letter-spacing: -0.003em; }
+.open h1 span { display: block; }
+.lede > p:not(.acts) { max-width: 24em; margin-top: clamp(1rem, 1.9vw, 2rem); }
+.lede .acts { margin-top: clamp(1.1rem, 1.9vw, 2rem); }
+.who { position: relative; width: calc(23% + var(--gutter)); margin-top: auto; padding: 1.4rem 0 clamp(1.1rem, 2.2vw, 2.2rem) var(--gutter); font-size: 0.92rem; line-height: 1.42; text-wrap: pretty; }
+/* The label on the seam: the model they share, and on either side the color. It can be dragged. */
+.seam { position: absolute; z-index: 1; top: calc(var(--at) * 1cqh); left: calc((783.3 + var(--d) + 0.06768 * var(--down)) * var(--u) + 0.06768 * var(--at) * 1cqh); }
+.knob { position: absolute; display: grid; grid-template-columns: 1fr 1fr; translate: -50% -50%; width: 8.4rem; padding: 0.5rem 0 0.55rem; background: var(--paper); color: #000; box-shadow: 0 2px 6px #0006; font: 450 0.95rem/1.3 var(--mono); text-align: center; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.knob b { grid-column: 1 / -1; font-weight: 450; }
+.knob i { font-style: normal; }
+.knob i + i { border-left: 2px dashed #0005; }
+.knob::before, .knob::after { content: ""; position: absolute; top: calc(50% - 0.35rem); border: 0.35rem solid #0000; }
+.knob::before { left: 0.1rem; border-right-color: #000; border-left-width: 0; margin-left: 0.35rem; }
+.knob::after { right: 0.1rem; border-left-color: #000; border-right-width: 0; margin-right: 0.35rem; }
+.seam input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.seam:has(input:focus-visible) .knob { outline: 3px solid #fff; outline-offset: 3px; }
+html:not(.js) .seam { display: none; }
+
+/* ---------- One strap across four bags ---------- */
+.turns ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.turns li > a { display: flex; flex-direction: column; height: 100%; text-decoration: none; }
+.turns img { height: auto; }
+.turns li img:first-child { width: 100%; background: #1b1a1f; }
+.turns li div { padding: 1.5rem 1rem 0 var(--col); }
+.turns li:first-child div { padding-left: var(--gutter); }
+.turns b { display: block; font-size: clamp(3.4rem, 6.2vw, 7.4rem); line-height: 0.82; }
+.turns h3 { margin-top: 0.6rem; }
+.turns li p { max-width: 17em; margin-top: 0.45rem; font-size: 1rem; line-height: 1.4; text-wrap: pretty; }
+.turns li img:last-child { width: 80%; margin: auto auto 0; padding-top: 1.8rem; }
+.turns li > a:hover h3 { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
+.fine { max-width: calc(44em + 2 * var(--gutter)); padding: 0.6rem var(--gutter) var(--air); font-size: var(--small); line-height: 1.45; text-wrap: pretty; }
+
+/* ---------- The collection ---------- */
+.picks { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: var(--col); padding: 0 var(--gutter) var(--air); background: var(--cement); }
+.picks article img { width: 100%; }
+.cap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1.2rem; align-items: start; padding-top: 1rem; }
+.cap .code { padding-top: 0.25rem; }
+.cap h3 { text-wrap: balance; }
+.picks article { container-type: inline-size; }
+@container (max-width: 16.5rem) { .cap { grid-template-columns: minmax(0, 1fr); } }
+.cap p:last-child { grid-column: 1 / -1; max-width: 27em; line-height: 1.42; text-wrap: pretty; }
+.japan { grid-area: 1 / 1 / 3 / 7; margin-left: calc(-1 * var(--gutter)); }
+.japan .cap { padding-left: var(--gutter); }
+.picks .opens { grid-area: 1 / 7 / 2 / -1; padding: calc(var(--air) * 0.8) 0 0 var(--col); }
+.opens > p { margin-top: 1.3rem; }
+.green { grid-area: 2 / 8 / 3 / -1; align-self: end; margin-top: 2rem; }
+.navy { grid-column: 2 / 6; margin-top: calc(var(--air) * 0.7); }
+.cement { grid-column: 6 / -1; align-self: center; margin: calc(var(--air) * 0.7) calc(-1 * var(--gutter)) 0 var(--col); }
+.cement .cap { padding-right: var(--gutter); }
+.picks .fine { grid-column: 1 / -1; padding: calc(var(--air) * 0.6) 0 0; }
+
+/* ---------- Seventy-five on one rail ---------- */
+.strips { position: relative; display: grid; grid-template-columns: repeat(var(--all), minmax(0, 1fr)); height: clamp(9rem, 12.5vw, 15rem); background: var(--nylon); }
+.strips a { position: relative; display: block; height: 100%; background: url(pictures/rail/band.webp) calc(100% * var(--i) / (var(--n) - 1)) 0 / calc(var(--n) * 100%) 100% no-repeat; }
+.strips .bare { background: linear-gradient(90deg, #6b6961 1px, #0000 1px); }
+.strips a:is(.on, :focus-visible) { z-index: 1; margin-bottom: -0.8rem; height: calc(100% + 0.8rem); outline: 2px solid #fff; outline-offset: 0; }
+.under { position: relative; height: calc(29rem + var(--air) * 0.8); overflow: hidden; }
+.hung { --x: 60%; position: absolute; top: 0; left: clamp(var(--gutter), calc(var(--x) - 9.5rem), calc(100% - var(--gutter) - 34rem)); display: flex; width: 34rem; align-items: center; gap: 1.6rem; text-decoration: none; }
+.hanger { flex: none; position: relative; width: 19rem; }
+.hanger img { width: 100%; height: auto; }
+/* Nobody has photographed this one: an empty outline hangs in its place, never the picture of another bag */
+.bare .hanger img { visibility: hidden; }
+.bare .hanger::before { content: ""; position: absolute; inset: 4% 21% 27%; border: 2px dashed #0008; border-radius: 48% 48% 9% 9% / 30% 30% 6% 6%; }
+.told { display: grid; gap: 0.5rem; }
+.told b { font: 400 var(--h3)/0.95 var(--show); text-wrap: balance; }
+.told i { justify-self: start; padding: 0.15rem 0.6rem; background: var(--paper); font-style: normal; font-size: 0.82rem; font-weight: 650; }
+.hung:hover b { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
+
+/* ---------- Look closer: bands of details ---------- */
+.closer { padding-bottom: var(--air); background: var(--nylon); color: #f1efe9; }
+.bench { display: flex; }
+.bench + .bench { margin-top: clamp(1.8rem, 3vw, 3.2rem); }
+.bench li { flex: var(--r) 1 0; min-width: 0; }
+.bench img { width: 100%; aspect-ratio: var(--r); object-fit: cover; }
+.bench p { max-width: 24em; padding: 0.8rem 1rem 0 var(--col); font-size: var(--small); line-height: 1.42; color: #cbc9c1; text-wrap: pretty; }
+.bench li:first-child p { padding-left: var(--gutter); }
+.bench b { display: block; color: #fff; font-weight: 700; }
+.bench.eight li { --r: 1.4 !important; }
+.bench.eight li p { max-width: none; padding-inline: 0; text-align: center; }
+
+/* ---------- From the archives ---------- */
+.files { padding: var(--air) var(--gutter); background: var(--loden); color: #fff; }
+/* Four across. The heading takes two, a label drawn large takes two and says what each part means, and the real ones follow */
+.shelf { container-type: inline-size; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.6rem, 2.6vw, 2.8rem) var(--col); }
+.shelf .opens { grid-column: span 2; align-self: end; padding-bottom: 1.6rem; }
+.read { grid-column: span 2; position: relative; }
+.read dl { position: relative; display: grid; grid-template-columns: auto auto 1fr; align-content: center; gap: 1.5cqw 4cqw; aspect-ratio: 2.3; padding: 0 8%; background: var(--paper); color: #000; }
+.read dl::before { content: ""; position: absolute; inset: 0.5rem auto 0.5rem 0.55rem; border-left: 2px dashed #0004; }
+.read div:nth-child(odd) { grid-column: 1; }
+.read div:nth-child(even) { grid-column: 2; }
+.read dt { font: 450 5.1cqw/0.95 var(--mono); letter-spacing: -0.02em; }
+.read dd { margin-top: 0.35rem; font-size: var(--small); line-height: 1.3; }
+.read a { display: inline-block; margin-top: 0.6rem; font-weight: 700; }
+.read a::after { content: ""; position: absolute; inset: 0; }                 /* the whole label is the link */
+.labels { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.6rem, 2.6vw, 2.8rem) var(--col); }
+.labels a { display: block; text-decoration: none; }
+.labels img, .blank-label { width: 100%; aspect-ratio: 530 / 478; object-fit: cover; }
+.labels b { display: block; margin-top: 0.6rem; font-weight: 700; }
+.labels a > span:last-child { display: block; font-size: var(--small); line-height: 1.4; color: #e2dfd1; }
+.labels a:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
+.blank-label { display: grid; place-items: center; border: 2px dashed #ffffff8c; font: 400 var(--h3)/1 var(--show); }
+.paper { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col); align-items: end; margin-top: var(--air); }
+.spread { grid-column: 1 / 9; display: grid; grid-template-columns: 1fr 1fr; background: var(--paper); color: var(--nylon); text-decoration: none; box-shadow: 0 1px 2px #0005, 0 1.2rem 3rem #0003; }
+.leaf { display: grid; grid-template-rows: 1fr auto auto auto; aspect-ratio: 299 / 350; padding: 5% 0 6%; }
+.leaf + .leaf { background: linear-gradient(90deg, #0000001f, #0000 7%); }
+/* An empty frame crossed from corner to corner: how a layout says that a picture goes here */
+.fpo { display: grid; place-items: center; min-width: 0; border: 1px solid #0006; background: radial-gradient(4.6rem 0.85rem, var(--paper) 88%, #0000), linear-gradient(to top right, #0000 calc(50% - 0.5px), #0004 0 calc(50% + 0.5px), #0000 0), linear-gradient(to bottom right, #0000 calc(50% - 0.5px), #0004 0 calc(50% + 0.5px), #0000 0); font-size: 0.8rem; line-height: 1.2; text-align: center; }
+.fpo.wide { width: 56%; margin: 0 auto 6%; }
+.leaf .fpo.wide { padding: 0; }
+.ruled { display: block; padding: 0.42em 6%; border-block: 1px solid #0005; font: 400 clamp(1.1rem, 1.7vw, 2rem)/1.1 var(--show); }
+.far .ruled { text-align: right; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4%; padding: 3% 6%; border-bottom: 1px solid #0005; }
+.trio .fpo { aspect-ratio: 0.82; }
+.trio.words { padding-bottom: 0; border: 0; font: 400 clamp(0.8rem, 1.12vw, 1.3rem)/1.12 var(--show); letter-spacing: 0.02em; }
+.far .trio.words { text-align: right; }
+.says { grid-column: 9 / -1; padding-left: var(--col); }
+.later { grid-column: 5 / 9; padding: 0 var(--col) 0 0; }
+.slip { grid-column: 9 / -1; margin-top: calc(var(--air) * 0.5); padding: 6% 0 5%; background: var(--paper); color: var(--nylon); text-decoration: none; box-shadow: 0 1px 2px #0005, 0 1.2rem 3rem #0003; }
+.slip .trio { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 6% 5%; border: 0; }
+.slip .ruled { display: flex; justify-content: space-between; padding: 0.35em 6%; font-size: clamp(1.4rem, 2.2vw, 2.6rem); }
+.lines .both { grid-column: 1 / -1; margin-top: 0.5em; }
+.lines { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.15rem 1.4em; padding: 4% 6% 0; font: 450 clamp(0.82rem, 0.92vw, 1.1rem)/1.45 var(--mono); }
+.says p { margin-top: 0.9rem; line-height: 1.45; text-wrap: pretty; }
+
+/* ---------- Keep looking ---------- */
+.more { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col); padding: var(--air) var(--gutter); }
+.more h2 { grid-column: 1 / 5; }
+.more ul { grid-column: 5 / -1; border-bottom: 2px solid; }
+.more li a { display: grid; grid-template-columns: 5fr 7fr; column-gap: var(--col); align-items: center; min-height: 5.6rem; padding: 0.7rem 0; border-top: 2px solid; text-decoration: none; }
+.more b { font-size: clamp(2.4rem, 3.7vw, 4.2rem); line-height: 0.95; }
+.more span { max-width: 26em; line-height: 1.42; text-wrap: pretty; }
+.more a:hover b { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.1em; }
+
+/* ---------- Upright: a phone, or a tablet held tall. The bag first, then the words ---------- */
+@media not all and (min-width: 40rem) and (min-aspect-ratio: 11/10) {
+    .open { min-height: 0; }
+    .pair { --down: 36; --at: 86; position: relative; inset: auto; flex: none; height: min(108vw, 56svh); }
+    .sheet { --u: calc(100cqw / 1236); left: calc(51cqw - 822 * var(--u)); }
+    .lede { width: auto; padding: 1.5rem var(--gutter) 0; }
+    .open h1 { font-size: min(calc((100vw - 2 * var(--gutter)) / 3.52), 13rem); }
+    .lede > p:not(.acts) { max-width: 32em; }
+    .who { width: auto; max-width: calc(34em + 2 * var(--gutter)); margin-top: 0; padding: 1.5rem var(--gutter) 0; }
+}
+
+/* ---------- A tablet, and a narrow window ---------- */
+@media (max-width: 63.99rem) {
+    .home { --h2: clamp(4.4rem, 10vw, 6.4rem); }
+    .top h2, .top p, .top:has(.acts) h2 { grid-column: 1 / -1; grid-row: auto; }
+    .top p { margin-top: 1.1rem; }
+    .paper { row-gap: 2rem; }
+    .spread, .says { grid-column: 1 / -1; padding-left: 0; }
+    .slip { grid-column: 1 / 7; margin-top: 1.4rem; }
+    .later { grid-column: 7 / -1; order: 1; padding: 0 0 0 0.6rem; }
+    .more h2 { grid-column: 1 / -1; margin-bottom: 2rem; }
+    .more ul { grid-column: 1 / -1; }
+    .hung { width: 29rem; left: clamp(var(--gutter), calc(var(--x) - 8rem), calc(100% - var(--gutter) - 29rem)); }
+    .hanger { width: 16rem; }
+    .under { height: calc(24.4rem + var(--air) * 0.8); }
+    .bench p { padding-left: 0.9rem; }
+    /* the labels stand in one row, to be leafed through */
+    .labels { display: flex; gap: 0.9rem; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); }
+    .labels::-webkit-scrollbar { display: none; }
+    .labels li { flex: 0 0 17rem; scroll-snap-align: start; }
+}
+
+/* ---------- A phone. Not the wide page made smaller: one thing at a time, and the photographs from edge to edge ---------- */
+@media (max-width: 43.99rem) {
+    .home { --h2: clamp(3.9rem, 20vw, 6rem); --h3: 2.15rem; --air: 4.2rem; --col: 0.7rem; }
+    .top { padding-bottom: 1.7rem; }
+    .act { flex: 1 1 auto; justify-content: center; padding: 0 1rem; white-space: nowrap; }
+    .find .act:first-child { flex-basis: 100%; }
+
+    /* the four straps lie one under the other, like the rows on the bag, and each has its bag beside its year */
+    .turns ol { display: block; }
+    .turns li > a { display: grid; grid-template-columns: minmax(0, 1fr) var(--bag, 38vw); }
+    .turns li img:first-child { grid-column: 1 / -1; aspect-ratio: 2.05; object-fit: cover; object-position: 50% 6%; }
+    .turns li div, .turns li:first-child div { padding: 1.1rem 0.4rem 0 var(--gutter); }
+    .turns b { font-size: 5rem; }
+    .turns li img:last-child { width: 100%; margin: 0; padding: 0.9rem 0.8rem 1.1rem 0; }
+    .fine { padding-top: 0.4rem; }
+
+    /* the collection: from edge to edge, then hanging free, in turn */
+    .picks { display: flex; flex-direction: column; }
+    .picks .opens { padding: var(--air) 0 1.7rem; }
+    .japan, .cement { margin: 0 calc(-1 * var(--gutter)); }
+    .picks .cap { padding-inline: 0; }
+    .japan .cap, .cement .cap { padding-inline: var(--gutter); }
+    .green { width: 88%; margin: 3.4rem 0 0 auto; }
+    .navy { width: 80%; margin: 3rem 0 3.4rem; }
+    .cement { align-self: stretch; margin-top: 0; }
+
+    /* the rail slides under the thumb, and the bag hangs in the middle */
+    .strips { display: flex; height: 8.5rem; overflow-x: auto; scrollbar-width: none; padding: 0 calc(50% - 1.05rem); scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
+    .strips::-webkit-scrollbar { display: none; }
+    .strips li { flex: 0 0 2.1rem; scroll-snap-align: center; }
+    .strips a:is(.on, :focus-visible) { margin-bottom: 0; height: 100%; outline-offset: -2px; }
+    .under { height: auto; overflow: visible; padding: 0 var(--gutter) var(--air); }
+    .hung { position: static; flex-direction: column; align-items: center; gap: 0.4rem; width: auto; }
+    .hanger { width: min(17.5rem, 76vw); }
+    .told { justify-items: center; min-height: 9.6rem; align-content: start; text-align: center; }
+    .told i { justify-self: center; }
+
+    .bench { flex-wrap: wrap; }
+    .bench.one li:first-child, .bench.two li { flex: 1 0 100%; }
+    .bench.one li:not(:first-child) { flex: 1 0 50%; }
+    .bench.one li:not(:first-child) img { aspect-ratio: 1; }
+    .bench.four li { flex: 1 0 50%; }
+    .bench.four img { aspect-ratio: 1.2; }
+    .bench.four li:nth-child(-n+2), .bench.one li:first-child, .bench.two li:first-child { padding-bottom: 1.5rem; }
+    .bench.eight li { flex: 1 0 25%; }
+    .bench.eight li:nth-child(-n+4) { padding-bottom: 1rem; }
+    .bench li p, .bench li:first-child p { padding: 0.65rem 0.8rem 0; }
+    .bench.one li:first-child p, .bench.two li p, .bench.four li:nth-child(odd) p, .bench.one li:nth-child(2) p { padding-left: var(--gutter); }
+    .bench.eight li p { padding: 0.45rem 0 0 !important; font-size: 0.86rem; }
+
+    .shelf { display: block; }
+    .shelf .opens { padding-bottom: 1.7rem; }
+    .read dl { gap: 0.8rem 1.6rem; aspect-ratio: 1.95; }
+    .read dt { font-size: 10.6cqw; }
+    .labels { gap: 0.8rem; margin-top: 2rem; }
+    .labels li { flex-basis: 72vw; }
+    .spread { grid-template-columns: 1fr; }
+    .slip, .later { grid-column: 1 / -1; padding-inline: 0; }
+    .leaf { aspect-ratio: 299 / 320; }
+    .leaf + .leaf { background: linear-gradient(#0000001f, #0000 5%); }
+    .ruled { font-size: 1.5rem; }
+    .trio.words { font-size: 0.98rem; }
+
+    .more li a { grid-template-columns: minmax(0, 1fr); row-gap: 0.25rem; padding: 1rem 0 1.1rem; }
+    .more b { font-size: 2.9rem; }
+}
+
+/* A folding phone, or a small tablet: the four straps two by two */
+@media (min-width: 34rem) and (max-width: 43.99rem) {
+    .turns { --bag: 19vw; }
+    .turns ol { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- A phone on its side: the words and the bag share the screen, and the note about the two photographs goes under them ---------- */
+@media (min-width: 40rem) and (min-aspect-ratio: 11/10) and (max-height: 34rem) {
+    .open { min-height: 0; }
+    .pair { inset: 0 0 auto; height: max(100svh - var(--rail), 21rem); --at: 80; }
+    .lede { min-height: max(100svh - var(--rail), 21rem); padding-top: 1.1rem; }
+    .open h1 { font-size: min(9.9vw, 24svh); }
+    .lede > p:not(.acts) { margin-top: 0.7rem; font-size: 1rem; }
+    .lede .acts { margin-top: 0.8rem; }
+    .lede .act { min-height: 2.75rem; padding: 0 1rem; }
+    .who { width: auto; max-width: calc(34em + 2 * var(--gutter)); margin-top: 0; padding: 1.2rem var(--gutter) 0; }
+}
+
+/* ---------- On paper: white, in black ink, without what can only be pressed ---------- */
+@media print {
+    .home { --wall: #fff; --cement: #fff; --loden: #fff; --gutter: 0rem; --air: 1.6rem; --h2: 3.4rem; --h3: 1.7rem; color: #000; }
+    .home .strap, .home .end, .closer, .files { background: none; color: #000; }
+    .home .strap::before, .home .strap::after, .find, .acts, .seam, .yours, .read a { display: none; }
+    .open { display: block; min-height: 0; }
+    .pair { position: relative; height: 9cm; }
+    .open h1 { font-size: 5rem; }
+    .lede { width: auto; padding-top: 1rem; }
+    .who { position: static; width: auto; padding-top: 1rem; }
+    .turns li, .picks article, .bench, .labels li, .read, .spread, .more li { break-inside: avoid; }
+    .top, .picks .opens, .shelf .opens { break-after: avoid; }
+    .japan, .cement { margin-inline: 0; }
+    .bench :is(p, b), .labels a > span:last-child { color: #000; }
+    .labels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; overflow: visible; }
+    .read dl, .spread { border: 1px solid #0006; box-shadow: none; }
+}

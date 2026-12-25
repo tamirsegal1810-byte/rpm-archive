@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-25: a new front page
+
+The home page was a summary. Now it is a page to look at. Nothing in the record changed, and no other page did.
+
+- It opens with one bag made of two photographs: the black BA2037 and the tan one, joined along the seam down the middle. The rows of webbing run on from one to the other, and the seam can be pulled to either side.
+- What changed on the front is one strap across four bags, close up and to one scale, over the year each front first turns up.
+- Every color hangs on one rail. Point at a strip, slide it under a thumb or run along it with the arrow keys, and its bag hangs there: a photograph where the archive has one, a drawing where it does not, an empty outline where nobody has photographed it.
+- Details in bands: buckles, zip pulls, the base four times, the webbing, eight marks. Most open the photograph they were cut from.
+- The seven labels read so far, how to read one, and two of Nike's catalogs in words. In 2007 the bag is an "SB Backpack"; the oldest document found that says RPM is of summer 2014.
+- The page says where a cut-out was touched: the tint of the room is evened out in some, and a loose strap left out here and there.
+- A layout of its own for a phone, upright and on its side, and for a tablet. Tested from 320 pixels to 2560, with a mouse, by touch, from the keyboard, without scripts and on paper.
+- New: `home.css`, `home.js`, `scripts/home.py`, `scripts/home_pictures.js`, `photos/home/`, `pictures/rail/`, two typefaces, `docs/creative-direction.md`.
+
+To go back: revert this commit and run `build.py`. The page before it is in `80a07a6`.
+
 ## 2026-12-23: a gold one from the thread
 
 officerbradswerve posted photos of a bag under the archive's post on Reddit. Its tags could not be found, but the print tells whose design it is.
