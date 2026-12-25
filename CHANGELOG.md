@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-25: two Eiffel Towers
+
+- **In the record:** the second tower on the badge of the Japan bag (RPM-UNIT-003, FN4765-010) is the Eiffel Tower too, upside down. Nike says so itself, in its press release of May 1, 2024 on the kits for the Paris Olympics (RPM-SOURCE-162). The same page shows the JAPAN band on the cuff of the jersey, so both are dated there, a year after the bag was made.
+- The front page, the bag's page and the history say it. They also say "a year" now where they said fourteen months: that was the time until the kit went on sale, not until Nike showed it.
+- The bag's page names the one open question its label asks: what SS after the factory code means. No other label in the archive has it.
+- Who the bag was made for stays open (RPM-CLAIM-028).
+
+To go back: revert this commit and run `build.py`.
+
 ## 2026-12-25: easier to find
 
 - **A new page, `/which/`: Which RPM is it?** How to read the label, with a field for the code on yours. Without a label, the straps: four fronts, with their years and every model that wears them. Below that, short answers to what people ask: Nike SB, Sportswear or RPM 2.0, whether it is still made, how old, how big, what RPM stands for, the Buzz Lightyear, the price then, and what the archive cannot tell. Every bag in the archive is in one of the four groups, or named under them.
