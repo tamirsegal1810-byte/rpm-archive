@@ -194,7 +194,8 @@ KEEPER, MAIL = "Tamir Segal", ""      # who keeps the archive, and where a messa
 GOOGLE = "jDyH1Gw35f7iOYTKuwrKJgQ6rpdldwt-LvSFMeaRbTs"      # in the head of the front page, for Google Search Console: whoever can put it there keeps the site. It is public, and it has to stay
 WRITE = f'<a href="mailto:{MAIL}">{MAIL}</a>' if MAIL else ""
 WRITE_P = f"<p>{WRITE}</p>" if MAIL else ""
-RIGHTS = f'<p>© 2026 {KEEPER}. <a href="/about/#rights">All rights reserved</a>.</p>'
+UPDATED = re.search(r"^## (\d{4}-\d\d-\d\d)", open(os.path.join(ROOT, "CHANGELOG.md"), encoding="utf-8").read(), re.M)[1]      # the day of the newest entry. Without it, a search takes some date off a label for the date of the page
+RIGHTS = f'<p>© 2026 {KEEPER}. <a href="/about/#rights">All rights reserved</a>. <span>Updated <time datetime="{UPDATED}">{spell(UPDATED)}</time>.</span></p>'
 HOME_FOOT = f'<footer class="band end">{RIGHTS}{WRITE_P}<p>Not affiliated with Nike, Inc.</p></footer>'
 FOOT = f"""<footer>
         <div><p class="brand">RPM Archive</p><p>An independent collector’s archive of the Nike SB RPM. Not affiliated with Nike, Inc.</p>{WRITE_P}{RIGHTS}</div>
@@ -283,7 +284,8 @@ def page(path, title, description, body, *, picture_=None, extra="", here="", cl
     url = f"{SITE}/{path}"
     img = picture_ or home.SHARE
     nav = "".join(f'<a href="/{p}/"{" aria-current=page" if here == p else ""}>{t}</a>' for p, t in (("bags", "Bags"), ("history", "History"), ("essay", "Essay"), ("about", "About")))
-    ld = f'\n    <script type="application/ld+json">{json.dumps(data, ensure_ascii=False, separators=(",", ":"))}</script>' if data else ""
+    itself = {"@context": "https://schema.org", "@type": "WebPage", "url": url, "name": title, "dateModified": UPDATED, "isPartOf": {"@type": "WebSite", "name": "RPM Archive", "url": SITE + "/"}}
+    ld = "".join(f'\n    <script type="application/ld+json">{json.dumps(d, ensure_ascii=False, separators=(",", ":"))}</script>' for d in (data, itself if index else None) if d)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>

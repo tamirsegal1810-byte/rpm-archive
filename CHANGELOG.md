@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25: a date of its own
+
+- Every page says at its foot when the archive was last updated, and in its code as well. Google had taken a date off a bag's label, July 15, 2019, for the date of the front page. The day comes from the newest entry of this file.
+- "What does RPM stand for?" said that no source tells. One does: a skate shop, No-Comply in Austin, writes "Revolutions Per Minute" (RPM-SOURCE-163). It gives no source, and nothing by Nike that explains the name has been found.
+
+To go back: revert this commit and run `build.py`.
+
 ## 2026-12-25: two Eiffel Towers
 
 - **In the record:** the second tower on the badge of the Japan bag (RPM-UNIT-003, FN4765-010) is the Eiffel Tower too, upside down. Nike says so itself, in its press release of May 1, 2024 on the kits for the Paris Olympics (RPM-SOURCE-162). The same page shows the JAPAN band on the cuff of the jersey, so both are dated there, a year after the bag was made.

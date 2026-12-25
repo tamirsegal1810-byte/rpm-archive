@@ -441,6 +441,7 @@ a[data-zoom] { cursor: zoom-in; }
 }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.6rem 4rem; padding: 2.8rem var(--gutter) 3.2rem; background: var(--nylon); color: #fff; }
+footer p span { display: inline-block; }      /* a date does not break in two */
 footer .brand { font-weight: 900; font-stretch: 75%; font-size: 1.4rem; line-height: 1.2; }
 footer p + p { max-width: 27em; margin-top: 0.5rem; }
 footer nav { display: flex; flex-wrap: wrap; gap: 0 1.8rem; align-content: start; }
