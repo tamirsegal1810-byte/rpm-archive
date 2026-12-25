@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-25: the opening ends on one point
+
+- The name of the wall stands there whole the moment the halves are out. Before, it began to appear only then, and needed 35 pixels more.
+- It stays right under the navigation for one more notch of a wheel. Before, the first small step on pushed it half under.
+- Open, the keyboard and a link to the wall all lead to that point. Only scrolling stops Open on the way. Before, a second click, any key or a single pixel from a trackpad did, and left the name pale or missing.
+- From 1440 pixels of width on, the strap of the cover came back a little soft. It is as sharp as at first now.
+
+To go back: revert this commit and run `build.py`.
+
 ## 2026-12-25: the opening, in one movement
 
 Only the way from the cover to the wall behind it. Both look as they did.

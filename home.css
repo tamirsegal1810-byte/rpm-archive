@@ -72,11 +72,12 @@
 .under > p:first-child { max-width: 37em; font-size: var(--line); line-height: 1.42; font-weight: 480; }
 .under .button { float: right; }
 
-/* While the page is scrolled the bag opens, over --way, and the wall stands still behind it. home.js says how far it is, by five numbers: --words
+/* While the page is scrolled the bag opens, over --way, and the wall stands still behind it, and for one more notch of a wheel. home.js says how far it is, by five numbers: --words
    for what is written beside the bag, --slack and --tied for the strap, --gap for the halves, --named for the strap over the wall. Nothing moves
    by itself, and nothing but the halves moves sideways. Without scripts, and for whoever wants no movement, the wall simply follows the cover. */
 @media (prefers-reduced-motion: no-preference) {
-    .js .open { --way: max(var(--h) * 0.5, 20rem); height: calc(var(--h) + var(--way)); }
+    .js .open { --way: max(var(--h) * 0.42, 16.8rem); height: calc(var(--h) + var(--way) + 7.5rem); }
+    @supports (height: round(1px, 1px)) { .js .open { height: round(var(--h) + var(--way) + 7.5rem, 1px); } }      /* in whole pixels, or everything below would lie between two and be soft */
     .js .here { top: var(--way); }
     .js .view { position: sticky; top: var(--rail); height: var(--h); overflow: hidden; overflow: clip; }
     .js .doors { position: absolute; z-index: 5; inset: 0; }

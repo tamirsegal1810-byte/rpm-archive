@@ -10,10 +10,10 @@
     // ---------- The bag opens, and the board ----------
     // How far it is open follows from where the page stands and from nothing else, so whoever stops, turns round or comes back finds what
     // belongs to that place. First the words go, where they are. Then the strap goes, in one piece. Then the halves part along the seam.
-    // When nothing covers the wall any more it gets its name, and only then can its bags be touched.
-    const WORDS = [0, 0.09], STRAP = [0.04, 0.19], HALVES = [0.2, 0.84], NAME = [0.84, 0.92];      // which part of the way each of them takes. After the last the wall rests for a moment, and then the page moves on
-    const tag = $('.pull', doors), name = $('.tape', rack), strap = $('.tape', doors), intro = $('.intro', doors), halves = $$('.half', doors), stretch = (p, from, to) => Math.max(0, Math.min(1, (p - from) / (to - from))), told = [], last = {};
-    let due = 0, was = -1, seen = 0, rail = 0, way = 1, run = 0, keys = false, free = false;      // free: the wall can be used. told: who wants to know when that changes. keys: it was opened by keyboard
+    // The wall gets its name while their last edges leave, when they cover no letter of it any more, and only then can its bags be touched.
+    const WORDS = [0, 0.107], STRAP = [0.048, 0.226], HALVES = [0.238, 1], NAME = [0.96, 1];      // which part of the way each of them takes. At its end, where .here is, the halves are out and the wall has its name. That is where Open and every link to the wall lead. There it rests for one notch of a wheel, and then the page moves on
+    const here = $('.here', open), tag = $('.pull', doors), name = $('.tape', rack), strap = $('.tape', doors), intro = $('.intro', doors), halves = $$('.half', doors), stretch = (p, from, to) => Math.max(0, Math.min(1, (p - from) / (to - from))), told = [], last = {};
+    let due = 0, was = -1, seen = 0, rail = 0, way = 1, rest = 0, run = 0, keys = false, free = false;      // free: the wall can be used. told: who wants to know when that changes. keys: it was opened by keyboard
     name.tabIndex = -1;
     const clear = on => {
         if (on === free) return; const at = document.activeElement;
@@ -22,10 +22,10 @@
         if (!on && rack.contains(at)) tag.focus({ preventScroll: true });        // and gets it back when the cover comes over the wall again
         for (const f of told) f(on);
     };
-    const measure = () => { rail = parseFloat(getComputedStyle(view).top) || 0; way = open.offsetHeight - view.offsetHeight; was = -1; };
+    const measure = () => { rail = parseFloat(getComputedStyle(view).top) || 0; way = here.offsetTop; rest = open.offsetHeight - view.offsetHeight - way; was = -1; };
     const part = () => {
         due = 0; if (calm.matches) { tag.tabIndex = 0; clear(true); return; }
-        seen = rail - open.getBoundingClientRect().top; const p = stretch(seen, 0, way - 1);
+        seen = rail - open.getBoundingClientRect().top; const p = stretch(seen, 0.5, way - 1);      // half a pixel either way is none: where the size of the type is a fraction, so is everything measured
         if (p !== was) {
             // The strap goes slack first, as solid as ever, and is gone at the end of that within a few pixels: wherever one stops it is there or not. The words beside it are smaller, and fade
             was = p; const slack = stretch(p, ...STRAP), words = 1 - stretch(p, ...WORDS) ** 3, set = (what, to, ...on) => { to = to.toFixed(4); if (last[what] !== to) { last[what] = to; for (const el of on) el.style.setProperty(what, to); } };
@@ -36,22 +36,27 @@
     };
     const soon = () => { due = due || requestAnimationFrame(part); }, opened = () => Math.ceil(open.getBoundingClientRect().top + scrollY - rail + way);
     const again = () => {                                                       // in a window of another size it stays as far open as it was
-        const p = was, far = way, inside = p > 0 && seen <= far + 1; measure(); if (inside && way !== far && !calm.matches) scrollTo({ top: Math.round(opened() - way * (1 - p)), behavior: 'instant' }); soon();
+        const p = was, far = way, on = seen - way, inside = p > 0 && on <= rest; measure(); if (inside && way !== far && !calm.matches) scrollTo({ top: Math.round(opened() + (p < 1 ? way * (p - 1) : on)), behavior: 'instant' }); soon();
     };
     addEventListener('scroll', soon, { passive: true }); addEventListener('resize', again, { passive: true }); addEventListener('load', again); addEventListener('pageshow', again); calm.addEventListener('change', again); measure(); part();
-    // Open scrolls the page, as a hand would, so the bag opens the same way. A hand on the wheel, on the glass, on the keys or on the scroll bar takes over at once: a browser's own smooth scroll does not always let it.
-    const halt = e => { if (!run || e.repeat || /^(Shift|Control|Alt|Meta)$/.test(e.key)) return; cancelAnimationFrame(run); run = 0; };      // not for an Enter that is held a little longer, and not for a key that does nothing alone
+    // Open scrolls the page, as a hand would, so the bag opens the same way. Whoever scrolls takes over at once, by wheel, finger, scroll bar or key: a browser's own smooth scroll does not always let them.
+    // Nothing else stops it halfway: not a second click or tap, not another key, not the pixel or two that a hand resting on a trackpad sends
+    const page = document.documentElement, halt = e => {
+        if (!run || e.type === 'wheel' && !e.deltaMode && Math.abs(e.deltaY) < 4 || e.type === 'keydown' && !/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End|Escape| )$/.test(e.key)) return;
+        if (e.type === 'pointerdown' && (e.pointerType !== 'mouse' || e.button !== 1 && e.clientX < page.clientWidth && e.clientY < page.clientHeight)) return; cancelAnimationFrame(run); run = 0;
+    };
     tag.addEventListener('click', e => {
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;           // into a new tab or window, as with any link
-        keys = !e.detail; if (calm.matches) { if (keys) requestAnimationFrame(() => name.focus({ preventScroll: true })); return; }
-        e.preventDefault(); halt(e); const from = scrollY, far = opened() - from, start = performance.now(); let at = from;
+        keys = !e.detail; if (!keys) tag.blur();                                // a mouse or a finger leaves no focus behind, whose ring would show later
+        if (calm.matches) { if (keys) requestAnimationFrame(() => name.focus({ preventScroll: true })); return; }
+        e.preventDefault(); if (run) return; const from = scrollY, far = opened() - from, start = performance.now(); let at = from;
         const step = now => {
             if (Math.abs(scrollY - at) > 2) { run = 0; return; }
             const t = Math.max(0, Math.min(1, (now - start) / 800)); scrollTo({ top: from + far * (t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2), behavior: 'instant' }); at = scrollY; run = t < 1 ? requestAnimationFrame(step) : 0;
         };
         run = requestAnimationFrame(step);
     });
-    for (const what of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(what, halt, { passive: true, capture: true });
+    for (const what of ['wheel', 'touchmove', 'pointerdown', 'keydown']) addEventListener(what, halt, { passive: true, capture: true });
     rows.addEventListener('focusin', () => { if (!free) scrollTo({ top: opened(), behavior: 'instant' }); });      // a screen reader may walk into the wall while it is covered: then it opens
 
     // ---------- One bag out of the row ----------
