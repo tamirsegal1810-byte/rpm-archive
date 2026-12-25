@@ -197,7 +197,7 @@ RIGHTS = f'<p>© 2026 {KEEPER}. <a href="/about/#rights">All rights reserved</a>
 HOME_FOOT = f'<footer class="band end">{RIGHTS}{WRITE_P}<p>Not affiliated with Nike, Inc.</p></footer>'
 FOOT = f"""<footer>
         <div><p class="brand">RPM Archive</p><p>An independent collector’s archive of the Nike SB RPM. Not affiliated with Nike, Inc.</p>{WRITE_P}{RIGHTS}</div>
-        <nav aria-label="More"><a href="/bags/">Bags</a><a href="/history/">History</a><a href="/essay/">The Year Zero essay</a><a href="/about/">About</a><a href="/research/">Research files</a></nav>
+        <nav aria-label="More"><a href="/bags/">Bags</a><a href="/which/">Which RPM is it?</a><a href="/history/">History</a><a href="/essay/">The Year Zero essay</a><a href="/about/">About</a><a href="/research/">Research files</a></nav>
     </footer>"""
 
 
@@ -258,7 +258,7 @@ def spectrum(bag, wall):
 
 def still(bag):
     """The same wall as a picture: for paper, and for browsers without scripts. Not asked for otherwise."""
-    return f'<img class="still" src="/pictures/share/{bag["code"]}.jpg" width="1200" height="630" alt="" loading="lazy">'
+    return f'<img class="still" src="/pictures/share/{bag["code"]}.jpg" width="1200" height="630" alt="{esc(how(bag["look"]))}: {esc(bag["called"])} {bag["code"]}, {esc(" / ".join(bag["parts"]))}" loading="lazy">'
 
 
 def stage(bag, wall):
@@ -486,13 +486,13 @@ def printed(bag):
 
 def bag_page(bag, bags, wall, models):
     note = bag["look"]["note"] if bag["look"] else "Known by code and name only; no photo has turned up yet."
-    title = f'{bag["code"]}, {" / ".join(bag["parts"])} | RPM Archive'
-    description = f'{"Nike SB RPM" if "Duffle" not in bag["model"] and "Waist" not in bag["model"] else bag["model"]} {bag["code"]} in {" / ".join(bag["parts"])}. {note} {bag["told"]}'.strip()
+    title = f'{bag["called"]} {bag["code"]}, {" / ".join(bag["parts"])} | RPM Archive'
+    description = f'{bag["called"]} {bag["code"]}, {" / ".join(bag["parts"])}. {note} {bag["told"]}'.strip()
     url = f'{SITE}/bags/{bag["code"]}/'
     data = {"@context": "https://schema.org", "@graph": [
-        {k: v for k, v in {"@type": "ProductModel", "@id": url, "url": url, "name": f'Nike SB RPM {bag["code"]}', "alternateName": bag["model"], "mpn": bag["code"], "color": bag["full"], "brand": {"@type": "Brand", "name": "Nike SB"}, "description": note,
+        {k: v for k, v in {"@type": "ProductModel", "@id": url, "url": url, "name": f'{bag["called"]} {bag["code"]}', "alternateName": bag["model"], "mpn": bag["code"], "color": bag["full"], "brand": {"@type": "Brand", "name": "Nike SB"}, "description": note,
                            "image": {"@type": "ImageObject", "contentUrl": f'{SITE}/pictures/{bag["code"]}.webp', "caption": "Photograph" if bag["look"].get("photo") else "Drawing, not a photograph"} if bag["look"] else None,
-                           "isVariantOf": {"@type": "ProductGroup", "productGroupID": bag["base"], "name": f'Nike SB RPM {bag["base"]}', "url": f'{SITE}/bags/{bag["base"]}/'}}.items() if v},
+                           "isVariantOf": {"@type": "ProductGroup", "productGroupID": bag["base"], "name": f'{bag["called"]} {bag["base"]}', "url": f'{SITE}/bags/{bag["base"]}/'}}.items() if v},
         crumbs([("Bags", "/bags/"), (bag["base"], f'/bags/{bag["base"]}/'), (bag["code"], f'/bags/{bag["code"]}/')])]}
     body = f"""{stage(bag, wall)}
 <div id="below">
@@ -502,6 +502,13 @@ def bag_page(bag, bags, wall, models):
 </div>"""
     share = (f'/pictures/share/{bag["code"]}.jpg', f'{bag["code"]}, {"an outline" if not bag["look"] else "a photograph" if bag["look"].get("photo") else "a drawing"}: {note}')
     return page(f'bags/{bag["code"]}/', title, description, body, picture_=share, here="bags", data=data, cls="one", extra=early(bag))
+
+
+def called(base, codes, texts):
+    """What a page is titled with, in the words people search for, and only as far as the record goes: a bag from before the name RPM turns up is a
+    Nike SB backpack, and one that somebody else ordered goes by their name (`called` in pages/models.json)."""
+    name = next(c["model_name"] for c in codes if clean(c["style_code"]) == base)
+    return EXTRAS.get(base, {}).get("called") or ("Nike SB backpack" if rough(name) else "Nike SB RPM " + ("duffle bag" if "Duffle" in name else "waist pack" if "Waist" in name else "backpack"))
 
 
 def early(bag):
@@ -540,7 +547,7 @@ def model_page(base, bags, wall, texts):
     body = f"""<section class="model mark"><div><h1>{base}</h1><p class="say">{esc(texts[base])}</p><p class="say">{count(len(bags), 'color')}.{dates}{left}</p></div>{cloths(shown)}</section>
 <section class="hangs" aria-label="All colors"><ul class="wall">{"".join(tile(b) for b in shown + not_)}</ul></section>
 <p class="onward"><a class="button" href="/bags/?by=model">All models</a></p>"""
-    return page(f"bags/{base}/", f"{base}, {count(len(bags), 'color')} | RPM Archive", f"Nike SB RPM {base}. {texts[base]} {count(len(bags), 'color')}.{dates}", body, picture_=(f'/pictures/share/{shown[0]["code"]}.jpg', f"{base}: {texts[base]}"), here="bags", data={"@context": "https://schema.org", "@graph": [crumbs([("Bags", "/bags/"), (base, f"/bags/{base}/")])]})
+    return page(f"bags/{base}/", f"{bags[0]['called']} {base}: {count(len(bags), 'color')} | RPM Archive", f"{bags[0]['called']} {base}. {texts[base]} {count(len(bags), 'color')}.{dates}", body, picture_=(f'/pictures/share/{shown[0]["code"]}.jpg', f"{base}: {texts[base]}"), here="bags", data={"@context": "https://schema.org", "@graph": [crumbs([("Bags", "/bags/"), (base, f"/bags/{base}/")])]})
 
 
 def moved(to, title):
@@ -676,9 +683,12 @@ def build():
     texts = {base: t["text"] if isinstance(t, dict) else t for base, t in texts.items()}
     for b in bags:                                         # sources that bear on a bag without printing its code, and what they show
         b["besides"] = [(next(s for s in sources if s["source_id"] == id_), what) for id_, what in EXTRAS.get(b["base"], {}).get("besides", {}).items()]
+    codes_ = read("corpus/rpm-codes.csv")
     for base in models:
         if base not in texts:
             sys.exit(f"pages/models.json has no line for {base}")
+        for b in models[base]:
+            b["called"] = called(base, codes_, texts)
 
     def kin(kind):
         return [b for b in wall if b["kind"] == kind]
@@ -716,6 +726,11 @@ def build():
                 return coat(by_code.get(arg) or {"look": look[arg]})
             if key == "still":
                 return still(by_code[arg])
+            if key == "codes":                             # the models that wear a front, each with its number of colors; the ones known best first
+                on = {base: [b for b in kin_ if b["look"] and front(b["look"]) == arg.split("|")[0]] for base, kin_ in models.items()}
+                print_ = {"BA2037", "BA2449"}              # buckles with elephant print, and without
+                on = {base: kin_ for base, kin_ in on.items() if kin_ and ("|" not in arg or (base in print_) == (arg.split("|")[1] == "print"))}
+                return "".join(f'<li><a href="/bags/{base if len(models[base]) > 1 else models[base][0]["code"]}/">{base}</a> <span>{count(len(models[base]), "color")}</span></li>' for base in sorted(on, key=lambda m: (-len(models[m]), m)))
             if key == "row":
                 return "".join(tile(by_code[c.strip()]) for c in arg.split(","))
             if key in more:
@@ -734,11 +749,12 @@ def build():
     # addresses from before every page had its own
     old = """
     <script>(f => { f(); addEventListener('hashchange', f); })(() => { const h = location.hash; if (!/^#\\/./.test(h)) return; const [v, id = ''] = h.slice(2).split('/'), code = decodeURIComponent(id).toUpperCase(); location.replace(/^(code|bag|record|legacy)$/.test(v) && code ? `/bags/${code}/` : v === 'unit' ? '/bags/BA2037-089/' : /^essay/.test(v) ? '/essay/' : /^(claim|source|gap|intro|method)/.test(v) ? '/research/' + h : v === 'rpm' ? '/#rpm' : '/bags/'); })</script>"""
-    out["index.html"] = page("", "RPM Archive: Nike SB backpack history", "An independent visual archive of the Nike SB RPM backpack: its construction, its colors and how it changed, from 2007 on.", home_, data=site, extra=home.head() + old, cls="home", picture_=home.SHARE)
-    out["bags/index.html"] = page("bags/", f"{len(bags)} Nike SB RPM bags by color, model and year | RPM Archive", f"All {len(bags)} colors of the Nike SB RPM found so far. Browse them by color, model or year, or search by the code on the label.", fill(load("bags.html")), here="bags", cls="collection", data={"@context": "https://schema.org", "@type": "CollectionPage", "name": "The bags", "url": SITE + "/bags/"})
-    out["history/index.html"] = page("history/", "How the Nike SB RPM changed, 2006 to 2023 | RPM Archive", "Buckles, panels, wide straps: the story of the Nike SB RPM backpack, told from labels, catalogs and old shop pages. Where the trail goes cold, it says so.", fill(load("history.html")), here="history", cls="history")
+    out["index.html"] = page("", "RPM Archive: Nike SB RPM backpack history", "An independent visual archive of the Nike SB RPM backpack: its construction, its colors and how it changed, from 2007 on.", home_, data=site, extra=home.head() + old, cls="home", picture_=home.SHARE)
+    out["bags/index.html"] = page("bags/", f"Nike SB RPM backpack: all {len(bags)} colors found so far | RPM Archive", f"All {len(bags)} colors of the Nike SB RPM found so far. Browse them by color, model or year, or search by the code on the label.", fill(load("bags.html")), here="bags", cls="collection", data={"@context": "https://schema.org", "@type": "CollectionPage", "name": "The bags", "url": SITE + "/bags/"})
+    out["history/index.html"] = page("history/", "How the Nike SB RPM backpack changed, 2006 to 2023 | RPM Archive", "Buckles, panels, wide straps: the story of the Nike SB RPM backpack, told from labels, catalogs and old shop pages. Where the trail goes cold, it says so.", fill(load("history.html")), here="history", cls="history")
     out["essay/index.html"] = page("essay/", "Nike SB RPM Year Zero: The oldest bag with a date (BA2037) | RPM Archive", f"An essay by {KEEPER}: what the labels sewn into two backpacks of 2007 show about the first Nike SB RPM, and what they cannot.", fill(load("essay.html")), here="essay", cls="essays")
     out["essay/first-edition/index.html"] = page("essay/first-edition/", "Nike SB RPM Year Zero, first edition, January 2026 | RPM Archive", "The first edition of the Year Zero essay by T. Segal, word for word, with notes on what has been found since.", fill(load("essay-first.html"), essay=annotate(load("essay-01.html"), json.loads(load("essay-01-notes.json")))), cls="essays", index=False)      # kept for the record; a search should find the second
+    out["which/index.html"] = page("which/", "Which Nike SB RPM backpack do I have? | RPM Archive", "Read the code on the label inside, or look at the straps on the front. And short answers: how old, how big, RPM or RPM 2.0, and whether it is still made.", fill(load("which.html")), cls="which", picture_=("/photos/share-which.jpg", "The white label inside a navy Nike SB backpack, on its yellow lining: BA4592 462, 082014 ESM") if os.path.exists(os.path.join(ROOT, "photos/share-which.jpg")) else None)
     out["about/index.html"] = page("about/", "About the RPM Archive", f"Who is behind the RPM Archive, how to get in touch, and how to read its labels, dates and drawings. By {KEEPER}, who skates and collects these bags.", fill(load("about.html")), here="about", cls="about")
     out["404.html"] = page("404.html", "Nothing hangs here | RPM Archive", "This address has no page.", fill(load("404.html")), index=False, cls="lost")
     for b in bags:
@@ -755,8 +771,14 @@ def build():
         item["words"] = " ".join(x for x in [b["model"], b["full"], FRONTS[front(b["look"])][1] if front(b["look"]) else "", re.sub(r",? (?:but )?without [^.,]*", "", texts[b["base"]]) if len(models[b["base"]]) == 1 or b["unit"] else ""] if x)   # what a model lacks is not a word to find it by
         public.append(item)
     out["bags.js"] = "/* Written by scripts/build.py from corpus/. What the search and the walls need to know of each bag. */\nwindow.BAGS = [\n" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in public) + f"\n];\nwindow.MODELS = {json.dumps({m: {'text': texts[m], 'years': years(k), 'n': len(k)} for m, k in models.items()}, ensure_ascii=False, separators=(',', ':'))};\nwindow.WAS = {json.dumps(WAS)};\nwindow.KINDS = {json.dumps(KINDS)};\nwindow.WALL = {json.dumps([b['code'] for b in wall])};\n"
-    real = ["", "bags/", "history/", "essay/", "about/", "research/"] + [f"bags/{m}/" for m, k in models.items() if len(k) > 1] + [f'bags/{b["code"]}/' for b in bags]
-    out["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{p}</loc></url>\n" for p in real) + "</urlset>\n"
+    real = ["", "bags/", "which/", "history/", "essay/", "about/", "research/"] + [f"bags/{m}/" for m, k in models.items() if len(k) > 1] + [f'bags/{b["code"]}/' for b in bags]
+    def shows(path):
+        """The pictures of a page, for whoever searches among pictures: the bag as it hangs there, and the archive's own photographs of it and its label."""
+        bag, first_ = by_code.get(path[5:-1]), {"": [home.SHARE[0]], "which/": ["/photos/home/label-navy-920.webp"]}
+        own = [f"/photos/web/{bag['unit']['unit_id']}-{view}.jpg" for view in ("bag", "back", "badge", "label", "composition")] if bag and bag["unit"] else []
+        return first_.get(path, []) + ([f"/pictures/{bag['code']}.webp"] if bag and bag["look"] else []) + [p for p in own if os.path.exists(os.path.join(ROOT, p[1:]))]
+
+    out["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "".join(f"  <url><loc>{SITE}/{p}</loc>{''.join(f'<image:image><image:loc>{SITE}{i}</image:loc></image:image>' for i in shows(p))}</url>\n" for p in real) + "</urlset>\n"
     out["research/dublin-core.csv"] = dublin_core(bags, units, sources, look)
     out["research/dublin-core-photos.csv"] = dublin_core_photos(bags, units)
     out["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n"

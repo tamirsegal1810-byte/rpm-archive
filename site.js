@@ -295,7 +295,7 @@
         const el = stage.section, bar = $('.spectrum input', el), i = WALL.indexOf(b); if (!bar) return;
         el.style.cssText = `${coat(b)};--cut:${cutAt(i)}`; $('[data-is="name"]', el).innerHTML = nameHtml(b); $('[data-is="what"]', el).textContent = [b.look.note, b.told].filter(Boolean).join(' ');
         const all = $('[data-is="more"]', el), c = $('[data-is="code"]', el), t = $('[data-is="tab"]', el); if (all) { const many = (MODELS[b.base] || {}).n > 1; all.href = many ? `/bags/${b.base}/` : '/bags/'; all.textContent = many ? `All ${b.base}` : 'All bags'; } if (c) c.textContent = b.code; if (t) t.textContent = b.look.photo ? 'Photograph' : 'Drawing';
-        $('.still', el).src = `/pictures/share/${b.code}.jpg`; $$('.spectrum i', el).forEach((x, n) => x.classList.toggle('at', n === i)); bar.value = i + 1; bar.setAttribute('aria-valuetext', `${b.no}, ${b.parts.join(', ')}`);
+        Object.assign($('.still', el), { src: `/pictures/share/${b.code}.jpg`, alt: `${b.look.photo ? 'Photograph' : 'Drawing'}: ${b.code}, ${b.parts.join(' / ')}` }); $$('.spectrum i', el).forEach((x, n) => x.classList.toggle('at', n === i)); bar.value = i + 1; bar.setAttribute('aria-valuetext', `${b.no}, ${b.parts.join(', ')}`);
     }
     function show(b, how, way) {
         shown = b; stage.show(b, how, way);
@@ -353,7 +353,7 @@
         return { list, say: list.length ? '' : `Nothing here for “${esc(text.trim())}”. Try a color, a year, or the code on the label.` };
     }
     function aside(base, code) {
-        const why = { sportswear: `${base} is an RPM too, but Nike sells it as Nike Sportswear. This archive keeps to the Nike SB ones.`, early: `${base} is said to be an early RPM, but no dated page that names it has turned up yet, so it is not on the walls. <a href="${esc(sendLink(code))}">A photo of its label</a> would help.`, withdrawn: `${base} was listed on this site once. No source for it was ever found, so it was <a href="/about/#corrections">withdrawn</a>.` }[ASIDE[base]];
+        const why = { sportswear: `${base} is an RPM too, but Nike sells it as Nike Sportswear. This archive keeps to the Nike SB ones. <a href="/which/#sportswear">What is the difference?</a>`, early: `${base} is said to be an early RPM, but no dated page that names it has turned up yet, so it is not on the walls. <a href="${esc(sendLink(code))}">A photo of its label</a> would help.`, withdrawn: `${base} was listed on this site once. No source for it was ever found, so it was <a href="/about/#corrections">withdrawn</a>.` }[ASIDE[base]];
         return { list: [], say: why };
     }
     const dated = b => b.told.replace(/^(One|This one) was made in/, 'One made in').replace(/\.$/, '') || 'No date found yet';
@@ -364,6 +364,9 @@
         box.innerHTML = `${found.say ? `<p>${found.say}</p>` : found.sure ? '' : `<p>${count(found.list.length, 'bag')}</p>`}${found.list.length ? `<ul>${found.list.slice(0, most).map(b => hitHtml(b, b === found.sure)).join('')}${more}</ul>` : ''}`; return found;
     }
     const enter = (e, input, found) => { e.preventDefault(); if (found && found.list.length === 1) location.href = `/bags/${found.list[0].code}/`; else if (found && found.list.length && input.value.trim()) location.href = `/bags/?q=${encodeURIComponent(input.value.trim())}`; };
+
+    // A code typed on the page that helps to find out which one it is: straight to that bag, if it is that one for certain. What needs a word first gets it on the wall.
+    for (const f of $$('form[data-code]')) f.addEventListener('submit', e => { const found = lookUp($('input', f).value); if (found && !found.say && found.list.length === 1) { e.preventDefault(); location.href = `/bags/${found.list[0].code}/`; } });
 
     let finder = null;
     const CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>', GLASS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.300 15.300 21 21"/></svg>';

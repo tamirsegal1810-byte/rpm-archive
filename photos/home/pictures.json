@@ -28,6 +28,7 @@
   "mark-desert": {"from":"photos/construction/desert-camo-cutout.webp","box":[503,397,134,96],"widths":[134]},
   "lining-tan": {"from":"photos/labels/RPM-UNIT-002-composition.jpg","box":[470,0,1697,2263],"widths":[640,880,1130]},
   "lining-navy": {"from":"photos/labels/RPM-UNIT-006.jpg","box":[0,0,1512,2016],"widths":[640,880,1130]},
+  "label-navy": {"from":"photos/labels/RPM-UNIT-006.jpg","box":[330,1096,920,920],"widths":[460,920]},
   "lining-japan": {"from":"photos/labels/RPM-UNIT-003-composition.jpg","box":[330,0,1697,2263],"widths":[640,880,1130]},
   "page-wide": {"from":"photos/construction/RPM-UNIT-001-bag.jpg","box":[380,470,1190,700],"widths":[480,820,1190]},
   "page-black": {"from":"photos/construction/RPM-UNIT-001-cutout.webp","box":[60,-30,860,796],"widths":[320,640]},

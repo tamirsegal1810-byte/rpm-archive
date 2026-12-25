@@ -8,7 +8,7 @@
      node scripts/home_pictures.js rail BA5403-010 this bag alone
      node scripts/home_pictures.js rack            the rails packed with every bag, into pictures/rack/ (after rail)
      node scripts/home_pictures.js years           the four years cut from cloth
-     node scripts/home_pictures.js share           what a link to the home page shows, photos/share-home.jpg: the top of the page as built
+     node scripts/home_pictures.js share           what a link to the home page shows, photos/share-home.jpg: the top of the page as built, and one to /which/, photos/share-which.jpg
      node scripts/home_pictures.js icons           favicon.ico and apple-touch-icon.png, for browsers and phones that cannot read icon.svg
 
    Run scripts/build.py first when a bag is new, then this with rail and rack, and build.py again: it reads photos/home/pictures.json and
@@ -64,6 +64,7 @@ const PHOTOS = {
     // Look inside: three linings, and the label sewn to each.
     'lining-tan': ['photos/labels/RPM-UNIT-002-composition.jpg', [470, 0, 1697, 2263], [640, 880, 1130]],
     'lining-navy': ['photos/labels/RPM-UNIT-006.jpg', [0, 0, 1512, 2016], [640, 880, 1130]],
+    'label-navy': ['photos/labels/RPM-UNIT-006.jpg', [330, 1096, 920, 920], [460, 920]],      // its foot, with the two lines that say which bag it is, for pages/which.html
     'lining-japan': ['photos/labels/RPM-UNIT-003-composition.jpg', [330, 0, 1697, 2263], [640, 880, 1130]],
 
     // On paper: the two bags of the catalog, as they look now.
@@ -192,9 +193,12 @@ const save = (file, url) => { const data = Buffer.from(url.split(',')[1], 'base6
     if (wants('share')) {
         // The top of the home page itself, 1200 by 630, with its headline and the name of the site and nothing to press
         const top = await browser.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' }); await top.goto(`http://127.0.0.1:${server.address().port}/`);
-        await top.addStyleTag({ content: '.rail, .shade, .pull, .intro > * { display: none !important } .open { --h: 630px !important } .doors { --b: 96px !important } .intro { width: auto !important; top: 40px !important } .intro::before { content: "RPM Archive"; font-size: 40px; font-weight: 900; font-stretch: 75% }' });
+        await top.addStyleTag({ content: '.rail, .shade, .pull, .intro > * { display: none !important } .open { --h: 630px !important } .doors { --b: 96px !important } .intro { width: auto !important; top: 40px !important } .intro::before { content: "RPM Archive"; position: static; background: none; font-size: 40px; font-weight: 900; font-stretch: 75% }' });
         await top.evaluate(async () => { await document.fonts.ready; for (const i of document.querySelectorAll('.half img')) await i.decode(); });
         const shot = await top.screenshot({ type: 'jpeg', quality: 86, path: path.join(ROOT, 'photos', 'share-home.jpg') }); bytes += shot.length; await top.close();
+        // And for /which/ the foot of a label, as large as it was photographed
+        const foot = await browser.newPage({ viewport: { width: 1200, height: 630 } }); await foot.goto(`http://127.0.0.1:${server.address().port}/404.html`); await foot.setContent('<style>*{margin:0}body{overflow:hidden}img{display:block;margin:-1386px 0 0 -200px}</style><img src="/photos/labels/RPM-UNIT-006.jpg">'); await foot.evaluate(() => document.images[0].decode());
+        const label = await foot.screenshot({ type: 'jpeg', quality: 84, path: path.join(ROOT, 'photos', 'share-which.jpg') }); bytes += label.length; await foot.close();
     }
     if (wants('icons')) {
         const svg = fs.readFileSync(path.join(ROOT, 'icon.svg'), 'utf8'), at = async size => { const p = await browser.newPage({ viewport: { width: size, height: size } }); await p.setContent(`<style>*{margin:0}svg{display:block;width:100vw;height:100vh}</style>${svg}`); const png = await p.screenshot({ type: 'png' }); await p.close(); return png; };

@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Research files | RPM Archive</title>
+    <title>Nike SB RPM research files: labels, sources, claims | RPM Archive</title>
     <meta name="description" content="A documentary corpus of the Nike SB bags line. Each bag is recorded as a physical unit from its interior label; dating and periodisation arguments are kept apart as claims that cite those units.">
     <link rel="canonical" href="https://rpmarchive.net/research/">
-    <meta property="og:title" content="Research files | RPM Archive">
+    <meta property="og:title" content="Nike SB RPM research files: labels, sources, claims | RPM Archive">
     <meta property="og:description" content="A documentary corpus of the Nike SB bags line, built from interior labels.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://rpmarchive.net/research/">
@@ -18,6 +18,7 @@
     <meta name="theme-color" content="#232228">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <script>document.documentElement.dataset.mode = 'scholarly';</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Nike SB RPM Archive: labels, sources and claims on the Nike SB RPM backpack","description":"What is known of the Nike SB RPM backpack and the Nike SB bags before it, from 2006 to 2023: every bag whose inside label has been read, every dated source, every style code and color found so far, the claims made from them, and what is still missing.","url":"https://rpmarchive.net/research/","creator":{"@type":"Person","name":"Tamir Segal","url":"https://rpmarchive.net/about/"},"keywords":["Nike SB","RPM backpack","style codes","skateboarding","material culture"],"temporalCoverage":"2006/2023","isAccessibleForFree":true,"license":"https://rpmarchive.net/about/#rights","distribution":[{"@type":"DataDownload","name":"The bags whose labels have been read","encodingFormat":"text/csv","contentUrl":"https://rpmarchive.net/corpus/rpm-units.csv"},{"@type":"DataDownload","name":"The sources","encodingFormat":"text/csv","contentUrl":"https://rpmarchive.net/corpus/rpm-sources.csv"},{"@type":"DataDownload","name":"The style codes","encodingFormat":"text/csv","contentUrl":"https://rpmarchive.net/corpus/rpm-codes.csv"},{"@type":"DataDownload","name":"The claims","encodingFormat":"text/csv","contentUrl":"https://rpmarchive.net/corpus/rpm-claims.csv"},{"@type":"DataDownload","name":"The gaps","encodingFormat":"text/csv","contentUrl":"https://rpmarchive.net/corpus/rpm-gaps.csv"}]}</script>
     <!-- The record behind the exhibition, as the site published it on 18 December 2026 (commit 67e7b02), kept at an address
          of its own. Changed since: it is always read in Scholarly mode (the General mode is still in the file, switched off),
          files and fonts are found from here, and three sentences that the corpus had overtaken were brought up to date.
@@ -688,7 +689,7 @@
     // directly and joins them here; there is no build step. Edit the
     // CSVs, never this page, to change what the archive records.
     // ---------------------------------------------------------------
-    const SITE = 'Nike SB RPM Archive';
+    const SITE = 'Nike SB RPM Archive', TITLE = document.title;      // the page's own, as written above, for its first view
     const REPO_URL = 'https://github.com/tamirsegal1810-byte/rpm-archive';
     const FILES = {
         units: '/corpus/rpm-units.csv',
@@ -1661,7 +1662,7 @@
         const titles = { catalog: 'Catalog', claims: 'Claims', gaps: 'Gaps', sources: 'Sources' };
         const essay = route.view === 'essays' ? (ESSAYS.find(e => e.id === route.id) || ESSAYS[0]).title : null;
         const page = titles[route.view] || essay || route.id || null;
-        document.title = page ? `${page} · ${SITE}` : SITE;
+        document.title = page ? `${page} · ${SITE}` : TITLE;
     }
 
     // One set of listeners, delegated, so re-rendering never rebinds.

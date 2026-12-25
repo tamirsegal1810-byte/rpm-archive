@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-25: easier to find
+
+- **A new page, `/which/`: Which RPM is it?** How to read the label, with a field for the code on yours. Without a label, the straps: four fronts, with their years and every model that wears them. Below that, short answers to what people ask: Nike SB, Sportswear or RPM 2.0, whether it is still made, how old, how big, what RPM stands for, the Buzz Lightyear, the price then, and what the archive cannot tell. Every bag in the archive is in one of the four groups, or named under them.
+- **Every page says in its title what it shows.** "BA5403-010, Black" is now "Nike SB RPM backpack BA5403-010, Black". A bag whose sources do not print RPM is titled "Nike SB backpack", the three of Doernbecher Freestyle by that name, and the duffle and the waist pack as what they are.
+- The sitemap lists the pictures as well, and the large picture of a bag has a name for whoever cannot see it.
+- The research files say in the page's code that they are a data set, what is in it, and where the five tables are.
+- On paper the names of the pages, and the chapters of the history without a bag, are black on white again. They came out white on white, or dark on dark.
+- Links to the new page: at the foot of every page, on the front page under the four fronts, on the wall of bags, in About, and where the search meets a Sportswear number.
+
+- A light line no longer shows through where the two pieces of a page's name meet, as it did in "How the RPM changed" at some window sizes.
+
+Nothing in the record changed, and nothing else about the look of the other pages.
+
+To go back: revert this commit and run `build.py`.
+
 ## 2026-12-25: the opening ends on one point
 
 - The name of the wall stands there whole the moment the halves are out. Before, it began to appear only then, and needed 35 pixels more.

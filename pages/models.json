@@ -29,6 +29,7 @@
   "BA6118": "The desert camo.",
   "BA6362": {
     "text": "Gold and black, designed by Donovon Dinneen for Doernbecher Freestyle 2018.",
+    "called": "Nike Doernbecher Freestyle backpack",
     "besides": {"RPM-SOURCE-156": "the hospital’s news lists a backpack among Donovon Dinneen’s designs; it prints no code", "RPM-SOURCE-157": "the clothes of that collection are announced for December 15, 2018; it names no backpack"}
   },
   "BA6411": "Near-black, with a figure woven into the webbing itself.",
@@ -38,9 +39,13 @@
   "CZ1863": "Not a backpack: the RPM name on a duffle bag.",
   "CZ1865": "Not a backpack: the RPM name on a waist pack.",
   "DR5074": "Navy all round, with a pale blue camo front.",
-  "DR6426": "Sky blue and white, designed by Catalina for Doernbecher Freestyle.",
+  "DR6426": {
+    "text": "Sky blue and white, designed by Catalina for Doernbecher Freestyle.",
+    "called": "Nike Doernbecher Freestyle backpack"
+  },
   "FD9686": {
     "text": "Blue and yellow, designed by Coley Miller for Doernbecher Freestyle.",
+    "called": "Nike Doernbecher Freestyle backpack",
     "besides": {"RPM-SOURCE-151": "the hospital’s page on Coley Miller’s backpack and its basketweave; it prints no code", "RPM-SOURCE-152": "Nike announces her collection for early 2023; it prints no code"}
   }
 }

@@ -25,7 +25,8 @@ Then commit everything, the written pages too, and push to `main`: GitHub Pages 
 |---|---|
 | A fact about a bag | `corpus/` (see below), then run `build.py` |
 | What a bag looks like, its wall, its one-line note | `cloth/look.js`, then `build.py` and `draw.js` |
-| The words on the home, history, essay and about pages, the line for each model | `pages/`, then `build.py` |
+| The words on the home, which, history, essay and about pages, the line for each model | `pages/`, then `build.py` |
+| What a bag is called in the title of its page | The model name in `corpus/rpm-codes.csv`: "Nike SB RPM backpack" where a source prints RPM, "Nike SB backpack" where RPM is inferred. Another name goes into `pages/models.json` as `called`. Then `build.py` |
 | The home page: its photographs | the table `PHOTOS` in `scripts/home_pictures.js` (which photograph, which part of it), then `node scripts/home_pictures.js photos` and `build.py`. The words and the order are in `pages/home.html` |
 | The cover: its two halves, and the heights at which they meet | `scripts/cover.py` (needs opencv-python, numpy and scipy), then `node scripts/home_pictures.js photos` and `build.py`. The color behind each half is in `home.css`, at `.half` |
 | The cover's photographs as AVIF | nothing by hand: the same command calls `scripts/avif.py` (needs Pillow 11.3 or later; without it the pages do with the WebP files) |
@@ -41,7 +42,7 @@ Then commit everything, the written pages too, and push to `main`: GitHub Pages 
 | What moves, the search, the filters | `site.js` |
 | How a bag is drawn | `cloth/scene.js` |
 
-Never edit `index.html`, `404.html`, `bags.js`, `sitemap.xml`, `robots.txt`, the two `research/dublin-core` files or anything in `bags/`, `history/`, `essay/` or `about/`: `build.py` writes them and would undo it.
+Never edit `index.html`, `404.html`, `bags.js`, `sitemap.xml`, `robots.txt`, the two `research/dublin-core` files or anything in `bags/`, `which/`, `history/`, `essay/` or `about/`: `build.py` writes them and would undo it.
 
 ## How the record is organised
 
@@ -105,6 +106,7 @@ On 20 December 2026 the first file was checked against what museums do: Getty's 
 | `/bags/` | All of them, hung by color, model or year, and narrowed by a word or a code. `/bags/?color=blue`, `?model=BA5403`, `?year=2019`, `?q=camo` open it that way |
 | `/bags/BA5403-333/` | One bag: what is known of it, where that comes from, links to photos of the real one, its relatives |
 | `/bags/BA5403/` | One model |
+| `/which/` | Which RPM is it? By the label, by the straps, and short answers to what people ask |
 | `/history/` | How the RPM changed, 2006 to 2023 |
 | `/essay/` | The Year Zero essay, second edition |
 | `/essay/first-edition/` | The essay as first published, with notes on what has been found since. Not in the sitemap: a search should find the second edition |

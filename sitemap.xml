@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rpmarchive.net/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://rpmarchive.net/</loc><image:image><image:loc>https://rpmarchive.net/photos/share-home.jpg</image:loc></image:image></url>
   <url><loc>https://rpmarchive.net/bags/</loc></url>
+  <url><loc>https://rpmarchive.net/which/</loc><image:image><image:loc>https://rpmarchive.net/photos/home/label-navy-920.webp</image:loc></image:image></url>
   <url><loc>https://rpmarchive.net/history/</loc></url>
   <url><loc>https://rpmarchive.net/essay/</loc></url>
   <url><loc>https://rpmarchive.net/about/</loc></url>
@@ -13,79 +14,79 @@
   <url><loc>https://rpmarchive.net/bags/BA5131/</loc></url>
   <url><loc>https://rpmarchive.net/bags/BA5403/</loc></url>
   <url><loc>https://rpmarchive.net/bags/BA5404/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA2037-089/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA2037-330/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA2449-089/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA2948-060/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA2948-228/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA2948-447/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA2948-550/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA3280-061/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA4592-007/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA4592-011/</loc></url>
+  <url><loc>https://rpmarchive.net/bags/BA2037-089/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA2037-089.webp</image:loc></image:image><image:image><image:loc>https://rpmarchive.net/photos/web/RPM-UNIT-001-bag.jpg</image:loc></image:image><image:image><image:loc>https://rpmarchive.net/photos/web/RPM-UNIT-001-label.jpg</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA2037-330/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA2037-330.webp</image:loc></image:image><image:image><image:loc>https://rpmarchive.net/photos/web/RPM-UNIT-002-bag.jpg</image:loc></image:image><image:image><image:loc>https://rpmarchive.net/photos/web/RPM-UNIT-002-label.jpg</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA2449-089/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA2449-089.webp</image:loc></image:image><image:image><image:loc>https://rpmarchive.net/photos/web/RPM-UNIT-004-bag.jpg</image:loc></image:image><image:image><image:loc>https://rpmarchive.net/photos/web/RPM-UNIT-004-back.jpg</image:loc></image:image><image:image><image:loc>https://rpmarchive.net/photos/web/RPM-UNIT-004-label.jpg</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA2948-060/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA2948-060.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA2948-228/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA2948-228.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA2948-447/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA2948-447.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA2948-550/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA2948-550.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA3280-061/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA3280-061.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA4592-007/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA4592-007.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA4592-011/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA4592-011.webp</image:loc></image:image></url>
   <url><loc>https://rpmarchive.net/bags/BA4592-030/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA4592-033/</loc></url>
+  <url><loc>https://rpmarchive.net/bags/BA4592-033/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA4592-033.webp</image:loc></image:image></url>
   <url><loc>https://rpmarchive.net/bags/BA4592-036/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA4592-220/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA4592-311/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA4592-444/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA4592-462/</loc></url>
+  <url><loc>https://rpmarchive.net/bags/BA4592-220/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA4592-220.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA4592-311/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA4592-311.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA4592-444/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA4592-444.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA4592-462/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA4592-462.webp</image:loc></image:image><image:image><image:loc>https://rpmarchive.net/photos/web/RPM-UNIT-006-bag.jpg</image:loc></image:image><image:image><image:loc>https://rpmarchive.net/photos/web/RPM-UNIT-006-back.jpg</image:loc></image:image><image:image><image:loc>https://rpmarchive.net/photos/web/RPM-UNIT-006-label.jpg</image:loc></image:image></url>
   <url><loc>https://rpmarchive.net/bags/BA4592-661/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA4592-677/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA4592-893/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5130-001/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5130-003/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5130-005/</loc></url>
+  <url><loc>https://rpmarchive.net/bags/BA4592-677/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA4592-677.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA4592-893/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA4592-893.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5130-001/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5130-001.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5130-003/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5130-003.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5130-005/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5130-005.webp</image:loc></image:image></url>
   <url><loc>https://rpmarchive.net/bags/BA5130-021/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5130-234/</loc></url>
+  <url><loc>https://rpmarchive.net/bags/BA5130-234/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5130-234.webp</image:loc></image:image></url>
   <url><loc>https://rpmarchive.net/bags/BA5130-235/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5130-451/</loc></url>
+  <url><loc>https://rpmarchive.net/bags/BA5130-451/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5130-451.webp</image:loc></image:image></url>
   <url><loc>https://rpmarchive.net/bags/BA5130-464/</loc></url>
   <url><loc>https://rpmarchive.net/bags/BA5130-677/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5130-682/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5130-744/</loc></url>
+  <url><loc>https://rpmarchive.net/bags/BA5130-682/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5130-682.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5130-744/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5130-744.webp</image:loc></image:image></url>
   <url><loc>https://rpmarchive.net/bags/BA5131-010/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5131-011/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5131-013/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5131-210/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5131-222/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5341-021/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5403-010/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5403-013/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5403-020/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5403-065/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5403-084/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5403-216/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5403-223/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5403-234/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5403-320/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5403-333/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5403-353/</loc></url>
+  <url><loc>https://rpmarchive.net/bags/BA5131-011/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5131-011.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5131-013/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5131-013.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5131-210/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5131-210.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5131-222/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5131-222.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5341-021/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5341-021.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5403-010/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5403-010.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5403-013/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5403-013.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5403-020/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5403-020.webp</image:loc></image:image><image:image><image:loc>https://rpmarchive.net/photos/web/RPM-UNIT-005-bag.jpg</image:loc></image:image><image:image><image:loc>https://rpmarchive.net/photos/web/RPM-UNIT-005-back.jpg</image:loc></image:image><image:image><image:loc>https://rpmarchive.net/photos/web/RPM-UNIT-005-label.jpg</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5403-065/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5403-065.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5403-084/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5403-084.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5403-216/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5403-216.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5403-223/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5403-223.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5403-234/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5403-234.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5403-320/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5403-320.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5403-333/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5403-333.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5403-353/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5403-353.webp</image:loc></image:image></url>
   <url><loc>https://rpmarchive.net/bags/BA5403-365/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5403-384/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5403-410/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5403-411/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5403-418/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5403-451/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5403-475/</loc></url>
+  <url><loc>https://rpmarchive.net/bags/BA5403-384/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5403-384.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5403-410/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5403-410.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5403-411/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5403-411.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5403-418/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5403-418.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5403-451/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5403-451.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5403-475/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5403-475.webp</image:loc></image:image></url>
   <url><loc>https://rpmarchive.net/bags/BA5403-611/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5403-638/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5403-677/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5403-712/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5404-010/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5404-011/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA5404-223/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA6033-010/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA6118-220/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA6362-707/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA6411-060/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/BA6564-010/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/CK5888-010/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/CN6809-010/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/CZ1863-010/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/CZ1865-010/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/DR5074-410/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/DR6426-482/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/FD9686-405/</loc></url>
-  <url><loc>https://rpmarchive.net/bags/FN4765-010/</loc></url>
+  <url><loc>https://rpmarchive.net/bags/BA5403-638/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5403-638.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5403-677/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5403-677.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5403-712/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5403-712.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5404-010/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5404-010.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5404-011/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5404-011.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA5404-223/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA5404-223.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA6033-010/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA6033-010.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA6118-220/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA6118-220.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA6362-707/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA6362-707.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA6411-060/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA6411-060.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/BA6564-010/</loc><image:image><image:loc>https://rpmarchive.net/pictures/BA6564-010.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/CK5888-010/</loc><image:image><image:loc>https://rpmarchive.net/pictures/CK5888-010.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/CN6809-010/</loc><image:image><image:loc>https://rpmarchive.net/pictures/CN6809-010.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/CZ1863-010/</loc><image:image><image:loc>https://rpmarchive.net/pictures/CZ1863-010.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/CZ1865-010/</loc><image:image><image:loc>https://rpmarchive.net/pictures/CZ1865-010.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/DR5074-410/</loc><image:image><image:loc>https://rpmarchive.net/pictures/DR5074-410.webp</image:loc></image:image><image:image><image:loc>https://rpmarchive.net/photos/web/RPM-UNIT-007-label.jpg</image:loc></image:image><image:image><image:loc>https://rpmarchive.net/photos/web/RPM-UNIT-007-composition.jpg</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/DR6426-482/</loc><image:image><image:loc>https://rpmarchive.net/pictures/DR6426-482.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/FD9686-405/</loc><image:image><image:loc>https://rpmarchive.net/pictures/FD9686-405.webp</image:loc></image:image></url>
+  <url><loc>https://rpmarchive.net/bags/FN4765-010/</loc><image:image><image:loc>https://rpmarchive.net/pictures/FN4765-010.webp</image:loc></image:image><image:image><image:loc>https://rpmarchive.net/photos/web/RPM-UNIT-003-bag.jpg</image:loc></image:image><image:image><image:loc>https://rpmarchive.net/photos/web/RPM-UNIT-003-back.jpg</image:loc></image:image><image:image><image:loc>https://rpmarchive.net/photos/web/RPM-UNIT-003-badge.jpg</image:loc></image:image><image:image><image:loc>https://rpmarchive.net/photos/web/RPM-UNIT-003-label.jpg</image:loc></image:image></url>
 </urlset>
