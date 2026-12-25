@@ -65,35 +65,38 @@ def named(bag):
     return f'{bag["code"]}, {" / ".join(bag["parts"])}'
 
 
-RACK = (("wide", 3, 0.126, (1440, 2880)), ("mid", 4, 0.172, (1640,)), ("tall", 5, 0.27, (780, 1170)))      # a set of rails for each shape of screen: how many, how wide a bag is on them, and the sizes of the pictures. As in home_pictures.js
+RACK = (("wide", 3), ("mid", 4), ("tall", 5))      # how many rails there are on a screen that is wide, about square, or a phone's
+ON_RAIL = "(max-aspect-ratio: 7/10) 20vw, (max-aspect-ratio: 11/10) 18vw, 12vw"      # about how wide a bag hangs there. How wide exactly is up to home.css, because every one has to fit in whole
+
+
+def hung(code):
+    """One bag on the wall, by itself (scripts/hang.py)."""
+    small = f"/pictures/rack/{code}"
+    return (f'<picture><source type="image/avif" srcset="{small}-240.avif 240w, {small}-400.avif 400w" sizes="{ON_RAIL}">'
+            f'<img src="{small}.webp" width="240" height="{tall(code)}" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture>')
+
+
+def tall(code):
+    """How high the picture of a bag is: a photographed one may have long straps."""
+    with open(os.path.join(ROOT, f"pictures/rack/{code}.webp"), "rb") as fh:
+        head = fh.read(30)
+    return int.from_bytes(head[27:30], "little") + 1      # in a WebP with clear parts the height, less one, is there
 
 
 def rack(bags):
-    """Every color there is, side by side on a few rails. The rails are pictures; over the part that shows of each bag lies the link to it."""
+    """Every color there is, side by side on a few rails, each a link to its bag and each a picture by itself. How many hang on a rail follows from the shape of the screen."""
     codes, by = load("pictures/rack/rack.json")["codes"], {b["code"]: b for b in bags}
     if set(codes) != set(by) or [c for c in codes if by[c]["look"]] != [c for c in codes if c in by][:sum(bool(b["look"]) for b in bags)]:
         print("the rack on the home page is out of date: run  node scripts/home_pictures.js rail rack")
-    codes = [c for c in codes if c in by]
-    steps, rows = "", ""
-    for name, rails, share, _ in RACK:
-        n = -(-len(codes) // rails)
-        steps += f"--{name}:{n - 1};--{name}-step:{(1 - 0.62 * share) / (n - 1) * 100:.4f}%;"
-    kinds = {name: (rails, share, sizes) for name, rails, share, sizes in RACK}
-    for r in range(1, kinds["tall"][0] + 1):
-        files = {name: ", ".join(f"/pictures/rack/{name}-{s}-{r}.webp {s}w" for s in sizes) for name, (rails, _, sizes) in kinds.items() if r <= rails}
-        size = lambda name, w: f'width="{w}" height="{round(round(w * kinds[name][1] * 640 / 420 * 1.01))}"'
-        out = f'<source media="(max-aspect-ratio: 7/10)" srcset="{files["tall"]}" sizes="75vw" {size("tall", 1170)}>'
-        if "mid" in files:
-            out += f'<source media="(max-aspect-ratio: 11/10)" srcset="{files["mid"]}" sizes="100vw" {size("mid", 1640)}>'
-        last = "wide" if "wide" in files else "mid" if "mid" in files else "tall"
-        rows += f'<picture>{out}<img src="{files[last].split()[0]}" srcset="{files[last]}" sizes="100vw" {size(last, kinds[last][2][-1])} alt="" loading="lazy" decoding="async" fetchpriority="low"></picture>'
-    links = "".join(f'<li><a href="/bags/{c}/" data-code="{c}" aria-label="{esc(named(by[c]))}{"" if by[c]["look"] else ", no photo yet"}"></a></li>' for c in codes)
-    return f'<div class="rows" style="{steps}">{rows}<ul aria-label="Every color found so far">{links}</ul></div>'
+    codes = [c for c in codes if c in by and os.path.exists(os.path.join(ROOT, f"pictures/rack/{c}.webp"))]
+    many = "".join(f"--{name}:{-(-len(codes) // rails) - 1};" for name, rails in RACK)
+    links = "".join(f'<li{" class=long" if tall(c) > 240 * 1.54 else ""}><a href="/bags/{c}/" data-code="{c}" aria-label="{esc(named(by[c]))}{"" if by[c]["look"] else ", no photo yet"}">{hung(c)}</a></li>' for c in codes)
+    return f'<div class="rows" style="{many}"><ul aria-label="Every color found so far">{links}</ul></div>'
 
 
 def year(which):
     """A year cut from the cloth of the bag that hangs over it."""
-    return f'<img class="year" src="/pictures/rack/year-{which}.webp" width="1040" height="500" alt="{which}" loading="lazy" decoding="async">'
+    return f'<img class="year" src="/pictures/rack/year-{which}-520.webp" srcset="/pictures/rack/year-{which}-520.webp 520w, /pictures/rack/year-{which}.webp 1040w" sizes="(max-width: 43.99rem) 44vw, 24vw" width="1040" height="500" alt="{which}" loading="lazy" decoding="async">'
 
 
 def names(bag):

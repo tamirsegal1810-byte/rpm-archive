@@ -4,12 +4,23 @@
    The page is made like the front of the bag: lengths of webbing run across it, and whatever there is to see hangs between them. What a
    section says loudest is woven into its strap (.tape, in site.css), and every strap has the color of a bag.
    The reasons are in docs/creative-direction.md. */
-.home { --title: clamp(2rem, 2.7vw, 3rem); --col: clamp(1rem, 2vw, 2.4rem); --air: clamp(3.6rem, 7vw, 7.5rem); --small: 0.95rem; }
+.home { --title: clamp(2rem, 2.7vw, 3rem); --col: clamp(1rem, 2vw, 2.4rem); --air: clamp(3.6rem, 7vw, 7.5rem); --small: 0.95rem;
+    --hangs: drop-shadow(0.15vw 0.35vw 0.35vw #0000004d) drop-shadow(0.6vw 1.5vw 1.5vw #00000047);      /* the shade that a bag throws on the wall behind it: one lamp, above it on the left, for the whole page */
+    --lamp: radial-gradient(75% 60% at 26% 0, #ffffff38, #fff0); }      /* and its light on that wall */
 .home h3, .more b { font: 900 extra-condensed var(--title)/0.95 var(--sans); letter-spacing: -0.005em; text-wrap: balance; }
 .home h3 + p { margin-top: 0.5rem; }
 .home .code { font: 450 1.05rem/1.36 var(--mono); }
 .home p { text-wrap: pretty; }
 .small { font-size: var(--small); }
+
+/* ---------- The straps ----------
+   On this page they are cloth, as the bags under them are: woven in the rows of their letters (scripts/webbing.py), a little rounded, pulled in
+   where the stitches go through, and each throws its shade on whatever hangs from it. */
+.home .tape { --pull: #00000047; }
+.home .tape span::after { background: linear-gradient(#ffffff26 0 1px, #fff0 2px, #0000 calc(100% - 2px), #00000059 calc(100% - 1px)), linear-gradient(#ffffff12, #fff0 30%, #0000 64%, #00000030), url(/cloth/webbing.webp) 0 0 / calc(25.6 * var(--thread)) calc(16 * var(--thread)); }
+.home section > .tape { box-shadow: 0 0.15vw 0.4vw #00000059, 0 0.7vw 1.6vw #0000004d; }
+.home section > .tape::after, .rack .tape::after { --each: calc((100% - 2.5px) / var(--loops, 4)); content: ""; position: absolute; inset: 0 calc(var(--gutter) - clamp(0.4rem, 2vw, 0.8rem) - 1px); background: repeating-linear-gradient(90deg, var(--pull) 1px, #0000 0.055em, #0000 calc(var(--each) - 0.045em), var(--pull) var(--each)); pointer-events: none; }
+:is(.board, .inside) .tape { --pull: #00000024; }      /* less on a light one, or the stitches would be lost in it */
 
 /* ---------- One bag, two photographs, and what is behind them ----------
    Two halves of one height, made by scripts/cover.py: --u is one pixel of theirs on the page, --x is where they meet. Each reaches two
@@ -21,9 +32,9 @@
 .view { container-type: inline-size; background: var(--wall); }
 .doors { --f: 12.35cqw; --s: calc(1.06 * var(--f)); --u: clamp(100cqw / 2800, (var(--h) - var(--s) - 3.9rem) / 428, 100cqw / 1640); --b: clamp(3.9rem, var(--h) - var(--s) - 428 * var(--u), var(--h) * 0.165); --x: 50cqw; position: relative; height: var(--h); overflow: hidden; overflow: clip; }      /* clip: what is only hidden can still be scrolled by the browser, to bring a link into view, and then the cover has slipped */
 .half { position: absolute; inset: 0; }
-.half img { position: absolute; top: calc(-44 * var(--u)); max-width: none; height: auto; }
-.half.black { background: var(--wall); clip-path: inset(0 calc(100% - var(--x) - 1px) 0 0); }
-.half.tan { background: var(--loden); clip-path: inset(0 0 0 var(--x)); }
+.half img { position: absolute; top: calc(-44 * var(--u)); max-width: none; height: auto; filter: drop-shadow(calc(5 * var(--u)) calc(9 * var(--u)) calc(9 * var(--u)) #00000059) drop-shadow(calc(18 * var(--u)) calc(38 * var(--u)) calc(44 * var(--u)) #00000059); }
+.half.black { background: radial-gradient(27cqw 78% at var(--x) 34%, #ffffffb3, #fff0) var(--wall); clip-path: inset(0 calc(100% - var(--x) - 1px) 0 0); }
+.half.tan { background: radial-gradient(50cqw 90% at var(--x) 30%, #8f886966, #57533d00), linear-gradient(100deg, #0000 62%, #0000002e) var(--loden); clip-path: inset(0 0 0 var(--x)); }
 .half.black img { right: calc(100% - var(--x) - 2 * var(--u)); width: calc(662 * var(--u)); }
 .half.tan img { left: calc(var(--x) - 2 * var(--u)); width: calc(602 * var(--u)); }
 .doors .tape { position: absolute; inset: auto 0 var(--b); height: var(--s); display: block; overflow: visible; }
@@ -43,31 +54,36 @@
 .pull:is(:hover, :active) { background: #fff; }
 .pull:focus-visible { outline: 4px solid #000; outline-offset: 0; box-shadow: 0 0 0 7px #fff; }
 
-/* ---------- The rack: every color there is ---------- */
-.rack { --f: 5.7cqw; position: relative; height: var(--h); display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; overflow: clip; background: var(--wall); }
-.rack .tape { z-index: 3; }
+/* ---------- The rack: every color there is ----------
+   Each bag is a picture by itself (scripts/hang.py) and hangs from a length of webbing, its handle tucked behind it: the first ones from the strap
+   with the name of the wall, the others from a narrow one of their own (--lash high), sewn down between every two bags. A bag is as wide as
+   its row lets it be whole, to the ends of its straps: its sheet is 1.52 times as high as it is wide, and all of it but the last twentieth is bag. */
+.rack { --f: 5.7cqw; position: relative; height: var(--h); display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; overflow: clip; background: linear-gradient(#0000 72%, var(--wall)), radial-gradient(120% 130% at 22% -12%, #f5f2ec, var(--wall) 46%, #d9d5cc) var(--wall); }
+.rack .tape { z-index: 4; }
 .rack .tape:focus-visible { outline: none; }
-.rack .tape:focus-visible::after { content: ""; position: absolute; z-index: 2; inset: clamp(1px, 0.3cqw, 4px); border: clamp(2px, 0.25cqw, 3px) solid var(--paper); }      /* an outline would lie under the cloth */
+.rack .tape:focus-visible::after { content: ""; position: absolute; z-index: 2; background: none; inset: clamp(1px, 0.3cqw, 4px); border: clamp(2px, 0.25cqw, 3px) solid var(--paper); }      /* an outline would lie under the cloth */
 .rack .tape span:first-child { flex: 1; }
 .rack .tape span:last-child { flex: none; }
-.rows { --rails: 3; --n: var(--wide); --step: var(--wide-step); --bag: 12.6cqw; position: relative; display: grid; grid-template-rows: repeat(var(--rails), minmax(0, 1fr)); margin-top: calc(var(--bag) * -0.034); }      /* the first rail lies right under the strap */
-.rows picture { min-height: 0; }
-.rows picture img { width: 100%; max-width: none; height: auto; }
-.rows picture:nth-of-type(n+4) { display: none; }
-.rows ul { position: absolute; inset: 0; display: grid; grid-template-rows: repeat(var(--rails), minmax(0, 1fr)); grid-template-columns: repeat(var(--n), var(--step)) minmax(0, 1fr); }
+.rows { --rails: 3; --n: var(--wide); --most: 14.6cqw; --row: calc((var(--h) - 1.06 * var(--f)) / var(--rails)); --bag: min(var(--most), var(--row) * 0.675); --lash: calc(var(--bag) * 0.072); --step: calc((100cqw - 0.87 * var(--bag)) / var(--n)); position: relative; margin-top: calc(-1 * var(--lash)); }
+.rows ul { position: absolute; inset: 0; display: grid; grid-template-rows: repeat(var(--rails), minmax(0, 1fr)); grid-template-columns: repeat(var(--n), var(--step)) minmax(0, 1fr); touch-action: pan-y; }
+.rows li { position: relative; }
+.rows .long { overflow-x: visible; overflow-y: clip; }      /* a photographed bag's loose straps end behind the next length of webbing. Only these: to clip all of them would cost a sixteenth of a second just when the wall opens */
 .rows li a { display: block; height: 100%; }
+.rows li img { position: absolute; left: calc(var(--bag) * -0.065); top: 0; width: var(--bag); max-width: none; height: auto; pointer-events: none; }      /* what shows of a bag is its link, and not what hangs behind the next one */
+.rows::before, .rows::after { content: ""; position: absolute; z-index: 3; inset: 0; background-size: 100% calc(100% / var(--rails)); clip-path: inset(0 0 3px); pointer-events: none; }      /* clipped, or a hair of one more strap would show at the foot */
+.rows::before { background-image: linear-gradient(#0000 calc(var(--lash) - 1px), #00000070 calc(var(--lash) - 1px), #0000002b calc(var(--lash) * 1.7), #0000 calc(var(--lash) * 3)); }      /* the shade under a strap, on whatever hangs from it */
+.rows::after { --deep: calc(100% / var(--rails)); background: linear-gradient(#ffffff1f 0 1px, #0000 1px calc(var(--lash) - 1px), #0009 calc(var(--lash) - 1px) var(--lash), #0000 0) 0 0 / 100% var(--deep), repeating-linear-gradient(var(--nylon) 0 1.5px, #0000 1.5px 4px) 0 0 / 100% var(--deep), linear-gradient(90deg, #7d7b74 2px, #0000 0) calc(var(--bag) * 0.435 + var(--step) * 0.5 - 1px) 0 / var(--step) var(--deep), var(--nylon); -webkit-mask: linear-gradient(#000 var(--lash), #0000 0) 0 0 / 100% calc(100% / var(--rails)); mask: linear-gradient(#000 var(--lash), #0000 0) 0 0 / 100% calc(100% / var(--rails)); }
 /* One pulled out of the row, whole, with its name on a label */
-.rows ul { touch-action: pan-y; }
-.out { --wide-as: calc(var(--bag) * 1.42); position: absolute; z-index: 4; left: 0; top: 0; width: var(--wide-as); text-decoration: none; transform-origin: 50% 0; pointer-events: none; }
-@media (hover: none) { .out { --wide-as: calc(var(--bag) * 1.75); pointer-events: auto; } .rows.hand .out { pointer-events: none; } }
+.out { --wide-as: max(var(--bag) * 1.42, min(15rem, var(--row) * var(--rails) * 0.56)); position: absolute; z-index: 5; left: 0; top: 0; width: var(--wide-as); text-decoration: none; transform-origin: 50% 0; pointer-events: none; }
+@media (hover: none) { .out { --wide-as: max(var(--bag) * 1.75, 10rem); pointer-events: auto; } .rows.hand .out { pointer-events: none; } }
 .out img { width: 100%; height: auto; }
 .out span { position: relative; left: 50%; display: block; width: max-content; max-width: 15rem; margin-top: calc(var(--wide-as) * -0.14); translate: -50% 0; padding: 0.5rem 0.9rem 0.6rem 1.25rem; background: var(--paper); color: #000; box-shadow: 0 2px 8px #0006; font-size: 0.95rem; line-height: 1.25; }
 .out span::before { content: ""; position: absolute; inset: 0.4rem auto 0.4rem 0.5rem; border-left: 2px dashed #0005; }
 .out b { display: block; font-weight: 700; text-wrap: balance; }
 .out i { display: block; font: 450 0.9rem/1.35 var(--mono); }
 .out small { display: block; margin-top: 0.15rem; font-size: 0.82rem; }
+.rows li:focus-within { z-index: 2; }
 .rows li a:focus-visible { outline: 3px solid #fff; outline-offset: -3px; box-shadow: 0 0 0 3px #000; }
-.probe { position: absolute; visibility: hidden; width: var(--bag); height: 0; }
 .under { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.4rem var(--col); align-items: center; padding: calc(var(--air) * 0.5) var(--gutter); background: var(--wall); }
 .under > p:first-child { max-width: 37em; font-size: var(--line); line-height: 1.42; font-weight: 480; }
 .under .button { float: right; }
@@ -98,25 +114,26 @@
 .tells p { font-size: var(--line); line-height: 1.45; }
 .tells p + p { margin-top: 1rem; }
 .tells .small { font-size: var(--text); }
-.board { background: #11141d; color: #fff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col); padding: 0 var(--gutter); overflow: hidden; overflow: clip; }
-.board .tape { --f: 9.9vw; --strap: #b7c7d7; --ink: #161a26; --sew: #7e90a4; --rib: #0000000d; grid-column: 1 / -1; margin: 0 calc(-1 * var(--gutter)); }
+.board { background: radial-gradient(34vw 52vw at 66% 46%, #323b52, #11141d00) #11141d; color: #fff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col); padding: 0 var(--gutter); overflow: hidden; overflow: clip; }
+.board .tape { --f: 9.9vw; --strap: #b7c7d7; --ink: #161a26; --sew: #5c7087; --rib: #0000000d; grid-column: 1 / -1; margin: 0 calc(-1 * var(--gutter)); }
 .held { position: relative; grid-column: 6 / 12; margin: 14.5vw 0 12.5vw; }
 .held img { width: 100%; }
 .held svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; stroke-width: 5; }
 .deck path { fill: #f4f1e81a; stroke: var(--paper); stroke-dasharray: 17 12; }
-.deck .bolts { stroke-width: 11; stroke-linecap: round; stroke-dasharray: none; }
+.deck .bolts { stroke-width: 15; stroke-linecap: round; stroke-dasharray: none; }
+.deck .heads { stroke: #11141d; stroke-width: 8; stroke-linecap: round; stroke-dasharray: none; }
 .size { color: #b7c7d7; stroke-width: 2.5; }
 .size text { fill: currentColor; stroke: none; font: 450 27px var(--mono); }
 .board .tells { position: sticky; top: calc(var(--rail) + 22vh); grid-column: 1 / 5; grid-row: 2; align-self: start; margin: 14vw 0; }      /* stays beside the board while it passes */
 .board .tells p:first-child { font-size: var(--head); line-height: 1.3; font-weight: 650; }
 
 /* ---------- Four fronts ---------- */
-.fronts { background: var(--cement); }
+.fronts { background: var(--lamp), var(--cement); }
 .fronts .tape { --f: 9.4vw; }
 .fronts ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .fronts li > a { position: relative; display: flex; flex-direction: column; height: 100%; text-decoration: none; }
 .fronts li img { height: auto; }
-.fronts li img:first-child { position: relative; z-index: 2; width: 80%; margin: -2.4vw auto 0; }
+.fronts li img:first-child { position: relative; z-index: 2; width: 80%; margin: -2.4vw auto 0; filter: var(--hangs); }
 .fronts .year { width: 96%; margin: -7.5vw auto 0; }
 .fronts li div { padding: 1rem 1rem 1.6rem var(--col); }
 .fronts li:first-child div { padding-left: var(--gutter); }
@@ -128,10 +145,10 @@
 .fine p:first-child { max-width: 25em; font-size: var(--head); line-height: 1.32; font-weight: 650; }
 
 /* ---------- Black on black ---------- */
-.again { background: var(--wall); }
+.again { background: var(--lamp), var(--wall); }
 .again .tape { --f: 12.35vw; }
 .study { position: relative; aspect-ratio: 1310 / 1060; margin: 3.2vw var(--gutter) 2.6vw; }
-.study > picture img { position: absolute; left: 24%; top: 2.8%; width: 52%; height: auto; }
+.study > picture img { position: absolute; left: 24%; top: 2.8%; width: 52%; height: auto; filter: var(--hangs); }
 .study > svg { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; color: #fff; stroke-width: 1.5; mix-blend-mode: difference; pointer-events: none; }      /* dark on the wall, light on the bag */
 .study .ends { stroke-width: 9; stroke-linecap: round; }
 .study li { position: absolute; width: 21.7%; }
@@ -157,7 +174,7 @@
 
 /* ---------- Look inside ---------- */
 .inside { background: var(--nylon); color: #fff; }
-.inside .tape { --f: 12.35vw; --strap: #a99c74; --ink: #23211a; --sew: #756a49; --rib: #0000000d; }
+.inside .tape { --f: 12.35vw; --strap: #a99c74; --ink: #23211a; --sew: #5f5538; --rib: #0000000d; }
 .inside ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .inside li a { display: block; text-decoration: none; }
 .inside li img { width: 100%; height: auto; }
@@ -167,15 +184,15 @@
 .inside li a:hover h3 { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
 
 /* ---------- On paper: the name before, and the name ---------- */
-.page { background: #b3a981; }
-.page .tape { --f: 6.4vw; --strap: var(--loden); --sew: #8f8a6e; }
+.page { background: var(--lamp), #b3a981; }
+.page .tape { --f: 6.4vw; --strap: var(--loden); --sew: #a8a384; }
 .page .tape span:first-child { flex: 1; }
 .page .tape span:last-child { flex: none; width: 50%; padding-left: calc(var(--col) / 2); }
 .desk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem var(--col); padding: calc(var(--air) * 0.6) var(--gutter) var(--air); }
 .desk figure { display: flex; flex-direction: column; gap: 1.5rem; }
 .desk figcaption p { max-width: 34em; line-height: 1.45; }
 .desk figcaption p + p { margin-top: 0.7rem; }
-.leaf { display: flex; flex-direction: column; aspect-ratio: 299 / 350; background: var(--paper); color: var(--nylon); text-decoration: none; box-shadow: 0 1px 2px #0005, 0 1rem 2.6rem #0003; overflow: hidden; }
+.leaf { display: flex; flex-direction: column; aspect-ratio: 299 / 350; background: linear-gradient(98deg, #fff9, #fff0 34%, #0000 70%, #0000000d) var(--paper); color: var(--nylon); text-decoration: none; box-shadow: 0 1px 2px #0005, 0 1rem 2.6rem #0003; overflow: hidden; }
 .leaf .wide { flex: 1; min-height: 0; }
 .leaf .wide img { width: 100%; height: 100%; object-fit: cover; }
 .ruled { display: flex; justify-content: space-between; padding: 0.36em 5% 0.3em; border-bottom: 1px solid #0006; font: 900 extra-condensed clamp(1.5rem, 3.1vw, 3.8rem)/1.02 var(--sans); text-transform: uppercase; }
@@ -190,11 +207,11 @@
 
 /* ---------- Who was this one made for ----------
    The bag hangs from the strap by its own handle, on the red of the flag that is sewn to it. */
-.whose { background: #a3172b; color: #fff; }
+.whose { background: radial-gradient(60% 85% at 25% 18%, #c4213a, #a3172b00), linear-gradient(#0000 40%, #0000002e) #a3172b; color: #fff; }
 .whose .tape { --f: 8.15vw; }
 .red { display: grid; grid-template-columns: 1fr 1fr; }
-.hangs-there { width: 80%; margin: 0 auto 3vw; }
-.hangs-there img { width: 100%; height: auto; }
+.hangs-there { width: 80%; margin: -0.7vw auto 3vw; }      /* the hook goes behind the strap */
+.hangs-there img { width: 100%; height: auto; filter: var(--hangs); }
 .whose .tells { align-self: center; padding: var(--air) var(--gutter); }
 .whose .tells p { max-width: 26em; font-size: var(--head); line-height: 1.42; font-weight: 500; }
 .whose .tells .code { margin-top: 1.6rem; font-size: 1.4rem; }
@@ -237,13 +254,11 @@
     .intro p + p { max-width: 34em; margin-top: 0.35rem; }
     .pull { grid-row: 1; align-self: end; justify-self: start; position: relative; bottom: 0.9rem; left: var(--x); }
     .rack { --f: 7.6cqw; }
-    .rows { --rails: 4; --n: var(--mid); --step: var(--mid-step); --bag: 17.2cqw; }
-    .rows picture:nth-of-type(4) { display: block; }
+    .rows { --rails: 4; --n: var(--mid); --most: 20cqw; }
 }
 @media (max-aspect-ratio: 7/10) {
     .rack { --f: 8.5cqw; }
-    .rows { --rails: 5; --n: var(--tall); --step: var(--tall-step); --bag: 27cqw; }
-    .rows picture:nth-of-type(5) { display: block; }
+    .rows { --rails: 5; --n: var(--tall); --most: 31cqw; }
 }
 
 /* A phone with little height, or on its side: the bag before the words */
@@ -329,7 +344,8 @@
     .home { --title: 1.4rem; --air: 1.4rem; --col: 1rem; --strap: #fff; }
     .home .tape { --f: 2.5rem !important; display: block; margin: 0 0 0.6rem !important; color: #000; }
     .home .tape span, .home .tape span:is(:first-child, :last-child) { display: inline; padding: 0 !important; background: none; }
-    .home .tape::before, .home .tape span::after { content: none; }
+    .home .tape::before, .home section > .tape::after, .rack .tape::after, .home .tape span::after { content: none; }
+    .home section > .tape { box-shadow: none; }
     .home section, .under { background: none !important; color: #000; margin-top: 1.2rem; }
     .home :is(.tells, .fine, .under, .desk, .behind, .more ul) { padding: 0; }
     .home :is(p, h3, .leaf, .inside li p) { color: #000; }
@@ -341,16 +357,17 @@
     .doors, .doors > *, .intro > p, .rack .tape { transform: none !important; opacity: 1 !important; visibility: visible !important; }
     .half { position: absolute; height: 10.5cm; }
     .half.black, .half.tan { background: none; }
+    .home img { filter: none !important; }
     .doors .tape::after, .intro::before { content: none; }
     .doors .tape, .doors .tape span { position: static; height: auto; clip-path: none; transform: none !important; }
     .intro { position: static; width: auto; margin: 0 0 1rem; padding: 0; }
-    .rack { display: block; margin-top: 1.2rem; }
-    .rows { --rails: 3 !important; height: 10.4cm; margin: 0; overflow: hidden; break-inside: avoid; }
-    .rows picture:nth-of-type(n+4) { display: none !important; }
+    .rack { display: block; margin-top: 1.2rem; background: none; }
+    .rows { --rails: 4 !important; --n: var(--mid) !important; --row: 2.6cm; height: 10.4cm; margin: 0; overflow: hidden; break-inside: avoid; }      /* all of them, on four rails */
 
     .board { display: grid; overflow: hidden; }
     .held { grid-column: 7 / 13; width: auto; margin: 2.6cm 1cm 2cm; }
     .deck path { stroke: #000; fill: #0000; }
+    .deck { transform: none !important; }      /* under its straps, wherever the page was scrolled to */
     .board .tells { position: static; grid-column: 1 / 7; margin: 0; align-self: center; }
     .fronts li img:first-child { margin-top: 0; }
     .study { margin: 0; }

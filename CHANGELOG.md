@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-26: the front page, finished
+
+Same page, same order, same words but for one. What changed is how it is made.
+
+- **The rack of seventy-five.** Every bag is a picture of its own now, hangs whole in every window, and throws a shadow. Before, three to five long pictures were packed with all of them, and a low window cut the bags in half. The drawn ones have folds, thread and cast shadows (`scripts/hang.py`); their colors are the ones on record, as before. No two hang quite alike.
+- **The ones nobody has photographed** hang at its end as paper patterns, with the lines of their model and their code. Before, they were blank outlines. The sentence under the rack says "paper" instead of "dashed".
+- **One light for the photographs.** They were taken in different rooms, and side by side it showed: the Japan bag was brown, the straps of the navy one went from cream to lilac. On the front page black nylon is black now and one color is one color (`scripts/light.py`). Nothing is painted, and creases, lint and wear are where they were. The photographs in the archive, the pages of the bags and the research files are untouched. About says so.
+- **Shadows** behind every bag that is cut out, all from one lamp, and a little light on the walls.
+- **The straps are cloth**: woven in the rows of their letters, rounded, pulled in at the stitches (`cloth/webbing.webp`, 12 KB).
+- The four years cut from cloth come in two sizes, so that a phone no longer loads the large one.
+- **On paper** all seventy-five are there. Before, 57 were: the last rail was cut off. And the board lies under its straps, wherever the page was scrolled to.
+
+To go back: revert this commit and run `build.py`.
+
 ## 2026-12-25: a date of its own
 
 - Every page says at its foot when the archive was last updated, and in its code as well. Google had taken a date off a bag's label, July 15, 2019, for the date of the front page. The day comes from the newest entry of this file.

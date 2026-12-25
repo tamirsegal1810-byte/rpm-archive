@@ -64,20 +64,18 @@
     document.addEventListener('DOMContentLoaded', () => {
         if (!window.BAGS || !window.LOOK) return;
         const bags = new Map(BAGS.map(b => [b.code, b])), out = document.createElement('a'), img = new Image(), label = document.createElement('span'), called = document.createElement('b'), code = document.createElement('i'), since = document.createElement('small'), links = $$('li a', rows);
-        const EMPTY = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-54 -1 108 164.57"><path fill="#e9e6e0" stroke="#1b1b1a" stroke-width=".8" stroke-dasharray="3 2" d="M38.4 88C38 80 37.6 77 36.8 74 34 58 30.500 43 27.6 34 25 25.500 18 21 11.200 21V15a11.200 14.600 0 0 0-22.400 0v6C-18 21-25 25.500-27.600 34-30.500 43-34 58-36.800 74-37.600 77-38 80-38.400 88H-40.900a6 6 0 0 0-6 6v30.400a8 8 0 0 0 8 8H-35.500c2 5 6 8 11 8h49c5 0 9-3 11-8H38.900a8 8 0 0 0 8-8V94a6 6 0 0 0-6-6z"/></svg>')}`;
-        out.className = 'out'; out.tabIndex = -1; out.hidden = true; out.setAttribute('aria-hidden', 'true'); img.alt = ''; img.width = 420; img.height = 640; img.src = EMPTY; label.append(called, code, since); out.append(img, label); rows.append(out);
-        const probe = document.createElement('i'); probe.className = 'probe'; rows.append(probe);      // as wide as a bag on the rails
+        out.className = 'out'; out.tabIndex = -1; out.hidden = true; out.setAttribute('aria-hidden', 'true'); img.alt = ''; img.width = 588; img.height = 896; label.append(called, code, since); out.append(label); rows.append(out);      // its picture joins it with the first bag
         let on = null, swing = null, finger = false, mouse = null, moved = false, first = links[0];
         const place = a => {
-            const r = rows.getBoundingClientRect(), s = a.getBoundingClientRect(), w = out.offsetWidth, high = out.offsetHeight, bag = parseFloat(getComputedStyle(probe).width), half = Math.max(w * 0.4, label.offsetWidth / 2 + 8);
-            const x = Math.max(half, Math.min(r.width - half, s.left - r.left + bag * 0.31));      // the middle of a bag lies 0.31 of its sheet to the right of where it shows
+            const r = rows.getBoundingClientRect(), s = $('img', a).getBoundingClientRect(), w = out.offsetWidth, high = out.offsetHeight, half = Math.max(w * 0.4, label.offsetWidth / 2 + 8);
+            const x = Math.max(half, Math.min(r.width - half, s.left - r.left + s.width / 2));
             out.style.left = `${(x - w / 2).toFixed(1)}px`; out.style.top = `${Math.max(0, Math.min(r.height - high - 8, s.top - r.top)).toFixed(1)}px`;
         };
         const pull = a => {
             if (a === on || !free) return; on = a; const b = bags.get(a.dataset.code); if (!b) return;
-            const src = LOOK[b.code] ? `/pictures/rail/${b.code}.webp` : EMPTY, next = new Image(); next.src = src;
+            const src = `/pictures/rail/${b.code}.webp`, next = new Image(); next.src = src;
             next.decode().then(() => {
-                if (on !== a) return; img.src = src; called.textContent = b.parts.join(' / '); code.textContent = b.code.replace('-', ' '); since.textContent = `${b.told} ${!LOOK[b.code] ? 'No photo yet.' : LOOK[b.code].photo ? 'Photograph.' : 'Drawing.'}`; out.href = a.href; out.hidden = false; place(a);
+                if (on !== a) return; img.src = src; img.width = next.naturalWidth; img.height = next.naturalHeight; out.prepend(img); called.textContent = b.parts.join(' / '); code.textContent = b.code.replace('-', ' '); since.textContent = `${b.told} ${!LOOK[b.code] ? 'No photo yet.' : LOOK[b.code].photo ? 'Photograph.' : 'Drawing.'}`; out.href = a.href; out.hidden = false; place(a);
                 if (swing) swing.cancel(); if (!calm.matches) swing = out.animate([{ transform: 'translateY(-1.2rem) scale(.9)' }, { transform: 'none' }], { duration: 170, easing: 'cubic-bezier(.2,.8,.2,1)' });
             }, () => {});
         };
