@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26: a last line about the keeper
+
+- “Behind the archive”, on About, ends with a line of its own: “I looked for whoever was keeping track of this bag, and found no one. So that’s my job now.” It says what was looked for and not found, as the record does. It does not say that nobody at Nike keeps track.
+
+To go back: revert this commit and run `build.py`.
+
 ## 2026-12-26: what the research files cover, and LinkedIn
 
 Two small points, from a reading of the site from outside.
