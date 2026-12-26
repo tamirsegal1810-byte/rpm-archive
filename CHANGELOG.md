@@ -1,5 +1,45 @@
 # Changelog
 
+## 2026-12-26: the record checked against its sources
+
+An outside review of the site listed what did not agree with itself. Each point was looked up in the record, and at its source where that could be opened. A second reader then went through the result, and what that reading found is in here too.
+
+**What the pages say**
+
+- **The Japan bag.** Its page said that Nike describes the badge. The words, “a patch of two Eiffel towers flipped in opposite directions”, are the description of one photograph in Nike’s press release (its alt text), a detail of a hoodie’s sleeve. The article’s own text does not mention the badge. The page says so now, and says that the patch is taken for the badge on the bag by comparing photographs. So do the bag’s entry and its claim in the record (RPM-UNIT-003, RPM-SOURCE-162, RPM-CLAIM-028). The band is on one cuff of the jersey; the other says SKATE (RPM-SOURCE-123). The entry of 25 December, below, put it more strongly than that.
+- **2013 and 2014.** The history set “The name” under 2013. The model turns up in 2013, the name by the spring of 2014. The heading is now “The model before the name”, and the paragraph on the name has an address of its own, `/history/#y2014`.
+- **The oldest page with the name.** The essay said May 2014, the other pages the catalog for summer 2014. Both are right. The catalog prints no date: a mark beside the bag, 4-1, is read as delivery from April 1, and no page gives the catalog a year of its own any more. The magazine post is dated by its address, around May 5. The essay keeps its sentence on the oldest dated page and names the catalog beside it; the first page, the history and Which RPM is it say how the catalog is dated.
+- The history spoke of one dealer catalog. There are several by now, and it no longer counts them.
+- **Stitched panels.** Which RPM is it dated them from 2014, the first page from 2015. The catalog that shows them is of November 2014, for fall 2015. Which RPM is it gives 2015 now and names the catalog, and the first page says what its four years are: the first in which a front is known to have been sold, or made for sale.
+- **Photographs.** About said that each bag’s page shows its photograph as it was taken. Measured: of the six cut-outs on the walls, three are darker than the photographs they were cut from, one is lighter, one is as its photograph, and one is cut from a photograph that is not on its page. About and each bag’s page now say what was done to the picture on the wall. About also says that the photographs under it are copies made for the site, not the camera’s files, and names the two bags whose photographs have lost their room as well. The cut-outs themselves are as they were.
+- **In the research files** a source’s photographs were said to be on Nike’s server whenever the source was Nike’s, also where the catalog is known from a copy on a shop’s. The page now names the server each photograph is on.
+
+**Finding a bag**
+
+- The field in the rail was a link that looked like a field. It is a field now: what is typed there goes on in the search, and so does a word put together from several keys, as in Japanese. On a phone its place is taken by a button, as before. Without scripts no search can answer, so no field is shown, and Which RPM is it says where a code can be looked up.
+- **Identify yours** leads to Which RPM is it from three more places: under the wall on the first page, beside the search on the wall of bags, and in the search itself.
+- The band over the wall of bags has one strap from a tablet up and two under that, whatever its count says. Before, it grew to three straps on a phone as soon as a color was chosen, and in a window 577 to 697 pixels wide, with a search or a model chosen up to 762, its field ran out of the page at the right. Where room is short the count shows “43 of 75” and leaves “bags” to be said.
+- Which RPM is it was wider than the screen of a phone narrower than 372 pixels. Its heading fits now.
+- The research files’ own search takes a code as a label prints it, BA2037 330, and finds a logged bag by Nike’s name for its color.
+
+**The research files without scripts**
+
+- New: `/research/records/`, written by `build.py`: every unit, code, source, claim and gap on one plain page, each with an address, such as `/research/records/#RPM-SOURCE-137`. A claim that no longer stands says so beside its number. The session log and the old register of before October 2026 are not on it. The research files point to it before any script has run.
+
+**Smaller things**
+
+- On the first page only the cover has letters as large as the cover’s: the straps of Black on black and Look inside are as high as their neighbors now.
+- The essay’s own typeface is sent for with the page. Before, its lines moved a little when it arrived.
+- On a fast line, pictures further down a page are sent for from three screens away, so that a quick scroll finds fewer empty places. Not on a slow line, where it would hold up what is needed first.
+- About says what to photograph and what each of the two ways to send it does, and both ask under which name the photographs may be shown.
+- On the first page, in a low and wide window, the last words of the cover ran under its strap. They step aside now, the last sentence first.
+- Going from a bag to the research files no longer leaves an error behind in the browser.
+- The tests measure a page against the screen’s own width. Before, they could not see a page that a phone shows smaller because it is too wide.
+
+In the record itself: the entries of RPM-UNIT-003 and RPM-SOURCE-162, the note of RPM-CLAIM-028 and a session of 26 December. No date, code or status changed.
+
+To go back: revert this commit and run `build.py`.
+
 ## 2026-12-26: the front page, finished
 
 Same page, same order, same words but for one. What changed is how it is made.

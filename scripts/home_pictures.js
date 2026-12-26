@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Cuts the pictures of the home page. Every one comes from a photograph in photos/, by the table below: which photograph, and
    which part of it. They are cropped, made smaller and put into one light, because they were taken in different rooms (scripts/light.py).
-   Nothing is painted in. The photographs themselves and every other page stay as the camera saw them.
+   Nothing is painted in. The photographs themselves and every other page are not touched by it.
 
      node scripts/home_pictures.js                 all of them (about a minute)
      node scripts/home_pictures.js photos          only the crops, into photos/home/

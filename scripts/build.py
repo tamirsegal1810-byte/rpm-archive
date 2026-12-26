@@ -5,7 +5,7 @@ Run from anywhere:    python3 scripts/build.py            writes every page
                       python3 scripts/build.py --check    only says whether the pages are up to date
 
 What it reads: corpus/*.csv (the record; never written to), cloth/look.js (how each bag looks) and pages/ (the texts).
-What it writes: index.html, bags/, history/, essay/, about/, 404.html, bags.js, research/dublin-core.csv and dublin-core-photos.csv, sitemap.xml and
+What it writes: index.html, bags/, history/, essay/, about/, 404.html, bags.js, research/records/ (the record as one plain page), research/dublin-core.csv and dublin-core-photos.csv, sitemap.xml and
 robots.txt. Do not edit those by hand: the next run replaces them. Standard library only.
 """
 import csv
@@ -279,6 +279,9 @@ def stage(bag, wall):
     <div class="go">{main}{steps}</div></div></div><div class="hook">{sides}</div></div>{note}{spectrum(bag, wall) if look else ''}</section>"""
 
 
+SERIF = '\n    <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4.woff2" crossorigin>'      # the essay's own letters, sent for with the page: without this they come after the first words are up, and the lines move
+
+
 def page(path, title, description, body, *, picture_=None, extra="", here="", cls="", data=None, index=True):
     """The frame every page shares: head, the webbing, the search, the foot."""
     url = f"{SITE}/{path}"
@@ -321,7 +324,7 @@ def page(path, title, description, body, *, picture_=None, extra="", here="", cl
     <a class="skip" href="#main">Skip to the content</a>
     <header class="rail"><div class="strap">
         <a class="brand" href="/">RPM Archive</a>
-        <a class="find-open" href="/bags/" data-find aria-label="Find a bag"><span>Find a bag</span>{icon('find')}</a>
+        <form class="find-open" action="/bags/" role="search" data-find><input type="search" name="q" placeholder="Find a bag" aria-label="Find a bag by its code or color" aria-haspopup="dialog" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="submit" aria-label="Find a bag" aria-haspopup="dialog">{icon('find')}</button></form>
         <nav aria-label="Site">{nav}</nav>
     </div></header>
     <div class="shade"></div>
@@ -412,7 +415,7 @@ def photos(bag):
         badge = os.path.exists(os.path.join(ROOT, f"photos/web/{u}-badge.jpg"))        # a mark of its own, close up
         shown = [(f"/photos/web/{u}-bag.jpg", f"/photos/construction/{u}-bag.jpg", "The front" if back else "The whole bag")] + ([(f"/photos/web/{u}-back.jpg", f"/photos/construction/{u}-back.jpg", "The back")] if back else []) + ([(f"/photos/web/{u}-badge.jpg", f"/photos/construction/{u}-badge.jpg", "The badge on the side pocket")] if badge else []) + [(f"/photos/web/{u}-label.jpg", f"/photos/web/{u}-label-whole.jpg", "The label inside")]
         held = " " + esc(bag["look"]["held"]) if (bag["look"] or {}).get("held") else ""
-        return "<h2>Photographs</h2>" + row(shown, f"{esc(by) + '’s' if by else 'the archive’s own'} {bag['code']}") + f"<p>{f'This bag belongs to {esc(by)}, who photographed it for the archive and lets it show the pictures. The room behind the bag is cut away.' if by else 'This bag is in the archive’s own hands. The picture above is a photograph of it, cut out of its background.'}{held}</p>"
+        return "<h2>Photographs</h2>" + row(shown, f"{esc(by) + '’s' if by else 'the archive’s own'} {bag['code']}") + f"<p>{f'This bag belongs to {esc(by)}, who photographed it for the archive and lets it show the pictures. The room behind the bag is cut away, in the picture above and in the photographs here. In the picture above the light is set for the wall as well, so it can be darker or lighter than they are.' if by else 'This bag is in the archive’s own hands. The picture above is a photograph of it, cut out of its background and with its light set for the wall, so it can be darker or lighter than the photographs here.'}{held}</p>"
     if not bag["shot"]:
         return '<h2>Have one?</h2><p>No photo of this color has turned up yet. <a href="{{send}}">Send one to the archive</a>.</p>'.replace("{{send}}", send_link(bag["code"]))
     s = bag["shot"]["from"]
@@ -455,7 +458,7 @@ def send_link(code=""):
     """A message on Reddit to the archive's keeper, begun: most who have an RPM are there already. Nothing sent this way enters the record before it is checked."""
     from urllib.parse import quote
     subject = f"A photo of {code}" if code else "A bag for the archive"
-    text = f"Code on the label: {code}\n\nPhotos (front, back, and the label inside if you can):\n\nMay the archive show them?\n"
+    text = f"Code on the label: {code}\n\nPhotos (front, back, and the label inside if you can):\n\nMay the archive show them? Under which name?\n"
     return esc(f"https://www.reddit.com/message/compose/?to=tamir86&subject={quote(subject)}&message={quote(text)}")
 
 
@@ -463,7 +466,7 @@ def github_link(code=""):
     """The other way in: a new issue on GitHub, for those who have an account."""
     from urllib.parse import quote
     title = f"A photo of {code}" if code else "A bag for the archive"
-    body = f"Code on the label: {code}\n\nPhotos (front, back, and the label inside if you can):\n\nMay the archive show them? Whose are they?\n"
+    body = f"Code on the label: {code}\n\nPhotos (front, back, and the label inside if you can):\n\nMay the archive show them? Whose are they, and under which name?\n"
     return esc(f"{REPO}/issues/new?title={quote(title)}&body={quote(body)}")
 
 
@@ -586,6 +589,53 @@ BESIDES = {"keeper": "crm:P50_has_current_keeper", "note": "skos:note"}         
 MADE_IN_SERIES = "crm:E99_Product_Type"                    # a color is no one bag and no heap of bags: it is what CIDOC CRM calls a product type
 VIEWS = (("construction/{}-bag.jpg", "front"), ("construction/{}-back.jpg", "back"), ("construction/{}-badge.jpg", "badge"), ("labels/{}.jpg", "label"), ("labels/{}-composition.jpg", "composition label"), ("labels/{}-care.jpg", "care label"))
 PHOTO_TERMS = "identifier title type subject creator format rightsHolder rights".split()
+
+
+# The research files read the record with scripts. This is the same record as one plain page, for whoever reads without them, searches in the page,
+# or wants an address for one record: each field as the record has it, under the names the research files give it.
+PLAIN = (
+    ("units", "Labels read", "unit", "unit_id", "/research/#/unit/", (("model_name", "Model"), ("colorway_name", "Colourway name"), ("style_code", "Style code"), ("color_suffix", "Colour suffix"), ("production_date", "Production date"), ("factory_code", "Factory"), ("region_labels", "Region labels"), ("label_photo", "Label photograph"), ("label_form_notes", "Form of the label"), ("hangtag", "Hangtag"), ("hangtag_photo", "Hangtag photograph"), ("qr_sticker", "QR sticker"), ("body_material", "Body material"), ("print_motif", "Print motif"), ("modular_attachment", "Modular attachment"), ("molle", "MOLLE"), ("padding", "Padding"), ("hardware", "Hardware"), ("custody", "Custody"), ("condition", "Condition"), ("observed_date", "Observed"), ("first_documented", "First documented"), ("source_ref", "Source"), ("notes", "Notes"))),
+    ("codes", "Style codes", "code", "style_code", "/research/#/code/", (("model_name", "Model"), ("status", "Status"), ("release_date", "Release date"), ("release_source_id", "Release source"), ("first_documented", "First documented"), ("first_documented_source_id", "First documented in"), ("color_suffixes_observed", "Suffixes observed"), ("production_dates_observed", "Production dates observed"), ("factories_observed", "Factories observed"), ("unit_count", "Units"), ("witness_unit_ids", "Witnesses"), ("period_assignment", "Period assignment"), ("notes", "Notes"))),
+    ("sources", "Sources", "source", "source_id", "/research/#/source/", (("source_type", "Type"), ("publisher", "Publisher"), ("url", "URL"), ("archived_url", "Archived copy"), ("publication_date", "Published"), ("accessed_date", "Accessed"), ("attests", "Attests"), ("style_codes_named", "Style codes named"), ("model_names_named", "Models named"), ("earliest_known_for", "Earliest known for"), ("notes", "Notes"))),
+    ("claims", "Claims", "claim", "claim_id", "/research/#/claim/", (("statement", "Statement"), ("claim_type", "Type"), ("status", "Status"), ("evidence_unit_ids", "Units cited"), ("evidence_source_ids", "Sources cited"), ("construction_criterion", "Construction criterion"), ("confidence", "Confidence"), ("raised_date", "Raised"), ("superseded_by", "Superseded by"), ("notes", "Notes"))),
+    ("gaps", "Gaps", "gap", "gap_id", "/research/#/gap/", (("gap_type", "Type"), ("span", "Span"), ("description", "What is missing"), ("what_would_close_it", "What would close it"), ("searched_where", "Searched"), ("last_searched", "Last searched"), ("status", "Status"), ("closed_by", "Closed by"))),
+)
+
+
+def records():
+    """Every unit, code, source, claim and gap of the record, on one page without scripts."""
+    tables = {name: read(f"corpus/rpm-{name}.csv") for name, *_ in PLAIN}
+    known = {row[key] for name, _, _, key, _, _ in PLAIN for row in tables[name]}
+    at = lambda id_: f"code-{id_}" if re.fullmatch(r"[A-Z]{2}\d{4}", id_) else id_
+
+    def linked(value, folder=""):                          # addresses and the record's own numbers lead somewhere; the rest is the record's text, marks and all
+        if folder and os.path.exists(os.path.join(ROOT, "photos", folder, value)):       # the name of a photograph that is kept here leads to the photograph
+            return f'<a href="/photos/{folder}/{esc(value)}">{esc(value)}</a>'
+        out, last = [], 0
+        for m in re.finditer(r"https?://[^\s;,)\]]+|RPM-(?:UNIT|SOURCE|CLAIM|GAP)-\d{3}(?![\w-]|\.\w)", value):      # not the number inside a file's name: RPM-UNIT-003-bag.jpg
+            hit = m[0].rstrip(".")
+            out.append(esc(value[last:m.start()]))
+            out.append(f'<a href="{esc(hit)}" rel="noopener">{esc(hit)}</a>' if hit.startswith("http") else f'<a href="#{hit}">{hit}</a>' if hit in known else hit)
+            last = m.start() + len(hit)
+        return "".join(out) + esc(value[last:])
+
+    kept = {"label_photo": "labels", "hangtag_photo": "hangtags"}
+    gone = lambda name, row: row["status"] if name == "claims" and row["status"] in ("retracted", "superseded") else ""       # a claim that no longer stands
+
+    parts = []
+    for name, title, one, key, where, fields in PLAIN:
+        rows = "".join(f'<div class="record{" gone" if gone(name, row) else ""}" id="{at(row[key])}"><h3>{esc(row[key])}{f" <b>{gone(name, row)}</b>" if gone(name, row) else ""}</h3><dl>' + "".join(f"<dt>{label}</dt><dd>{linked(row[f], kept.get(f, ''))}</dd>" for f, label in fields if row.get(f))
+                       + f'</dl><p><a href="{where}{esc(row[key])}">This {one} in the research files</a></p></div>' for row in tables[name])
+        parts.append(f'<section id="{name}"><h2>{title}</h2><p>{count(len(tables[name]), "record")}.</p>{rows}</section>')
+    jumps = "".join(f'<a class="button quiet" href="#{name}">{title} <small>{len(tables[name])}</small></a>' for name, title, *_ in PLAIN)
+    n = {name: len(rows) for name, rows in tables.items()}
+    return f"""<h1 class="tape title"><span>The record,</span> <span>plain</span></h1>
+<article class="plain records">
+<p class="say">The research files as plain text: {n["units"]} bags whose label has been read, {n["codes"]} style codes, {n["sources"]} sources, {n["claims"]} claims and {n["gaps"]} gaps. This page needs no scripts, and every record on it has an address of its own, such as <a href="#RPM-SOURCE-137">rpmarchive.net/research/records/#RPM-SOURCE-137</a>.</p>
+<p class="say">The <a href="/research/">research files</a> show the same records with their photographs, and with what cites what. Two things are not on this page. The old register of before October 2026, whose codes still wait for a bag, is in the research files, and the log of the sessions is with <a href="{REPO}/tree/main/corpus">the data on GitHub</a>. Marks in square brackets are the record’s own: [infer] where something was worked out, [confirm] where it still needs checking, at times with a word on how, as in [confirm in hand]. A claim that no longer stands says so beside its number.</p>
+<p class="go">{jumps}</p>
+{"".join(parts)}
+</article>"""
 
 
 def dublin_core(bags, units, sources, look):
@@ -755,10 +805,11 @@ def build():
     out["index.html"] = page("", "RPM Archive: Nike SB RPM backpack history", "An independent visual archive of the Nike SB RPM backpack: its construction, its colors and how it changed, from 2007 on.", home_, data=site, extra=f'\n    <meta name="google-site-verification" content="{GOOGLE}">' + home.head() + old, cls="home", picture_=home.SHARE)
     out["bags/index.html"] = page("bags/", f"Nike SB RPM backpack: all {len(bags)} colors found so far | RPM Archive", f"All {len(bags)} colors of the Nike SB RPM found so far. Browse them by color, model or year, or search by the code on the label.", fill(load("bags.html")), here="bags", cls="collection", data={"@context": "https://schema.org", "@type": "CollectionPage", "name": "The bags", "url": SITE + "/bags/"})
     out["history/index.html"] = page("history/", "How the Nike SB RPM backpack changed, 2006 to 2023 | RPM Archive", "Buckles, panels, wide straps: the story of the Nike SB RPM backpack, told from labels, catalogs and old shop pages. Where the trail goes cold, it says so.", fill(load("history.html")), here="history", cls="history")
-    out["essay/index.html"] = page("essay/", "Nike SB RPM Year Zero: The oldest bag with a date (BA2037) | RPM Archive", f"An essay by {KEEPER}: what the labels sewn into two backpacks of 2007 show about the first Nike SB RPM, and what they cannot.", fill(load("essay.html")), here="essay", cls="essays")
-    out["essay/first-edition/index.html"] = page("essay/first-edition/", "Nike SB RPM Year Zero, first edition, January 2026 | RPM Archive", "The first edition of the Year Zero essay by T. Segal, word for word, with notes on what has been found since.", fill(load("essay-first.html"), essay=annotate(load("essay-01.html"), json.loads(load("essay-01-notes.json")))), cls="essays", index=False)      # kept for the record; a search should find the second
+    out["essay/index.html"] = page("essay/", "Nike SB RPM Year Zero: The oldest bag with a date (BA2037) | RPM Archive", f"An essay by {KEEPER}: what the labels sewn into two backpacks of 2007 show about the first Nike SB RPM, and what they cannot.", fill(load("essay.html")), here="essay", cls="essays", extra=SERIF)
+    out["essay/first-edition/index.html"] = page("essay/first-edition/", "Nike SB RPM Year Zero, first edition, January 2026 | RPM Archive", "The first edition of the Year Zero essay by T. Segal, word for word, with notes on what has been found since.", fill(load("essay-first.html"), essay=annotate(load("essay-01.html"), json.loads(load("essay-01-notes.json")))), cls="essays", index=False, extra=SERIF)      # kept for the record; a search should find the second
     out["which/index.html"] = page("which/", "Which Nike SB RPM backpack do I have? | RPM Archive", "Read the code on the label inside, or look at the straps on the front. And short answers: how old, how big, RPM or RPM 2.0, and whether it is still made.", fill(load("which.html")), cls="which", picture_=("/photos/share-which.jpg", "The white label inside a navy Nike SB backpack, on its yellow lining: BA4592 462, 082014 ESM") if os.path.exists(os.path.join(ROOT, "photos/share-which.jpg")) else None)
     out["about/index.html"] = page("about/", "About the RPM Archive", f"Who is behind the RPM Archive, how to get in touch, and how to read its labels, dates and drawings. By {KEEPER}, who skates and collects these bags.", fill(load("about.html")), here="about", cls="about")
+    out["research/records/index.html"] = page("research/records/", "Nike SB RPM research files on one plain page: sources, claims, labels | RPM Archive", "Every source, claim, style code and label in the RPM Archive’s research files as plain text: readable without scripts, with an address for each record.", records(), cls="plain-records", data={"@context": "https://schema.org", "@type": "Dataset", "name": "Nike SB RPM Archive: the record on one plain page", "description": "The research record of the RPM Archive, an independent archive of the Nike SB RPM backpack, as plain text: every bag whose label has been read, every style code, source, claim and gap, each with an address of its own. Marks in square brackets are the record’s own: [infer] where something was worked out, [confirm] where it still needs checking.", "url": SITE + "/research/records/", "isBasedOn": SITE + "/research/", "creator": {"@type": "Person", "name": KEEPER, "url": SITE + "/about/"}})
     out["404.html"] = page("404.html", "Nothing hangs here | RPM Archive", "This address has no page.", fill(load("404.html")), index=False, cls="lost")
     for b in bags:
         out[f'bags/{b["code"]}/index.html'] = bag_page(b, bags, wall, models)
@@ -774,7 +825,7 @@ def build():
         item["words"] = " ".join(x for x in [b["model"], b["full"], FRONTS[front(b["look"])][1] if front(b["look"]) else "", re.sub(r",? (?:but )?without [^.,]*", "", texts[b["base"]]) if len(models[b["base"]]) == 1 or b["unit"] else ""] if x)   # what a model lacks is not a word to find it by
         public.append(item)
     out["bags.js"] = "/* Written by scripts/build.py from corpus/. What the search and the walls need to know of each bag. */\nwindow.BAGS = [\n" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in public) + f"\n];\nwindow.MODELS = {json.dumps({m: {'text': texts[m], 'years': years(k), 'n': len(k)} for m, k in models.items()}, ensure_ascii=False, separators=(',', ':'))};\nwindow.WAS = {json.dumps(WAS)};\nwindow.KINDS = {json.dumps(KINDS)};\nwindow.WALL = {json.dumps([b['code'] for b in wall])};\n"
-    real = ["", "bags/", "which/", "history/", "essay/", "about/", "research/"] + [f"bags/{m}/" for m, k in models.items() if len(k) > 1] + [f'bags/{b["code"]}/' for b in bags]
+    real = ["", "bags/", "which/", "history/", "essay/", "about/", "research/", "research/records/"] + [f"bags/{m}/" for m, k in models.items() if len(k) > 1] + [f'bags/{b["code"]}/' for b in bags]
     def shows(path):
         """The pictures of a page, for whoever searches among pictures: the bag as it hangs there, and the archive's own photographs of it and its label."""
         bag, first_ = by_code.get(path[5:-1]), {"": [home.SHARE[0]], "which/": ["/photos/home/label-navy-920.webp"]}

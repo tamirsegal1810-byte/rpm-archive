@@ -17,6 +17,8 @@ Everything after it is quieter: photographs, as large as they allow, and few wor
 - **Chivo Mono** is for what is printed on a label or in a catalog entry, and for nothing else. A style code is given as the label prints it, on two lines: `BA2037 330` over `042007 ESM`.
 - **Source Serif** is the essay's.
 
+Only the cover has letters as large as the cover’s. The straps of the sections after it are lower, and those that carry two names are lower still.
+
 On the front page the straps are cloth as well: `cloth/webbing.webp` is one repeat of webbing in the rows of the letters, and lies over strap and letters alike. They are a little rounded, pulled in where the stitches go through, and throw a shade on whatever hangs from them.
 
 ## The light
@@ -37,7 +39,7 @@ Each strap on the front page has the color of a bag: the light blue of BA4592-46
 
 ## The front page, from the top
 
-1. **Before it was RPM.** Two photographs, one bag, three sentences. In 2007 a dealer catalog of Nike SB calls it the SB Backpack; the oldest document found that says RPM is from 2014.
+1. **Before it was RPM.** Two photographs, one bag, three sentences. In 2007 a dealer catalog of Nike SB calls it the SB Backpack; the oldest catalog found that says RPM is for summer 2014.
 2. **Seventy-five colors so far.** All of them side by side on a few rails, sorted by color, each one whole, in every window. Point at one, run along a rail with a finger or the arrow keys, and it comes out of the row with its name, code and date. At the end hang the ones nobody has photographed, as the paper they would be cut from: the lines of their model, which is known, their code, and no color, because that is what is missing.
 3. **Built to carry a board.** BA4592-462, and a board drawn to its scale under both straps. It slides in as the page is scrolled.
 4. **Four fronts since 2007.** Four bags, each over its year cut from its own cloth, and the upper strap of each close up, to one scale.
@@ -60,9 +62,10 @@ For whoever asks their system for less movement, and without scripts, everything
 
 ## What is a photograph, and what is not
 
-- **Photographs** are cropped and made smaller, never painted or generated. Here on the front page they are also put into one light, because they were taken under a yellow lamp, beside a red door and on a sofa: black nylon is black, a white label is white, two straps of one color have one color. `scripts/light.py` does it with a few numbers for a whole photograph, and changes nothing that has an edge: creases, lint and wear stay. Where the lamp and the dye cannot be told apart, the color is left alone. Every other page shows what the camera saw.
-- **The cover** is the one place where they are bent. Its two bags were photographed in two rooms, one from above and one hanging, so their rows lay at different heights. `scripts/cover.py` sets both upright and stretches each a little up or down until handle, rim and rows meet halfway, and leaves the rooms out. No part of one bag is put on the other. The text on the cover says that there are two, About says that they were stretched, and each bag's own page shows what the camera saw.
-- **Cut-outs** are the ones the archive already had. In some the tint of the room was evened out, or a loose strap left out. Each bag's own page shows what the camera saw.
+- **Photographs** are cropped and made smaller, never painted or generated. Here on the front page they are also put into one light, because they were taken under a yellow lamp, beside a red door and on a sofa: black nylon is black, a white label is white, two straps of one color have one color. `scripts/light.py` does it with a few numbers for a whole photograph, and changes nothing that has an edge: creases, lint and wear stay. Where the lamp and the dye cannot be told apart, the color is left alone. On every other page the photographs keep their colors; only the cut-out on a bag's wall has its light set.
+- **The cover** is the one place where they are bent. Its two bags were photographed in two rooms, one from above and one hanging, so their rows lay at different heights. `scripts/cover.py` sets both upright and stretches each a little up or down until handle, rim and rows meet halfway, and leaves the rooms out. No part of one bag is put on the other. The text on the cover says that there are two, About says that they were stretched, and each bag's own page shows the photographs with their colors left alone.
+- **Cut-outs** are the ones the archive already had. They are not the photographs untouched: the room is cut away and the light set for the wall. Measured against the photographs they were cut from on 26 December 2026, three of the six are darker (RPM-UNIT-002, -004 and -005, by 11 to 16 of 100 in lightness), one is lighter and has the red of a closet door taken out (RPM-UNIT-006), and one is as its photograph but for a loose strap that is left out (RPM-UNIT-001). The sixth, RPM-UNIT-003, is cut from a photograph that is not kept here, so there is nothing to measure it against; its page says that it comes from another photograph. About and each bag's page say what was done. Under the cut-out, each bag's page shows the photographs with their colors left alone.
+- **The photographs online** are copies made for the site: smaller, some cropped, without the camera's data. In those of RPM-UNIT-005 and -006 the room behind the bag is cut away as well. The camera's own files are not in the repository, so that the copies keep the camera's colors is the archive's own account and was not measured.
 - **Drawings** hang only in the rack and on the 2014 catalog page, and are called drawings there. They have folds and shadows now, so the word matters more: it is on the label of every one that comes out of the row.
 - **Paper** hangs where no photograph has turned up. On the other pages it is an outline.
 - **Nike's catalogs** are given in words. The pictures in them are Nike's. On the page of 2007 the two bags are photographs of the archive's own. No frame stands empty: an empty one looks like a picture that failed to load.

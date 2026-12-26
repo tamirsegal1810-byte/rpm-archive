@@ -99,8 +99,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.6; }
 .strap nav a:nth-child(1) { grid-column: 2; }
 .strap nav a:nth-child(2) { grid-column: 3; }
 .strap nav a:nth-child(n+3) { display: none; }
-.strap .find-open { grid-column: 4; }
-.find-open span { display: none; }
+.strap .find-open { position: relative; grid-row: 1; grid-column: 4; display: flex; }      /* a field to type in. On a phone there is no room for one, and its button opens the search */
+.find-open input { display: none; }
+.find-open button { flex: 1; display: grid; place-items: center; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; }
+.find-open button:focus-visible { outline-offset: -5px; }
 .find-open svg { width: 1.6rem; height: 1.6rem; stroke-width: 2.4; }
 @container (min-width: 48rem) {
     .strap, .band { --n: 6; }
@@ -109,12 +111,17 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.6; }
     .strap nav a:nth-child(2) { grid-column: calc(var(--n) - 1); }
     .strap nav a:nth-child(4) { grid-column: var(--n); display: flex; }
     /* With room to spare, the glass becomes a woven label sewn across two loops */
-    .strap .find-open { grid-column: calc(var(--n) - 4) / span 2; align-self: center; justify-content: space-between; margin: 0 0.7rem; height: 2.5rem; padding: 0 0.8rem 0 1rem; background: var(--paper); color: #000; cursor: text; font-weight: 500; }
-    .find-open span { display: block; color: #57554e; }
+    .strap .find-open { z-index: 1; grid-column: calc(var(--n) - 4) / span 2; align-self: center; margin: 0 0.7rem; height: 2.5rem; background: var(--paper); color: #000; }
+    .find-open input { display: block; flex: 1; min-width: 0; height: 100%; padding: 0 0 0 1rem; border: 0; border-radius: 0; background: none; font-weight: 500; -webkit-appearance: none; appearance: none; }
+    .find-open input::placeholder { color: #57554e; opacity: 1; }
+    .find-open input::-webkit-search-cancel-button { display: none; }
+    .find-open input:focus-visible { outline: none; }
+    .find-open button { flex: none; width: 2.75rem; }
     .find-open svg { width: 1.25rem; height: 1.25rem; }
-    .strap .find-open { position: relative; z-index: 1; }
+    .strap .find-open:focus-within { outline: 3px solid var(--ring); outline-offset: 0; }
+    .find-open button:focus-visible { outline: 3px solid #000; outline-offset: -5px; }
     .strap::after { content: ""; position: relative; grid-row: 1; grid-column: calc(var(--n) - 4) / span 2; margin: 0 4px; background: var(--nylon); }      /* no stitches peeping out from behind it */
-    .strap .find-open:hover { text-decoration: none; background: #fff; }
+    .strap .find-open:hover { background: #fff; }
     .collection .find-open, .collection .strap::after { display: none; }                             /* its own field is one strap down */
 }
 /* With a loop to spare, the essay hangs between the history and the rest */
@@ -185,6 +192,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.6; }
 /* Without scripts the wall is a picture, with the words under it */
 .still { display: none; }
 html:not(.js) :is(.spectrum, .stage .icon, .stage .num, .stage .hook, .chips, .orders) { display: none !important; }
+html:not(.js) :is(.find-open, .wall-top form, .sewn-in form, a[data-find]), html:not(.js) .strap::after { display: none !important; }      /* and no field: a search needs scripts, and a field that cannot answer is worse than none */
+.unscripted { display: none; }
+html:not(.js) .unscripted { display: block; }
 html:not(.js) .stage:has(.still) { display: block; min-height: 0; }
 html:not(.js) .still { display: block; width: 100%; }
 html:not(.js) .stage-in { display: block; }
@@ -230,7 +240,9 @@ html:not(.js) .era .num { height: 0; margin: 0; }
 /* ---------- The wall ---------- */
 .wall-top { position: sticky; z-index: 5; top: var(--rail); display: flex; align-items: center; justify-content: space-between; gap: 0 2rem; height: var(--rail); padding: 0 var(--gutter); }
 .wall-top h1, .wall-top h2 { font: 830 1.9rem/1 var(--woven); font-stretch: 62%; font-synthesis: none; letter-spacing: 0.005em; text-transform: uppercase; white-space: nowrap; }
-.wall-top form { display: flex; flex: 1 1 14rem; max-width: 24rem; }
+.straps .wall-top h2 { font-size: min(1.9rem, 7.6vw); }      /* its six words on one line, on the narrowest phone too */
+.wall-top form { display: flex; flex: 1 1 14rem; min-width: 0; max-width: 24rem; margin-left: auto; }      /* it gives way before anything runs out of the window */
+.which-way { order: 1; flex: none; margin-left: -0.6rem; }      /* for whoever has a bag and no code to type: after the field, in the band's last loop */
 .orders { display: flex; }
 .orders button { height: var(--tap); padding: 0 1rem; border: 2px solid var(--paper); border-radius: 0; margin-left: -2px; background: var(--nylon); color: #fff; font-weight: 650; }
 .orders button:first-child { margin-left: 0; }
@@ -383,6 +395,7 @@ a[data-zoom] { cursor: zoom-in; }
 .era .words { grid-area: words; }
 .era .hook { grid-area: hook; min-height: 0; }
 .era .words p:not(.go) { max-width: 33em; margin-top: 0.85rem; font-size: var(--line); line-height: 1.45; font-weight: 500; text-wrap: pretty; }
+.era p[id] { scroll-margin-top: calc(var(--rail) + 1rem); }      /* a paragraph with an address of its own lands under the rail and the years, not behind them: the page keeps one strap free by itself */
 .also { grid-area: also; display: flex; gap: 0.6rem; margin-top: 1.6rem; }
 .also li { flex: none; width: 8.2rem; aspect-ratio: 1 / 1.4611; container-type: inline-size; }
 .also .tile { box-shadow: 0 3px 10px #0004; }
@@ -407,6 +420,21 @@ a[data-zoom] { cursor: zoom-in; }
 .plain dt { padding: 0.5rem 1.4rem 0.5rem 0; font-weight: 700; }
 .plain dd { padding: 0.5rem 0; }
 .plain .go { margin-top: 1.2rem; }
+/* The record on one plain page (/research/records/): one column, every record under its number, long addresses broken where they must be */
+.records { display: block; }
+.records > .say + .say { margin-top: 0.9rem; font-size: var(--line); font-weight: 450; }
+.records > .say a { overflow-wrap: anywhere; }
+.records .go small { margin-left: 0.5rem; font-weight: 500; opacity: 0.75; }
+.records section > p { margin-top: 0.4rem; }
+.record { margin-top: 1.5rem; padding-top: 0.9rem; border-top: 1px solid #1b1b1a40; scroll-margin-top: calc(var(--rail) + 1rem); }
+.record h3 { font: 500 1.05rem/1.3 var(--mono); }
+.record:target h3 { box-shadow: -0.4rem 0 0 0.25rem var(--paper); background: var(--paper); }
+.record h3 b { margin-left: 0.6rem; font: 700 0.95rem/1.3 var(--sans); }      /* a claim that no longer stands says so beside its number, before its words */
+.record.gone dl > dd:first-of-type { opacity: 0.7; }
+.plain .record dl { max-width: 62em; margin-top: 0.5rem; grid-template-columns: 14.5rem minmax(0, 1fr); }      /* one width for the names of the fields, so that every record's values begin on one line */
+.record dt { padding: 0.22rem 1.6rem 0.22rem 0; font-size: 0.95rem; font-weight: 650; }
+.record dd { padding: 0.22rem 0; overflow-wrap: anywhere; }
+.plain .record p { margin-top: 0.5rem; font-size: 0.95rem; }
 /* The label inside a bag, with what each line of it means */
 :is(.plain, .me) .sewn { position: relative; display: grid; gap: 1.2rem clamp(1.6rem, 3.4vw, 3.2rem); max-width: none; margin-top: 1.4rem; padding: clamp(1.3rem, 2.4vw, 2.2rem) clamp(1.5rem, 2.8vw, 2.6rem); background: var(--paper); color: #000; }
 .sewn::before, .sewn::after { content: ""; position: absolute; top: 0.5rem; bottom: 0.5rem; left: 0.5rem; border-left: 2px dashed #0005; }
@@ -511,14 +539,34 @@ footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
     #finder form { padding: 0.7rem 0.6rem 0.7rem var(--gutter); gap: 0.2rem; }
     .hint { grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); }
 }
-@media (max-width: 36rem) {
-    .wall { --cols: 2; }
-    .collection .wall-top { position: relative; top: 0; flex-wrap: wrap; align-content: start; height: auto; }      /* two straps: the orders on one, the search on the other */
+/* The band over the wall of bags. One strap holds the count, the orders, the field and the way to Which RPM is it only from a tablet up, and there with less air
+   between them; under that it has two straps, the field and the way on the second, and does not stay at the top, where it would take too much of a small window.
+   Its count grows when a color is chosen or a word is typed, "43 of 75 bags". Where room is short only "43 of 75" is shown, and the rest is said: so the band
+   keeps its height and nothing in it is cut, at any width from 320 pixels up (scripts/test_site.js goes through them) */
+@media (max-width: 59.99rem) {
+    .wall-top h1 span span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (min-width: 48rem) and (max-width: 59.99rem) {
+    .collection .wall-top { gap: 0 0.9rem; }
+    .collection .wall-top input { padding: 0 0.2rem 0 0.8rem; }
+    .collection .orders button { padding: 0 0.75rem; }
+    .collection .which-way { margin-left: 0; }
+}
+@media (max-width: 47.99rem) {
+    .collection .wall-top { position: relative; top: 0; flex-wrap: wrap; align-content: start; height: auto; column-gap: 0.9rem; }
     .collection .wall-top > * { margin-block: calc((var(--rail) - var(--tap)) / 2); }
     .collection .wall-top h1 { line-height: var(--tap); }
-    .collection .wall-top form { order: 1; flex: 1 1 100%; max-width: none; }
+    .collection .wall-top::before { content: ""; order: 1; flex: 0 0 100%; margin: 0; }      /* the field and the way begin a strap of their own */
+    .collection .wall-top form { order: 2; flex: 1 1 8rem; margin-left: 0; }
+    .collection .which-way { order: 3; margin-left: 0; }
+}
+@media (max-width: 36rem) {
+    .wall { --cols: 2; }
+    .collection .wall-top form { max-width: none; }
     .orders button { padding: 0 0.75rem; }
-    @media (max-width: 21.5rem) { .collection .wall-top { column-gap: 0.7rem; } .orders button { padding: 0 0.62rem; } }
+    @media (max-width: 26rem) { .collection .wall-top input { padding: 0 0.2rem 0 0.8rem; } }
+    @media (max-width: 24rem) { .orders button { padding: 0 0.5rem; } }
+    @media (max-width: 22rem) { .collection .wall-top { column-gap: 0.7rem; } .collection .wall-top h1 { font-size: 1.7rem; } .orders button { padding: 0 0.45rem; } .collection .wall-top input { padding: 0 0.15rem 0 0.6rem; font-size: 1rem; } }
     .also { gap: 0.5rem; }
     .also li { flex: 1 1 0; width: auto; max-width: 50%; }
     .also:has(li:nth-child(4)) { flex-wrap: wrap; }

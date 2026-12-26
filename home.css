@@ -86,7 +86,7 @@
 .rows li a:focus-visible { outline: 3px solid #fff; outline-offset: -3px; box-shadow: 0 0 0 3px #000; }
 .under { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.4rem var(--col); align-items: center; padding: calc(var(--air) * 0.5) var(--gutter); background: var(--wall); }
 .under > p:first-child { max-width: 37em; font-size: var(--line); line-height: 1.42; font-weight: 480; }
-.under .button { float: right; }
+.under .go { justify-content: flex-end; margin: 0; }
 
 /* While the page is scrolled the bag opens, over --way, and the wall stands still behind it, and for one more notch of a wheel. home.js says how far it is, by five numbers: --words
    for what is written beside the bag, --slack and --tied for the strap, --gap for the halves, --named for the strap over the wall. Nothing moves
@@ -146,7 +146,7 @@
 
 /* ---------- Black on black ---------- */
 .again { background: var(--lamp), var(--wall); }
-.again .tape { --f: 12.35vw; }
+.again .tape { --f: 9.4vw; }      /* as high as the strap of the four fronts. Only the cover has letters as large as the cover's */
 .study { position: relative; aspect-ratio: 1310 / 1060; margin: 3.2vw var(--gutter) 2.6vw; }
 .study > picture img { position: absolute; left: 24%; top: 2.8%; width: 52%; height: auto; filter: var(--hangs); }
 .study > svg { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; color: #fff; stroke-width: 1.5; mix-blend-mode: difference; pointer-events: none; }      /* dark on the wall, light on the bag */
@@ -174,7 +174,7 @@
 
 /* ---------- Look inside ---------- */
 .inside { background: var(--nylon); color: #fff; }
-.inside .tape { --f: 12.35vw; --strap: #a99c74; --ink: #23211a; --sew: #5f5538; --rib: #0000000d; }
+.inside .tape { --f: 9.4vw; --strap: #a99c74; --ink: #23211a; --sew: #5f5538; --rib: #0000000d; }
 .inside ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .inside li a { display: block; text-decoration: none; }
 .inside li img { width: 100%; height: auto; }
@@ -263,6 +263,10 @@
 
 /* A phone with little height, or on its side: the bag before the words */
 @media (max-aspect-ratio: 11/10) and (max-height: 45rem) { .intro p:nth-child(3) { display: none; } }
+/* A low, wide window: the strap lies higher on the bag there, and the last words would run under it. They go before that happens, the last sentence first */
+@media (min-aspect-ratio: 11/10) and (max-height: 44rem), (min-aspect-ratio: 5/2) { .intro p:nth-child(3) { display: none; } }
+@media (min-aspect-ratio: 27/10), (min-aspect-ratio: 11/10) and (max-width: 47.99rem) and (max-height: 38rem) { .intro p + p { display: none; } }
+@media (min-aspect-ratio: 7/2) { .intro { display: none; } }
 @media (min-aspect-ratio: 11/10) and (max-height: 34rem) {
     .intro { width: 23cqw; }
     .intro p + p { display: none; }
@@ -277,13 +281,13 @@
     .study li, .study li:nth-child(n) { position: static; width: auto; }
     .study li h3 { font-size: 1.6rem; }
     .under { grid-template-columns: minmax(0, 1fr); }
-    .under .button { float: none; }
+    .under .go { justify-content: flex-start; }
 }
 
 /* ---------- A phone: one thing at a time, and the photographs from edge to edge ---------- */
 @media (max-width: 43.99rem) {
     .home { --title: 2.15rem; --air: 3.8rem; --col: 0.8rem; }
-    .under .button { width: 100%; }
+    .under .button { flex: 1 1 100%; }
     :is(.board, .fronts, .whose, .page) .tape { flex-direction: column; gap: 0.045em; }
     :is(.board, .fronts, .whose, .page) .tape span, :is(.board, .fronts, .whose, .page) .tape span:is(:first-child, :last-child) { flex: none; width: auto; padding-inline: var(--gutter); }
 
@@ -349,7 +353,7 @@
     .home section, .under { background: none !important; color: #000; margin-top: 1.2rem; }
     .home :is(.tells, .fine, .under, .desk, .behind, .more ul) { padding: 0; }
     .home :is(p, h3, .leaf, .inside li p) { color: #000; }
-    .pull, .under .button, .size { display: none; }
+    .pull, .under .go, .size { display: none; }
 
     .open { --h: 10.5cm; --low: 0px; height: auto !important; }
     .view, .rack { position: relative !important; height: auto !important; overflow: visible !important; }

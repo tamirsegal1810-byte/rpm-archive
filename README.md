@@ -34,6 +34,7 @@ Then commit everything, the written pages too, and push to `main`: GitHub Pages 
 | The home page: how the bag opens, the rack, the board | `home.js`; what `build.py` puts into the page is in `scripts/home.py` |
 | The home page: the rack | nothing by hand: `node scripts/home_pictures.js rail rack` makes a picture of every bag there is (`build.py` says when it is due). `scripts/hang.py` puts the lamp over the drawn ones and cuts the paper for the ones without a photo (needs opencv-python, numpy and Pillow 11.3 or later) |
 | The cloth of the straps on the home page | `scripts/webbing.py`, which writes `cloth/webbing.webp`, and the first lines of `home.css` |
+| The record on one plain page, `/research/records/` | nothing by hand: `build.py` writes it from `corpus/`, field by field as the record has it (`PLAIN` and `records()` in `scripts/build.py`). It holds the units, codes, sources, claims and gaps, not the session log and not `legacy/catalog.csv` |
 | The letters woven into the straps | `scripts/weave_letters.py`, which writes `fonts/rpm-webbing.woff2` (needs fontTools and brotli) |
 | The picture that a link shows | nothing by hand: `node scripts/home_pictures.js share` takes it off the top of the home page. A bag's own page has its own, in `pictures/share/` |
 | The icon in a browser’s tab and on a phone’s home screen | `icon.svg`, then `node scripts/home_pictures.js icons` |
@@ -43,7 +44,7 @@ Then commit everything, the written pages too, and push to `main`: GitHub Pages 
 | What moves, the search, the filters | `site.js` |
 | How a bag is drawn | `cloth/scene.js` |
 
-Never edit `index.html`, `404.html`, `bags.js`, `sitemap.xml`, `robots.txt`, the two `research/dublin-core` files or anything in `bags/`, `which/`, `history/`, `essay/` or `about/`: `build.py` writes them and would undo it.
+Never edit `index.html`, `404.html`, `bags.js`, `sitemap.xml`, `robots.txt`, the two `research/dublin-core` files or anything in `bags/`, `which/`, `history/`, `essay/`, `about/` or `research/records/`: `build.py` writes them and would undo it.
 
 ## How the record is organised
 
@@ -59,7 +60,7 @@ Evidence and argument are kept in separate files. A bag is recorded once, as wha
 | `corpus/rpm-sessions.csv` | work session | Session log; `next_action` is the load-bearing field. |
 | `legacy/catalog.csv` | style code | The catalog published before 1 October 2026. Not corpus: nothing in it is backed by a logged unit. Where a source now reports the code, `corpus_note` says so. A row leaves when its first unit is logged. |
 
-The column sets are the canonical schemas from the project's intake system. These repository files are the canonical corpus; the header-only copies in the Drive folder `01-corpus` are retired (a note there points here). Photographs stay in Drive. Leave a field empty when it was not read; write `[confirm]` for a field still to be read and `[infer]` for one taken from context. Both markers are meant to stay in place; the site does not show them.
+The column sets are the canonical schemas from the project's intake system. These repository files are the canonical corpus; the header-only copies in the Drive folder `01-corpus` are retired (a note there points here). Photographs stay in Drive. Leave a field empty when it was not read; write `[confirm]` for a field still to be read and `[infer]` for one taken from context. Both markers are meant to stay in place. The exhibition pages do not show them and say the same in words (a date marked `[infer]` is given as “around”); the research files and the plain record page show the markers themselves.
 
 The three dates never share a column: `production_date` (from the label, on the unit), `release_date` (from a dated source, on the code), `first_documented` (earliest dated mention).
 
@@ -113,6 +114,7 @@ On 20 December 2026 the first file was checked against what museums do: Getty's 
 | `/essay/first-edition/` | The essay as first published, with notes on what has been found since. Not in the sitemap: a search should find the second edition |
 | `/about/` | Who is behind the archive, how to get in touch, how to read a label, a date and a drawing, what is in and what is not, corrections, the rights |
 | `/research/` | The research files. `/research/#/claim/RPM-CLAIM-001`, `#/source/...`, `#/unit/...`, `#/code/...`, `#/gaps`, `#/sources` |
+| `/research/records/` | The same record on one plain page, without scripts: `/research/records/#RPM-SOURCE-137`, `#RPM-CLAIM-028`, `#RPM-UNIT-003`, `#code-BA4592`, `#RPM-GAP-001` |
 
 The addresses of the earlier versions (`/#/code/BA5403-333`, `/#/claim/...`) lead to the same things at their new place.
 
@@ -127,7 +129,7 @@ What `build.py` works out for itself:
 
 The bags are drawn, not photographed, all but logged units. `cloth/scene.js` draws the painted wall, the number cut from the bag's cloth and the bag itself as one lit scene; the kinds of front (`buckles`, `plates`, which are straps with a stitched panel, `panel`, which has one such strap over a wide one with a patch, and wide straps) follow the photographs. `pictures/` holds stills of the same scene, for the walls of bags, for shared links, for paper, and for browsers without scripts. What stands still is drawn as fine as the screen can show, and each point of a drawn bag is looked at two to four times, so that no edge inside it shows steps; what moves is drawn coarser. Where the browser cannot light the scene, the page draws a flat version. The exhibition uses no framework, loads nothing from other servers, and can be read in full without scripts.
 
-Label photographs go in `photos/labels/`, hangtags in `photos/hangtags/`, with the file named after the unit (`RPM-UNIT-001.jpg`), and whole-bag photographs in `photos/construction/`, with two cut-outs, `<unit_id>-cutout.webp` and, for the research files alone, a brighter `-cutout-lit.webp` (873 × 1500, the handle in the middle of the upper edge; the first is named in `cloth/look.js` as `photo`). `photos/web/` holds lighter copies for the pages: `<unit_id>-bag.jpg`, `<unit_id>-back.jpg` if there is a back view (the larger one goes in `photos/construction/`), `<unit_id>-badge.jpg` if a mark on the bag deserves a photograph of its own (1060 × 956, like the label; the whole one goes in `photos/construction/`), each 640 wide with a second one of 1000 beside it (`<unit_id>-bag-1000.jpg`) for sharp screens, `<unit_id>-label.jpg` (the label cropped to the shape of 530 × 478 and turned upright, as large as the photograph holds, up to 1060 wide), `<unit_id>-composition.jpg` (the materials label in the same frame, where the bag itself is not photographed), `<unit_id>-label-whole.jpg` (the whole photograph turned upright), `<unit_id>-code.jpg` (its two code lines alone, for the essay) and the two cut-outs for phones. A code counts as `attested` only when a witness unit's label photograph is published here. Full-resolution originals stay in Drive.
+Label photographs go in `photos/labels/`, hangtags in `photos/hangtags/`, with the file named after the unit (`RPM-UNIT-001.jpg`), and whole-bag photographs in `photos/construction/`, with two cut-outs, `<unit_id>-cutout.webp` and, for the research files alone, a brighter `-cutout-lit.webp` (873 × 1500, the handle in the middle of the upper edge; the first is named in `cloth/look.js` as `photo`). A cut-out's light is set for the wall and may differ from its photograph's: the bag's page says so in general, and `held` in `cloth/look.js` says whatever else was done to it. `photos/web/` holds lighter copies for the pages: `<unit_id>-bag.jpg`, `<unit_id>-back.jpg` if there is a back view (the larger one goes in `photos/construction/`), `<unit_id>-badge.jpg` if a mark on the bag deserves a photograph of its own (1060 × 956, like the label; the whole one goes in `photos/construction/`), each 640 wide with a second one of 1000 beside it (`<unit_id>-bag-1000.jpg`) for sharp screens, `<unit_id>-label.jpg` (the label cropped to the shape of 530 × 478 and turned upright, as large as the photograph holds, up to 1060 wide), `<unit_id>-composition.jpg` (the materials label in the same frame, where the bag itself is not photographed), `<unit_id>-label-whole.jpg` (the whole photograph turned upright), `<unit_id>-code.jpg` (its two code lines alone, for the essay) and the two cut-outs for phones. A code counts as `attested` only when a witness unit's label photograph is published here. Full-resolution originals stay in Drive.
 
 `CITATION.cff` gives GitHub its "Cite this repository" entry.
 

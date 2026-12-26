@@ -320,7 +320,7 @@
     const tight = b => b.code.replace('-', '');
     const apart = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); return d[a.length][b.length]; };
     const MONTHS = 'January February March April May June July August September October November December'.split(' ');
-    const sendLink = code => `https://github.com/tamirsegal1810-byte/rpm-archive/issues/new?title=${encodeURIComponent(`A photo of ${code}`)}&body=${encodeURIComponent(`Code on the label: ${code}\n\nPhotos (front, back, and the label inside if you can):\n\nMay the archive show them? Whose are they?\n`)}`;
+    const sendLink = code => `https://github.com/tamirsegal1810-byte/rpm-archive/issues/new?title=${encodeURIComponent(`A photo of ${code}`)}&body=${encodeURIComponent(`Code on the label: ${code}\n\nPhotos (front, back, and the label inside if you can):\n\nMay the archive show them? Whose are they, and under which name?\n`)}`;
     const ordered = list => [...WALL.filter(b => list.includes(b)), ...list.filter(b => !b.look)];
     function lookUp(text) {
         let q = text.toUpperCase().replace(/[^A-Z0-9]+/g, ''); if (!q) return null;
@@ -370,8 +370,8 @@
 
     let finder = null;
     const CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>', GLASS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.300 15.300 21 21"/></svg>';
-    const HINT = '<div class="hint"><img src="/photos/web/RPM-UNIT-001-label.jpg" width="530" height="478" alt="A white label sewn inside a bag, printed BA2037 089 and 062007 ESM"><p><b>Look for the white label inside.</b>Its first line is the code, like BA2037 089. Part of it is enough. A color or a year works too.</p></div>';
-    function openFinder(text = '') {
+    const HINT = '<div class="hint"><img src="/photos/web/RPM-UNIT-001-label.jpg" width="530" height="478" alt="A white label sewn inside a bag, printed BA2037 089 and 062007 ESM"><p><b>Look for the white label inside.</b>Its first line is the code, like BA2037 089. Part of it is enough. A color or a year works too. <a href="/which/">No label? Identify yours</a></p></div>';
+    function openFinder(text = '', typed = false) {      // typed: it goes on from what was typed elsewhere, so nothing of that is marked to be written over
         if (!finder) {
             finder = document.createElement('dialog'); finder.id = 'finder'; finder.setAttribute('aria-label', 'Find a bag');
             finder.innerHTML = `<div><form action="/bags/" role="search"><span class="field"><input type="search" name="q" placeholder="Code or color" aria-label="Code or color" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search"><button type="submit" aria-label="Search">${GLASS}</button></span><button class="shut" type="button">Close</button></form><div class="hits" role="status">${HINT}</div></div>`;
@@ -379,7 +379,7 @@
             input.addEventListener('input', () => { found = answer(box, input.value, 12); if (!found) { box.hidden = false; box.innerHTML = HINT; } });
             $('form', finder).addEventListener('submit', e => enter(e, input, found)); $('.shut', finder).addEventListener('click', () => finder.close()); finder.addEventListener('click', e => { if (e.target === finder) finder.close(); });
         }
-        finder.showModal(); const input = $('input', finder); input.value = text; input.dispatchEvent(new Event('input')); input.focus(); input.select();
+        finder.showModal(); const input = $('input', finder); input.value = text; input.dispatchEvent(new Event('input')); input.focus(); if (typed) input.setSelectionRange(text.length, text.length); else input.select();
     }
 
     // ---------- The collection: hung by color, model or year, all of it or one group ----------
@@ -417,7 +417,7 @@
             if (found) { list = found.list.map(b => cells.get(b.code)); n = found.list.length; }
             else { const some = only ? all.filter(g => g.key === only) : all; list = some.flatMap(g => [mark(g), ...g.bags.map(b => cells.get(b.code))]); n = some.reduce((s, g) => s + g.bags.length, 0); }
             collection.replaceChildren(...list); none.hidden = !(found && found.say); if (found && found.say) none.innerHTML = found.say;
-            tally.textContent = n === BAGS.length ? `${n} bags` : found && !n ? 'None found' : `${n} of ${BAGS.length} bags`;
+            tally.innerHTML = n === BAGS.length ? `${n} bags` : found && !n ? 'None<span> found</span>' : `${n} of ${BAGS.length}<span> bags</span>`;      // where the band is short of room, site.css shows the first part and leaves the rest to be said
             chips.hidden = !!found; chips.innerHTML = `<button type="button" data-only="" aria-pressed="${!only}">All</button>${all.filter(g => !g.gap).map(g => `<button type="button" data-only="${esc(g.key)}" aria-pressed="${g.key === only}">${esc(short(g.key))} <small>${g.bags.length}</small></button>`).join('')}`;
             $$('[data-order]').forEach(x => x.setAttribute('aria-pressed', x.dataset.order === order));
             const picked = $('[aria-pressed="true"]', chips); if (picked && only) chips.scrollLeft = picked.offsetLeft - chips.clientWidth / 2 + picked.offsetWidth / 2;
@@ -473,11 +473,29 @@
         addEventListener('scroll', read, { passive: true }); read();
     }
 
+    // On a fast line, pictures further down are sent for from three screens away. A browser by itself waits until about one and a half, and a quick scroll then finds
+    // empty places. Only where the browser says that the line is fast: on a slow one they would hold up what is needed now. And only once the first screen is there.
+    // Measured on a line held to 9 Mbit/s with 60 ms of delay: when a page has been open for three seconds, a quick scroll finds 1 to 3 late pictures on the first
+    // page in place of 13 to 23, and 12 to 27 on the wall of bags in place of 55 to 57. A scroll that begins before the page has loaded gains little, and where
+    // the browser itself looks further ahead, as on a line without delay, nothing changes
+    const line = navigator.connection;
+    if ('IntersectionObserver' in window && line && !line.saveData && line.downlink >= 5) addEventListener('load', () => {
+        const ahead = new IntersectionObserver(list => { for (const { target, isIntersecting } of list) if (isIntersecting) { target.loading = 'eager'; ahead.unobserve(target); } }, { rootMargin: '300% 0px' });
+        for (const i of $$('img[loading="lazy"]')) ahead.observe(i);
+    });
+
     // ---------- What people do ----------
+    // The field in the rail is a field: what is typed there goes on in the search, which has room for the answers. A word that is put together from several keys,
+    // as in Japanese, goes over once it is whole. Without this file there is no field: site.css leaves it out, and the rail's own link leads to the wall of bags
+    const hand = f => { const input = $('input', f), text = input ? input.value : ''; if (input) input.value = ''; openFinder(text, !!text); };
+    for (const f of $$('form[data-find]')) {
+        const input = $('input', f); f.addEventListener('submit', e => { e.preventDefault(); hand(f); });
+        input.addEventListener('input', e => { if (!e.isComposing && input.value) hand(f); }); input.addEventListener('compositionend', () => { if (input.value) hand(f); });
+    }
     addEventListener('click', e => {
         if (e.defaultPrevented) return; const b = e.target.closest('[data-step]'), f = e.target.closest('[data-find]'), z = e.target.closest('[data-zoom]');
         if (b) step(+b.dataset.step); else if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-        else if (f) { e.preventDefault(); openFinder(); } else if (z) { e.preventDefault(); look(z); }
+        else if (f) { e.preventDefault(); hand(f); } else if (z) { e.preventDefault(); look(z); }
     });
     addEventListener('input', e => { if (e.target.type === 'range' && e.target.closest('.spectrum')) { const b = WALL[e.target.value - 1]; show(b, 'cut', Math.sign(WALL.indexOf(b) - WALL.indexOf(shown)) || 1); settle(b); } });
     addEventListener('keydown', e => {
@@ -499,8 +517,10 @@
         const el = code && $$(`.tile[data-code="${code}"]`).find(a => { const r = a.getBoundingClientRect(); return r.bottom > 60 && r.top < innerHeight; }); if (!el) return;
         const was = $('.stage'); if (was) was.style.viewTransitionName = 'none'; el.style.viewTransitionName = 'stage'; done.catch(() => {}).then(() => { el.style.viewTransitionName = ''; if (was) was.style.viewTransitionName = ''; });
     };
-    addEventListener('pageswap', e => { if (e.viewTransition && e.activation && e.activation.entry) grown(bagAt(e.activation.entry.url), e.viewTransition.finished); });
-    addEventListener('pagereveal', e => { const from = window.navigation && navigation.activation && navigation.activation.from; if (e.viewTransition && from && from.url) grown(bagAt(from.url), e.viewTransition.finished); });
+    const quiet = t => { for (const k of ['ready', 'finished', 'updateCallbackDone']) if (t[k]) t[k].catch(() => {}); };      // a move the browser gives up, as to the research files, is no error
+    addEventListener('pageswap', e => { if (e.viewTransition) { quiet(e.viewTransition); const to = e.activation && e.activation.entry && e.activation.entry.url; if (to && new URL(to).pathname.startsWith('/research/') && !new URL(to).pathname.startsWith('/research/records/')) e.viewTransition.skipTransition(); }      /* the research files take no part in it */
+        if (e.viewTransition && e.activation && e.activation.entry) grown(bagAt(e.activation.entry.url), e.viewTransition.finished); });
+    addEventListener('pagereveal', e => { if (e.viewTransition) quiet(e.viewTransition); const from = window.navigation && navigation.activation && navigation.activation.from; if (e.viewTransition && from && from.url) grown(bagAt(from.url), e.viewTransition.finished); });
 
     // What scripts/draw.js and the tests take hold of: where things hang, the dashed outline, and the search.
     window.RPM = { bagOf, tilePlan, widePlan, chalk, lookUp, step, fonts, get shown() { return shown; }, get lit() { return stage.lit; } };

@@ -165,6 +165,7 @@
         /* Page grid: margin, eight loops, margin */
         main { position: relative; isolation: isolate; flex: 1; overflow-x: clip; }
         main > .note { display: grid; place-items: center; height: var(--strap); margin: 0; color: var(--on-2); }
+        main > .note.plainly { display: block; height: auto; padding: 0 1.25rem 1.25rem; text-align: center; text-wrap: balance; }      /* a sentence, not a strap: it may run over two lines */
         main > .banner { margin: 0; text-align: center; }
         .page-grid { display: grid; grid-template-columns: [full-start] minmax(1.25rem, 1fr) [wrap-start] repeat(8, minmax(0, var(--cell))) [wrap-end] minmax(1.25rem, 1fr) [full-end]; grid-template-rows: auto 1fr; padding-bottom: 4.5rem; }
         .sheet { grid-column: wrap-start / span 5; min-width: 0; background: var(--label); padding: 2.75rem 2.5rem 3rem; }
@@ -671,11 +672,12 @@
         <nav class="primary" id="nav" aria-label="Site"></nav>
     </header>
 
-    <main id="main"><p class="note">Loading the corpus…</p></main>
+    <main id="main"><p class="note">Loading the corpus…</p>
+        <p class="note plainly">The research files need scripts to open. If they do not open, the same records are on <a href="/research/records/">one plain page</a>.</p></main>
 
     <footer class="site">
         <div class="wrap">
-            <p>Nike SB RPM Archive, 2026. Data and source code: <a href="https://github.com/tamirsegal1810-byte/rpm-archive">github.com/tamirsegal1810-byte/rpm-archive</a>.</p>
+            <p>Nike SB RPM Archive, 2026. Data and source code: <a href="https://github.com/tamirsegal1810-byte/rpm-archive">github.com/tamirsegal1810-byte/rpm-archive</a>. The same records without scripts: <a href="/research/records/">on one plain page</a>.</p>
             <p>An independent collector's archive, not affiliated with Nike, Inc.</p>
             <p>© 2026 T. Segal. <a href="/about/#rights">All rights reserved</a>.</p>
         </div>
@@ -949,9 +951,11 @@
         }).join('');
         return `<div class="table-wrap"><table${role('table')} class="register${opts.stack ? ' stack' : ''}"><thead${role('rowgroup')}><tr${role('row')}>${head}</tr></thead><tbody${role('rowgroup')}>${body}</tbody></table></div>`;
     }
+    // What is typed, as the record writes it. A code is typed as a label prints it, BA2037 330, and stands in the record with a hyphen.
+    const sought = () => query.trim().toLowerCase().replace(/^([a-z]{2}\d{4})\s+(\d{3})$/, '$1-$2');
     function applyFilter() {
         // Only where the search box is: what was typed there must not hide rows on other pages.
-        const q = document.getElementById('q') ? query.trim().toLowerCase() : '';
+        const q = document.getElementById('q') ? sought() : '';
         document.querySelectorAll('[data-search]').forEach(el => { el.hidden = !el.dataset.search.includes(q); });
         const parts = [...document.querySelectorAll('section.part')];
         parts.forEach(part => { part.hidden = !!q && !part.querySelector('[data-search]:not([hidden])'); });
@@ -1119,7 +1123,7 @@
     function drawWall() {
         const box = document.getElementById('wall');
         if (!box) return;
-        const q = query.trim().toLowerCase();
+        const q = sought();
         const units = D.units.filter(inGeneral).filter(u => unitText(u).includes(q)), list = reported().filter(c => colourwayText(c).includes(q));
         box.innerHTML = units.length || list.length ? wall(arrange(units, list, hang, !q)) : '';
         document.getElementById('none').textContent = box.innerHTML ? '' : `Nothing here matches “${query.trim()}”.`;
@@ -1254,7 +1258,7 @@
                 { key: 'prod', label: 'Produced', cls: 'nowrap', get: u => u.production_date },
                 { key: 'factory', label: 'Factory', cls: 'wide', get: u => u.factory_code },
                 { key: 'custody', label: 'Custody', cls: 'wide', get: u => u.custody },
-            ], D.units, { href: u => H('unit/' + u.unit_id), empty: emptyUnits })}</section>
+            ], D.units, { href: u => H('unit/' + u.unit_id), empty: emptyUnits, search: u => clean(u.colorway_name) })}</section>
             <section class="part"><h2>Dated evidence</h2>
             <p class="note measure">Every date the corpus can cite, by base code. The three kinds of date are kept apart by shape. A line through a mark is the span its source allows: a month, or a whole year. The registers below give the same dates with their sources.</p>
             ${evidence()}</section>
@@ -1516,6 +1520,8 @@
         if (!s) return notFound('source', id, ['sources', 'All sources']);
         const url = v => { const c = clean(v); return /^https?:\/\//.test(c) ? `<a href="${esc(c)}" rel="noopener">${esc(c)}</a>` : val(v); };
         const shots = shotsIn(s);
+        // Where the photographs are kept is read off their addresses. Whose they are is another matter: Nike's catalog may be known from a copy on a shop's server.
+        const hostsOf = list => { const names = [...new Set(list.flatMap(x => ['front', 'back'].map(side => x[side]).filter(Boolean)).map(u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } }).filter(Boolean))]; return names.length ? names.map(n => `<span class="mono">${esc(n)}</span>`).join(' and ') : 'the server of the page itself'; };
         const shotPair = x => `<span class="hold">${x.suffix ? `<span class="mono">${x.suffix}</span> ` : ''}${['front', 'back'].filter(side => x[side]).map((side, i) => `<a href="${esc(x[side])}" rel="noopener"${x.suffix ? ` aria-label="${side}, ${x.suffix}"` : ''}>${i || x.suffix ? side : 'Front'}</a>`).join(', ')}</span>`;
         return `<article class="sheet"><p class="label">Source <span class="mono">${esc(id)}</span> · ${esc(clean(s.source_type))}</p>
             <h1 class="page">${esc(clean(s.publisher) || id)}</h1>
@@ -1524,7 +1530,7 @@
                 ['Published', val(s.publication_date)], ['Accessed', val(s.accessed_date)],
                 ['Attests', val(s.attests)], ['Style codes named', namedCodes(s, true)],
                 ['Models named', val(s.model_names_named)], ['Earliest known for', val(s.earliest_known_for)],
-                ...(shots.length ? [['Photographs', `${shots.map(shotPair).join('; ')} (on ${/^manufacturer/.test(s.source_type) ? 'Nike’s' : 'the seller’s'} server)`]] : []),
+                ...(shots.length ? [['Photographs', `${shots.map(shotPair).join('; ')} (on ${hostsOf(shots)})`]] : []),
                 ['Notes', linkIds(val(s.notes.replace(SHOTS, '')))],
             ])}
             <h2>Claims citing this source</h2>${claimList(D.claims.filter(c => idList(c.evidence_source_ids).includes(id) && (scholarly() || isLive(c)))) || '<p class="note">None yet.</p>'}

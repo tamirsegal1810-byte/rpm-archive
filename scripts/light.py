@@ -6,7 +6,7 @@
 The bags were photographed in different rooms: under a yellow lamp, beside a red door, on a sofa. Side by side on one page that shows
 more than the bags do. So for this page their light is evened out, and only that: the same few numbers for all of a photograph, or a
 change so slow that it has no edge anywhere. Nothing is painted, removed or added, and no part of a picture gets another color of its
-own: creases, lint, scuffs and wear stay as they are. The photographs themselves, and every bag's own page, stay as the camera saw them.
+own: creases, lint, scuffs and wear stay as they are. The photographs themselves, and every bag's own page, are not touched by it.
 
 What can be asked for:
     same    [[x, y], ...] places in the photograph where one and the same thing shows: a white label, a flag, the two straps of one color
