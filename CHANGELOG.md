@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-26: where the Japan bag came from, and its sister
+
+- **The Japan bag (FN4765-010, RPM-UNIT-003).** The pages said that no page shows or sells it. That was wrong: its owner bought it new on eBay on May 14, 2025, and the listing is still online with a photograph (RPM-SOURCE-164). The wear on it is from gentle use since, never with a board on it.
+- **A sister bag.** FN4747-451, seen on eBay as well, says USA where this one says JAPAN, has the same badge, and wears a Nike SB patch (RPM-SOURCE-165). It has no entry of its own yet, so the count of colors is as it was.
+- **SS.** The sister's hangtag reads SU24-SS, and the label of the Japan bag ends in SS. A guide to Nike's soccer shirts explains the letters as sales sample (RPM-SOURCE-166). The pages call that the probable meaning.
+- RPM-CLAIM-027 and -028 have more to rest on and stay open. The seller called the bag Nike Sportswear, and the record says so.
+
+To go back: revert this commit and run `build.py`.
+
 ## 2026-12-26: no favorite
 
 - The first page and About no longer say which bag is the keeper’s favorite. On About, the sentence about the bag he keeps unworn stood beside it, and now closes the paragraph before.
