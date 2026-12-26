@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-26: codes on the front page’s photographs, and an error at Google
+
+- **Codes.** Sixteen photographs on the front page say in their description (alt text) which bag they show: BA2037-089, BA2037-330, BA2449-089, BA4592-462, BA5403-020, FN4765-010. Each code is that of the unit the picture was cut from. The green, the spotted and the desert camo still have none, because no label of theirs is in the record.
+- **The error.** Search Console marked bag pages with an invalid product: the model that a bag belongs to was named there as a `ProductGroup`, and Google asks for an offer, a review or a rating with one. Nothing is for sale here, so the line has left the pages’ data. The path to the model stays in the breadcrumbs.
+
+Nothing that can be seen on a page has changed.
+
+To go back: revert this commit and run `build.py`.
+
 ## 2026-12-26: quieter headings
 
 - On the front page a strap is now kept for the sections where something hangs from it or goes under it: the cover, the rack, the board, the four fronts, the Japan bag. "Black on black", "Look inside" and "SB Backpack, 2007 / RPM, 2014" have a plain heading.

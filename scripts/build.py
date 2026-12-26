@@ -497,8 +497,7 @@ def bag_page(bag, bags, wall, models):
     url = f'{SITE}/bags/{bag["code"]}/'
     data = {"@context": "https://schema.org", "@graph": [
         {k: v for k, v in {"@type": "ProductModel", "@id": url, "url": url, "name": f'{bag["called"]} {bag["code"]}', "alternateName": bag["model"], "mpn": bag["code"], "color": bag["full"], "brand": {"@type": "Brand", "name": "Nike SB"}, "description": note,
-                           "image": {"@type": "ImageObject", "contentUrl": f'{SITE}/pictures/{bag["code"]}.webp', "caption": "Photograph" if bag["look"].get("photo") else "Drawing, not a photograph"} if bag["look"] else None,
-                           "isVariantOf": {"@type": "ProductGroup", "productGroupID": bag["base"], "name": f'{bag["called"]} {bag["base"]}', "url": f'{SITE}/bags/{bag["base"]}/'}}.items() if v},
+                           "image": {"@type": "ImageObject", "contentUrl": f'{SITE}/pictures/{bag["code"]}.webp', "caption": "Photograph" if bag["look"].get("photo") else "Drawing, not a photograph"} if bag["look"] else None}.items() if v},
         crumbs([("Bags", "/bags/"), (bag["base"], f'/bags/{bag["base"]}/'), (bag["code"], f'/bags/{bag["code"]}/')])]}
     body = f"""{stage(bag, wall)}
 <div id="below">
