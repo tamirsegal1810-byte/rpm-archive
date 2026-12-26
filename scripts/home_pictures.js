@@ -95,6 +95,7 @@ const PHOTOS = {
 
     // The collector: his hand and the oldest date found, turned so that it can be read, across the page and upright.
     'hand': ['photos/labels/RPM-UNIT-002.jpg', [0, 700, 2576, 1563], [1288, 2000, 2576], { onto: [-1, 0, 0, -1, 2576, 2263] }],
+    'hand-near': ['photos/labels/RPM-UNIT-002.jpg', [1145, 1004, 1145, 1259], [640, 880, 1145], { onto: [-1, 0, 0, -1, 2576, 2263] }],      // About: closer, so that the label is in sight at once
     'hand-tall': ['photos/labels/RPM-UNIT-002.jpg', [976, 163, 1600, 2100], [640, 880, 1170], { onto: [-1, 0, 0, -1, 2576, 2263] }],
 };
 const RACK = path.join(ROOT, 'pictures', 'rack');

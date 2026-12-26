@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-26: quieter headings
+
+- On the front page a strap is now kept for the sections where something hangs from it or goes under it: the cover, the rack, the board, the four fronts, the Japan bag. "Black on black", "Look inside" and "SB Backpack, 2007 / RPM, 2014" have a plain heading.
+- The photograph on About is cropped closer, and stays beside the words in a low window, so that the label is in sight at once.
+
+To go back: revert this commit and run `build.py`. The site as it was before is also kept in the branch `before-quiet-headings`.
+
 ## 2026-12-26: where the Japan bag came from, and its sister
 
 - **The Japan bag (FN4765-010, RPM-UNIT-003).** The pages said that no page shows or sells it. That was wrong: its owner bought it new on eBay on May 14, 2025, and the listing is still online with a photograph (RPM-SOURCE-164). The wear on it is from gentle use since, never with a board on it.

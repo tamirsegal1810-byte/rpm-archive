@@ -41,5 +41,6 @@
   "near-badge": {"from":"photos/construction/RPM-UNIT-003-badge.jpg","box":[161,332,1290,968],"widths":[340,680,1290],"light":{"even":[0.7,0,260],"cloth":"#262628","under":80,"black":6,"curve":1.02}},
   "near-flag": {"from":"photos/construction/RPM-UNIT-003-bag.jpg","box":[585,545,340,255],"widths":[340],"light":{"same":[[642,617],[805,623],[637,701],[800,715]],"color":"#f0ece2","near":900,"black":8,"curve":1.05,"stops":-0.1}},
   "hand": {"from":"photos/labels/RPM-UNIT-002.jpg","box":[0,700,2576,1563],"widths":[1288,2000,2576]},
+  "hand-near": {"from":"photos/labels/RPM-UNIT-002.jpg","box":[1145,1004,1145,1259],"widths":[640,880,1145]},
   "hand-tall": {"from":"photos/labels/RPM-UNIT-002.jpg","box":[976,163,1600,2100],"widths":[640,880,1170]}
 }

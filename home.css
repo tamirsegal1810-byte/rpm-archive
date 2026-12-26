@@ -18,9 +18,14 @@
    where the stitches go through, and each throws its shade on whatever hangs from it. */
 .home .tape { --pull: #00000047; }
 .home .tape span::after { background: linear-gradient(#ffffff26 0 1px, #fff0 2px, #0000 calc(100% - 2px), #00000059 calc(100% - 1px)), linear-gradient(#ffffff12, #fff0 30%, #0000 64%, #00000030), url(/cloth/webbing.webp) 0 0 / calc(25.6 * var(--thread)) calc(16 * var(--thread)); }
+/* A strap is for a section where something hangs from it or goes under it. A section that only has a name says it quietly. */
+.low { padding: calc(var(--air) * 0.7) var(--gutter) 0; font: 900 clamp(2.6rem, 4.6vw, 5.2rem)/0.92 var(--sans); font-stretch: 62%; letter-spacing: -0.005em; text-wrap: balance; }
+.inside .low { padding-bottom: calc(var(--air) * 0.45); }
+.page .low { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.1em var(--col); }
+.page .low + .desk { padding-top: calc(var(--air) * 0.4); }
 .home section > .tape { box-shadow: 0 0.15vw 0.4vw #00000059, 0 0.7vw 1.6vw #0000004d; }
 .home section > .tape::after, .rack .tape::after { --each: calc((100% - 2.5px) / var(--loops, 4)); content: ""; position: absolute; inset: 0 calc(var(--gutter) - clamp(0.4rem, 2vw, 0.8rem) - 1px); background: repeating-linear-gradient(90deg, var(--pull) 1px, #0000 0.055em, #0000 calc(var(--each) - 0.045em), var(--pull) var(--each)); pointer-events: none; }
-:is(.board, .inside) .tape { --pull: #00000024; }      /* less on a light one, or the stitches would be lost in it */
+.board .tape { --pull: #00000024; }      /* less on a light one, or the stitches would be lost in it */
 
 /* ---------- One bag, two photographs, and what is behind them ----------
    Two halves of one height, made by scripts/cover.py: --u is one pixel of theirs on the page, --x is where they meet. Each reaches two
@@ -146,7 +151,6 @@
 
 /* ---------- Black on black ---------- */
 .again { background: var(--lamp), var(--wall); }
-.again .tape { --f: 9.4vw; }      /* as high as the strap of the four fronts. Only the cover has letters as large as the cover's */
 .study { position: relative; aspect-ratio: 1310 / 1060; margin: 3.2vw var(--gutter) 2.6vw; }
 .study > picture img { position: absolute; left: 24%; top: 2.8%; width: 52%; height: auto; filter: var(--hangs); }
 .study > svg { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; color: #fff; stroke-width: 1.5; mix-blend-mode: difference; pointer-events: none; }      /* dark on the wall, light on the bag */
@@ -174,7 +178,6 @@
 
 /* ---------- Look inside ---------- */
 .inside { background: var(--nylon); color: #fff; }
-.inside .tape { --f: 9.4vw; --strap: #a99c74; --ink: #23211a; --sew: #5f5538; --rib: #0000000d; }
 .inside ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .inside li a { display: block; text-decoration: none; }
 .inside li img { width: 100%; height: auto; }
@@ -185,9 +188,6 @@
 
 /* ---------- On paper: the name before, and the name ---------- */
 .page { background: var(--lamp), #b3a981; }
-.page .tape { --f: 6.4vw; --strap: var(--loden); --sew: #a8a384; }
-.page .tape span:first-child { flex: 1; }
-.page .tape span:last-child { flex: none; width: 50%; padding-left: calc(var(--col) / 2); }
 .desk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem var(--col); padding: calc(var(--air) * 0.6) var(--gutter) var(--air); }
 .desk figure { display: flex; flex-direction: column; gap: 1.5rem; }
 .desk figcaption p { max-width: 34em; line-height: 1.45; }
@@ -288,8 +288,8 @@
 @media (max-width: 43.99rem) {
     .home { --title: 2.15rem; --air: 3.8rem; --col: 0.8rem; }
     .under .button { flex: 1 1 100%; }
-    :is(.board, .fronts, .whose, .page) .tape { flex-direction: column; gap: 0.045em; }
-    :is(.board, .fronts, .whose, .page) .tape span, :is(.board, .fronts, .whose, .page) .tape span:is(:first-child, :last-child) { flex: none; width: auto; padding-inline: var(--gutter); }
+    :is(.board, .fronts, .whose) .tape { flex-direction: column; gap: 0.045em; }
+    :is(.board, .fronts, .whose) .tape span, :is(.board, .fronts, .whose) .tape span:is(:first-child, :last-child) { flex: none; width: auto; padding-inline: var(--gutter); }
 
     .board { display: block; }
     .board .tape { --f: calc((100vw - 2 * var(--gutter)) / 5.72); }
@@ -306,7 +306,6 @@
     .fronts .year { grid-area: year; width: 100%; margin: 1rem 0 0; padding-left: calc(var(--gutter) * 0.6); }
     .fronts li div, .fronts li:first-child div { grid-area: words; padding: 0.4rem 0.4rem 1rem var(--gutter); }
 
-    .again .tape { --f: calc((100vw - 2 * var(--gutter)) / 5.98); }
     .study { margin: 1.4rem 0 0; }
     .study > picture img { width: 94%; }
     .study ul { grid-template-columns: 1fr 1fr; gap: 1.6rem 0; }
@@ -315,14 +314,14 @@
     .behind { display: block; padding: var(--air) 0; }
     .behind figcaption { padding: 1.1rem var(--gutter) 0; }
 
-    .inside .tape { --f: calc((100vw - 2 * var(--gutter)) / 4.45); }
     .inside ul { display: block; }
     .inside li img { aspect-ratio: 1.12; object-fit: cover; }
     .inside li :is(h3, p), .inside li:first-child :is(h3, p) { padding-inline: var(--gutter); }
     .inside li p, .inside li:first-child p { padding-bottom: 1.6rem; }
 
-    .page .tape { --f: calc((100vw - 2 * var(--gutter)) / 6.85); }
     .desk { grid-template-columns: minmax(0, 1fr); row-gap: 3rem; }
+    .page .low { display: block; }
+    .page .low span { display: block; }
     .ruled { font-size: 2.3rem; }
     .pair.words { font-size: 0.86rem; }
     .lines { font-size: 0.86rem; }
