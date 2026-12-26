@@ -40,6 +40,7 @@ Then commit everything, the written pages too, and push to `main`: GitHub Pages 
 | The icon in a browser’s tab and on a phone’s home screen | `icon.svg`, then `node scripts/home_pictures.js icons` |
 | Who keeps the archive, and the address for messages | `KEEPER` and `MAIL` in `scripts/build.py` (`""` for the address takes it off every page); the words about him are in `pages/home.html` and `pages/about.html` |
 | The bag beside the essay | `ZERO` in `scripts/draw.js`, then `node scripts/draw.js essay`, which writes `pictures/zero-*.webp` |
+| Who counts the visits | `COUNTER` in `scripts/build.py`: the code at goatcounter.com (`""` takes the counter off). `research/index.html` has the line written in by hand. The sentence about it is in `pages/about.html` |
 | Type, color, spacing | `site.css`; the sizes are each set once, at the top |
 | What moves, the search, the filters | `site.js` |
 | How a bag is drawn | `cloth/scene.js` |
@@ -197,6 +198,6 @@ When a unit with that code is logged, its page stays at the same address and tak
 
 ## Rights
 
-© 2026 Tamir Segal. All rights are reserved in the texts, the data, the drawings and the archive's own photographs; please ask before reusing them. The MIT license covers the code alone: `scripts/`, `site.js`, `site.css`, `home.js`, `home.css`, `cloth/scene.js` and the script and styles in `research/index.html`. The fonts keep their own license. Nike's names and codes are used only to identify the bags, and photographs on other sites belong to whoever took them. The photographs of RPM-UNIT-005 (BA5403-020) belong to Skorm_55 and those of RPM-UNIT-007 (DR5074-410) to KonzuWerkz, and are shown with permission. The same stands on [the site](https://rpmarchive.net/about/#rights); the line at the foot of every page is set once, in `scripts/build.py`.
+© 2026 Tamir Segal. All rights are reserved in the texts, the data, the drawings and the archive's own photographs; please ask before reusing them. The MIT license covers the code alone: `scripts/`, `site.js`, `site.css`, `home.js`, `home.css`, `cloth/scene.js` and the script and styles in `research/index.html`. The fonts keep their own license, and so does `count.js`, which is GoatCounter’s (ISC). Nike's names and codes are used only to identify the bags, and photographs on other sites belong to whoever took them. The photographs of RPM-UNIT-005 (BA5403-020) belong to Skorm_55 and those of RPM-UNIT-007 (DR5074-410) to KonzuWerkz, and are shown with permission. The same stands on [the site](https://rpmarchive.net/about/#rights); the line at the foot of every page is set once, in `scripts/build.py`.
 
 An independent collector's archive, not affiliated with Nike, Inc.

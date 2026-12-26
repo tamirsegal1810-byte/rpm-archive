@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-26: a counter only the keeper can see
+
+- Every page counts its visits with GoatCounter: the page, the site somebody came from, the country, the kind of browser and the width of the screen. No cookies. The numbers are behind the keeper’s own login; nothing on the site shows them.
+- The script is kept here as `count.js`, unchanged (ISC license). `COUNTER` in `scripts/build.py` holds the account’s code, and `""` takes the line off every page but `research/index.html`, which has it written in by hand.
+- About says so in two sentences, under Rights.
+
+To see the site without counting yourself, open `rpmarchive.net/#toggle-goatcounter` once in each browser you use.
+
+To go back: revert this commit and run `build.py`.
+
 ## 2026-12-26: codes on the front page’s photographs, and an error at Google
 
 - **Codes.** Sixteen photographs on the front page say in their description (alt text) which bag they show: BA2037-089, BA2037-330, BA2449-089, BA4592-462, BA5403-020, FN4765-010. Each code is that of the unit the picture was cut from. The green, the spotted and the desert camo still have none, because no label of theirs is in the record.

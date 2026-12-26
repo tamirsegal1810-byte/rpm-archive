@@ -192,6 +192,7 @@ READY = "document.documentElement.className = 'js'; addEventListener('error', e 
 # ---------- The end of a page: whose it is ----------
 KEEPER, MAIL = "Tamir Segal", ""      # who keeps the archive, and where a message reaches him. With "" for the address no page shows one: better none than one that does not work
 GOOGLE = "jDyH1Gw35f7iOYTKuwrKJgQ6rpdldwt-LvSFMeaRbTs"      # in the head of the front page, for Google Search Console: whoever can put it there keeps the site. It is public, and it has to stay
+COUNTER = "rpmarchivenikesb"      # the code at goatcounter.com, which counts visits without cookies; only the keeper can see the numbers, behind his own login. "" takes it off every page but research/index.html, which has the line written in by hand
 WRITE = f'<a href="mailto:{MAIL}">{MAIL}</a>' if MAIL else ""
 WRITE_P = f"<p>{WRITE}</p>" if MAIL else ""
 UPDATED = re.search(r"^## (\d{4}-\d\d-\d\d)", open(os.path.join(ROOT, "CHANGELOG.md"), encoding="utf-8").read(), re.M)[1]      # the day of the newest entry. Without it, a search takes some date off a label for the date of the page
@@ -282,6 +283,11 @@ def stage(bag, wall):
 SERIF = '\n    <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4.woff2" crossorigin>'      # the essay's own letters, sent for with the page: without this they come after the first words are up, and the lines move
 
 
+def counter():
+    """The line that counts a visit: GoatCounter's script, kept here as count.js (ISC license), sends the page, the site somebody came from and the width of the screen."""
+    return f'\n    <script data-goatcounter="https://{COUNTER}.goatcounter.com/count" src="/count.js" async></script>' if COUNTER else ""
+
+
 def page(path, title, description, body, *, picture_=None, extra="", here="", cls="", data=None, index=True):
     """The frame every page shares: head, the webbing, the search, the foot."""
     url = f"{SITE}/{path}"
@@ -318,7 +324,7 @@ def page(path, title, description, body, *, picture_=None, extra="", here="", cl
     <script src="/cloth/look.js?{VERSION}" defer></script>
     <script src="/cloth/scene.js?{VERSION}" defer></script>
     <script src="/bags.js?{VERSION}" defer></script>
-    <script src="/site.js?{VERSION}" defer></script>
+    <script src="/site.js?{VERSION}" defer></script>{counter()}
 </head>
 <body{f' class="{cls}"' if cls else ''}>
     <a class="skip" href="#main">Skip to the content</a>
