@@ -4,7 +4,7 @@ Written on 25 December 2026, for the second front page and for the other pages, 
 
 ## The idea
 
-**The page is the front of the bag.** Lengths of webbing run across it, one under the other, and whatever there is to see hangs between them. What a section says loudest is woven into its strap. That is not a graphic idea laid over the subject; it is how one of the bags does it: FN4765-010 has the word JAPAN woven into a row of its webbing.
+**The page is the front of the bag.** Lengths of webbing run across it, one under the other, and whatever there is to see hangs between them. What a section says loudest is woven into its strap. A section where nothing hangs from the strap or goes under it has none, and a plain heading instead (since 26 December 2026). That is not a graphic idea laid over the subject; it is how one of the bags does it: FN4765-010 has the word JAPAN woven into a row of its webbing.
 
 **The front page opens like the bag.** A black BA2037-089 and a tan BA2037-330 are joined along the seam down their middle, with one strap across both. Handle, rim and every row of webbing run on from one to the other. Scroll, and the two halves part along the seam. Behind them hangs everything found so far. That is the one thing a visitor should remember tomorrow, so nothing else on the page competes with it.
 
