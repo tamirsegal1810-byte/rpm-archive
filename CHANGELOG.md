@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-26: what the research files cover, and LinkedIn
+
+Two small points, from a reading of the site from outside.
+
+- **What the research files cover.** Their header and introduction spoke of the Nike SB bags line, "2007 to the present", with "the models released alongside it". The register holds the RPM, with the duffle and the waist pack sold under its name, and nothing else, and its latest date is May 2023. They say so now, as the rest of the site does.
+- **LinkedIn.** Reddit and GitHub each need an account that many readers do not have. About names LinkedIn as well, for anything that is not a photograph of a bag. The two ways to send photographs are as they were.
+
+Not changed: the title under which the archive is cited, in `CITATION.cff` and in the BibTeX of the research files, and the two descriptions in the head of `research/index.html`. They still say "Nike SB bags line".
+
+To go back: revert this commit and run `build.py`.
+
 ## 2026-12-26: the record checked against its sources
 
 An outside review of the site listed what did not agree with itself. Each point was looked up in the record, and at its source where that could be opened. A second reader then went through the result, and what that reading found is in here too.
