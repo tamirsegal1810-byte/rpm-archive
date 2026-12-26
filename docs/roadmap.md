@@ -17,7 +17,7 @@ Open questions that matter most:
 
 1. The years 2009 to 2012, with no label, page or advert found.
 2. BA2318 and BA2049. No label and no dated page that names them has turned up, so nothing dates them yet. BA2449 is dated by a single label, August 2008; no page that names it has been found.
-3. Who the Japan bag was made for (FN4765-010, May 2023), and what the letters SS after its factory code mean. No page that names the code or shows the bag has been found.
+3. Who the Japan bag was made for (FN4765-010, May 2023), and whether the letters SS after its factory code mean sales sample, as they seem to. The only page found that shows the bag is the eBay listing it was bought from (RPM-SOURCE-164). Its sister with USA on the band, FN4747-451 (RPM-SOURCE-165), has no entry of its own yet.
 4. Whether the elephant panels on BA2037 are synthetic leather or coated cloth. The labels in both of the archive's BA2037s list 10% polyurethane and no leather; the BA2449 of 2008 lists 10% leather.
 
 ## For the visitor
