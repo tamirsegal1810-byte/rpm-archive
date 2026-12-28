@@ -293,7 +293,7 @@
     const cutAt = i => { const x = n => `${(100 * (i + n) / WALL.length).toFixed(3)}%`; return `0 43%, ${x(-1)} 43%, ${x(-1)} 24%, ${x(0)} 24%, ${x(0)} 0, ${x(1)} 0, ${x(1)} 24%, ${x(2)} 24%, ${x(2)} 43%, 100% 43%, 100% 100%, 0 100%`; };
     function tell(b) {                                                         // the words, and the place along the strips
         const el = stage.section, bar = $('.spectrum input', el), i = WALL.indexOf(b); if (!bar) return;
-        el.style.cssText = `${coat(b)};--cut:${cutAt(i)}`; $('[data-is="name"]', el).innerHTML = nameHtml(b); $('[data-is="what"]', el).textContent = [b.look.note, b.told].filter(Boolean).join(' ');
+        el.style.cssText = `${coat(b)};--cut:${cutAt(i)}`; $('[data-is="name"]', el).innerHTML = nameHtml(b); $('[data-is="what"]', el).textContent = [b.look.note, b.told, b.look.open].filter(Boolean).join(' ');
         const all = $('[data-is="more"]', el), c = $('[data-is="code"]', el), t = $('[data-is="tab"]', el); if (all) { const many = (MODELS[b.base] || {}).n > 1; all.href = many ? `/bags/${b.base}/` : '/bags/'; all.textContent = many ? `All ${b.base}` : 'All bags'; } if (c) c.textContent = b.code; if (t) t.textContent = b.look.photo ? 'Photograph' : 'Drawing';
         Object.assign($('.still', el), { src: `/pictures/share/${b.code}.jpg`, alt: `${b.look.photo ? 'Photograph' : 'Drawing'}: ${b.code}, ${b.parts.join(' / ')}` }); $$('.spectrum i', el).forEach((x, n) => x.classList.toggle('at', n === i)); bar.value = i + 1; bar.setAttribute('aria-valuetext', `${b.no}, ${b.parts.join(', ')}`);
     }

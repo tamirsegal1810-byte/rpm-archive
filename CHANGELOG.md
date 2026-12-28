@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-29: who the Japan bag was made for
+
+- The page of FN4765-010 says at the top that nobody has confirmed who it was made for, and so does its description for searches. The history said so already; the bag's own page did not. Google's summary for the code had given it as a fact that the bag was made for Japan's Paris 2024 kit.
+- A bag can have such a line in `cloth/look.js` now: `open`.
+
+RPM-CLAIM-028 stays open. To go back: revert this commit and run `build.py`.
+
 ## 2026-12-26: a counter only the keeper can see
 
 - Every page counts its visits with GoatCounter: the page, the site somebody came from, the country, the kind of browser and the width of the screen. No cookies. The numbers are behind the keeper’s own login; nothing on the site shows them.

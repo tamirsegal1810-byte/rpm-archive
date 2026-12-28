@@ -267,7 +267,7 @@ def still(bag):
 def stage(bag, wall):
     """The painted wall on a bag's own page. The script hangs the bag and its number."""
     look = bag["look"]
-    what = " ".join(x for x in [look["note"] if look else "No photo of this one has turned up yet, so only its outline hangs here.", bag["told"]] if x)
+    what = " ".join(x for x in [look["note"] if look else "No photo of this one has turned up yet, so only its outline hangs here.", bag["told"], (look or {}).get("open")] if x)
     turns = ((-1, "Previous bag", "prev"), (1, "Next bag", "next"), (0, "Any bag", "random"))
     steps = "".join(f'<button class="button icon" type="button" data-step="{n}" aria-label="{t}">{icon(i)}</button>' for n, t, i in turns) if look else ""
     sides = "".join(f'<button class="side {i}" type="button" data-step="{n}" aria-label="{t}">{icon(i)}</button>' for n, t, i in turns[:2]) if look else ""      # on a phone, either side of the bag
@@ -499,7 +499,7 @@ def printed(bag):
 def bag_page(bag, bags, wall, models):
     note = bag["look"]["note"] if bag["look"] else "Known by code and name only; no photo has turned up yet."
     title = f'{bag["called"]} {bag["code"]}, {" / ".join(bag["parts"])} | RPM Archive'
-    description = f'{bag["called"]} {bag["code"]}, {" / ".join(bag["parts"])}. {note} {bag["told"]}'.strip()
+    description = f'{bag["called"]} {bag["code"]}, {" / ".join(bag["parts"])}. {note} {bag["told"]} {(bag["look"] or {}).get("open", "")}'.strip()
     url = f'{SITE}/bags/{bag["code"]}/'
     data = {"@context": "https://schema.org", "@graph": [
         {k: v for k, v in {"@type": "ProductModel", "@id": url, "url": url, "name": f'{bag["called"]} {bag["code"]}', "alternateName": bag["model"], "mpn": bag["code"], "color": bag["full"], "brand": {"@type": "Brand", "name": "Nike SB"}, "description": note,
