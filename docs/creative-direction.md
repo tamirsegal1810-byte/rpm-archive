@@ -40,7 +40,7 @@ Each strap on the front page has the color of a bag: the light blue of BA4592-46
 ## The front page, from the top
 
 1. **Before it was RPM.** Two photographs, one bag, three sentences. In 2007 a dealer catalog of Nike SB calls it the SB Backpack; the oldest catalog found that says RPM is for summer 2014.
-2. **Seventy-five colors so far.** All of them side by side on a few rails, sorted by color, each one whole, in every window. Point at one, run along a rail with a finger or the arrow keys, and it comes out of the row with its name, code and date. At the end hang the ones nobody has photographed, as the paper they would be cut from: the lines of their model, which is known, their code, and no color, because that is what is missing.
+2. **Eighty-eight colors so far.** All of them side by side on a few rails, sorted by color, each one whole, in every window. Point at one, run along a rail with a finger or the arrow keys, and it comes out of the row with its name, code and date. At the end hang the ones nobody has photographed, as the paper they would be cut from: the lines of their model, which is known, their code, and no color, because that is what is missing.
 3. **Built to carry a board.** BA4592-462, and a board drawn to its scale under both straps. It slides in as the page is scrolled.
 4. **Four fronts since 2007.** Four bags, each over its year cut from its own cloth, and the upper strap of each close up, to one scale.
 5. **Black on black.** BA2037-089 with six close-ups and a line to where each sits. Then the back of BA5403-020, and eight marks in the order of their dates.

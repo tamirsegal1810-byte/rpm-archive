@@ -136,20 +136,26 @@ def main():
     def barcodes(source):
         return {x.lstrip("0") for x in re.findall(r"\b[Bb]arcode (\d{11,14})\b", source["notes"])}
 
+    def colour(source):                                    # the first colour of the colourway in brackets
+        m = re.search(r"\(([^()/]+)[^()]*\)$", clean(source["model_names_named"]))
+        return m[1].strip().lower() if m else ""
+
     for s in sources:
         where = f"rpm-sources {s['source_id']}"
         named = codes_in(s)
         # A code marked [infer] was matched to the page, not printed on it. Another source must print
         # it, and a match by barcode must be one that can be checked.
         for code in codes_in(s, " [infer]"):
-            how = re.search(r"\(by (photograph|barcode), not by code\)", s["earliest_known_for"])
+            how = re.search(r"\(by (photograph|barcode|name), not by code\)", s["earliest_known_for"])
             printed = [o for o in sources if code in codes_in(o)]
             if not how:
-                err(where, f"{code} is marked [infer], but earliest_known_for does not say '(by photograph, not by code)' or '(by barcode, not by code)'")
+                err(where, f"{code} is marked [infer], but earliest_known_for does not say '(by photograph, not by code)', '(by barcode, not by code)' or '(by name, not by code)'")
             if not printed:
                 err(where, f"{code} is marked [infer], but no source prints that code")
             elif how and how[1] == "barcode" and not any(barcodes(s) & barcodes(o) for o in printed):
                 err(where, f"matched to {code} by barcode, but no source that prints {code} gives the same 'Barcode <number>' in its notes")
+            elif how and how[1] == "name" and not any(colour(s) and colour(s) == colour(o) for o in printed):
+                err(where, f"matched to {code} by name, but no source that prints {code} has a colourway in brackets that begins with the same colour")
         # Photograph links end the notes. A shop page shows one colourway; a Nike page can show several, so
         # each of its pairs starts with the suffix. So does an article that shows several.
         pair = r"front: https?://[^\s;]+(?: back: https?://[^\s;]+)?"
@@ -164,8 +170,8 @@ def main():
         elif re.search(r"\b(front|back): ", s["notes"]):
             if not re.search(rf"\b{pair}$", s["notes"]):
                 err(where, "photograph links must end the notes as 'front: <address> back: <address>', or 'front: <address>' alone")
-            if len(named) != 1:
-                err(where, f"links photographs but names {len(named)} full style codes; it must name one")
+            if len(named) + len(codes_in(s, " [infer]")) != 1:
+                err(where, f"links photographs but names {len(named) + len(codes_in(s, ' [infer]'))} full style codes; it must name one")
             if not re.search(r"\([^()]+\)$", clean(s["model_names_named"])):
                 err(where, "links photographs but gives no colourway in brackets after the model name")
         # A Nike page known by its archived address only: the address names the code, the rest is still to be read.

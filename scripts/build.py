@@ -140,14 +140,16 @@ def read_bag(code, sources, units, look):
             shops.append({"name": m[2] or "", "model": m[1], "shot": shot, "from": s})
     nike.sort(key=lambda x: not x["own"])
     by = nike + [x for x in shops if x["shot"]] + shops
-    shots = [x["shot"] for x in shops + nike if x["shot"]]
+    shots = [x["shot"] for x in shops + nike if x["shot"]] or [{"front": m[2], "back": m[3] or "", "from": s} for s in also for m in SHOTS.finditer(s["notes"]) if not m[1] or m[1] == no]      # a page matched by name or photograph, if no page with the code has a photo
+    page_only = next((s for s in mine if "Photographs on the page." in s["notes"]), None)      # it shows photographs, but they cannot be linked one by one
+    shots = shots or ([{"front": "", "back": "", "page": clean(page_only["url"]), "from": page_only}] if page_only else [])
     named = next((x for x in by if "/" in x["name"]), None) or next(iter(sorted((x for x in by if x["name"]), key=lambda x: -len(x["name"]))), {"name": ""})
     unit = next((u for u in units if f"{clean(u['style_code'])}-{clean(u['color_suffix'])}" == code), None)
-    tag = re.search(r"made (\d\d)/(\d{4}), factory (\w+)", " ".join(s["attests"] for s in mine))
+    tag = re.search(r"(?:\b([Ll]abel|[Hh]angtag)\b[^.]*?)?\bmade (\d\d)/(\d{4}), factory (\w+)", " ".join(s["attests"] for s in mine))
     if unit:                                               # the label of the bag in hand comes before the hangtag of another one
         (month, year), factory = clean(unit["production_date"]).split("/"), clean(unit["factory_code"])
     elif tag:
-        month, year, factory = tag.groups()
+        month, year, factory = tag.groups()[1:]
     else:
         month = year = factory = ""
     dated = sorted((s for s in mine + also if clean(s["publication_date"]) and not unsure(s["publication_date"]) and not resold(s)), key=lambda s: last(s["publication_date"]))
@@ -159,8 +161,8 @@ def read_bag(code, sources, units, look):
     model = next((x["model"] for x in nike + [x for x in shops if x["from"]["source_type"] == "shop_page"] if x["model"]), "")
     bag = {
         "code": code, "base": base, "no": no, "look": seen, "unit": unit, "full": " / ".join(parts), "parts": list(dict.fromkeys(parts)), "model": model.replace("batoh", "Backpack"),
-        "made": f"{year}-{month}" if year else "", "factory": factory, "other": f"{tag[2]}-{tag[1]}" if tag and unit else "", "sale": next((x["sale"] for x in nike if x["sale"]), ""), "first": first,
-        "shot": next((x for x in shots if x["back"]), shots[0] if shots else None), "hangtag": (re.search(r"Photograph of the tag: (https?:\S+)", " ".join(s["notes"] for s in mine)) or [None, ""])[1],
+        "made": f"{year}-{month}" if year else "", "factory": factory, "other": f"{tag[3]}-{tag[2]}" if tag and unit else "", "sold_label": bool(tag and not unit and (tag[1] or "").lower() == "label"), "sale": next((x["sale"] for x in nike if x["sale"]), ""), "first": first,
+        "shot": next((x for x in shots if x["back"]), shots[0] if shots else None), "hangtag": (re.search(r"Photograph of the tag: (https?:\S+)", " ".join(s["notes"] for s in mine)) or [None, ""])[1], "label_shot": (re.search(r"Photograph of the label: (https?:\S+)", " ".join(s["notes"] for s in mine)) or [None, ""])[1],
         "sources": mine + [s for s in also if s not in mine], "kind": seen["kind"] if seen else UNSEEN.get(code, "Other prints"),
     }
     bag["when"] = bag["made"] or bag["sale"] or (clean(first["publication_date"]) if first else "")
@@ -358,7 +360,7 @@ def facts(bag, models):
     if front(bag["look"]):
         rows.append(("Front", FRONTS[front(bag["look"])][0]))
     if bag["made"]:
-        rows.append(("Made", f'{spell(bag["made"])}, by {"the label inside one bag" if unit and "Label only:" in unit["notes"] else "the label inside this bag" if unit else "the hangtag of one bag"}. Factory {esc(bag["factory"])}.{f" Another one’s hangtag says {spell(bag['other'])}." if bag["other"] else ""}'))
+        rows.append(("Made", f'{spell(bag["made"])}, by {"the label inside one bag" if unit and "Label only:" in unit["notes"] else "the label inside this bag" if unit else "the label inside one bag, photographed by its seller" if bag["sold_label"] else "the hangtag of one bag"}. Factory {esc(bag["factory"])}.{f" Another one’s hangtag says {spell(bag['other'])}." if bag["other"] else ""}'))
     if unit:
         made_of = re.search(r"composition label: ([^;]+)", unit["body_material"])
         rows.append(("Made of", esc(made_of[1]) if made_of else ""))
@@ -426,7 +428,7 @@ def photos(bag):
         return '<h2>Have one?</h2><p>No photo of this color has turned up yet. <a href="{{send}}">Send one to the archive</a>.</p>'.replace("{{send}}", send_link(bag["code"]))
     s = bag["shot"]["from"]
     whose = "Nike’s own" if s["source_type"].startswith("manufacturer") else "the seller’s" if s["source_type"] == "listing" else f"{esc(shop(s))}’s" if s["source_type"] == "web_article" else "the shop’s"
-    links = [(bag["shot"]["front"], "Front"), (bag["shot"]["back"], "Back"), (bag["hangtag"], "Hangtag")]
+    links = [(bag["shot"].get("page", ""), "On the shop’s page"), (bag["shot"]["front"], "Front"), (bag["shot"]["back"], "Back"), (bag["hangtag"], "Hangtag"), (bag["label_shot"], "Label inside")]
     reader, posted = next((shop(x) for x in bag["sources"] if x["source_type"] == "reader_photograph"), ""), ""
     if reader:                                             # a reader photographed one, but its label has not been read: the drawing goes by those photographs, the code by the shop
         whose, posted = f"{esc(reader)}’s", f"<p>{esc(reader)} posted photos of this bag on Reddit, under the archive’s post. Its label has not been found yet, so the code comes from the shop, {esc(shop(s))}. If you have one, <a href=\"{send_link(bag['code'])}\">send a photo of the label</a>.</p>"

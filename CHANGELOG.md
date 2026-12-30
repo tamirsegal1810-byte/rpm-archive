@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-30: thirteen more colors
+
+- **88 colors, up from 75.** New: BA2449-330 (olive, elephant print), BA3280-223 (woodland camo), BA4592-069 (black and red), BA4592-321 (green), BA4592-621 (red on dark red), BA5130-220 (a warm dark grey), BA5130-325 (cargo khaki), BA5130-387 (palm green), BA5403-222 (medium olive), BA5403-230 (light beige), BA5403-355 (sequoia), BA5403-440 (light armory blue) and BA5403-652 (burgundy crush). All are drawn from photographs on other sites, which their pages link to.
+- **Three labels, photographed by sellers.** BA2449-330: August 2007. BA4592-321: February 2013. BA5403-223, which was here already: October 2018. All three say ESM. A bag's page now says so ("by the label inside one bag, photographed by its seller") and links to the photograph. They are not logged as units, because the archive has neither the bags nor the pictures.
+- **What the olive one changes.** The BA2449 was being made two months after the archive's black BA2037, not more than a year later. The history said that the black one of 2008 was the only dated bag of its model; that sentence is gone. New: RPM-CLAIM-038. The essay is as it was.
+- BA2449 and BA3280 have a page of their own now, with two colors each.
+- A page can be matched to a code by the name of its color (`by name, not by code`), and its photograph is linked if no page with the code has one. BA5130-325 and BA5403-222 are the first.
+- In `cloth/look.js`, `pocket` gives the side pockets a webbing of their own.
+
+What rests on little: BA4592-069 and -621 on one seller, BA5403-652 on one shop, BA5130-325 on the title of a page that is gone.
+
+To go back: revert this commit and run `build.py`.
+
 ## 2026-12-29: who the Japan bag was made for
 
 - The page of FN4765-010 says at the top that nobody has confirmed who it was made for, and so does its description for searches. The history said so already; the bag's own page did not. Google's summary for the code had given it as a fact that the bag was made for Japan's Paris 2024 kit.
